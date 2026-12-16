@@ -27,6 +27,7 @@ from myagent.session import (
     new_session_id,
     normalize_session_id,
 )
+from myagent.trace import TraceStore
 
 
 ALLOWED_INTENTS = ("answer", "clarify", "out_of_scope")
@@ -253,6 +254,63 @@ def _skipped_trace(stage: str, reason: str) -> dict[str, Any]:
         "input": None,
         "output": None,
         "error": None,
+    }
+
+
+def _model_request_record(
+    request_id: str,
+    stage: str,
+    result: ModelResult,
+) -> dict[str, Any]:
+    usage = (
+        copy.deepcopy(dict(result.usage))
+        if isinstance(result.usage, Mapping)
+        else unknown_usage()
+    )
+    return {
+        "request_id": request_id,
+        "stage": stage,
+        "model": result.model,
+        "usage": usage,
+        "usage_known": bool(usage.get("available")),
+        "elapsed_ms": result.elapsed_ms,
+        "status": "ok" if result.ok else "error",
+        "status_code": result.status_code,
+        "error": (
+            None
+            if result.ok
+            else {
+                "kind": result.error_kind or "model_error",
+                "message": result.error or f"{stage} 模型调用失败",
+            }
+        ),
+    }
+
+
+def _tool_call_record(
+    call_id: str,
+    stage: str,
+    tool: str,
+    arguments: Mapping[str, Any],
+    *,
+    status: str,
+    elapsed_ms: float,
+    result_summary: Mapping[str, Any] | None = None,
+    error: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    return {
+        "call_id": call_id,
+        "stage": stage,
+        "tool": tool,
+        "arguments": copy.deepcopy(dict(arguments)),
+        "status": status,
+        "elapsed_ms": round(max(0.0, elapsed_ms), 3),
+        "result_summary": (
+            copy.deepcopy(dict(result_summary))
+            if result_summary is not None
+            else None
+        ),
+        "error": copy.deepcopy(dict(error)) if error is not None else None,
     }
 
 
@@ -658,6 +716,9 @@ def _validate_citations(
     claims: Sequence[Mapping[str, Any]],
     evidence: Sequence[Mapping[str, Any]],
     retriever: Any,
+    *,
+    tool_calls: list[dict[str, Any]] | None = None,
+    turn_id: str = "",
 ) -> tuple[
     list[dict[str, Any]],
     list[dict[str, Any]],
@@ -701,29 +762,70 @@ def _validate_citations(
         claim_citations: list[dict[str, Any]] = []
         for chunk_id in chunk_ids:
             if chunk_id not in resolved:
+                lookup_start = time.monotonic()
                 try:
                     lookup = retriever.retrieve_chunk(chunk_id)
                     citation = _citation_from_lookup(chunk_id, lookup)
                 except Exception as error:
+                    lookup_elapsed_ms = (
+                        time.monotonic() - lookup_start
+                    ) * 1000
                     error_text = str(error)
                     invalid_id = isinstance(error, ValueError) and (
                         "未找到块 ID" in error_text
                         or "块 ID" in error_text
                     )
+                    error_kind = (
+                        "invalid_chunk_id"
+                        if invalid_id
+                        else "citation_lookup_error"
+                    )
+                    error_message = (
+                        f"引用回查失败（chunk_id={chunk_id}）：{error}"
+                    )
+                    if tool_calls is not None:
+                        tool_calls.append(
+                            _tool_call_record(
+                                f"{turn_id}:tool:{len(tool_calls) + 1}",
+                                "Generate",
+                                "retrieve_chunk",
+                                {"chunk_id": chunk_id},
+                                status="error",
+                                elapsed_ms=lookup_elapsed_ms,
+                                result_summary=None,
+                                error={
+                                    "kind": error_kind,
+                                    "message": error_message,
+                                },
+                            )
+                        )
                     lookup_error = {
                         "stage": "Generate",
                         "substage": "citation_validation",
-                        "kind": (
-                            "invalid_chunk_id"
-                            if invalid_id
-                            else "citation_lookup_error"
-                        ),
+                        "kind": error_kind,
                         "chunk_id": chunk_id,
-                        "message": (
-                            f"引用回查失败（chunk_id={chunk_id}）：{error}"
-                        ),
+                        "message": error_message,
                     }
                     break
+                if tool_calls is not None:
+                    tool_calls.append(
+                        _tool_call_record(
+                            f"{turn_id}:tool:{len(tool_calls) + 1}",
+                            "Generate",
+                            "retrieve_chunk",
+                            {"chunk_id": chunk_id},
+                            status="ok",
+                            elapsed_ms=(time.monotonic() - lookup_start) * 1000,
+                            result_summary={
+                                "chunk_id": citation["chunk_id"],
+                                "paper_id": citation["paper_id"],
+                                "title": citation["title"],
+                                "section": citation["section"],
+                                "line_start": citation["line_start"],
+                                "line_end": citation["line_end"],
+                            },
+                        )
+                    )
                 resolved[chunk_id] = citation
             claim_citations.append(copy.deepcopy(resolved[chunk_id]))
         if lookup_error is not None:
@@ -763,11 +865,18 @@ def run_chat_turn(
     session_id: str | None = None,
     session_store: SessionStore | None = None,
     session_dir: Path | str | None = None,
+    trace_store: TraceStore | None = None,
+    trace_dir: Path | str | None = None,
     top_k: int = DEFAULT_TOP_K,
     turn_id: str | None = None,
 ) -> dict[str, Any]:
     """执行一轮 NLU → Retrieve → Generate；模型和检索器均可在入口注入。"""
-    if session_store is not None or session_dir is not None:
+    if (
+        session_store is not None
+        or session_dir is not None
+        or trace_store is not None
+        or trace_dir is not None
+    ):
         return chat(
             message,
             model=model,
@@ -776,6 +885,8 @@ def run_chat_turn(
             session_id=session_id,
             session_store=session_store,
             session_dir=session_dir,
+            trace_store=trace_store,
+            trace_dir=trace_dir,
             top_k=top_k,
             turn_id=turn_id,
         )
@@ -798,11 +909,16 @@ def run_chat_turn(
     secrets = _known_secrets(model)
     turn_id = turn_id or f"turn-{uuid.uuid4().hex}"
     created_at = _utc_now()
+    turn_start = time.monotonic()
     trace: list[dict[str, Any]] = []
+    model_requests: list[dict[str, Any]] = []
+    tool_calls: list[dict[str, Any]] = []
     result: dict[str, Any] = {
         "turn_id": turn_id,
         "session_id": session_id,
         "created_at": created_at,
+        "completed_at": None,
+        "elapsed_ms": None,
         "status": "ok",
         "action": "answer",
         "message": cleaned_message,
@@ -814,10 +930,17 @@ def run_chat_turn(
         "rejected_claims": [],
         "insufficient_evidence": False,
         "trace": trace,
+        "model_requests": model_requests,
+        "tool_calls": tool_calls,
         "error": None,
     }
 
     def finish() -> dict[str, Any]:
+        if result["completed_at"] is None:
+            result["completed_at"] = _utc_now()
+            result["elapsed_ms"] = round(
+                max(0.0, (time.monotonic() - turn_start) * 1000), 3
+            )
         for stage_trace in result["trace"]:
             stage_trace.setdefault("turn_id", turn_id)
             stage_trace.setdefault("session_id", session_id)
@@ -826,6 +949,10 @@ def run_chat_turn(
     nlu_started_at = _utc_now()
     nlu_messages = _nlu_messages(cleaned_message, history_items)
     nlu_model = _complete_model(model, nlu_messages, stage="NLU")
+    nlu_request_id = f"{turn_id}:model:{len(model_requests) + 1}"
+    model_requests.append(
+        _model_request_record(nlu_request_id, "NLU", nlu_model)
+    )
     nlu_input = {
         "message": cleaned_message,
         "history": copy.deepcopy(history_items),
@@ -836,6 +963,7 @@ def run_chat_turn(
         result=nlu_model,
         input_payload=nlu_input,
     )
+    nlu_trace["model_request_id"] = nlu_request_id
     if not nlu_model.ok:
         trace.append(nlu_trace)
         trace.append(_skipped_trace("Retrieve", "NLU 失败"))
@@ -899,21 +1027,40 @@ def run_chat_turn(
         "output": None,
         "error": None,
     }
+    retrieve_call_id = f"{turn_id}:tool:{len(tool_calls) + 1}"
+    retrieve_trace["tool_call_id"] = retrieve_call_id
     try:
         raw_retrieval = retriever.search_papers(
             nlu["retrieval_query"], top_k=top_k
         )
         evidence = _normalize_evidence(raw_retrieval, top_k=top_k)
     except Exception as error:
+        retrieve_elapsed_ms = (time.monotonic() - retrieve_start) * 1000
         retrieve_trace["status"] = "error"
-        retrieve_trace["elapsed_ms"] = round(
-            (time.monotonic() - retrieve_start) * 1000, 3
-        )
+        retrieve_trace["elapsed_ms"] = round(retrieve_elapsed_ms, 3)
         message_text = f"检索失败（Retrieve）：{error}"
         retrieve_trace["error"] = {
             "kind": "retrieval_error",
             "message": message_text,
         }
+        tool_calls.append(
+            _tool_call_record(
+                retrieve_call_id,
+                "Retrieve",
+                "search_papers",
+                {
+                    "query": nlu["retrieval_query"],
+                    "top_k": top_k,
+                },
+                status="error",
+                elapsed_ms=retrieve_elapsed_ms,
+                result_summary={"hit_count": 0},
+                error={
+                    "kind": "retrieval_error",
+                    "message": message_text,
+                },
+            )
+        )
         trace.append(retrieve_trace)
         trace.append(_skipped_trace("Generate", "Retrieve 失败"))
         result["status"] = "error"
@@ -924,13 +1071,30 @@ def run_chat_turn(
             "message": message_text,
         }
         return finish()
-    retrieve_trace["elapsed_ms"] = round(
-        (time.monotonic() - retrieve_start) * 1000, 3
-    )
+    retrieve_elapsed_ms = (time.monotonic() - retrieve_start) * 1000
+    retrieve_trace["elapsed_ms"] = round(retrieve_elapsed_ms, 3)
     retrieve_trace["output"] = {
         "hit_count": len(evidence),
         "hits": copy.deepcopy(evidence),
     }
+    tool_calls.append(
+        _tool_call_record(
+            retrieve_call_id,
+            "Retrieve",
+            "search_papers",
+            {
+                "query": nlu["retrieval_query"],
+                "top_k": top_k,
+            },
+            status="ok",
+            elapsed_ms=retrieve_elapsed_ms,
+            result_summary={
+                "hit_count": len(evidence),
+                "chunk_ids": [hit["chunk_id"] for hit in evidence],
+                "top_score": evidence[0]["score"] if evidence else None,
+            },
+        )
+    )
     trace.append(retrieve_trace)
     result["evidence"] = evidence
 
@@ -941,6 +1105,10 @@ def run_chat_turn(
     )
     generate_model = _complete_model(
         model, generate_messages, stage="Generate"
+    )
+    generate_request_id = f"{turn_id}:model:{len(model_requests) + 1}"
+    model_requests.append(
+        _model_request_record(generate_request_id, "Generate", generate_model)
     )
     generate_input = {
         "question": cleaned_message,
@@ -953,6 +1121,7 @@ def run_chat_turn(
         result=generate_model,
         input_payload=generate_input,
     )
+    generate_trace["model_request_id"] = generate_request_id
     if not generate_model.ok:
         trace.append(generate_trace)
         result["status"] = "error"
@@ -980,11 +1149,20 @@ def run_chat_turn(
         }
         return finish()
 
+    tool_count_before_citations = len(tool_calls)
     accepted_claims, rejected_claims, citations, lookup_error = (
         _validate_citations(
-            generated["claims"], generate_evidence, retriever
+            generated["claims"],
+            generate_evidence,
+            retriever,
+            tool_calls=tool_calls,
+            turn_id=turn_id,
         )
     )
+    generate_trace["tool_call_ids"] = [
+        call["call_id"]
+        for call in tool_calls[tool_count_before_citations:]
+    ]
     citation_validation: dict[str, Any] = {
         "status": "ok" if lookup_error is None else "error",
         "candidate_count": len(generate_evidence),
@@ -1070,12 +1248,16 @@ def chat(
     session_id: str | None = None,
     session_store: SessionStore | None = None,
     session_dir: Path | str | None = None,
+    trace_store: TraceStore | None = None,
+    trace_dir: Path | str | None = None,
     top_k: int = DEFAULT_TOP_K,
     turn_id: str | None = None,
 ) -> dict[str, Any]:
-    """`chat` 入口：无存档时执行单轮问答，有存档时加载并保存会话。"""
+    """`chat` 入口：执行三段问答，并可选写入会话存档与追踪 JSONL。"""
     if session_store is None and session_dir is not None:
         session_store = SessionStore(session_dir)
+    if trace_store is None and trace_dir is not None:
+        trace_store = TraceStore(trace_dir)
     if session_store is not None:
         if history is not None:
             raise ChatInputError("使用会话存档时不能同时传入 history。")
@@ -1098,16 +1280,30 @@ def chat(
             turn_id=turn_id,
         )
         session_store.append_result(resolved_session_id, result)
+        if trace_store is not None:
+            trace_store.append_result(resolved_session_id, result)
         return result
-    return run_chat_turn(
+    trace_session_id = session_id
+    if trace_store is not None:
+        if trace_session_id is None:
+            trace_session_id = new_session_id()
+        else:
+            try:
+                trace_session_id = normalize_session_id(trace_session_id)
+            except SessionInputError as error:
+                raise ChatInputError(str(error)) from error
+    result = run_chat_turn(
         message,
         model=model,
         retriever=retriever,
         history=history,
-        session_id=session_id,
+        session_id=trace_session_id,
         top_k=top_k,
         turn_id=turn_id,
     )
+    if trace_store is not None and trace_session_id is not None:
+        trace_store.append_result(trace_session_id, result)
+    return result
 
 
 def format_chat_result(result: Mapping[str, Any]) -> str:

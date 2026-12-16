@@ -315,7 +315,13 @@ class SessionStore:
         result: Mapping[str, Any],
     ) -> dict[str, Any]:
         secrets = _known_secrets()
-        completed_at = _utc_now()
+        result_completed_at = result.get("completed_at")
+        completed_at = (
+            result_completed_at
+            if isinstance(result_completed_at, str)
+            and result_completed_at.strip()
+            else _utc_now()
+        )
         record = {
             "turn_id": result["turn_id"],
             "session_id": session_id,

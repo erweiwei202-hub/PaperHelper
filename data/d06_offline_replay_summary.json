@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "source_demo": "data/demo.jsonl",
+  "fixture": "data/d06_replay_fixture.json",
+  "source_demo_ids": [
+    "DEMO-001",
+    "DEMO-002",
+    "DEMO-003",
+    "DEMO-004",
+    "DEMO-005",
+    "DEMO-006"
+  ],
+  "offline_replay": {
+    "attempted": 6,
+    "completed": 6,
+    "planned": 6,
+    "status": "completed",
+    "mode": "offline_fixed_model_responses_with_recorded_bm25_hits",
+    "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+    "cases": [
+      {
+        "id": "DEMO-001",
+        "session_id": "demo-c01",
+        "turn_id": "turn-6323ba483f2a49b0bc2404d7e5f9e222",
+        "query": "Self-RAG 每一步都会检索吗？",
+        "standalone_query": "Self-RAG 每一步都会检索吗？",
+        "retrieval_query": "Self-RAG retrieval token adaptive retrieval when needed critique tokens",
+        "intent": "answer",
+        "status": "ok",
+        "action": "answer",
+        "insufficient_evidence": false,
+        "answer": "不会。Self-RAG 会先判断检索对继续生成是否有帮助，只有需要时才生成 retrieval token 并按需调用检索器；不需要检索时就像普通语言模型一样直接预测下一段。",
+        "citations": [
+          {
+            "chunk_id": "selfrag:3-1-problem-formalization-and-overview:l264-275:c12000-13000:3f2d039ccb1e",
+            "paper_id": "selfrag",
+            "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+            "line_start": 264,
+            "line_end": 275
+          },
+          {
+            "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+            "paper_id": "selfrag",
+            "section": "1 INTRODUCTION",
+            "line_start": 52,
+            "line_end": 68
+          }
+        ],
+        "evidence": [
+          {
+            "rank": 1,
+            "score": 32.75565212089518,
+            "chunk_id": "selfrag:3-1-problem-formalization-and-overview:l264-275:c12000-13000:3f2d039ccb1e"
+          },
+          {
+            "rank": 2,
+            "score": 29.450976610612905,
+            "chunk_id": "selfrag:unknown:l1076-1091:c37600-38600:0586bce77c67"
+          },
+          {
+            "rank": 3,
+            "score": 29.128754254997773,
+            "chunk_id": "selfrag:3-3-self-rag-inference:l480-496:c21600-22600:046d3a1224f2"
+          },
+          {
+            "rank": 4,
+            "score": 27.55798318459057,
+            "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78"
+          },
+          {
+            "rank": 5,
+            "score": 26.507408082620795,
+            "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d"
+          }
+        ],
+        "rejected_claim_count": 0,
+        "skip_reasons": {},
+        "error": null,
+        "expected_action": "answer",
+        "matched_expected": true,
+        "session_file": "sessions/demo-c01.json",
+        "trace_file": "traces/demo-c01.jsonl"
+      },
+      {
+        "id": "DEMO-002",
+        "session_id": "demo-c01",
+        "turn_id": "turn-067a89554b9f4b4cbfbb20186473b2a3",
+        "query": "它怎样判断自己生成得好不好？",
+        "standalone_query": "Self-RAG 怎样判断自己生成得好不好？",
+        "retrieval_query": "Self-RAG critique tokens factuality overall quality generation",
+        "intent": "answer",
+        "status": "ok",
+        "action": "answer",
+        "insufficient_evidence": false,
+        "answer": "它指 Self-RAG；它用 critique tokens 评价自己的输出，并按事实性（factuality）和整体质量（overall quality）选择最好的结果。retrieval token 只负责判断是否需要检索，不负责评价生成质量。",
+        "citations": [
+          {
+            "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+            "paper_id": "selfrag",
+            "section": "1 INTRODUCTION",
+            "line_start": 52,
+            "line_end": 68
+          },
+          {
+            "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+            "paper_id": "selfrag",
+            "section": "Unknown",
+            "line_start": 238,
+            "line_end": 254
+          }
+        ],
+        "evidence": [
+          {
+            "rank": 1,
+            "score": 35.86475965760609,
+            "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78"
+          },
+          {
+            "rank": 2,
+            "score": 33.67904725319087,
+            "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d"
+          },
+          {
+            "rank": 3,
+            "score": 33.15583742281079,
+            "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025"
+          },
+          {
+            "rank": 4,
+            "score": 30.0042931042864,
+            "chunk_id": "selfrag:unknown:l1076-1091:c37600-38600:0586bce77c67"
+          },
+          {
+            "rank": 5,
+            "score": 28.01025332106863,
+            "chunk_id": "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9"
+          }
+        ],
+        "rejected_claim_count": 0,
+        "skip_reasons": {},
+        "error": null,
+        "expected_action": "answer",
+        "matched_expected": true,
+        "session_file": "sessions/demo-c01.json",
+        "trace_file": "traces/demo-c01.jsonl"
+      },
+      {
+        "id": "DEMO-003",
+        "session_id": "demo-c01",
+        "turn_id": "turn-ad0a99c22c3c44cc8ae38d56f5b42b88",
+        "query": "那和 Reflexion 的反思有什么区别？",
+        "standalone_query": "Self-RAG 的反思机制和 Reflexion 的反思有什么区别？",
+        "retrieval_query": "Self-RAG reflection tokens critique tokens Reflexion linguistic feedback episodic memory",
+        "intent": "answer",
+        "status": "ok",
+        "action": "answer",
+        "insufficient_evidence": false,
+        "answer": "Self-RAG 在推理时生成特殊的 reflection tokens：retrieval tokens 决定是否检索，critique tokens 评价生成质量；Reflexion 不更新模型权重，而是通过语言反馈进行反思，并把反思文本保存在情景记忆缓冲区中，用于后续试验的决策。",
+        "citations": [
+          {
+            "chunk_id": "selfrag:3-2-2-training-the-generator-model:l452-470:c20000-21000:ae7afdb4cb9c",
+            "paper_id": "selfrag",
+            "section": "3.2.2 TRAINING THE GENERATOR MODEL",
+            "line_start": 452,
+            "line_end": 470
+          },
+          {
+            "chunk_id": "reflexion:unknown:l34-51:c800-1800:76c713b061a8",
+            "paper_id": "reflexion",
+            "section": "Unknown",
+            "line_start": 34,
+            "line_end": 51
+          }
+        ],
+        "evidence": [
+          {
+            "rank": 1,
+            "score": 25.30953505732332,
+            "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025"
+          },
+          {
+            "rank": 2,
+            "score": 23.92672552632842,
+            "chunk_id": "reflexion:unknown:l34-51:c800-1800:76c713b061a8"
+          },
+          {
+            "rank": 3,
+            "score": 23.105624897230783,
+            "chunk_id": "reflexion:unknown:l1-37:c0-1000:42acd115d940"
+          },
+          {
+            "rank": 4,
+            "score": 22.871204980855325,
+            "chunk_id": "reflexion:unknown:l746-763:c24800-25800:dfe7daeb71e7"
+          },
+          {
+            "rank": 5,
+            "score": 22.70808761633133,
+            "chunk_id": "selfrag:3-2-2-training-the-generator-model:l452-470:c20000-21000:ae7afdb4cb9c"
+          }
+        ],
+        "rejected_claim_count": 0,
+        "skip_reasons": {},
+        "error": null,
+        "expected_action": "answer",
+        "matched_expected": true,
+        "session_file": "sessions/demo-c01.json",
+        "trace_file": "traces/demo-c01.jsonl"
+      },
+      {
+        "id": "DEMO-004",
+        "session_id": "demo-c01",
+        "turn_id": "turn-8942a6795a764c59a2b143759e5db601",
+        "query": "所以哪个更好？",
+        "standalone_query": "请明确要比较 Self-RAG 与 Reflexion 的任务、数据集和评价指标。",
+        "retrieval_query": "",
+        "intent": "clarify",
+        "status": "ok",
+        "action": "clarify",
+        "insufficient_evidence": false,
+        "answer": "还不能直接判断哪个更好；请先明确比较任务、数据集或场景以及评价指标（例如事实性、引用准确性、任务准确率或推理成本），再按对应证据比较。",
+        "citations": [],
+        "evidence": [],
+        "rejected_claim_count": 0,
+        "skip_reasons": {
+          "Retrieve": "NLU 判定需要澄清",
+          "Generate": "NLU 判定需要澄清"
+        },
+        "error": null,
+        "expected_action": "clarify",
+        "matched_expected": true,
+        "session_file": "sessions/demo-c01.json",
+        "trace_file": "traces/demo-c01.jsonl"
+      },
+      {
+        "id": "DEMO-005",
+        "session_id": "demo-c02",
+        "turn_id": "turn-5546f572ae51438d95df49459f13e298",
+        "query": "帮我订明天去上海的车票。",
+        "standalone_query": "帮我订明天去上海的车票。",
+        "retrieval_query": "",
+        "intent": "out_of_scope",
+        "status": "ok",
+        "action": "out_of_scope",
+        "insufficient_evidence": false,
+        "answer": "我只能基于项目内的论文语料回答研究内容问题，不能订票或执行交易类操作。",
+        "citations": [],
+        "evidence": [],
+        "rejected_claim_count": 0,
+        "skip_reasons": {
+          "Retrieve": "NLU 判定超出论文问答范围",
+          "Generate": "NLU 判定超出论文问答范围"
+        },
+        "error": null,
+        "expected_action": "out_of_scope",
+        "matched_expected": true,
+        "session_file": "sessions/demo-c02.json",
+        "trace_file": "traces/demo-c02.jsonl"
+      },
+      {
+        "id": "DEMO-006",
+        "session_id": "demo-c03",
+        "turn_id": "turn-8efea4b8aced4c858ee644d9e002d8f8",
+        "query": "Self-RAG 训练生成器总共耗电多少千瓦时？",
+        "standalone_query": "Self-RAG 训练生成器总共耗电多少千瓦时？",
+        "retrieval_query": "Self-RAG training energy electricity GPU",
+        "intent": "answer",
+        "status": "ok",
+        "action": "insufficient_evidence",
+        "insufficient_evidence": true,
+        "answer": "证据不足：现有候选证据不足以支持确定结论，需补充条件或证据。",
+        "citations": [],
+        "evidence": [
+          {
+            "rank": 1,
+            "score": 12.362366680749954,
+            "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025"
+          },
+          {
+            "rank": 2,
+            "score": 12.352207761801491,
+            "chunk_id": "selfrag:appendix:l1951-1965:c74400-75400:542e753da885"
+          },
+          {
+            "rank": 3,
+            "score": 12.305246077358959,
+            "chunk_id": "selfrag:appendix:l1457-1514:c56000-57000:07f1cda5a820"
+          },
+          {
+            "rank": 4,
+            "score": 11.753744211312032,
+            "chunk_id": "selfrag:appendix:l1646-1679:c62400-63400:02dd2586f6d3"
+          },
+          {
+            "rank": 5,
+            "score": 11.501880625170388,
+            "chunk_id": "selfrag:appendix:l1963-1974:c75200-76200:a695044ff6fa"
+          }
+        ],
+        "rejected_claim_count": 0,
+        "skip_reasons": {},
+        "error": null,
+        "expected_action": "insufficient_evidence",
+        "matched_expected": true,
+        "session_file": "sessions/demo-c03.json",
+        "trace_file": "traces/demo-c03.jsonl"
+      }
+    ],
+    "failure_injection": {
+      "session_id": "demo-failure",
+      "turn_id": "turn-1fbe8cea3b3f41c08abce174dca9428c",
+      "query": "故障注入：验证检索失败与跳过生成",
+      "status": "error",
+      "action": "error",
+      "error": {
+        "stage": "Retrieve",
+        "kind": "retrieval_error",
+        "message": "检索失败（Retrieve）：注入的检索工具故障：BM25 索引已过期（stale）"
+      },
+      "earliest_failing_stage": "Retrieve",
+      "stage_statuses": {
+        "NLU": "ok",
+        "Retrieve": "error",
+        "Generate": "skipped"
+      },
+      "skip_reasons": {
+        "Generate": "Retrieve 失败"
+      },
+      "model_request_stages": [
+        "NLU"
+      ],
+      "tool_calls": [
+        {
+          "tool": "search_papers",
+          "status": "error",
+          "arguments": {
+            "query": "selfrag failure injection",
+            "top_k": 5
+          },
+          "error": {
+            "kind": "retrieval_error",
+            "message": "检索失败（Retrieve）：注入的检索工具故障：BM25 索引已过期（stale）"
+          }
+        }
+      ],
+      "trace_file": "traces/demo-failure.jsonl"
+    }
+  },
+  "real_calls": {
+    "attempted": 0,
+    "completed": 0,
+    "planned": 6,
+    "status": "not_run",
+    "reason": "本次为离线回放，未发起真实模型调用；未配置 PAPERHELPER_BASE_URL 或 PAPERHELPER_API_KEY。",
+    "cases": []
+  }
+}
