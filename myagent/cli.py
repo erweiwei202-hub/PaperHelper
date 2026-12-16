@@ -14,9 +14,9 @@ from myagent.bm25 import (
     search_bm25,
 )
 from myagent.chat import (
+    chat,
     format_chat_error,
     format_chat_result,
-    run_chat_turn,
 )
 from myagent.client import (
     ModelConfigurationError,
@@ -86,6 +86,13 @@ from myagent.r_dataset import (
 )
 from myagent.r100_freeze import freeze_r_dataset
 from myagent.retrieval import PaperRetriever
+from myagent.session import (
+    DEFAULT_SESSION_DIR,
+    SessionInputError,
+    SessionStore,
+    SessionStoreError,
+    normalize_session_id,
+)
 
 
 def _positive_integer(value: str) -> int:
@@ -727,12 +734,23 @@ def build_parser() -> ArgumentParser:
 
     chat_command = commands.add_parser(
         "chat",
-        help="运行单轮论文问答（NLU → Retrieve → Generate）",
+        help="运行论文问答（NLU → Retrieve → Generate），可指定会话续聊",
     )
     chat_command.add_argument(
         "--message",
         required=True,
         help="本轮用户消息",
+    )
+    chat_command.add_argument(
+        "--session",
+        default=None,
+        help="会话 ID：不存在时创建空会话，存在时恢复该会话历史",
+    )
+    chat_command.add_argument(
+        "--session-dir",
+        type=Path,
+        default=None,
+        help="会话存档目录（默认 runs/sessions，已被 .gitignore 忽略）",
     )
     return parser
 
@@ -775,11 +793,20 @@ def main(
     *,
     model: Any = None,
     retriever: Any = None,
+    session_store: SessionStore | None = None,
+    session_dir: Path | str | None = None,
 ) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "chat":
-        return _run_chat(args, parser, model=model, retriever=retriever)
+        return _run_chat(
+            args,
+            parser,
+            model=model,
+            retriever=retriever,
+            session_store=session_store,
+            session_dir=session_dir,
+        )
     if args.command == "search":
         return _run_search(args, parser)
     if args.command == "index":
@@ -810,9 +837,34 @@ def _run_chat(
     *,
     model: Any = None,
     retriever: Any = None,
+    session_store: SessionStore | None = None,
+    session_dir: Path | str | None = None,
 ) -> int:
     if not isinstance(args.message, str) or not args.message.strip():
         parser.error("消息不能为空，请输入论文相关问题。")
+    resolved_session_id: str | None = None
+    if args.session is not None:
+        try:
+            resolved_session_id = normalize_session_id(args.session)
+        except SessionInputError as error:
+            parser.error(str(error))
+
+    active_store = session_store
+    if active_store is None:
+        configured_dir = (
+            args.session_dir if args.session_dir is not None else session_dir
+        )
+        if configured_dir is not None:
+            active_store = SessionStore(configured_dir)
+        elif resolved_session_id is not None:
+            active_store = SessionStore(DEFAULT_SESSION_DIR)
+    if active_store is not None and resolved_session_id is not None:
+        try:
+            active_store.load(resolved_session_id)
+        except SessionStoreError as error:
+            print(f"会话存档错误：{error}", file=sys.stderr)
+            return 1
+
     chat_model = model
     if chat_model is None:
         try:
@@ -820,11 +872,17 @@ def _run_chat(
         except ModelConfigurationError as error:
             parser.error(str(error))
     chat_retriever = retriever if retriever is not None else PaperRetriever()
-    result = run_chat_turn(
-        args.message,
-        model=chat_model,
-        retriever=chat_retriever,
-    )
+    try:
+        result = chat(
+            args.message,
+            model=chat_model,
+            retriever=chat_retriever,
+            session_id=resolved_session_id,
+            session_store=active_store,
+        )
+    except SessionStoreError as error:
+        print(f"会话存档错误：{error}", file=sys.stderr)
+        return 1
     if result["status"] == "error":
         print(format_chat_error(result), file=sys.stderr)
         return 1
