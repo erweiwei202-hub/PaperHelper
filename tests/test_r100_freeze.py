@@ -367,8 +367,8 @@ def test_freeze_r_dataset_builds_90_plus_10_with_provenance_and_revisions(
         "learner_reviewed_with_t09_edits_pending_learner_review": 1,
         "learner_written_and_reviewed": 1,
         "simulated_human_reviewer_revision_applied_pending_learner_review": 8,
-        "simulated_human_reviewer_approved_pending_learner_review": 10,
-        "model_assisted_pending_human_review": 80,
+        "simulated_human_reviewer_approved_pending_learner_review": 11,
+        "model_assisted_pending_human_review": 79,
     }
 
 
@@ -393,17 +393,26 @@ def test_frozen_r100_validation_and_t10_adapter(tmp_path: Path) -> None:
         "dev": 50,
         "val": 50,
     }
-    assert report["summary"]["multi_evidence_item_count"] == 2
+    assert report["summary"]["multi_evidence_item_count"] == 3
     assert report["summary"]["multi_evidence_item_ids"] == [
         "R-003",
         "R-008",
+        "R-086",
     ]
+    assert report["summary"]["independent_evidence_item_count"] == 1
+    assert report["summary"]["independent_evidence_item_ids"] == ["R-086"]
     assert report["summary"]["human_reviewed_count"] == 2
     assert report["summary"]["keywords_out_of_range_count"] == 0
     assert report["checks"]["frozen_composition"]["passed"] is True
     assert report["checks"]["keyword_range"]["passed"] is True
     assert report["checks"]["mapping_resolution"]["passed"] is True
     assert report["checks"]["review_honesty"]["passed"] is True
+    assert "独立证据 1 道：R-086" in report["checks"][
+        "multi_evidence_items"
+    ]["detail"]
+    assert "联合证据 2 道：R-003、R-008" in report["checks"][
+        "multi_evidence_items"
+    ]["detail"]
     assert report_path.is_file()
 
     # T08 候选数据仍可用候选模式校验。
@@ -434,6 +443,185 @@ def test_frozen_r100_validation_and_t10_adapter(tmp_path: Path) -> None:
     assert all(task.query_a and task.query_b for task in with_queries)
     assert DEFAULT_R100_QUERIES_PATH.is_file()
     assert DEFAULT_R_FREEZE_REPORT_PATH.is_file()
+
+
+def test_freeze_rejects_reference_reviews_covering_fewer_than_ten_dev_papers(
+    tmp_path: Path,
+) -> None:
+    from myagent.r100_freeze import freeze_r_dataset
+
+    simulation_dir = tmp_path / "simulation"
+    shutil.copytree(PROJECT_ROOT / "data" / "t09_simulation", simulation_dir)
+    split = json.loads(
+        (PROJECT_ROOT / "data" / "split.json").read_text(encoding="utf-8")
+    )
+    candidate_records = load_jsonl(DEFAULT_R_CANDIDATE_PATH)
+    by_paper: dict[str, list[dict]] = {}
+    for record in candidate_records:
+        by_paper.setdefault(record["paper_id"], []).append(record)
+    short_reviews = []
+    for paper_id in split["dev"][:5]:
+        for record in by_paper[paper_id][:2]:
+            short_reviews.append(
+                {
+                    "paper_id": paper_id,
+                    "r_id": record["id"],
+                    "decision": "pass",
+                    "notes": "测试用：只覆盖 5 篇开发论文各 2 题。",
+                }
+            )
+    assert len(short_reviews) == 10
+    review_path = simulation_dir / "reference-keyword-review.json"
+    review_payload = json.loads(review_path.read_text(encoding="utf-8"))
+    review_payload["per_paper_reviews"] = short_reviews
+    review_path.write_text(
+        json.dumps(review_payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    with pytest.raises(ValueError, match="10 篇不同开发论文"):
+        freeze_r_dataset(
+            simulation_dir=simulation_dir,
+            output_path=tmp_path / "R100.jsonl",
+            queries_path=tmp_path / "queries.jsonl",
+            report_path=tmp_path / "report.json",
+        )
+    assert not (tmp_path / "R100.jsonl").exists()
+
+
+def test_freeze_adds_reproducible_independent_evidence_to_validation_question(
+    tmp_path: Path,
+) -> None:
+    from myagent.r100_freeze import freeze_r_dataset
+
+    output_path = tmp_path / "R100.jsonl"
+    report = freeze_r_dataset(
+        output_path=output_path,
+        queries_path=tmp_path / "queries.jsonl",
+        report_path=tmp_path / "report.json",
+    )
+    records = {record["id"]: record for record in load_jsonl(output_path)}
+    r086 = records["R-086"]
+    if r086["split"] != "val":
+        raise AssertionError("独立证据验收题应位于验证集，避免改变开发集成绩")
+
+    expected_chunks = [
+        "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+        "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+    ]
+    assert r086["ground_truth_chunk_ids"] == expected_chunks
+    assert len(r086["evidence"]) == 2
+    assert [
+        evidence["candidate_new_chunk_ids"]
+        for evidence in r086["evidence"]
+    ] == [[expected_chunks[0]], [expected_chunks[1]]]
+    assert all(
+        evidence["evidence_role"] == "independent_support"
+        and evidence["mapping_status"] == "unique"
+        for evidence in r086["evidence"]
+    )
+    added = r086["evidence"][1]
+    assert added["old_chunk_id"] is None
+    assert added["annotator"] == "simulated_human_reviewer_agent"
+    assert added["simulation"] is True
+    assert added["human_reviewed"] is False
+    assert added["pending_learner_review"] is True
+    assert added["source_artifact"].endswith(
+        "independent-evidence-additions.json"
+    )
+    assert added["rationale"]
+
+    assert r086["review"]["status"] == (
+        "simulated_human_reviewer_approved_pending_learner_review"
+    )
+    assert r086["review"]["human_reviewed"] is False
+    assert r086["review"]["reviewer"] == "simulated_human_reviewer_agent"
+    assert r086["review"]["simulation"] is True
+    assert "independent_evidence" in r086["review"]["pending_learner_review"]
+    independent_review = r086["review"]["independent_evidence_review"]
+    assert independent_review["reviewer"] == "simulated_human_reviewer_agent"
+    assert independent_review["simulation"] is True
+    assert independent_review["human_reviewed"] is False
+    assert independent_review["pending_learner_review"] is True
+    assert independent_review["added_evidence_chunk_ids"] == [
+        expected_chunks[1]
+    ]
+
+    evidence_revisions = [
+        revision
+        for revision in r086["revisions"]
+        if revision["field"] == "evidence"
+    ]
+    assert len(evidence_revisions) == 1
+    revision = evidence_revisions[0]
+    assert revision["action"] == "add_independent_evidence"
+    assert revision["before"] == [expected_chunks[0]]
+    assert revision["after"] == expected_chunks
+    assert revision["simulation_basis"] is True
+    assert revision["basis"]["role"] == "simulated_human_reviewer_agent"
+
+    for joint_id in ("R-003", "R-008"):
+        joint_record = records[joint_id]
+        assert all(
+            evidence.get("evidence_role") == "joint_required"
+            for evidence in joint_record["evidence"]
+        )
+
+    assert report["summary"]["independent_evidence_ids"] == ["R-086"]
+    assert report["summary"]["independent_evidence_addition_count"] == 1
+    evidence_source = report["inputs"]["simulation"][
+        "independent_evidence_additions"
+    ]
+    assert evidence_source["path"].endswith(
+        "independent-evidence-additions.json"
+    )
+    assert evidence_source["sha256"] == sha256_file(
+        PROJECT_ROOT
+        / "data"
+        / "t09_simulation"
+        / "independent-evidence-additions.json"
+    )
+
+
+def test_frozen_validation_rejects_non_selectable_or_fake_human_independent_evidence(
+    tmp_path: Path,
+) -> None:
+    records = load_jsonl(DEFAULT_R_FROZEN_PATH)
+    target = next(record for record in records if record["id"] == "R-086")
+    duplicate = json.loads(
+        json.dumps(target["evidence"][0], ensure_ascii=False)
+    )
+    duplicate["evidence_index"] = 1
+    duplicate["human_reviewed"] = True
+    duplicate["pending_learner_review"] = False
+    target["evidence"][1] = duplicate
+    bad_path = write_jsonl(
+        tmp_path / "R100_non_independent.jsonl", records
+    )
+
+    with pytest.raises(RValidationError) as caught:
+        validate_project_dataset(
+            bad_path,
+            report_path=tmp_path / "non_independent_report.json",
+            stage="frozen",
+        )
+    errors = caught.value.errors
+    independent_errors = [
+        error
+        for error in errors
+        if error["category"] == "multi_evidence_items"
+    ]
+    assert independent_errors
+    assert any(
+        "不同" in error["message"] or "重叠" in error["message"]
+        for error in independent_errors
+    )
+    assert any(
+        error["category"] == "review_honesty"
+        and "human_reviewed" in error["path"]
+        for error in errors
+    )
 
 
 def test_frozen_validation_rejects_bad_chunk_id_with_exact_location(
@@ -674,7 +862,8 @@ def test_freeze_cli_is_reproducible_and_default_validate_uses_r100(
     assert "R100 冻结题库校验通过：100 题" in default_validate.stdout
     assert "参考题 90 / 手写题 10" in default_validate.stdout
     assert "真实学习者 1 / 模拟人类写题代理 9" in default_validate.stdout
-    assert "多证据题：2 道（R-003、R-008）" in default_validate.stdout
+    assert "多证据题：3 道（R-003、R-008、R-086）" in default_validate.stdout
+    assert "独立多证据：1 道（R-086）" in default_validate.stdout
 
     candidate_validate = run_cli(
         "validate",

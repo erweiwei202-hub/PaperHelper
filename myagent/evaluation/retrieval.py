@@ -1380,7 +1380,7 @@ def run_retrieval_evaluation(
             )
         fingerprint = dict(fingerprint)
         version, digest = _compute_version(
-            method, fingerprint, split, tasks
+            method, fingerprint, split, all_tasks
         )
         method_fingerprints[method] = fingerprint
         method_versions[method] = {

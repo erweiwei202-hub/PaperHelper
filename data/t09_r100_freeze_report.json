@@ -82,6 +82,14 @@
         "path": "data/t09_simulation/reference-keyword-review.json",
         "sha256": "cc1b23d209530a09e673bd56d0f3d594736d6b33a80c176e017c5d4ab99afcbf"
       },
+      "independent_evidence_additions": {
+        "path": "data/t09_simulation/independent-evidence-additions.json",
+        "sha256": "a6abe3626562fa0d0b69af805f60a05b2983039e8e8965f91ef11077d47b2a53",
+        "addition_count": 1,
+        "record_ids": [
+          "R-086"
+        ]
+      },
       "draft_artifacts": {
         "agentboard": {
           "path": "data/t09_simulation/draft-agentboard.json",
@@ -196,8 +204,8 @@
   "outputs": {
     "dataset": {
       "path": "data/R100.jsonl",
-      "sha256": "0a155d08cebbafdc741029a357b0d70fba2dc30c9376b98f4d0832062b84d202",
-      "bytes": 466056,
+      "sha256": "15a63d3e485725618d60c6674cac1f40da3cda744a5e82730b9aca80e17ff0fa",
+      "bytes": 473654,
       "record_count": 100
     },
     "queries": {
@@ -242,8 +250,12 @@
       "R-079",
       "R-100"
     ],
+    "independent_evidence_ids": [
+      "R-086"
+    ],
+    "independent_evidence_addition_count": 1,
     "human_reviewed_count": 2,
-    "simulated_reviewed_count": 18,
+    "simulated_reviewed_count": 19,
     "keyword_summary": {
       "reviewed_inputs": 100,
       "reference_decisions": {
@@ -286,9 +298,9 @@
     "drop": 3
   },
   "review_status_counts": {
-    "model_assisted_pending_human_review": 80,
+    "model_assisted_pending_human_review": 79,
     "simulated_human_reviewer_revision_applied_pending_learner_review": 8,
-    "simulated_human_reviewer_approved_pending_learner_review": 10,
+    "simulated_human_reviewer_approved_pending_learner_review": 11,
     "learner_reviewed_with_t09_edits_pending_learner_review": 1,
     "learner_written_and_reviewed": 1
   },
@@ -585,6 +597,23 @@
         "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649"
       ],
       "reason": "块 49 完整包含 Limitations 全段：既含冻结 LLM 能力受预训练限制，也含微调 LLM 与结合外部工具的未来方向，独立支持参考答案全部要点；块 48 在 “how to fine-tune LLMs to better” 处截断，缺少 “reason and serve as a world model” 和 “combine external tools”。故单一标准块为块 49。"
+    }
+  ],
+  "independent_evidence_additions": [
+    {
+      "id": "R-086",
+      "paper_id": "longmemeval",
+      "split": "val",
+      "support_quote": "We introduce LONGMEMEVAL, a comprehensive benchmark for assessing the long-term memory capabilities of chat assistants. LONGMEMEVAL consists of 500 manually created questions to test five core memory abilities: information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention.",
+      "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "evidence_role": "independent_support",
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true,
+      "human_reviewed": false,
+      "pending_learner_review": true,
+      "rationale": "原摘要块 c0-1000 已同时包含五项核心长期记忆能力与 500 个精心策划的问题；引言块 c4000-5000 原文第 77-80 行再次独立、完整地给出同一基准定义、五项覆盖能力和 500 个手工题，两块内容区间不重叠。该块本身即可完整支持现有参考答案，不是同一引句在相邻滑窗中的跨块拼接。",
+      "source_artifact": "data/t09_simulation/independent-evidence-additions.json",
+      "source_sha256": "a6abe3626562fa0d0b69af805f60a05b2983039e8e8965f91ef11077d47b2a53"
     }
   ],
   "dropped_reference_questions": [

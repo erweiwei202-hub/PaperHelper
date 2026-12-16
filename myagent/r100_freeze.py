@@ -35,6 +35,9 @@ from myagent.r_dataset import (
     DEFAULT_R100_QUERIES_PATH,
     DEFAULT_T09_REFERENCE_REVISIONS_PATH,
     DEFAULT_T09_SIMULATION_DIR,
+    EVIDENCE_ADDED_STAGE,
+    EVIDENCE_ROLE_INDEPENDENT,
+    EVIDENCE_ROLE_JOINT,
     FREEZE_MAPPING_RULE,
     FREEZE_MAPPING_RULE_VERSION,
     FROZEN_DATASET_REVISION,
@@ -77,6 +80,7 @@ EXPLICIT_DROP_BY_PAPER = {
 }
 AMBIGUITY_FILE_NAME = "ambiguity-resolutions.json"
 KEYWORD_REVIEW_FILE_NAME = "reference-keyword-review.json"
+INDEPENDENT_EVIDENCE_FILE_NAME = "independent-evidence-additions.json"
 
 
 def _read_jsonl(path: Path, label: str) -> list[dict[str, Any]]:
@@ -129,14 +133,6 @@ def _artifact_meta(path: Path) -> dict[str, Any]:
     }
 
 
-def _brief(value: Any) -> str:
-    if value is None:
-        return "null"
-    if isinstance(value, (dict, list)):
-        return json.dumps(value, ensure_ascii=False)
-    return str(value)
-
-
 def _make_content_revision(
     *,
     field: str,
@@ -184,8 +180,14 @@ def _load_simulation_inputs(
 
     ambiguity_path = simulation_dir / AMBIGUITY_FILE_NAME
     keyword_review_path = simulation_dir / KEYWORD_REVIEW_FILE_NAME
+    independent_evidence_path = (
+        simulation_dir / INDEPENDENT_EVIDENCE_FILE_NAME
+    )
     ambiguity_payload = _load_json(ambiguity_path, "歧义裁决")
     keyword_review_payload = _load_json(keyword_review_path, "关键词复核")
+    independent_evidence_payload = _load_json(
+        independent_evidence_path, "独立证据补充"
+    )
     _require_simulation_artifact(
         ambiguity_payload,
         expected_role=SIMULATED_REVIEWER_AGENT,
@@ -196,6 +198,21 @@ def _load_simulation_inputs(
         expected_role=SIMULATED_REVIEWER_AGENT,
         label=keyword_review_path.name,
     )
+    _require_simulation_artifact(
+        independent_evidence_payload,
+        expected_role=SIMULATED_REVIEWER_AGENT,
+        label=independent_evidence_path.name,
+    )
+    if independent_evidence_payload.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError(
+            f"独立证据补充的 schema_version 应为 {SCHEMA_VERSION}"
+        )
+    independent_additions = independent_evidence_payload.get("additions")
+    if (
+        not isinstance(independent_additions, list)
+        or not independent_additions
+    ):
+        raise ValueError("独立证据补充必须提供非空 additions 列表")
 
     drafts: dict[str, dict[str, Any]] = {}
     reviews: dict[str, dict[str, Any]] = {}
@@ -243,6 +260,11 @@ def _load_simulation_inputs(
         "keyword_review": keyword_review_payload,
         "keyword_review_path": keyword_review_path,
         "keyword_review_meta": _artifact_meta(keyword_review_path),
+        "independent_evidence": independent_evidence_payload,
+        "independent_evidence_path": independent_evidence_path,
+        "independent_evidence_meta": _artifact_meta(
+            independent_evidence_path
+        ),
         "drafts": drafts,
         "reviews": reviews,
     }
@@ -268,7 +290,6 @@ def _validate_old_chunk_quote(
 def _resolve_gold_ids(
     *,
     record_id: str,
-    payload: dict[str, Any],
     expected_standard_ids: list[str],
     candidate_ids: list[str],
     overlap_ids: list[str],
@@ -417,6 +438,9 @@ def freeze_r_dataset(
     chunks_by_paper: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for chunk in chunks:
         chunks_by_paper[str(chunk["paper_id"])].append(chunk)
+    chunks_by_id = {
+        str(chunk["chunk_id"]): chunk for chunk in chunks
+    }
     chunks_manifest = _load_json(chunks_manifest_path, "块库清单")
     chunks_sha256 = _sha256_file(chunks_path)
     manifest_store = chunks_manifest.get("store", {})
@@ -463,14 +487,56 @@ def freeze_r_dataset(
         for decision in ambiguity_payload.get("decisions", [])
     }
     keyword_decisions = keyword_review_payload.get("keyword_decisions", {})
-    per_paper_reviews = {
-        str(review.get("r_id", "")).strip(): review
-        for review in keyword_review_payload.get("per_paper_reviews", [])
-    }
+    per_paper_review_items = keyword_review_payload.get(
+        "per_paper_reviews", []
+    )
+    if not isinstance(per_paper_review_items, list):
+        raise ValueError("参考题逐篇复核 per_paper_reviews 必须是列表")
+    per_paper_reviews: dict[str, dict[str, Any]] = {}
+    reviewed_papers: list[str] = []
+    for review_item in per_paper_review_items:
+        if not isinstance(review_item, dict):
+            raise ValueError("参考题逐篇复核条目必须是 JSON 对象")
+        review_r_id = str(review_item.get("r_id", "")).strip()
+        review_paper_id = str(review_item.get("paper_id", "")).strip()
+        if not review_r_id or review_r_id in per_paper_reviews:
+            raise ValueError(
+                f"参考题逐篇复核存在空题号或重复题号：{review_r_id!r}"
+            )
+        base_record = candidate_by_id.get(review_r_id)
+        if base_record is None:
+            raise ValueError(
+                f"参考题逐篇复核指向不存在的题号：{review_r_id}"
+            )
+        expected_paper_id = str(base_record["paper_id"])
+        if review_paper_id != expected_paper_id:
+            raise ValueError(
+                f"参考题逐篇复核 {review_r_id} 的 paper_id "
+                f"{review_paper_id!r} 与候选题归属 {expected_paper_id!r} 不一致"
+            )
+        per_paper_reviews[review_r_id] = review_item
+        reviewed_papers.append(review_paper_id)
     if set(keyword_decisions) != set(candidate_by_id):
         raise ValueError("关键词复核记录必须与 100 道参考题一一对应")
-    if len(per_paper_reviews) != 10:
-        raise ValueError("参考题复核记录应覆盖 10 篇开发论文各 1 题")
+    duplicate_reviewed_papers = sorted(
+        paper_id
+        for paper_id, count in Counter(reviewed_papers).items()
+        if count > 1
+    )
+    missing_reviewed_papers = sorted(
+        set(dev_papers) - set(reviewed_papers)
+    )
+    if (
+        len(reviewed_papers) != len(dev_papers)
+        or duplicate_reviewed_papers
+        or missing_reviewed_papers
+        or set(reviewed_papers) != set(dev_papers)
+    ):
+        raise ValueError(
+            "参考题逐篇复核必须覆盖 10 篇不同开发论文各 1 题；"
+            f"缺少：{missing_reviewed_papers}，"
+            f"重复：{duplicate_reviewed_papers}"
+        )
 
     human_reviews = _read_jsonl(human_reviews_path, "真实学习者复核")
     human_reviews_by_id: dict[str, dict[str, Any]] = {}
@@ -591,6 +657,48 @@ def freeze_r_dataset(
         raise ValueError(
             f"歧义裁决删除集合异常：{sorted(ambiguity_drop_ids)}"
         )
+    independent_additions_by_id: dict[str, list[dict[str, Any]]] = (
+        defaultdict(list)
+    )
+    for addition in simulation_inputs["independent_evidence"]["additions"]:
+        if not isinstance(addition, dict):
+            raise ValueError("独立证据补充条目必须是 JSON 对象")
+        addition_id = str(addition.get("id", "")).strip()
+        if not addition_id or addition_id not in candidate_by_id:
+            raise ValueError(
+                f"独立证据补充指向不存在的题号：{addition_id!r}"
+            )
+        base_record = candidate_by_id[addition_id]
+        if str(addition.get("paper_id", "")) != str(base_record["paper_id"]):
+            raise ValueError(
+                f"独立证据补充 {addition_id} 的 paper_id 与题目不一致"
+            )
+        if str(addition.get("split", "")) != str(base_record["split"]):
+            raise ValueError(
+                f"独立证据补充 {addition_id} 的 split 与题目不一致"
+            )
+        if addition.get("evidence_role") != "independent_support":
+            raise ValueError(
+                f"独立证据补充 {addition_id} 的 evidence_role 必须是 "
+                "independent_support"
+            )
+        if addition.get("pending_learner_review") is not True:
+            raise ValueError(
+                f"独立证据补充 {addition_id} 必须显式标记待学习者复核"
+            )
+        if not str(addition.get("support_quote", "")).strip():
+            raise ValueError(f"独立证据补充 {addition_id} 缺少 support_quote")
+        if not str(addition.get("expected_chunk_id", "")).strip():
+            raise ValueError(
+                f"独立证据补充 {addition_id} 缺少 expected_chunk_id"
+            )
+        if not str(addition.get("rationale", "")).strip():
+            raise ValueError(f"独立证据补充 {addition_id} 缺少 rationale")
+        if addition_id in computed_drop_set:
+            raise ValueError(
+                f"独立证据补充不能指向已删除题 {addition_id}"
+            )
+        independent_additions_by_id[addition_id].append(addition)
 
     # 4. 读取文本并缓存定位器。
     text_indexes: dict[str, _PaperTextIndex] = {}
@@ -787,6 +895,106 @@ def freeze_r_dataset(
             )
             new_evidence.append(evidence)
 
+        record_additions = independent_additions_by_id.get(record_id, [])
+        before_addition_ids: list[str] = []
+        added_evidence_ids: list[str] = []
+        if record_additions:
+            for evidence in new_evidence:
+                candidate_ids_for_evidence = evidence[
+                    "candidate_new_chunk_ids"
+                ]
+                if (
+                    evidence["mapping_status"] != "unique"
+                    or len(candidate_ids_for_evidence) != 1
+                ):
+                    raise ValueError(
+                        f"{record_id} 的原有证据不能独立定位到单一标准块，"
+                        "无法标记为独立多证据题"
+                    )
+                chunk_id = candidate_ids_for_evidence[0]
+                if chunk_id not in before_addition_ids:
+                    before_addition_ids.append(chunk_id)
+                evidence["evidence_role"] = EVIDENCE_ROLE_INDEPENDENT
+            independent_chunk_ids = list(before_addition_ids)
+            for addition in record_additions:
+                addition_quote = str(addition["support_quote"]).strip()
+                located = index.locate(addition_quote)
+                classification = _classify_evidence(
+                    chunks_by_paper[paper_id], located
+                )
+                expected_chunk_id = str(
+                    addition["expected_chunk_id"]
+                ).strip()
+                if (
+                    classification["mapping_status"] != "unique"
+                    or classification["candidate_new_chunk_ids"]
+                    != [expected_chunk_id]
+                ):
+                    raise ValueError(
+                        f"{record_id} 的独立证据补充未能唯一映射到 "
+                        f"{expected_chunk_id}："
+                        f"{classification['candidate_new_chunk_ids']}"
+                    )
+                chunk = chunks_by_id.get(expected_chunk_id)
+                if chunk is None:
+                    raise ValueError(
+                        f"{record_id} 的独立证据块不存在：{expected_chunk_id}"
+                    )
+                chunk_start = int(chunk["char_start"])
+                chunk_end = int(chunk["char_end"])
+                for other_chunk_id in independent_chunk_ids:
+                    other_chunk = chunks_by_id[other_chunk_id]
+                    other_start = int(other_chunk["char_start"])
+                    other_end = int(other_chunk["char_end"])
+                    overlaps = (
+                        chunk_start < other_end
+                        and other_start < chunk_end
+                    )
+                    if expected_chunk_id == other_chunk_id or overlaps:
+                        raise ValueError(
+                            f"{record_id} 的独立证据块必须彼此不同且不重叠："
+                            f"{other_chunk_id} 与 {expected_chunk_id}"
+                        )
+                independent_chunk_ids.append(expected_chunk_id)
+                added_evidence_ids.append(expected_chunk_id)
+                new_evidence.append(
+                    {
+                        "evidence_index": len(new_evidence),
+                        "old_chunk_id": None,
+                        "old_chunk_paper_id": None,
+                        "support_quote": addition_quote,
+                        "match_mode": located["match_mode"],
+                        **classification,
+                        "evidence_role": EVIDENCE_ROLE_INDEPENDENT,
+                        "added_in_stage": EVIDENCE_ADDED_STAGE,
+                        "annotator": SIMULATED_REVIEWER_AGENT,
+                        "simulation": True,
+                        "human_reviewed": False,
+                        "pending_learner_review": True,
+                        "rationale": str(addition["rationale"]).strip(),
+                        "review_decision": "add_independent_evidence",
+                        "source_artifact": display_path(
+                            simulation_inputs[
+                                "independent_evidence_path"
+                            ]
+                        ),
+                        "source_sha256": simulation_inputs[
+                            "independent_evidence_meta"
+                        ]["sha256"],
+                    }
+                )
+        else:
+            for evidence in new_evidence:
+                if evidence["mapping_status"] == "cross_block":
+                    evidence["evidence_role"] = EVIDENCE_ROLE_JOINT
+                elif evidence["mapping_status"] in {"unique", "multiple"}:
+                    evidence["evidence_role"] = EVIDENCE_ROLE_INDEPENDENT
+                else:
+                    raise ValueError(
+                        f"{record_id} 的证据映射状态为 "
+                        f"{evidence['mapping_status']}，无法标注证据角色"
+                    )
+
         expected_standard_ids: list[str] = []
         candidate_ids: list[str] = []
         overlap_ids: list[str] = []
@@ -847,7 +1055,6 @@ def freeze_r_dataset(
         ambiguity_decision = ambiguity_decisions.get(record_id)
         ground_truth_ids, resolution = _resolve_gold_ids(
             record_id=record_id,
-            payload=base_record,
             expected_standard_ids=expected_standard_ids,
             candidate_ids=candidate_ids,
             overlap_ids=overlap_ids,
@@ -864,6 +1071,29 @@ def freeze_r_dataset(
         content_revisions = list(
             reference_content_revisions.get(record_id, [])
         )
+        if record_additions:
+            content_revisions.append(
+                _make_content_revision(
+                    field="evidence",
+                    action="add_independent_evidence",
+                    before=before_addition_ids,
+                    after=ground_truth_ids,
+                    reason="；".join(
+                        str(addition["rationale"]).strip()
+                        for addition in record_additions
+                    ),
+                    basis={
+                        "reviewer_role": SIMULATED_REVIEWER_AGENT,
+                        "simulation": True,
+                        "artifact": display_path(
+                            simulation_inputs[
+                                "independent_evidence_path"
+                            ]
+                        ),
+                        "review_decision": "add_independent_evidence",
+                    },
+                )
+            )
         changed_fields = {
             str(revision["field"]).split(".")[-1]
             for revision in content_revisions
@@ -916,6 +1146,48 @@ def freeze_r_dataset(
                     "扩展后的引句与关键词仍待学习者复核。"
                     if applied_fields
                     else str(learner_review.get("notes", ""))
+                ),
+            }
+        elif record_additions:
+            review = {
+                "status": REVIEW_STATUS_SIM_APPROVED,
+                "human_reviewed": False,
+                "human_reviewed_scope": None,
+                "reviewer": SIMULATED_REVIEWER_AGENT,
+                "reviewed_at": None,
+                "reviewed_revision": None,
+                "simulation": True,
+                "learner_handwritten": False,
+                "simulated_reviewer": SIMULATED_REVIEWER_AGENT,
+                "simulated_reviewer_decision": "pass",
+                "post_review_edits": ["evidence"],
+                "pending_learner_review": [
+                    "question",
+                    "reference_answer",
+                    "support_quote",
+                    "mapped_chunk",
+                    "english_keywords",
+                    "independent_evidence",
+                ],
+                "independent_evidence_review": {
+                    "reviewer": SIMULATED_REVIEWER_AGENT,
+                    "simulation": True,
+                    "human_reviewed": False,
+                    "pending_learner_review": True,
+                    "decision": "add_independent_evidence",
+                    "added_evidence_chunk_ids": added_evidence_ids,
+                    "source_artifact": display_path(
+                        simulation_inputs["independent_evidence_path"]
+                    ),
+                    "source_sha256": simulation_inputs[
+                        "independent_evidence_meta"
+                    ]["sha256"],
+                },
+                "notes": (
+                    "原单块证据与新增独立证据均由 "
+                    "simulated_human_reviewer_agent 模拟复核核对，"
+                    "各自能完整支持同一参考答案且块间不重叠；"
+                    "不是真实人工复核，仍需真实学习者复核。"
                 ),
             }
         elif simulated_review is not None:
@@ -993,12 +1265,16 @@ def freeze_r_dataset(
                 "simulated_writer_agent": None,
                 "simulated_reviewer_agent": (
                     SIMULATED_REVIEWER_AGENT
-                    if simulated_review is not None
+                    if simulated_review is not None or record_additions
                     else None
                 ),
                 "freeze_decision": "kept",
             }
         )
+        if record_additions:
+            source["independent_evidence_artifacts"] = [
+                simulation_inputs["independent_evidence_meta"]
+            ]
         mapping = {
             "revision": 2,
             "rule_version": FREEZE_MAPPING_RULE_VERSION,
@@ -1038,7 +1314,6 @@ def freeze_r_dataset(
         origin: str,
         draft_meta: dict[str, Any] | None,
         review_meta: dict[str, Any] | None,
-        review_payload: dict[str, Any] | None,
         learned_review: dict[str, Any] | None,
     ) -> dict[str, Any]:
         query_text = str(payload.get("query", "")).strip()
@@ -1181,6 +1456,7 @@ def freeze_r_dataset(
             "support_quote": quote_text,
             "match_mode": located["match_mode"],
             **classification,
+            "evidence_role": EVIDENCE_ROLE_INDEPENDENT,
         }
         if origin == "learner":
             if learned_review is None or learned_review.get("decision") != "pass":
@@ -1323,7 +1599,6 @@ def freeze_r_dataset(
         origin="learner",
         draft_meta=None,
         review_meta=None,
-        review_payload=None,
         learned_review=human_reviews_by_id.get("R-H01"),
     )
     for paper_id in expected_simulated_papers:
@@ -1338,7 +1613,6 @@ def freeze_r_dataset(
             origin=SIMULATED_WRITER_AGENT,
             draft_meta=draft_info["meta"],
             review_meta=review_info["meta"],
-            review_payload=review_info["payload"],
             learned_review=None,
         )
 
@@ -1584,6 +1858,15 @@ def freeze_r_dataset(
                 "reference_keyword_review": simulation_inputs[
                     "keyword_review_meta"
                 ],
+                "independent_evidence_additions": {
+                    **simulation_inputs["independent_evidence_meta"],
+                    "addition_count": len(
+                        simulation_inputs["independent_evidence"][
+                            "additions"
+                        ]
+                    ),
+                    "record_ids": sorted(independent_additions_by_id),
+                },
                 "draft_artifacts": {
                     paper_id: info["meta"]
                     for paper_id, info in sorted(drafts.items())
@@ -1679,6 +1962,13 @@ def freeze_r_dataset(
             },
             "handwritten_origin_counts": dict(handwritten_origin_counts),
             "dropped_reference_ids": sorted(computed_drop_set),
+            "independent_evidence_ids": sorted(
+                independent_additions_by_id
+            ),
+            "independent_evidence_addition_count": sum(
+                len(items)
+                for items in independent_additions_by_id.values()
+            ),
             "human_reviewed_count": sum(
                 1
                 for record in frozen_records
@@ -1721,6 +2011,30 @@ def freeze_r_dataset(
         "ambiguity_quote_adjustment_ids": ambiguity_quote_adjustment_ids,
         "reference_revisions": revisions_entries,
         "ambiguity_resolutions": ambiguity_payload.get("decisions", []),
+        "independent_evidence_additions": [
+            {
+                "id": str(addition["id"]).strip(),
+                "paper_id": str(addition["paper_id"]).strip(),
+                "split": str(addition["split"]).strip(),
+                "support_quote": str(addition["support_quote"]).strip(),
+                "chunk_id": str(addition["expected_chunk_id"]).strip(),
+                "evidence_role": "independent_support",
+                "reviewer": SIMULATED_REVIEWER_AGENT,
+                "simulation": True,
+                "human_reviewed": False,
+                "pending_learner_review": True,
+                "rationale": str(addition["rationale"]).strip(),
+                "source_artifact": display_path(
+                    simulation_inputs["independent_evidence_path"]
+                ),
+                "source_sha256": simulation_inputs[
+                    "independent_evidence_meta"
+                ]["sha256"],
+            }
+            for addition in simulation_inputs["independent_evidence"][
+                "additions"
+            ]
+        ],
         "dropped_reference_questions": dropped_reference_questions,
         "handwritten_merges": handwritten_merges,
         "per_paper": per_paper,
