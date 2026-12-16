@@ -36,6 +36,18 @@ from myagent.corpus import (
     verify_corpus,
     write_json,
 )
+from myagent.evaluation.retrieval import (
+    DEFAULT_RUN_ROOT,
+    Bm25Retriever,
+    format_retrieval_summary,
+    resolve_default_questions_path,
+    run_retrieval_evaluation,
+)
+from myagent.evaluation.toy_metrics import (
+    DEFAULT_TOY_METRICS_PATH,
+    build_toy_metrics_report,
+    format_toy_metrics_report,
+)
 from myagent.search import DEFAULT_CORPUS_DIR, format_hits, search_papers
 from myagent.toy_bm25 import (
     DEFAULT_TOY_REPORT_PATH,
@@ -313,6 +325,119 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_STORE_MANIFEST_PATH,
         help="块库清单 manifest.json 路径",
     )
+
+    eval_command = commands.add_parser(
+        "eval",
+        help="运行检索评测或输出玩具指标手算核对",
+    )
+    eval_actions = eval_command.add_subparsers(
+        dest="eval_action", required=True
+    )
+    eval_retrieval = eval_actions.add_parser(
+        "retrieval",
+        help="按题运行 A/B 查询，保存预测后再评分汇总，支持续跑",
+    )
+    eval_retrieval.add_argument(
+        "--split",
+        choices=("dev", "val"),
+        default="dev",
+        help="评测划分（默认 dev）",
+    )
+    eval_retrieval.add_argument(
+        "--methods",
+        default="bm25",
+        help="逗号分隔的检索方法（当前支持 bm25）",
+    )
+    eval_retrieval.add_argument(
+        "--groups",
+        default="A,B",
+        help="逗号分隔的查询组（A 中文原问；B 追加固定英文关键词）",
+    )
+    eval_retrieval.add_argument(
+        "--questions",
+        type=Path,
+        default=None,
+        help=(
+            "题库 JSONL 路径（默认优先 data/R100.jsonl，"
+            "其次 data/R.jsonl；可用小样例覆盖）"
+        ),
+    )
+    eval_retrieval.add_argument(
+        "--queries",
+        type=Path,
+        default=None,
+        help="可选：冻结的 A/B 查询 JSONL（按题号与题库合并）",
+    )
+    eval_retrieval.add_argument(
+        "--split-file",
+        type=Path,
+        default=DEFAULT_SPLIT_PATH,
+        help="论文划分 JSON 路径（题目缺少 split 时用于推断）",
+    )
+    eval_retrieval.add_argument(
+        "--run-dir",
+        type=Path,
+        default=None,
+        help="运行输出目录（默认 runs/retrieval-<split>）",
+    )
+    eval_retrieval.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_BM25_CONFIG_PATH,
+        help="BM25 配置文件路径",
+    )
+    eval_retrieval.add_argument(
+        "--index",
+        type=Path,
+        default=DEFAULT_BM25_INDEX_PATH,
+        help="BM25 SQLite 索引路径",
+    )
+    eval_retrieval.add_argument(
+        "--index-manifest",
+        type=Path,
+        default=DEFAULT_BM25_MANIFEST_PATH,
+        help="BM25 索引清单路径",
+    )
+    eval_retrieval.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="块文件 chunks.jsonl 路径",
+    )
+    eval_retrieval.add_argument(
+        "--chunks-manifest",
+        type=Path,
+        default=DEFAULT_STORE_MANIFEST_PATH,
+        help="块库清单 manifest.json 路径",
+    )
+    eval_retrieval.add_argument(
+        "--chunk-config",
+        type=Path,
+        default=DEFAULT_CONFIG_PATH,
+        help="分块配置路径",
+    )
+    eval_retrieval.add_argument(
+        "--metadata",
+        type=Path,
+        default=DEFAULT_METADATA_PATH,
+        help="论文元数据路径",
+    )
+    eval_retrieval.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录",
+    )
+    eval_toy = eval_actions.add_parser(
+        "retrieval-toy",
+        help="计算五组玩具排名并输出 Hit@5、Recall@5、nDCG@5 报告",
+    )
+    eval_toy.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_TOY_METRICS_PATH,
+        help="玩具指标报告输出路径",
+    )
     return parser
 
 
@@ -364,6 +489,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_chunk_compare(args, parser)
     if args.command == "chunks":
         return _run_chunks(args, parser)
+    if args.command == "eval":
+        return _run_eval(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -682,4 +809,93 @@ def _run_chunks_get(args: Namespace, parser: ArgumentParser) -> int:
     )
     for item in result["source_lines"]:
         print(f"  {item['line']} | {item['text']}")
+    return 0
+
+
+def _run_eval(args: Namespace, parser: ArgumentParser) -> int:
+    if args.eval_action == "retrieval":
+        return _run_eval_retrieval(args, parser)
+    if args.eval_action == "retrieval-toy":
+        return _run_eval_toy(args, parser)
+    parser.error(f"未知 eval 子命令：{args.eval_action}")
+    return 2
+
+
+def _csv_values(raw: str, label: str) -> tuple[str, ...]:
+    values = [item.strip() for item in raw.split(",") if item.strip()]
+    if not values:
+        raise ValueError(f"{label} 不能为空")
+    if len(set(values)) != len(values):
+        raise ValueError(f"{label} 存在重复项")
+    return tuple(values)
+
+
+def _run_eval_retrieval(args: Namespace, parser: ArgumentParser) -> int:
+    try:
+        methods = _csv_values(args.methods, "methods")
+        groups = _csv_values(args.groups, "groups")
+        unsupported = [method for method in methods if method != "bm25"]
+        if unsupported:
+            raise ValueError(
+                "不支持的检索方法："
+                + ", ".join(unsupported)
+                + "；当前支持 bm25"
+            )
+        retrievers = {
+            "bm25": Bm25Retriever(
+                config_path=args.config,
+                index_path=args.index,
+                manifest_path=args.index_manifest,
+                chunks_path=args.chunks,
+                chunks_manifest_path=args.chunks_manifest,
+                chunk_config_path=args.chunk_config,
+                metadata_path=args.metadata,
+                text_dir=args.text_dir,
+            )
+        }
+        run_dir = (
+            args.run_dir
+            if args.run_dir is not None
+            else DEFAULT_RUN_ROOT / f"retrieval-{args.split}"
+        )
+        questions_path = (
+            args.questions
+            if args.questions is not None
+            else resolve_default_questions_path()
+        )
+        summary = run_retrieval_evaluation(
+            questions_path=questions_path,
+            split=args.split,
+            run_dir=run_dir,
+            methods=methods,
+            groups=groups,
+            queries_path=args.queries,
+            split_path=args.split_file,
+            retrievers=retrievers,
+        )
+    except (
+        FileNotFoundError,
+        KeyError,
+        OSError,
+        TypeError,
+        ValueError,
+    ) as error:
+        parser.error(str(error))
+
+    print(format_retrieval_summary(summary))
+    print(f"预测文件：{display_path(run_dir / 'predictions.jsonl')}")
+    print(f"评分文件：{display_path(run_dir / 'scores.jsonl')}")
+    print(f"汇总文件：{display_path(run_dir / 'summary.json')}")
+    print(f"运行清单：{display_path(run_dir / 'manifest.json')}")
+    return 0
+
+
+def _run_eval_toy(args: Namespace, parser: ArgumentParser) -> int:
+    try:
+        report = build_toy_metrics_report()
+        write_json(args.output, report)
+    except (KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+    print(format_toy_metrics_report(report))
+    print(f"报告已写入：{display_path(args.output)}")
     return 0
