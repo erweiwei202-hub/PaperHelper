@@ -57,16 +57,24 @@ from myagent.toy_bm25 import (
 from myagent.r_dataset import (
     DEFAULT_OLD_CHUNKS_PATH,
     DEFAULT_R_CANDIDATE_PATH,
+    DEFAULT_R_FREEZE_REPORT_PATH,
+    DEFAULT_R_FROZEN_PATH,
+    DEFAULT_R_HANDWRITTEN_PATH,
+    DEFAULT_R_HUMAN_REVIEWS_PATH,
     DEFAULT_R_KEYWORD_PROPOSALS_PATH,
     DEFAULT_R_MAPPING_REPORT_PATH,
     DEFAULT_R_SOURCE_PATH,
-    DEFAULT_R_VALIDATION_REPORT_PATH,
+    DEFAULT_R100_QUERIES_PATH,
+    DEFAULT_T09_REFERENCE_REVISIONS_PATH,
+    DEFAULT_T09_SIMULATION_DIR,
     KEYWORDS_REVIEW_STATUS,
     QUOTA_PER_PAPER,
     RValidationError,
+    SIMULATED_WRITER_AGENT,
     map_r_dataset,
     validate_r_dataset,
 )
+from myagent.r100_freeze import freeze_r_dataset
 
 
 def _positive_integer(value: str) -> int:
@@ -523,6 +531,112 @@ def build_parser() -> ArgumentParser:
         help="证据映射报告输出路径",
     )
 
+    freeze_command = commands.add_parser(
+        "freeze",
+        help="应用复核修订、歧义裁决与手写题并冻结 R100（当前支持 R）",
+    )
+    freeze_command.add_argument(
+        "dataset",
+        choices=("R",),
+        help="要冻结的数据集（当前支持 R）",
+    )
+    freeze_command.add_argument(
+        "--candidate",
+        type=Path,
+        default=DEFAULT_R_CANDIDATE_PATH,
+        help="T08 候选 R 题库 JSONL 路径",
+    )
+    freeze_command.add_argument(
+        "--simulation-dir",
+        type=Path,
+        default=DEFAULT_T09_SIMULATION_DIR,
+        help="T09 模拟复核与手写草稿目录",
+    )
+    freeze_command.add_argument(
+        "--handwritten",
+        type=Path,
+        default=DEFAULT_R_HANDWRITTEN_PATH,
+        help="真实学习者手写题 JSONL 路径",
+    )
+    freeze_command.add_argument(
+        "--human-reviews",
+        type=Path,
+        default=DEFAULT_R_HUMAN_REVIEWS_PATH,
+        help="真实学习者复核记录 JSONL 路径",
+    )
+    freeze_command.add_argument(
+        "--reference-revisions",
+        type=Path,
+        default=DEFAULT_T09_REFERENCE_REVISIONS_PATH,
+        help="参考题修订记录 JSON 路径",
+    )
+    freeze_command.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="当前块文件 chunks.jsonl 路径",
+    )
+    freeze_command.add_argument(
+        "--chunks-manifest",
+        type=Path,
+        default=DEFAULT_STORE_MANIFEST_PATH,
+        help="当前块库清单 manifest.json 路径",
+    )
+    freeze_command.add_argument(
+        "--bm25-manifest",
+        type=Path,
+        default=DEFAULT_BM25_MANIFEST_PATH,
+        help="BM25 索引清单 JSON 路径",
+    )
+    freeze_command.add_argument(
+        "--bm25-index",
+        type=Path,
+        default=DEFAULT_BM25_INDEX_PATH,
+        help="BM25 SQLite 索引路径",
+    )
+    freeze_command.add_argument(
+        "--split",
+        type=Path,
+        default=DEFAULT_SPLIT_PATH,
+        help="固定开发/验证论文划分 JSON 路径",
+    )
+    freeze_command.add_argument(
+        "--metadata",
+        type=Path,
+        default=DEFAULT_METADATA_PATH,
+        help="论文元数据 JSONL 路径",
+    )
+    freeze_command.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录",
+    )
+    freeze_command.add_argument(
+        "--old-chunks",
+        type=Path,
+        default=DEFAULT_OLD_CHUNKS_PATH,
+        help="旧块库 JSONL 路径（保留旧证据 ID 供追溯）",
+    )
+    freeze_command.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_R_FROZEN_PATH,
+        help="冻结 R100 数据集输出路径",
+    )
+    freeze_command.add_argument(
+        "--queries",
+        type=Path,
+        default=DEFAULT_R100_QUERIES_PATH,
+        help="冻结 R100 查询文件输出路径",
+    )
+    freeze_command.add_argument(
+        "--report",
+        type=Path,
+        default=DEFAULT_R_FREEZE_REPORT_PATH,
+        help="冻结报告输出路径",
+    )
+
     validate_command = commands.add_parser(
         "validate",
         help="校验评测数据集（当前支持 R）",
@@ -533,11 +647,17 @@ def build_parser() -> ArgumentParser:
         help="要校验的数据集（当前支持 R）",
     )
     validate_command.add_argument(
+        "--stage",
+        choices=("auto", "candidate", "frozen"),
+        default="auto",
+        help="校验阶段：auto 自动识别，candidate 为 T08 候选，frozen 为 T09 冻结 R100",
+    )
+    validate_command.add_argument(
         "--dataset",
         dest="dataset_path",
         type=Path,
-        default=DEFAULT_R_CANDIDATE_PATH,
-        help="待校验的候选数据 JSONL 路径（可传入错误副本做定位测试）",
+        default=None,
+        help="待校验的数据 JSONL 路径；默认按阶段读取 data/R100.jsonl 或 data/R.jsonl",
     )
     validate_command.add_argument(
         "--old-chunks",
@@ -578,8 +698,8 @@ def build_parser() -> ArgumentParser:
     validate_command.add_argument(
         "--report",
         type=Path,
-        default=DEFAULT_R_VALIDATION_REPORT_PATH,
-        help="校验报告输出路径",
+        default=None,
+        help="校验报告输出路径；默认按阶段写入 t09_r100 或 t08_r 校验报告",
     )
     return parser
 
@@ -636,6 +756,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_eval(args, parser)
     if args.command == "map":
         return _run_map(args, parser)
+    if args.command == "freeze":
+        return _run_freeze(args, parser)
     if args.command == "validate":
         return _run_validate(args, parser)
     parser.error(f"未知命令：{args.command}")
@@ -1098,9 +1220,16 @@ def _run_map(args: Namespace, parser: ArgumentParser) -> int:
 def _run_validate(args: Namespace, parser: ArgumentParser) -> int:
     if args.dataset != "R":
         parser.error(f"不支持的数据集：{args.dataset}")
+    dataset_path = args.dataset_path
+    if dataset_path is None:
+        dataset_path = (
+            DEFAULT_R_CANDIDATE_PATH
+            if args.stage == "candidate"
+            else DEFAULT_R_FROZEN_PATH
+        )
     try:
         report = validate_r_dataset(
-            dataset_path=args.dataset_path,
+            dataset_path=dataset_path,
             chunks_path=args.chunks,
             chunks_manifest_path=args.chunks_manifest,
             split_path=args.split,
@@ -1108,6 +1237,7 @@ def _run_validate(args: Namespace, parser: ArgumentParser) -> int:
             text_dir=args.text_dir,
             old_chunks_path=args.old_chunks,
             report_path=args.report,
+            stage=args.stage,
         )
     except RValidationError as error:
         for item in error.errors:
@@ -1117,6 +1247,38 @@ def _run_validate(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
 
     summary = report["summary"]
+    if summary["stage"] == "frozen":
+        kind_counts = summary["record_kind_counts"]
+        origin_counts = summary["handwritten_origin_counts"]
+        multi_ids = summary.get("multi_evidence_item_ids", [])
+        multi_suffix = f"（{'、'.join(multi_ids)}）" if multi_ids else ""
+        print(
+            f"R100 冻结题库校验通过：{summary['record_count']} 题"
+            f"（{summary['paper_count']} 篇论文，每篇 {QUOTA_PER_PAPER} 题）"
+        )
+        print(
+            f"组成：参考题 {kind_counts.get('reference', 0)} / "
+            f"手写题 {kind_counts.get('handwritten', 0)}；"
+            f"开发 {summary['split_record_counts']['dev']} 题 / "
+            f"验证 {summary['split_record_counts']['val']} 题"
+        )
+        print(
+            f"手写题来源：真实学习者 "
+            f"{origin_counts.get('learner', 0)} / "
+            f"模拟人类写题代理 "
+            f"{origin_counts.get(SIMULATED_WRITER_AGENT, 0)}"
+        )
+        print(
+            f"多证据题：{summary['multi_evidence_item_count']} 道"
+            f"{multi_suffix}"
+        )
+        print(
+            f"真实学习者已复核 {summary['human_reviewed_count']} 题；"
+            f"关键词越界 {summary['keywords_out_of_range_count']} 题"
+        )
+        print(f"校验报告：{report['report_path']}")
+        return 0
+
     modes = summary["quote_match_modes"]
     statuses = summary["mapping_statuses"]
     print(
@@ -1140,5 +1302,56 @@ def _run_validate(args: Namespace, parser: ArgumentParser) -> int:
         f"英文关键词待学习者复核："
         f"{summary['keywords_review_status_counts'].get(KEYWORDS_REVIEW_STATUS, 0)} 题"
     )
-    print(f"校验报告：{display_path(args.report)}")
+    print(f"校验报告：{report['report_path']}")
+    return 0
+
+
+def _run_freeze(args: Namespace, parser: ArgumentParser) -> int:
+    if args.dataset != "R":
+        parser.error(f"不支持的数据集：{args.dataset}")
+    try:
+        report = freeze_r_dataset(
+            candidate_path=args.candidate,
+            simulation_dir=args.simulation_dir,
+            handwritten_path=args.handwritten,
+            human_reviews_path=args.human_reviews,
+            reference_revisions_path=args.reference_revisions,
+            chunks_path=args.chunks,
+            chunks_manifest_path=args.chunks_manifest,
+            bm25_manifest_path=args.bm25_manifest,
+            bm25_index_path=args.bm25_index,
+            split_path=args.split,
+            metadata_path=args.metadata,
+            text_dir=args.text_dir,
+            old_chunks_path=args.old_chunks,
+            output_path=args.output,
+            queries_path=args.queries,
+            report_path=args.report,
+        )
+    except (FileNotFoundError, KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+
+    summary = report["summary"]
+    origin_counts = summary["handwritten_origin_counts"]
+    print(
+        f"R100 冻结完成：{summary['record_count']} 题"
+        f"（参考题 {summary['reference_count']} / "
+        f"手写题 {summary['handwritten_count']}）"
+    )
+    print(
+        f"固定划分：开发 {summary['split_record_counts']['dev']} 题 / "
+        f"验证 {summary['split_record_counts']['val']} 题；"
+        f"手写题来源：真实学习者 {origin_counts.get('learner', 0)} / "
+        f"模拟人类写题代理 "
+        f"{origin_counts.get(SIMULATED_WRITER_AGENT, 0)}"
+    )
+    print(
+        f"删题 {len(summary['dropped_reference_ids'])} 题；"
+        f"参考题修订 {report['reference_revision_count']} 条；"
+        f"关键词应用 pass={summary['keyword_summary']['applied_pass_count']} / "
+        f"revise={summary['keyword_summary']['applied_revise_count']}"
+    )
+    print(f"冻结题库：{display_path(args.output)}")
+    print(f"冻结查询：{display_path(args.queries)}")
+    print(f"冻结报告：{display_path(args.report)}")
     return 0

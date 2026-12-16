@@ -1,0 +1,1979 @@
+{
+  "schema_version": 1,
+  "task": "D03 T09",
+  "status": "frozen",
+  "dataset_revision": "t09_frozen_v1",
+  "policy": {
+    "description": "90 参考题 + 10 手写题；开发/验证各 50、每篇 5；10 篇开发论文各以 1 道手写题替换 1 道参考题（selfrefine 去 R-069、swebench 去 R-015、rap 去 R-079，其余七篇按各自最高题号删除）；应用 7 条歧义裁决、9 条参考题复核修订与 21 条关键词静态修订，并明确区分真实学习者与模拟人类角色。",
+    "explicit_drop_by_paper": {
+      "selfrefine": "R-069",
+      "swebench": "R-015",
+      "rap": "R-079"
+    },
+    "dropped_reference_ids": [
+      "R-010",
+      "R-015",
+      "R-025",
+      "R-035",
+      "R-055",
+      "R-060",
+      "R-065",
+      "R-069",
+      "R-079",
+      "R-100"
+    ],
+    "keyword_token_range": [
+      5,
+      10
+    ]
+  },
+  "inputs": {
+    "candidate_r": {
+      "path": "data/R.jsonl",
+      "sha256": "43853e0174e04e61105164eb06fe5f98549c9423a49869f3727bd125a2877747",
+      "record_count": 100
+    },
+    "chunks": {
+      "path": "corpus/chunks.jsonl",
+      "sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "chunk_count": 2858
+    },
+    "chunk_manifest": {
+      "path": "corpus/manifest.json",
+      "sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe"
+    },
+    "split": {
+      "path": "data/split.json",
+      "sha256": "e2b193b9778b0584a1ba0a693439987711ef6bb8338ac31a744d614a1cc45820",
+      "seed": 20261117,
+      "dev_paper_count": 10,
+      "val_paper_count": 10
+    },
+    "metadata": {
+      "path": "reference/corpus/papers_meta.jsonl",
+      "sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a"
+    },
+    "old_chunks": {
+      "path": "reference/corpus/chunks.jsonl",
+      "sha256": "0b5037ca72c06d166584c17967e22aedf830137ca0713652d86d7bb16235c719"
+    },
+    "handwritten": {
+      "path": "data/r_handwritten.jsonl",
+      "sha256": "e9b8918dcea5e93af2f848f6119632d8d9b00b6d5cea381e7d9c354e22373442",
+      "record_count": 1
+    },
+    "human_reviews": {
+      "path": "data/r_human_reviews.jsonl",
+      "sha256": "91475be533bd6e83fe1b68aea222de9d142d3d9f97dd8a348f9b237e70f025a9",
+      "record_count": 2
+    },
+    "reference_revisions": {
+      "path": "data/t09_reference_revisions.json",
+      "sha256": "2b3ccfb193aa9a6b51efbbd9c8300b6139d2833560cc366c632b30019316eeac",
+      "revision_entry_count": 10
+    },
+    "simulation": {
+      "simulation_dir": "data/t09_simulation",
+      "ambiguity_resolutions": {
+        "path": "data/t09_simulation/ambiguity-resolutions.json",
+        "sha256": "83ea43d5c2e7203d2859d8239d234ba86d7250ce86f731393a2741e641230dc7"
+      },
+      "reference_keyword_review": {
+        "path": "data/t09_simulation/reference-keyword-review.json",
+        "sha256": "cc1b23d209530a09e673bd56d0f3d594736d6b33a80c176e017c5d4ab99afcbf"
+      },
+      "draft_artifacts": {
+        "agentboard": {
+          "path": "data/t09_simulation/draft-agentboard.json",
+          "sha256": "ea00dda08db403d61d3a9f62bbca9aa25be3366167a94fa4c9b8b99068dffa05"
+        },
+        "anytool": {
+          "path": "data/t09_simulation/draft-anytool.json",
+          "sha256": "e636c7ed4671a98836040c547add0c65c58e383ffeecb2e68bc76510b71a0269"
+        },
+        "osworld": {
+          "path": "data/t09_simulation/draft-osworld.json",
+          "sha256": "686b779ef97c9cba3dd88c38af369aeeefba51162ba9c8bc67e28c2798e72da2"
+        },
+        "promptbench": {
+          "path": "data/t09_simulation/draft-promptbench.json",
+          "sha256": "bad8f597b8b2d033ccad00aea81ce91f104ebd63b609cc1cca32733eb370ff27"
+        },
+        "rap": {
+          "path": "data/t09_simulation/draft-rap.json",
+          "sha256": "f6a84f226d0fa6ce5622bda3ca8a3cd1374f2ae479e6900e0de23f60c94780a2"
+        },
+        "reflexion": {
+          "path": "data/t09_simulation/draft-reflexion.json",
+          "sha256": "ae4b8dcfb21ab6527967ff1466f9044333a402b11739d5125b6caede972f0fe9"
+        },
+        "selfrag": {
+          "path": "data/t09_simulation/draft-selfrag.json",
+          "sha256": "3305a112bb050b4f7ae79fc2b94212ebcb77a5e0637b59eed7df74f80a059ac4"
+        },
+        "swebench": {
+          "path": "data/t09_simulation/draft-swebench.json",
+          "sha256": "4ba5e4d4439cb1316d96d5d7595f8d20341fc578e6fa351840ec6dc4135b39fe"
+        },
+        "webarena": {
+          "path": "data/t09_simulation/draft-webarena.json",
+          "sha256": "70cc978e7224f22165c5d4bbcb0a59b2f8d0b6ce29a2dc35c574d907d0be62e7"
+        }
+      },
+      "review_artifacts": {
+        "agentboard": {
+          "path": "data/t09_simulation/review-agentboard.json",
+          "sha256": "16f3666919ed151521513c9f02a6866d4398d822db958bd9bd1cb411be4f1098"
+        },
+        "anytool": {
+          "path": "data/t09_simulation/review-anytool.json",
+          "sha256": "ecd707ef6573141e6a56ddc1e31e671b0d01e643163fbc5f716d039c74395c3f"
+        },
+        "osworld": {
+          "path": "data/t09_simulation/review-osworld.json",
+          "sha256": "2c56693d1425551eb86a00cb57880687f1f377ff48d5cf4d65def29d823a3391"
+        },
+        "promptbench": {
+          "path": "data/t09_simulation/review-promptbench.json",
+          "sha256": "0d53b7461600d13b8d488e41b0ca8e11eb1d9d4f9861ba13ec83000b6682d986"
+        },
+        "rap": {
+          "path": "data/t09_simulation/review-rap.json",
+          "sha256": "a7692709bd10be18f757083e7217063cc5d19ffa959cb03c570c06f677c10c38"
+        },
+        "reflexion": {
+          "path": "data/t09_simulation/review-reflexion.json",
+          "sha256": "28683fb83fb906cfc47eb7407d5782fae8f7197c7ecc29edf101868cc39d94f2"
+        },
+        "selfrag": {
+          "path": "data/t09_simulation/review-selfrag.json",
+          "sha256": "be2195a1ea72a3413b275e4b93b72b9570414925c407b7819053ff763f69d512"
+        },
+        "swebench": {
+          "path": "data/t09_simulation/review-swebench.json",
+          "sha256": "1ea52dc1add45bfb303fc7db752461886ee77ce5c32edeed376d80ed77c946e2"
+        },
+        "webarena": {
+          "path": "data/t09_simulation/review-webarena.json",
+          "sha256": "2878fd9faa867d08ff27e3d6c2caf7bba5434603ed38b26d2d08dc655bf0d26d"
+        }
+      },
+      "simulation_note": "模拟产物均为用户授权的 simulated_human_writer_agent / simulated_human_reviewer_agent 生成，不代表真实学习者或真实人工复核。"
+    }
+  },
+  "index_fingerprint": {
+    "chunks": {
+      "path": "corpus/chunks.jsonl",
+      "sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "chunk_count": 2858,
+      "policy_id": "window_1000_200",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73"
+    },
+    "chunk_manifest": {
+      "path": "corpus/manifest.json",
+      "sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe"
+    },
+    "bm25": {
+      "manifest_path": "corpus/bm25_manifest.json",
+      "manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458",
+      "index_path": "corpus/bm25.sqlite",
+      "index_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "row_count": 2858,
+      "tokenizer": {
+        "fts5": "unicode61",
+        "remove_diacritics": 1
+      }
+    },
+    "split": {
+      "path": "data/split.json",
+      "sha256": "e2b193b9778b0584a1ba0a693439987711ef6bb8338ac31a744d614a1cc45820",
+      "seed": 20261117
+    }
+  },
+  "outputs": {
+    "dataset": {
+      "path": "data/R100.jsonl",
+      "sha256": "0a155d08cebbafdc741029a357b0d70fba2dc30c9376b98f4d0832062b84d202",
+      "bytes": 466056,
+      "record_count": 100
+    },
+    "queries": {
+      "path": "data/t09_r100_queries.jsonl",
+      "sha256": "824f0df2fe084631ae462e82f70a6743eb6a7d0a0f355c8c64f86e79dd1a79c8",
+      "record_count": 100
+    },
+    "report": {
+      "path": "data/t09_r100_freeze_report.json"
+    }
+  },
+  "summary": {
+    "record_count": 100,
+    "reference_count": 90,
+    "handwritten_count": 10,
+    "paper_count": 20,
+    "split_record_counts": {
+      "dev": 50,
+      "val": 50
+    },
+    "dev_record_kind_counts": {
+      "reference": 40,
+      "handwritten": 10
+    },
+    "val_record_kind_counts": {
+      "reference": 50,
+      "handwritten": 0
+    },
+    "handwritten_origin_counts": {
+      "simulated_human_writer_agent": 9,
+      "learner": 1
+    },
+    "dropped_reference_ids": [
+      "R-010",
+      "R-015",
+      "R-025",
+      "R-035",
+      "R-055",
+      "R-060",
+      "R-065",
+      "R-069",
+      "R-079",
+      "R-100"
+    ],
+    "human_reviewed_count": 2,
+    "simulated_reviewed_count": 18,
+    "keyword_summary": {
+      "reviewed_inputs": 100,
+      "reference_decisions": {
+        "pass": 79,
+        "revise": 21
+      },
+      "applied_pass_count": 71,
+      "applied_revise_count": 19,
+      "simulated_handwritten_pass_count": 9,
+      "r_h01_proposed_count": 1,
+      "all_within_5_to_10": true,
+      "token_range": [
+        5,
+        10
+      ],
+      "histogram_after": {
+        "5": 2,
+        "6": 3,
+        "7": 13,
+        "8": 33,
+        "9": 27,
+        "10": 22
+      }
+    }
+  },
+  "handwritten_id_map": {
+    "selfrefine": "R-H01",
+    "agentboard": "R-H02",
+    "anytool": "R-H03",
+    "osworld": "R-H04",
+    "promptbench": "R-H05",
+    "rap": "R-H06",
+    "reflexion": "R-H07",
+    "selfrag": "R-H08",
+    "swebench": "R-H09",
+    "webarena": "R-H10"
+  },
+  "ambiguity_decisions_applied": {
+    "keep": 4,
+    "drop": 3
+  },
+  "review_status_counts": {
+    "model_assisted_pending_human_review": 80,
+    "simulated_human_reviewer_revision_applied_pending_learner_review": 8,
+    "simulated_human_reviewer_approved_pending_learner_review": 10,
+    "learner_reviewed_with_t09_edits_pending_learner_review": 1,
+    "learner_written_and_reviewed": 1
+  },
+  "reference_revision_count": 9,
+  "reference_revision_ids": [
+    "R-008",
+    "R-012",
+    "R-024",
+    "R-033",
+    "R-054",
+    "R-059",
+    "R-068",
+    "R-080",
+    "R-097"
+  ],
+  "ambiguity_quote_adjustment_ids": [
+    "R-046"
+  ],
+  "reference_revisions": [
+    {
+      "id": "R-068",
+      "paper_id": "selfrefine",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [
+        "query",
+        "reference_answer"
+      ],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "Similarly, in Acronym Generation, without actionable feedback, performance drops from 56.4 to 48.0, even with iterative refinements.",
+          "after": "We find that the model tends to either repeat the same output in each iteration or to make unrelated changes. Since the scores in this task are the relative improvement increase in human preference, a score of 0 means that “No feedback” did not improve over the base model outputs. Similarly, in Acronym Generation, without actionable feedback, performance drops from 56.4 to 48.0, even with iterative refinements. These results highlight the importance of specific, actionable feedback in our approach.",
+          "reason": "真实学习者已通过的题面与答案保持不变；按模拟复核意见扩展引句，使其覆盖答案中的“重复输出/无关修改”和“具体可操作反馈的重要性”两项断言。"
+        }
+      ]
+    },
+    {
+      "id": "R-059",
+      "paper_id": "agentboard",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "progress rate is often able to differentiate models that have similar success rates",
+          "after": "progress rate is often able to differentiate models that have similar success rates – for instance, on the Embodied AI and Game categories, the success rates of most of the open-weight models are similarly low, while they are able to make meaningfully different progresses. Also, the success rate can be influenced by specific characteristics of agents, for example, an agent like CodeLlama-34b often fails to generate the action “finish” when performing tool-using tasks, leading to a higher progress rate and lower success rate compared to CodeLlama-13b. In contrast, progress rate is less susceptible to these agent-specific features",
+          "reason": "按模拟复核意见扩展引句至块内第二点所在句，覆盖“区分成功率相近模型”和“较少受智能体特定特征（如未生成 finish）影响”两项主张；引句止于块内可定位的文字。"
+        }
+      ]
+    },
+    {
+      "id": "R-080",
+      "paper_id": "rap",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "In this work, we mainly focus on utilizing frozen LLMs, whose abilities might be bounded by the pre-training.",
+          "after": "In this work, we mainly focus on utilizing frozen LLMs, whose abilities might be bounded by the pre-training. In the future, it is worth exploring how to fine-tune LLMs to better reason and serve as a world model (Xiang et al., 2023), as well as how to combine external tools (Hao et al., 2023a; Schick et al., 2023) with RAP to solve more complex realworld problems.",
+          "reason": "按模拟复核意见把引句扩为整段 Limitations，覆盖答案中的冻结模型局限、未来微调与外部工具两项要点；与歧义裁决选择块 49 一致。"
+        }
+      ]
+    },
+    {
+      "id": "R-054",
+      "paper_id": "osworld",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "Mixtral-8x7B 12.50% 1.01% 4.79% 6.12% 0.09% 2.98% Llama-3-70B 4.17% 1.87% 2.71% 0.00% 0.93% 1.61%",
+          "after": "Inputs Model Success Rate (↑) OS Office Daily Profess. Workflow Overall A11y tree Mixtral-8x7B 12.50% 1.01% 4.79% 6.12% 0.09% 2.98% Llama-3-70B 4.17% 1.87% 2.71% 0.00% 0.93% 1.61% GPT-3.5 4.17% 4.43% 2.71% 0.00% 1.62% 2.69% GPT-4 20.83% 3.58% 25.64% 26.53% 2.97% 12.24% Gemini-Pro 4.17% 1.71% 3.99% 4.08% 0.63% 2.37% Gemini-Pro-1.5 12.50% 2.56% 7.83% 4.08% 3.60% 4.81% Qwen-Max 29.17% 3.58% 8.36% 10.20% 2.61% 6.87% GPT-4o 20.83% 6.99% 16.81% 16.33% 7.56% 11.36%",
+          "reason": "按模拟复核意见把引句扩到表头、A11y tree 行及 GPT-4/GPT-4o 行，使答案中的 12.24%、11.36%、2.98%、1.61% 均能在同一引句和 Overall 列核对。"
+        }
+      ]
+    },
+    {
+      "id": "R-024",
+      "paper_id": "selfrag",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "reference_answer",
+          "before": "Self-RAG 在六个任务上的实验表明，它显著优于参数更多、采用广泛 RAG 方法的预训练和指令微调语言模型，并在四个任务上优于检索增强的 ChatGPT。",
+          "after": "Self-RAG 在六个任务上的实验表明，它显著优于参数更多、采用广泛 RAG 方法的预训练和指令微调语言模型，并具有更高的引用准确率；在四个任务上优于检索增强的 ChatGPT，在所有任务上优于 Llama2-chat 和 Alpaca。",
+          "reason": "按模拟复核意见补上映射块明确列出的 Llama2-chat 和 Alpaca 比较对象，并保留引用准确率这一整体结果。"
+        },
+        {
+          "field": "support_quote",
+          "before": "Empirical results on six tasks, including reasoning and long-form generation, demonstrate that SELFRAG significantly outperforms pre-trained and instruction-tuned LLMs that have more parameters and widely adopted RAG approaches with higher citation accuracy.",
+          "after": "Empirical results on six tasks, including reasoning and long-form generation, demonstrate that SELF-RAG significantly outperforms pre-trained and instruction-tuned LLMs that have more parameters and widely adopted RAG approaches with higher citation accuracy. In particular, SELF-RAG outperforms retrieval-augmented ChatGPT on four tasks, Llama2-chat (Touvron et al., 2023) and Alpaca (Dubois et al., 2023) on all tasks.",
+          "reason": "按模拟复核意见恢复原文 SELF-RAG 连字符并扩引句到 In particular 句；修正后与清理正文一致。"
+        }
+      ]
+    },
+    {
+      "id": "R-012",
+      "paper_id": "swebench",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "We filter out task instances without at least one test where its status changes from a fail to pass (henceforth referred to as fail-to-pass test). We also filter out instances that result in installation or runtime errors.",
+          "after": "For each candidate task, we apply the PR’s test content, and log the associated test results before and after the PR’s other content is applied. We filter out task instances without at least one test where its status changes from a fail to pass (henceforth referred to as fail-to-pass test). We also filter out instances that result in installation or runtime errors.",
+          "reason": "按模拟复核意见将引句前移到 For each candidate task，覆盖答案开头“应用测试内容并记录前后结果”的过程描述。"
+        }
+      ]
+    },
+    {
+      "id": "R-033",
+      "paper_id": "anytool",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "If the API retriever selects candidates completely unrelated to the user’s query, GPT-4 may classify all queries as “non- 4 solvable”, leading to an artificially high pass rate, despite the queries remaining unsolved.",
+          "after": "If the API retriever selects candidates completely unrelated to the user’s query, GPT-4 may classify all queries as “non- 4 solvable”, leading to an artificially high pass rate, despite the queries remaining unsolved. Our experimental evidence confirms this issue, showing that when API candidates are randomly selected for each query, GPT-4 predominantly labels them as “non-solvable”, resulting in an inflated pass rate of 99.0% through the metric defined in Eq 1.",
+          "reason": "按模拟复核意见扩引句到 Our experimental evidence confirms 句，覆盖答案中的随机候选与 99.0% 虚高证据。"
+        }
+      ]
+    },
+    {
+      "id": "R-097",
+      "paper_id": "promptbench",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "query",
+          "before": "PromptBench 在提示方面提供了哪些类型和工程方法？",
+          "after": "PromptBench 提供多少种提示类型和提示工程方法，用户如何自定义提示，方法细节列在哪里？",
+          "reason": "按模拟复核意见把题面收窄到单块可支持的数量、自定义接口与细节位置，避免要求枚举块内无法完整给出的类型与方法名称。"
+        },
+        {
+          "field": "reference_answer",
+          "before": "PromptBench 提供 4 种不同的提示类型，用户还可通过 Prompt 接口自定义提示；同时目前包含 6 种主要的提示工程方法。",
+          "after": "PromptBench 提供 4 种提示类型，其中块内明确点名了 task-oriented 与 role-oriented 两类；用户可通过 Prompt 接口自定义提示；同时目前包含 6 种主要的提示工程方法，具体细节列在附录 B.4.2。",
+          "reason": "按模拟复核意见把答案限定在单块能够支持的事实：4 类、已点名的两类、Prompt 自定义接口、6 种方法及附录 B.4.2 位置。"
+        },
+        {
+          "field": "support_quote",
+          "before": "PromptBench offers a suite of 4 distinct prompt types, and additionally, users have the flexibility to craft custom prompts using the Prompt interface.",
+          "after": "PromptBench offers a suite of 4 distinct prompt types, and additionally, users have the flexibility to craft custom prompts using the Prompt interface. Task-oriented prompts are structured to clearly delineate the specific task expected of the model, whereas role-oriented prompts position the model in a defined role, such as an expert, advisor, or translator. These prompt categories are adaptable for both zero-shot and few-shot learning contexts, offering diverse application possibilities. Moreover, PromptBench currently includes 6 prominent prompt engineering methods, details can be found in Appendix B.4.2.",
+          "reason": "按模拟复核意见扩引句到 6 种方法句，并覆盖已点名的 task-oriented 与 role-oriented 类型。"
+        }
+      ]
+    },
+    {
+      "id": "R-008",
+      "paper_id": "webarena",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "To start with, our annotators were guided to spend a few minutes exploring the websites to familiarize themselves with the websites’ content and functionalities.",
+          "after": "To start with, our annotators were guided to spend a few minutes exploring the websites to familiarize themselves with the websites’ content and functionalities. As most of our websites are virtually identical to their open-web counterparts, despite having sampled data, most annotators can quickly comprehend the websites. Next, we instructed the annotators to formulate intents based on the following criteria: (1) The intent should be abstract and high-level, implying that the task cannot be fulfilled with merely one or two actions.",
+          "reason": "按模拟复核意见扩引句到意图标准句，覆盖答案后半“意图应抽象且高层，不能仅靠一两个动作完成”；扩句跨相邻两块重叠区，按多块联合证据处理。"
+        }
+      ]
+    },
+    {
+      "id": "R-046",
+      "paper_id": "sweagent",
+      "basis": {
+        "artifact": "data/t09_simulation/ambiguity-resolutions.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "keep"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "we introduce SWE-agent: a system that facilitates LM agents to autonomously use computers to solve software engineering tasks. SWE-agent’s custom agent-computer interface (ACI) significantly enhances an agent’s ability",
+          "after": "introduce SWE-agent: a system that facilitates LM agents to autonomously use computers to solve software engineering tasks. SWE-agent’s custom agent-computer interface (ACI) significantly enhances an agent’s ability",
+          "reason": "按歧义裁决把引句起点对齐到块 1 开头的 introduce，去掉跨块前三字符“we ”，使引句完整落在块 1 内；原裁决已说明该 3 字符前缀差异。"
+        }
+      ]
+    }
+  ],
+  "ambiguity_resolutions": [
+    {
+      "id": "R-003",
+      "paper_id": "agentbench",
+      "split": "val",
+      "decision": "keep",
+      "ground_truth_chunk_ids": [
+        "agentbench:4-1-evaluation-setup:l696-708:c24800-25800:9a1d7da979d4",
+        "agentbench:4-1-evaluation-setup:l706-720:c25600-26600:6dc92fa8c63a"
+      ],
+      "reason": "原问题与参考答案同时要求 Docker 镜像封装和独立 workers 隔离两项策略。块 31 含第一项完整内容但截断在 “environments of”；块 32 含第二项完整内容但缺第一项主体。两块的并集才完整重建原引句和参考答案，构成最小联合多块标准证据。"
+    },
+    {
+      "id": "R-015",
+      "paper_id": "swebench",
+      "split": "dev",
+      "decision": "drop",
+      "ground_truth_chunk_ids": [],
+      "reason": "跨块：块 126 仅含模型/参考补丁的行数文件数及 HTTPAdapter 句前半，块 127 才有 Cyclomatic 复杂度 3→5 与参考补丁比较，且块 127 开头缺主语，需两块拼接。按开发集每篇新增 1 道手写题并移除 1 道参考题以维持每篇 5 题的冻结策略，移除该跨块题。"
+    },
+    {
+      "id": "R-029",
+      "paper_id": "lats",
+      "split": "val",
+      "decision": "keep",
+      "ground_truth_chunk_ids": [
+        "lats:unknown:l860-910:c34400-35400:d541c8ab100c"
+      ],
+      "reason": "块 43 同时包含 Table 6 的 ReAct 53.8/28.0、Reflexion 64.2/35.0、LATS (ReAct) 75.9/38.0 以及 “improves both score and SR” 结论；块 44 虽含该结论句，却缺少 ReAct/Reflexion 名称、Table 6 和全部数值，不能独立支持参考答案，故单一标准块为块 43。"
+    },
+    {
+      "id": "R-046",
+      "paper_id": "sweagent",
+      "split": "val",
+      "decision": "keep",
+      "ground_truth_chunk_ids": [
+        "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22"
+      ],
+      "reason": "块 1 从 “introduce SWE-agent...” 起完整包含 SWE-agent 系统定义及 ACI 增强的四项能力，独立支持全部参考答案；块 0 只到 “enhances an”。原引句仅在块 0/块 1 边界前多出前导词 “we ”，冻结时将 support_quote 起点对齐到块 1 内的 “introduce...” 或记录该 3 字符前缀差异即可，无需替换。"
+    },
+    {
+      "id": "R-069",
+      "paper_id": "selfrefine",
+      "split": "dev",
+      "decision": "drop",
+      "ground_truth_chunk_ids": [],
+      "reason": "跨块：块 33 含 “While Vicuna-13B is capable of generating initial outputs...” 及引句前半；块 34 含反馈格式失败、未遵循提示、重复或幻觉输出等后半，但缺 “能生成初始输出/明显吃力” 的完整句。需两块拼接；按开发集每篇新增 1 道手写题并移除 1 道参考题的冻结策略，移除该跨块题。"
+    },
+    {
+      "id": "R-079",
+      "paper_id": "rap",
+      "split": "dev",
+      "decision": "drop",
+      "ground_truth_chunk_ids": [],
+      "reason": "相邻重叠块 38 和 39 都独立包含原引句及 40.0/48.6/51.6 三个数字，标准块归属重复不清；引句本身是残缺的表格式抽取。论文正文随后写 RAP 为 48.8%、聚合提升约 3%，与 Table 2 的 48.6/51.6 不一致，问“准确率结果”存在来源数值歧义。按每篇开发论文新增 1 道手写题并移除 1 道参考题的冻结策略，移除 R-079 并保留可由单一完整块 49 支持的 R-080。"
+    },
+    {
+      "id": "R-080",
+      "paper_id": "rap",
+      "split": "dev",
+      "decision": "keep",
+      "ground_truth_chunk_ids": [
+        "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649"
+      ],
+      "reason": "块 49 完整包含 Limitations 全段：既含冻结 LLM 能力受预训练限制，也含微调 LLM 与结合外部工具的未来方向，独立支持参考答案全部要点；块 48 在 “how to fine-tune LLMs to better” 处截断，缺少 “reason and serve as a world model” 和 “combine external tools”。故单一标准块为块 49。"
+    }
+  ],
+  "dropped_reference_questions": [
+    {
+      "id": "R-010",
+      "paper_id": "webarena",
+      "split": "dev",
+      "base_mapping_status": "unique",
+      "drop_basis": "highest_question_number_policy",
+      "drop_reason": "按既定策略：开发集每篇以 1 道手写题替换 1 道参考题；该篇按最高题号删除。",
+      "replacement_handwritten_id": "R-H10",
+      "keyword_decision": "pass"
+    },
+    {
+      "id": "R-015",
+      "paper_id": "swebench",
+      "split": "dev",
+      "base_mapping_status": "cross_block",
+      "drop_basis": "ambiguity_resolution",
+      "drop_reason": "跨块：块 126 仅含模型/参考补丁的行数文件数及 HTTPAdapter 句前半，块 127 才有 Cyclomatic 复杂度 3→5 与参考补丁比较，且块 127 开头缺主语，需两块拼接。按开发集每篇新增 1 道手写题并移除 1 道参考题以维持每篇 5 题的冻结策略，移除该跨块题。",
+      "replacement_handwritten_id": "R-H09",
+      "keyword_decision": "revise"
+    },
+    {
+      "id": "R-025",
+      "paper_id": "selfrag",
+      "split": "dev",
+      "base_mapping_status": "unique",
+      "drop_basis": "highest_question_number_policy",
+      "drop_reason": "按既定策略：开发集每篇以 1 道手写题替换 1 道参考题；该篇按最高题号删除。",
+      "replacement_handwritten_id": "R-H08",
+      "keyword_decision": "pass"
+    },
+    {
+      "id": "R-035",
+      "paper_id": "anytool",
+      "split": "dev",
+      "base_mapping_status": "unique",
+      "drop_basis": "highest_question_number_policy",
+      "drop_reason": "按既定策略：开发集每篇以 1 道手写题替换 1 道参考题；该篇按最高题号删除。",
+      "replacement_handwritten_id": "R-H03",
+      "keyword_decision": "pass"
+    },
+    {
+      "id": "R-055",
+      "paper_id": "osworld",
+      "split": "dev",
+      "base_mapping_status": "unique",
+      "drop_basis": "highest_question_number_policy",
+      "drop_reason": "按既定策略：开发集每篇以 1 道手写题替换 1 道参考题；该篇按最高题号删除。",
+      "replacement_handwritten_id": "R-H04",
+      "keyword_decision": "pass"
+    },
+    {
+      "id": "R-060",
+      "paper_id": "agentboard",
+      "split": "dev",
+      "base_mapping_status": "unique",
+      "drop_basis": "highest_question_number_policy",
+      "drop_reason": "按既定策略：开发集每篇以 1 道手写题替换 1 道参考题；该篇按最高题号删除。",
+      "replacement_handwritten_id": "R-H02",
+      "keyword_decision": "pass"
+    },
+    {
+      "id": "R-065",
+      "paper_id": "reflexion",
+      "split": "dev",
+      "base_mapping_status": "unique",
+      "drop_basis": "highest_question_number_policy",
+      "drop_reason": "按既定策略：开发集每篇以 1 道手写题替换 1 道参考题；该篇按最高题号删除。",
+      "replacement_handwritten_id": "R-H07",
+      "keyword_decision": "pass"
+    },
+    {
+      "id": "R-069",
+      "paper_id": "selfrefine",
+      "split": "dev",
+      "base_mapping_status": "cross_block",
+      "drop_basis": "ambiguity_resolution",
+      "drop_reason": "跨块：块 33 含 “While Vicuna-13B is capable of generating initial outputs...” 及引句前半；块 34 含反馈格式失败、未遵循提示、重复或幻觉输出等后半，但缺 “能生成初始输出/明显吃力” 的完整句。需两块拼接；按开发集每篇新增 1 道手写题并移除 1 道参考题的冻结策略，移除该跨块题。",
+      "replacement_handwritten_id": "R-H01",
+      "keyword_decision": "pass"
+    },
+    {
+      "id": "R-079",
+      "paper_id": "rap",
+      "split": "dev",
+      "base_mapping_status": "multiple",
+      "drop_basis": "ambiguity_resolution",
+      "drop_reason": "相邻重叠块 38 和 39 都独立包含原引句及 40.0/48.6/51.6 三个数字，标准块归属重复不清；引句本身是残缺的表格式抽取。论文正文随后写 RAP 为 48.8%、聚合提升约 3%，与 Table 2 的 48.6/51.6 不一致，问“准确率结果”存在来源数值歧义。按每篇开发论文新增 1 道手写题并移除 1 道参考题的冻结策略，移除 R-079 并保留可由单一完整块 49 支持的 R-080。",
+      "replacement_handwritten_id": "R-H06",
+      "keyword_decision": "revise"
+    },
+    {
+      "id": "R-100",
+      "paper_id": "promptbench",
+      "split": "dev",
+      "base_mapping_status": "unique",
+      "drop_basis": "highest_question_number_policy",
+      "drop_reason": "按既定策略：开发集每篇以 1 道手写题替换 1 道参考题；该篇按最高题号删除。",
+      "replacement_handwritten_id": "R-H05",
+      "keyword_decision": "pass"
+    }
+  ],
+  "handwritten_merges": [
+    {
+      "id": "R-H01",
+      "paper_id": "selfrefine",
+      "origin": "learner",
+      "simulation": false,
+      "review_status": "learner_written_and_reviewed",
+      "ground_truth_chunk_ids": [
+        "selfrefine:3-3-results:l412-425:c17600-18600:813463c5e902"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "handwritten": {
+          "path": "data/r_handwritten.jsonl",
+          "sha256": "e9b8918dcea5e93af2f848f6119632d8d9b00b6d5cea381e7d9c354e22373442"
+        },
+        "review": {
+          "path": "data/r_human_reviews.jsonl",
+          "sha256": "91475be533bd6e83fe1b68aea222de9d142d3d9f97dd8a348f9b237e70f025a9"
+        }
+      }
+    },
+    {
+      "id": "R-H02",
+      "paper_id": "agentboard",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "agentboard:appendix:l2371-2429:c70400-71400:014fdd7d96e6"
+      ],
+      "resolution": {
+        "decision": "keep_single",
+        "base_mapping_status": "multiple",
+        "resolved_ground_truth_chunk_ids": [
+          "agentboard:appendix:l2371-2429:c70400-71400:014fdd7d96e6"
+        ],
+        "resolver_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "reason": "相邻重叠块均完整包含引句，按草稿与复核指定的主块作为唯一标准块，其余重叠块保留在候选列表供追溯。",
+        "source_artifact": "data/t09_simulation/review-agentboard.json",
+        "source_sha256": "16f3666919ed151521513c9f02a6866d4398d822db958bd9bd1cb411be4f1098"
+      },
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-agentboard.json",
+          "sha256": "ea00dda08db403d61d3a9f62bbca9aa25be3366167a94fa4c9b8b99068dffa05"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-agentboard.json",
+          "sha256": "16f3666919ed151521513c9f02a6866d4398d822db958bd9bd1cb411be4f1098"
+        }
+      }
+    },
+    {
+      "id": "R-H03",
+      "paper_id": "anytool",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "anytool:unknown:l796-819:c26400-27400:c4098e72e1ed"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-anytool.json",
+          "sha256": "e636c7ed4671a98836040c547add0c65c58e383ffeecb2e68bc76510b71a0269"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-anytool.json",
+          "sha256": "ecd707ef6573141e6a56ddc1e31e671b0d01e643163fbc5f716d039c74395c3f"
+        }
+      }
+    },
+    {
+      "id": "R-H04",
+      "paper_id": "osworld",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-osworld.json",
+          "sha256": "686b779ef97c9cba3dd88c38af369aeeefba51162ba9c8bc67e28c2798e72da2"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-osworld.json",
+          "sha256": "2c56693d1425551eb86a00cb57880687f1f377ff48d5cf4d65def29d823a3391"
+        }
+      }
+    },
+    {
+      "id": "R-H05",
+      "paper_id": "promptbench",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "promptbench:2-1-components:l327-340:c8800-9800:65e190e24028"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-promptbench.json",
+          "sha256": "bad8f597b8b2d033ccad00aea81ce91f104ebd63b609cc1cca32733eb370ff27"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-promptbench.json",
+          "sha256": "0d53b7461600d13b8d488e41b0ca8e11eb1d9d4f9861ba13ec83000b6682d986"
+        }
+      }
+    },
+    {
+      "id": "R-H06",
+      "paper_id": "rap",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "rap:unknown:l721-749:c21600-22600:0fe483803fbc"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-rap.json",
+          "sha256": "f6a84f226d0fa6ce5622bda3ca8a3cd1374f2ae479e6900e0de23f60c94780a2"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-rap.json",
+          "sha256": "a7692709bd10be18f757083e7217063cc5d19ffa959cb03c570c06f677c10c38"
+        }
+      }
+    },
+    {
+      "id": "R-H07",
+      "paper_id": "reflexion",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-reflexion.json",
+          "sha256": "ae4b8dcfb21ab6527967ff1466f9044333a402b11739d5125b6caede972f0fe9"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-reflexion.json",
+          "sha256": "28683fb83fb906cfc47eb7407d5782fae8f7197c7ecc29edf101868cc39d94f2"
+        }
+      }
+    },
+    {
+      "id": "R-H08",
+      "paper_id": "selfrag",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-selfrag.json",
+          "sha256": "3305a112bb050b4f7ae79fc2b94212ebcb77a5e0637b59eed7df74f80a059ac4"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-selfrag.json",
+          "sha256": "be2195a1ea72a3413b275e4b93b72b9570414925c407b7819053ff763f69d512"
+        }
+      }
+    },
+    {
+      "id": "R-H09",
+      "paper_id": "swebench",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "swebench:appendix:l3341-3382:c103200-104200:46d3ab48f613"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-swebench.json",
+          "sha256": "4ba5e4d4439cb1316d96d5d7595f8d20341fc578e6fa351840ec6dc4135b39fe"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-swebench.json",
+          "sha256": "1ea52dc1add45bfb303fc7db752461886ee77ce5c32edeed376d80ed77c946e2"
+        }
+      }
+    },
+    {
+      "id": "R-H10",
+      "paper_id": "webarena",
+      "origin": "simulated_human_writer_agent",
+      "simulation": true,
+      "review_status": "simulated_human_reviewer_approved_pending_learner_review",
+      "ground_truth_chunk_ids": [
+        "webarena:appendix:l1449-1473:c64000-65000:83d3ddd7539f"
+      ],
+      "resolution": null,
+      "source_artifacts": {
+        "draft": {
+          "path": "data/t09_simulation/draft-webarena.json",
+          "sha256": "70cc978e7224f22165c5d4bbcb0a59b2f8d0b6ce29a2dc35c574d907d0be62e7"
+        },
+        "review": {
+          "path": "data/t09_simulation/review-webarena.json",
+          "sha256": "2878fd9faa867d08ff27e3d6c2caf7bba5434603ed38b26d2d08dc655bf0d26d"
+        }
+      }
+    }
+  ],
+  "per_paper": {
+    "agentbench": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "agentboard": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H02",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "anytool": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H03",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "dsagent": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "lats": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "longbench": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "longmemeval": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "memorysurvey": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "osworld": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H04",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "promptbench": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H05",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "rap": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H06",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "reflexion": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H07",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "selfrag": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H08",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "selfrefine": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H01",
+      "handwritten_origin": "learner"
+    },
+    "sweagent": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "swebench": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H09",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "toolformer": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "toolllm": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    },
+    "webarena": {
+      "split": "dev",
+      "reference_count": 4,
+      "handwritten_count": 1,
+      "total": 5,
+      "handwritten_id": "R-H10",
+      "handwritten_origin": "simulated_human_writer_agent"
+    },
+    "workarena": {
+      "split": "val",
+      "reference_count": 5,
+      "handwritten_count": 0,
+      "total": 5,
+      "handwritten_id": null,
+      "handwritten_origin": null
+    }
+  },
+  "keyword_records": {
+    "R-001": {
+      "decision": "pass",
+      "before": "AgentBench core contribution LLM agents benchmark eight environments",
+      "after": "AgentBench core contribution LLM agents benchmark eight environments",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-002": {
+      "decision": "pass",
+      "before": "AgentBench reasoning strategy primitive CoT evaluation",
+      "after": "AgentBench reasoning strategy primitive CoT evaluation",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-003": {
+      "decision": "pass",
+      "before": "AgentBench complex interactive environments Docker images isolated workers",
+      "after": "AgentBench complex interactive environments Docker images isolated workers",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-004": {
+      "decision": "revise",
+      "before": "AgentBench gpt-4 best performance 6 of 8 datasets House Holding 78%",
+      "after": "AgentBench GPT-4 best performance House Holding datasets",
+      "reason": "原 11 词，超过 10 词；删去过细答案数字 6/8 与 78%，保留 7 个主题词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-005": {
+      "decision": "pass",
+      "before": "AgentBench predominant failure cause Task Limit Exceeded reasoning decision-making",
+      "after": "AgentBench predominant failure cause Task Limit Exceeded reasoning decision-making",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-006": {
+      "decision": "pass",
+      "before": "WebArena core contribution realistic reproducible web environment websites benchmark tasks",
+      "after": "WebArena core contribution realistic reproducible web environment websites benchmark tasks",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-007": {
+      "decision": "pass",
+      "before": "WebArena reproducibility standalone environment without live websites",
+      "after": "WebArena reproducibility standalone environment without live websites",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-008": {
+      "decision": "pass",
+      "before": "WebArena benchmark tasks collection annotators explore websites intents",
+      "after": "WebArena benchmark tasks collection annotators explore websites intents",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-009": {
+      "decision": "pass",
+      "before": "WebArena GPT-4 CoT prompting end-to-end task success rate 11.70%",
+      "after": "WebArena GPT-4 CoT prompting end-to-end task success rate 11.70%",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-010": {
+      "decision": "pass",
+      "before": "WebArena information retrieval tasks evaluation exact_match must_include fuzzy_match",
+      "after": "WebArena information retrieval tasks evaluation exact_match must_include fuzzy_match",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-011": {
+      "decision": "revise",
+      "before": "SWE-bench core contribution 2294 software engineering problems GitHub issues pull requests",
+      "after": "SWE-bench software engineering problems GitHub issues pull requests",
+      "reason": "原 11 词，超过 10 词；删去 2294 与 core contribution，保留 8 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-012": {
+      "decision": "pass",
+      "before": "SWE-bench execution-based filtering fail-to-pass tests",
+      "after": "SWE-bench execution-based filtering fail-to-pass tests",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-013": {
+      "decision": "pass",
+      "before": "SWE-bench SWE-Llama training data contamination disjoint repositories",
+      "after": "SWE-bench SWE-Llama training data contamination disjoint repositories",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-014": {
+      "decision": "revise",
+      "before": "SWE-bench BM25 retrieval model resolved proportions Claude 2 ChatGPT-3.5 GPT-4 SWE-Llama",
+      "after": "SWE-bench BM25 retrieval model resolved Claude ChatGPT GPT-4 SWE-Llama",
+      "reason": "原 11 词，超过 10 词；合并版本号写法并压缩模型列表，保留 9 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-015": {
+      "decision": "revise",
+      "before": "SWE-bench qualitative analysis model patch reference patch complexity HTTPAdapter cyclomatic complexity",
+      "after": "SWE-bench qualitative analysis model reference patch HTTPAdapter cyclomatic complexity",
+      "reason": "原 11 词，超过 10 词；删去重复的 patch/complexity，保留 9 词。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-016": {
+      "decision": "pass",
+      "before": "ToolLLM core contribution general tool-use framework ToolBench instruction tuning",
+      "after": "ToolLLM core contribution general tool-use framework ToolBench instruction tuning",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-017": {
+      "decision": "revise",
+      "before": "ToolLLM multi-tool instructions tool composition sparsity RapidAPI 2-5 tools 3 APIs",
+      "after": "ToolLLM multi-tool instructions tool composition sparsity RapidAPI tools APIs",
+      "reason": "原 11 词，超过 10 词；删去 2-5/3 过细答案数字，保留 9 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-018": {
+      "decision": "pass",
+      "before": "ToolLLM API retriever training Sentence-BERT BERTBASE contrastive embeddings",
+      "after": "ToolLLM API retriever training Sentence-BERT BERTBASE contrastive embeddings",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-019": {
+      "decision": "revise",
+      "before": "ToolLLM ToolBench main experiment DFSDT ReACT pass rate win rate Vicuna Alpaca",
+      "after": "ToolLLM ToolBench main experiment DFSDT ReACT pass rate Vicuna Alpaca",
+      "reason": "原 12 词，超过 10 词；保留主实验、DFSDT/ReACT、通过率与代表模型，10 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-020": {
+      "decision": "revise",
+      "before": "ToolLLM out-of-distribution generalization ToolLLaMA API retriever HuggingFace TorchHub AST accuracy Gorilla BM25",
+      "after": "ToolLLM OOD ToolLLaMA API retriever HuggingFace TorchHub AST Gorilla BM25",
+      "reason": "原 12 词，超过 10 词；用 OOD 并保留模型、检索器、数据集、AST 与基线，10 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-021": {
+      "decision": "pass",
+      "before": "Self-RAG core contribution retrieval self-reflection reflection tokens framework",
+      "after": "Self-RAG core contribution retrieval self-reflection reflection tokens framework",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-022": {
+      "decision": "pass",
+      "before": "Self-RAG inference decide retrieval retrieval token utility standard LM",
+      "after": "Self-RAG inference decide retrieval retrieval token utility standard LM",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-023": {
+      "decision": "pass",
+      "before": "Self-RAG train generator reflection tokens critic model supervision",
+      "after": "Self-RAG train generator reflection tokens critic model supervision",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-024": {
+      "decision": "pass",
+      "before": "Self-RAG experiments six tasks baselines citation accuracy results",
+      "after": "Self-RAG experiments six tasks baselines citation accuracy results",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-025": {
+      "decision": "pass",
+      "before": "Self-RAG training data size limit 150k scaling",
+      "after": "Self-RAG training data size limit 150k scaling",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-026": {
+      "decision": "pass",
+      "before": "LATS core contribution language agent tree search reasoning acting planning",
+      "after": "LATS core contribution language agent tree search reasoning acting planning",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-027": {
+      "decision": "revise",
+      "before": "LATS Monte Carlo tree search language agents state evaluator feedback generator",
+      "after": "LATS MCTS language agents state evaluator feedback generator",
+      "reason": "原 11 词，且 Monte Carlo 未在目标块字面出现；改用块内实际出现的 MCTS，8 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-028": {
+      "decision": "revise",
+      "before": "LATS HotPotQA evaluation trajectories children n=5 k=50",
+      "after": "LATS HotPotQA sample children trajectories",
+      "reason": "原 7 词但含 n=5/k=50 变量赋值符号，BM25 会拆成单字母与数字；改为块内可匹配的 5 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-029": {
+      "decision": "pass",
+      "before": "LATS WebShop results ReAct Reflexion score success rate",
+      "after": "LATS WebShop results ReAct Reflexion score success rate",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-030": {
+      "decision": "pass",
+      "before": "LATS limitations computational cost simpler prompting methods",
+      "after": "LATS limitations computational cost simpler prompting methods",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-031": {
+      "decision": "revise",
+      "before": "AnyTool core contribution GPT-4 function calling hierarchical API retriever solver self-reflection",
+      "after": "AnyTool GPT-4 function calling hierarchical API retriever solver self-reflection",
+      "reason": "原 11 词，超过 10 词；删去 core contribution，保留 9 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-032": {
+      "decision": "revise",
+      "before": "AnyTool API retriever RapidAPI hierarchical structure category tool API search scope",
+      "after": "AnyTool API retriever Rapid API hierarchical structure categorization search scope",
+      "reason": "原 11 词且含重复 API，RapidAPI 与块内 Rapid API 不一致；改为块内可匹配的 10 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-033": {
+      "decision": "pass",
+      "before": "AnyTool evaluation protocol ToolLLM non-solvable artificial pass rate",
+      "after": "AnyTool evaluation protocol ToolLLM non-solvable artificial pass rate",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-034": {
+      "decision": "revise",
+      "before": "AnyTool ToolBench main results average pass rate ToolLLM GPT-4 reference APIs",
+      "after": "AnyTool ToolBench results average pass rate ToolLLM GPT-4 reference APIs",
+      "reason": "原 11 词，超过 10 词；压缩 main results 等词，保留 10 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-035": {
+      "decision": "pass",
+      "before": "AnyTool ablation DFSDT CoT backtracking hierarchical structure self-reflection",
+      "after": "AnyTool ablation DFSDT CoT backtracking hierarchical structure self-reflection",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-036": {
+      "decision": "revise",
+      "before": "WorkArena core contribution ServiceNow 33 tasks 19912 task instances enterprise web agents",
+      "after": "WorkArena core contribution ServiceNow tasks task instances enterprise web agents",
+      "reason": "原 12 词，超过 10 词；删去 33/19912 过细数字，保留 10 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-037": {
+      "decision": "pass",
+      "before": "WorkArena task validation functions oracle real-time feedback",
+      "after": "WorkArena task validation functions oracle real-time feedback",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-038": {
+      "decision": "pass",
+      "before": "WorkArena maximum steps per episode 15",
+      "after": "WorkArena maximum steps per episode 15",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-039": {
+      "decision": "pass",
+      "before": "WorkArena LLM performance gap GPT-4o 42.7% Llama3 17.9%",
+      "after": "WorkArena LLM performance gap GPT-4o 42.7% Llama3 17.9%",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-040": {
+      "decision": "pass",
+      "before": "WorkArena ablation more features longer prompts overwhelm weaker models",
+      "after": "WorkArena ablation more features longer prompts overwhelm weaker models",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-041": {
+      "decision": "revise",
+      "before": "DS-Agent core contribution data science automation LLM agent case-based reasoning CBR",
+      "after": "DS-Agent data science automation LLM agent case-based reasoning CBR",
+      "reason": "原 11 词，超过 10 词；删去 core contribution，保留 9 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-042": {
+      "decision": "pass",
+      "before": "DS-Agent development stage execution feedback ReviseRank retrieved cases",
+      "after": "DS-Agent development stage execution feedback ReviseRank retrieved cases",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-043": {
+      "decision": "pass",
+      "before": "DS-Agent development stage GPT-4 12 tasks 100% success rate",
+      "after": "DS-Agent development stage GPT-4 12 tasks 100% success rate",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-044": {
+      "decision": "pass",
+      "before": "DS-Agent ablation remove CBR average best rank 3.41",
+      "after": "DS-Agent ablation remove CBR average best rank 3.41",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-045": {
+      "decision": "pass",
+      "before": "DS-Agent deployment stage cost GPT-3.5 GPT-4 reduce 90%",
+      "after": "DS-Agent deployment stage cost GPT-3.5 GPT-4 reduce 90%",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-046": {
+      "decision": "pass",
+      "before": "SWE-agent core contribution agent-computer interface ACI software engineering tasks",
+      "after": "SWE-agent core contribution agent-computer interface ACI software engineering tasks",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-047": {
+      "decision": "pass",
+      "before": "SWE-agent search interface avoid verbose results at most 50 matches",
+      "after": "SWE-agent search interface avoid verbose results at most 50 matches",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-048": {
+      "decision": "pass",
+      "before": "SWE-agent file editor viewer single command multi-line edits",
+      "after": "SWE-agent file editor viewer single command multi-line edits",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-049": {
+      "decision": "revise",
+      "before": "SWE-agent multiple runs variance % Resolved distribution",
+      "after": "SWE-agent multiple times variance resolved metrics distribution",
+      "reason": "原 7 词含独立 % 且 runs 与块内 Running 不字面匹配；改为块内可匹配的 7 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-050": {
+      "decision": "pass",
+      "before": "SWE-agent tips common mistakes manual approach limitation scaling",
+      "after": "SWE-agent tips common mistakes manual approach limitation scaling",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-051": {
+      "decision": "revise",
+      "before": "OSWorld core contribution scalable real computer environment multimodal agents 369 tasks",
+      "after": "OSWorld scalable real computer environment multimodal agents 369 tasks",
+      "reason": "原 11 词，超过 10 词；删去 core contribution，保留 9 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-052": {
+      "decision": "pass",
+      "before": "OSWorld formalize autonomous digital agent task GA-POMDP",
+      "after": "OSWorld formalize autonomous digital agent task GA-POMDP",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-053": {
+      "decision": "revise",
+      "before": "OSWorld benchmark tasks distribution statistics 369 tasks 268 single application 101 workflow",
+      "after": "OSWorld benchmark tasks distribution statistics single application workflow",
+      "reason": "原 12 词，超过 10 词；删去 369/268/101 过细答案数字，保留 8 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-054": {
+      "decision": "revise",
+      "before": "OSWorld LLM VLM agents overall success rate accessibility tree GPT-4 GPT-4o Mixtral Llama-3",
+      "after": "OSWorld LLM VLM agents overall success rate accessibility tree GPT-4",
+      "reason": "原 13 词，超过 10 词；压缩模型堆叠并保留整体成功率主题，10 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-055": {
+      "decision": "pass",
+      "before": "OSWorld agent human performance differences task types CLI GUI",
+      "after": "OSWorld agent human performance differences task types CLI GUI",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-056": {
+      "decision": "pass",
+      "before": "AgentBoard core contribution analytical evaluation LLM agents benchmark progress rate",
+      "after": "AgentBoard core contribution analytical evaluation LLM agents benchmark progress rate",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-057": {
+      "decision": "pass",
+      "before": "AgentBoard measure intermediate state progress discrete matching score subgoals",
+      "after": "AgentBoard measure intermediate state progress discrete matching score subgoals",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-058": {
+      "decision": "pass",
+      "before": "AgentBoard evaluation toolkit analysis functions progress rate grounding trajectory",
+      "after": "AgentBoard evaluation toolkit analysis functions progress rate grounding trajectory",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-059": {
+      "decision": "pass",
+      "before": "AgentBoard progress rate advantage over success rate",
+      "after": "AgentBoard progress rate advantage over success rate",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-060": {
+      "decision": "pass",
+      "before": "AgentBoard define hard easy examples subgoals cutoff",
+      "after": "AgentBoard define hard easy examples subgoals cutoff",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-061": {
+      "decision": "pass",
+      "before": "Reflexion core contribution linguistic feedback episodic memory verbal reinforcement",
+      "after": "Reflexion core contribution linguistic feedback episodic memory verbal reinforcement",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-062": {
+      "decision": "pass",
+      "before": "Reflexion modular framework Actor Evaluator Self-Reflection models",
+      "after": "Reflexion modular framework Actor Evaluator Self-Reflection models",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-063": {
+      "decision": "pass",
+      "before": "Reflexion tasks benchmarks evaluation HotPotQA AlfWorld HumanEval MBPP LeetcodeHard",
+      "after": "Reflexion tasks benchmarks evaluation HotPotQA AlfWorld HumanEval MBPP LeetcodeHard",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-064": {
+      "decision": "pass",
+      "before": "Reflexion AlfWorld results ReAct 130 out of 134 tasks",
+      "after": "Reflexion AlfWorld results ReAct 130 out of 134 tasks",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-065": {
+      "decision": "pass",
+      "before": "Reflexion limitations self-evaluation heuristic no formal guarantee exploration WebShop",
+      "after": "Reflexion limitations self-evaluation heuristic no formal guarantee exploration WebShop",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-066": {
+      "decision": "pass",
+      "before": "Self-Refine core contribution iterative refinement single LLM no training",
+      "after": "Self-Refine core contribution iterative refinement single LLM no training",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-067": {
+      "decision": "pass",
+      "before": "Self-Refine evaluation metrics task-specific GPT-4-pref human-pref",
+      "after": "Self-Refine evaluation metrics task-specific GPT-4-pref human-pref",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-068": {
+      "decision": "pass",
+      "before": "Self-Refine feedback quality actionable feedback performance drop Acronym Generation",
+      "after": "Self-Refine feedback quality actionable feedback performance drop Acronym Generation",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-069": {
+      "decision": "pass",
+      "before": "Self-Refine Vicuna-13B performance feedback format hallucination",
+      "after": "Self-Refine Vicuna-13B performance feedback format hallucination",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-070": {
+      "decision": "pass",
+      "before": "Self-Refine versus reinforcement learning model parameters update",
+      "after": "Self-Refine versus reinforcement learning model parameters update",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-071": {
+      "decision": "pass",
+      "before": "Toolformer core contribution self-supervised API calls language model",
+      "after": "Toolformer core contribution self-supervised API calls language model",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-072": {
+      "decision": "pass",
+      "before": "Toolformer filter useful API calls loss reduction threshold tau",
+      "after": "Toolformer filter useful API calls loss reduction threshold tau",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-073": {
+      "decision": "pass",
+      "before": "Toolformer downstream tasks prompted zero-shot evaluation setup",
+      "after": "Toolformer downstream tasks prompted zero-shot evaluation setup",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-074": {
+      "decision": "pass",
+      "before": "Toolformer LAMA benchmark results improvement over OPT GPT-3",
+      "after": "Toolformer LAMA benchmark results improvement over OPT GPT-3",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-075": {
+      "decision": "pass",
+      "before": "Toolformer sample efficiency limitation million documents calculator API",
+      "after": "Toolformer sample efficiency limitation million documents calculator API",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-076": {
+      "decision": "revise",
+      "before": "RAP core contribution LLM reasoning framework world model reasoning agent MCTS",
+      "after": "RAP reasoning framework world model agent Monte Carlo tree search",
+      "reason": "原 11 词，MCTS 未在目标块字面出现且 reasoning 重复；改为块内完整写法，10 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-077": {
+      "decision": "pass",
+      "before": "RAP reasoning Markov decision process MDP state action world model",
+      "after": "RAP reasoning Markov decision process MDP state action world model",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-078": {
+      "decision": "pass",
+      "before": "RAP base model LLaMA-33B sampling temperature 0.8",
+      "after": "RAP base model LLaMA-33B sampling temperature 0.8",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-079": {
+      "decision": "revise",
+      "before": "RAP GSM8k accuracy RAP(1) RAP(10) aggregation",
+      "after": "RAP GSM8k accuracy sampled paths iterations",
+      "reason": "原 6 词含 RAP(1)/RAP(10) 符号且 aggregation 与块内 aggr 不匹配；改为块内可匹配的 6 词。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-080": {
+      "decision": "pass",
+      "before": "RAP limitations frozen LLM pre-training fine-tuning external tools",
+      "after": "RAP limitations frozen LLM pre-training fine-tuning external tools",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-081": {
+      "decision": "revise",
+      "before": "LongBench core contribution bilingual multi-task long context understanding benchmark 21 datasets",
+      "after": "LongBench bilingual multi-task long context understanding benchmark datasets",
+      "reason": "原 11 词，超过 10 词；删去 core contribution 与 21，保留 8 词。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-082": {
+      "decision": "pass",
+      "before": "LongBench truncate input sequence middle maximum context length instruction question",
+      "after": "LongBench truncate input sequence middle maximum context length instruction question",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-083": {
+      "decision": "pass",
+      "before": "LongBench memorization versus long context understanding experiment",
+      "after": "LongBench memorization versus long context understanding experiment",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-084": {
+      "decision": "pass",
+      "before": "LongBench GPT-3.5-Turbo-16k longer contexts 0-4k 8k+ 17% drop",
+      "after": "LongBench GPT-3.5-Turbo-16k longer contexts 0-4k 8k+ 17% drop",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-085": {
+      "decision": "pass",
+      "before": "LongBench evaluation metrics limitations ROUGE-L F1 LLM judge cost bias",
+      "after": "LongBench evaluation metrics limitations ROUGE-L F1 LLM judge cost bias",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-086": {
+      "decision": "pass",
+      "before": "LongMemEval core contribution benchmark five long-term memory abilities 500 questions",
+      "after": "LongMemEval core contribution benchmark five long-term memory abilities 500 questions",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-087": {
+      "decision": "pass",
+      "before": "LongMemEval construct chat history evidence sessions random insertion timestamps",
+      "after": "LongMemEval construct chat history evidence sessions random insertion timestamps",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-088": {
+      "decision": "pass",
+      "before": "LongMemEval models retrievers GPT-4o Llama 3.1 Stella V5 dense retrieval",
+      "after": "LongMemEval models retrievers GPT-4o Llama 3.1 Stella V5 dense retrieval",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-089": {
+      "decision": "pass",
+      "before": "LongMemEval commercial memory-augmented chat assistants ChatGPT Coze performance drop",
+      "after": "LongMemEval commercial memory-augmented chat assistants ChatGPT Coze performance drop",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-090": {
+      "decision": "pass",
+      "before": "LongMemEval time-aware query expansion recall improvement 11.3% 6.8%",
+      "after": "LongMemEval time-aware query expansion recall improvement 11.3% 6.8%",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-091": {
+      "decision": "pass",
+      "before": "memory survey LLM agents core contribution three key problems review",
+      "after": "memory survey LLM agents core contribution three key problems review",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-092": {
+      "decision": "pass",
+      "before": "memory survey three dimensions memory sources memory forms memory operations",
+      "after": "memory survey three dimensions memory sources memory forms memory operations",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-093": {
+      "decision": "pass",
+      "before": "memory survey subjective evaluation memory module coherence ratio",
+      "after": "memory survey subjective evaluation memory module coherence ratio",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-094": {
+      "decision": "pass",
+      "before": "memory survey long-context memory computational cost latency truncation bias",
+      "after": "memory survey long-context memory computational cost latency truncation bias",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-095": {
+      "decision": "pass",
+      "before": "memory survey limitation future direction parametric memory information density",
+      "after": "memory survey limitation future direction parametric memory information density",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-096": {
+      "decision": "pass",
+      "before": "PromptBench core contribution unified library evaluate LLMs components",
+      "after": "PromptBench core contribution unified library evaluate LLMs components",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-097": {
+      "decision": "pass",
+      "before": "PromptBench prompt types prompt engineering methods custom prompts",
+      "after": "PromptBench prompt types prompt engineering methods custom prompts",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-098": {
+      "decision": "pass",
+      "before": "PromptBench evaluation protocols standard direct inference dynamic semantic",
+      "after": "PromptBench evaluation protocols standard direct inference dynamic semantic",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-099": {
+      "decision": "pass",
+      "before": "PromptBench prompt engineering results methods special fields baseline",
+      "after": "PromptBench prompt engineering results methods special fields baseline",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": true,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    },
+    "R-100": {
+      "decision": "pass",
+      "before": "PromptBench limitations evaluation scenarios metrics dataset prompt quality diversity",
+      "after": "PromptBench limitations evaluation scenarios metrics dataset prompt quality diversity",
+      "reason": "静态复核通过，保留原关键词（未依据检索成绩调词）。",
+      "applied_to_frozen": false,
+      "reviewer": "simulated_human_reviewer_agent",
+      "simulation": true
+    }
+  }
+}

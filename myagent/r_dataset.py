@@ -47,6 +47,20 @@ DEFAULT_R_KEYWORD_PROPOSALS_PATH = (
 DEFAULT_OLD_CHUNKS_PATH = (
     PROJECT_ROOT / "reference" / "corpus" / "chunks.jsonl"
 )
+DEFAULT_R_FROZEN_PATH = PROJECT_ROOT / "data" / "R100.jsonl"
+DEFAULT_R100_QUERIES_PATH = PROJECT_ROOT / "data" / "t09_r100_queries.jsonl"
+DEFAULT_R_FREEZE_REPORT_PATH = (
+    PROJECT_ROOT / "data" / "t09_r100_freeze_report.json"
+)
+DEFAULT_R100_VALIDATION_REPORT_PATH = (
+    PROJECT_ROOT / "data" / "t09_r100_validation_report.json"
+)
+DEFAULT_T09_SIMULATION_DIR = PROJECT_ROOT / "data" / "t09_simulation"
+DEFAULT_R_HANDWRITTEN_PATH = PROJECT_ROOT / "data" / "r_handwritten.jsonl"
+DEFAULT_R_HUMAN_REVIEWS_PATH = PROJECT_ROOT / "data" / "r_human_reviews.jsonl"
+DEFAULT_T09_REFERENCE_REVISIONS_PATH = (
+    PROJECT_ROOT / "data" / "t09_reference_revisions.json"
+)
 SCHEMA_VERSION = 1
 TASK_NAME = "D03 T08"
 MAPPING_RULE_VERSION = "t08_v1"
@@ -55,7 +69,57 @@ MAPPING_RULE = (
     "行尾连字符与换行；定位到的清洗文本区间再映射到当前块库。"
 )
 KEYWORDS_REVIEW_STATUS = "model_proposed_pending_learner_review"
+KEYWORDS_REVIEW_STATUS_SIM_APPROVED = (
+    "simulated_human_reviewer_approved_pending_learner_review"
+)
+KEYWORDS_REVIEW_STATUS_SIM_REVISED = (
+    "simulated_human_reviewer_revised_pending_learner_review"
+)
 REVIEW_STATUS = "model_assisted_pending_human_review"
+REVIEW_STATUS_SIM_APPROVED = (
+    "simulated_human_reviewer_approved_pending_learner_review"
+)
+REVIEW_STATUS_SIM_REVISION_APPLIED = (
+    "simulated_human_reviewer_revision_applied_pending_learner_review"
+)
+REVIEW_STATUS_LEARNER_REVIEWED_EDITS = (
+    "learner_reviewed_with_t09_edits_pending_learner_review"
+)
+REVIEW_STATUS_LEARNER_WRITTEN_REVIEWED = "learner_written_and_reviewed"
+SIMULATED_WRITER_AGENT = "simulated_human_writer_agent"
+SIMULATED_REVIEWER_AGENT = "simulated_human_reviewer_agent"
+FROZEN_DATASET_REVISION = "t09_frozen_v1"
+FREEZE_MAPPING_RULE_VERSION = "t09_freeze_v1"
+FREEZE_MAPPING_RULE = (
+    "冻结版以 T08 候选映射为基础，应用歧义裁决、参考题修订、关键词复核与"
+    "手写题合并；定位器先折叠空白精确匹配，再按与 clean_document 一致的"
+    "换行连字符规则修复（仅在字母后接小写字母时去掉行尾连字符，保留 "
+    "GPT-4 与 SELF-RAG 的连字符），并保留旧连字符规则作为兼容回退。"
+)
+FROZEN_REFERENCE_COUNT = 90
+FROZEN_HANDWRITTEN_COUNT = 10
+KEYWORD_MIN_TOKENS = 5
+KEYWORD_MAX_TOKENS = 10
+FROZEN_REVIEW_STATUSES = {
+    REVIEW_STATUS,
+    REVIEW_STATUS_SIM_APPROVED,
+    REVIEW_STATUS_SIM_REVISION_APPLIED,
+    REVIEW_STATUS_LEARNER_REVIEWED_EDITS,
+    REVIEW_STATUS_LEARNER_WRITTEN_REVIEWED,
+}
+FROZEN_SIMULATED_REVIEW_STATUSES = {
+    REVIEW_STATUS_SIM_APPROVED,
+    REVIEW_STATUS_SIM_REVISION_APPLIED,
+}
+FROZEN_LEARNER_REVIEW_STATUSES = {
+    REVIEW_STATUS_LEARNER_REVIEWED_EDITS,
+    REVIEW_STATUS_LEARNER_WRITTEN_REVIEWED,
+}
+FROZEN_KEYWORD_REVIEW_STATUSES = {
+    KEYWORDS_REVIEW_STATUS,
+    KEYWORDS_REVIEW_STATUS_SIM_APPROVED,
+    KEYWORDS_REVIEW_STATUS_SIM_REVISED,
+}
 MAPPING_STATUSES = ("unique", "multiple", "cross_block", "unlocated")
 MATCH_MODES = ("exact", "hyphen_repair", "unlocated")
 QUOTA_PER_PAPER = 5
@@ -200,8 +264,13 @@ class _PaperTextIndex:
             for index, loc in enumerate(self.clean_locs)
             if loc is not None
         }
-        self.exact_haystack = self._build_haystack(repair=False)
-        self.repair_haystack = self._build_haystack(repair=True)
+        self.exact_haystack = self._build_haystack(mode="exact")
+        self.clean_repair_haystack = self._build_haystack(
+            mode="clean_repair"
+        )
+        self.legacy_repair_haystack = self._build_haystack(
+            mode="legacy_repair"
+        )
 
     def _build_clean_alignment(
         self,
@@ -252,25 +321,44 @@ class _PaperTextIndex:
         return "".join(chars), locs
 
     def _build_haystack(
-        self, *, repair: bool
+        self, *, mode: str
     ) -> tuple[str, list[tuple[int, int] | None]]:
         chars: list[str] = []
         locs: list[tuple[int, int] | None] = []
         previous: str | None = None
         for line_number, line_text in self.norm_lines:
             if previous is not None:
-                if (
-                    repair
-                    and previous.endswith("-")
-                    and len(previous) >= 2
-                    and _is_ascii_alnum(previous[-2])
-                    and _is_ascii_alnum(line_text[0])
-                ):
-                    chars.pop()
-                    locs.pop()
-                else:
+                if mode == "exact":
                     chars.append(" ")
                     locs.append(None)
+                elif mode == "clean_repair":
+                    if previous.endswith("-"):
+                        if (
+                            len(previous) >= 2
+                            and previous[-2].isascii()
+                            and previous[-2].isalpha()
+                            and line_text[0].isascii()
+                            and line_text[0].islower()
+                        ):
+                            chars.pop()
+                            locs.pop()
+                    else:
+                        chars.append(" ")
+                        locs.append(None)
+                elif mode == "legacy_repair":
+                    if (
+                        previous.endswith("-")
+                        and len(previous) >= 2
+                        and _is_ascii_alnum(previous[-2])
+                        and _is_ascii_alnum(line_text[0])
+                    ):
+                        chars.pop()
+                        locs.pop()
+                    else:
+                        chars.append(" ")
+                        locs.append(None)
+                else:
+                    raise ValueError(f"未知 haystack 模式：{mode}")
             for column, char in enumerate(line_text):
                 chars.append(char)
                 locs.append((line_number, column))
@@ -297,13 +385,23 @@ class _PaperTextIndex:
                 "occurrences_in_source": 0,
                 "positions": [],
             }
-        match_mode = "exact"
-        haystack, locs = self.exact_haystack
-        positions = self._find_all(haystack, normalized_quote)
-        if not positions:
-            match_mode = "hyphen_repair"
-            haystack, locs = self.repair_haystack
-            positions = self._find_all(haystack, normalized_quote)
+        candidates = (
+            ("exact", self.exact_haystack),
+            ("hyphen_repair", self.clean_repair_haystack),
+            ("hyphen_repair", self.legacy_repair_haystack),
+        )
+        match_mode = "unlocated"
+        haystack: str = ""
+        locs: list[tuple[int, int] | None] = []
+        positions: list[int] = []
+        for candidate_mode, (candidate_haystack, candidate_locs) in candidates:
+            found = self._find_all(candidate_haystack, normalized_quote)
+            if found:
+                match_mode = candidate_mode
+                haystack = candidate_haystack
+                locs = candidate_locs
+                positions = found
+                break
         if not positions:
             return {
                 "match_mode": "unlocated",
@@ -791,6 +889,26 @@ def _format_error_location(
     return f"{dataset_label} 整体{path_suffix}：{message}"
 
 
+def _strip_letter_hyphens(text: str) -> str:
+    return re.sub(r"-(?=[A-Za-z])", "", text)
+
+
+def _quote_in_text(quote: str, text: str) -> str | None:
+    normalized_quote = normalize_whitespace(quote)
+    normalized_text = normalize_whitespace(text)
+    if normalized_quote in normalized_text:
+        return "exact"
+    if _strip_letter_hyphens(normalized_quote) in _strip_letter_hyphens(
+        normalized_text
+    ):
+        return "hyphen_normalized"
+    return None
+
+
+def _keyword_tokens(keywords: str) -> list[str]:
+    return keywords.split()
+
+
 def validate_r_dataset(
     *,
     dataset_path: Path = DEFAULT_R_CANDIDATE_PATH,
@@ -800,8 +918,11 @@ def validate_r_dataset(
     metadata_path: Path = DEFAULT_METADATA_PATH,
     text_dir: Path = DEFAULT_TEXT_DIR,
     old_chunks_path: Path = DEFAULT_OLD_CHUNKS_PATH,
-    report_path: Path | None = DEFAULT_R_VALIDATION_REPORT_PATH,
+    report_path: Path | None = None,
+    stage: str = "auto",
 ) -> dict[str, Any]:
+    if stage not in {"auto", "candidate", "frozen"}:
+        raise ValueError(f"未知校验阶段：{stage!r}")
     dataset_label = display_path(dataset_path)
     errors: list[dict[str, Any]] = []
     error_categories: set[str] = set()
@@ -928,6 +1049,20 @@ def validate_r_dataset(
 
     old_chunks = _load_old_chunks(old_chunks_path)
     records = _source_records(dataset_path, dataset_label)
+    if stage == "auto":
+        stage = (
+            "frozen"
+            if any(
+                str(record.get("dataset_revision", "")).startswith("t09_")
+                or (
+                    isinstance(record.get("source"), dict)
+                    and record["source"].get("record_kind") == "handwritten"
+                )
+                for record in records
+            )
+            else "candidate"
+        )
+    is_frozen = stage == "frozen"
     text_indexes: dict[str, _PaperTextIndex] = {}
 
     def text_index(paper_id: str) -> _PaperTextIndex:
@@ -958,11 +1093,23 @@ def validate_r_dataset(
     seen_ids: dict[str, int] = {}
     seen_questions: dict[str, tuple[str, int]] = {}
     paper_counts: Counter[str] = Counter()
+    record_kind_counts: Counter[str] = Counter()
+    reference_kind_by_split: Counter[str] = Counter()
+    handwritten_kind_by_split: Counter[str] = Counter()
+    handwritten_kind_by_paper: Counter[str] = Counter()
+    handwritten_origin_counts: Counter[str] = Counter()
     split_counts = {"dev": 0, "val": 0}
     mapping_status_counts = _empty_counter(MAPPING_STATUSES)
     match_mode_counts = _empty_counter(MATCH_MODES)
     review_counts: Counter[str] = Counter()
     keywords_review_counts: Counter[str] = Counter()
+    keyword_token_histogram: Counter[int] = Counter()
+    keyword_out_of_range_ids: list[str] = []
+    human_reviewed_count = 0
+    simulated_reviewed_count = 0
+    learner_handwritten_count = 0
+    multi_evidence_ids: list[str] = []
+    resolution_counts: Counter[str] = Counter()
     multi_evidence_count = 0
 
     for record in records:
@@ -985,6 +1132,14 @@ def validate_r_dataset(
                 "schema",
                 "schema_version",
                 f"schema_version 应为 {SCHEMA_VERSION}",
+                line=line,
+                record_id=record_id,
+            )
+        if is_frozen and record.get("dataset_revision") != FROZEN_DATASET_REVISION:
+            add_error(
+                "schema",
+                "dataset_revision",
+                f"冻结数据集 dataset_revision 应为 {FROZEN_DATASET_REVISION}",
                 line=line,
                 record_id=record_id,
             )
@@ -1067,6 +1222,7 @@ def validate_r_dataset(
             split_counts[split_name] += 1
 
         queries = record.get("queries")
+        keywords_value = ""
         if not isinstance(queries, dict):
             add_error(
                 "schema",
@@ -1096,6 +1252,7 @@ def validate_r_dataset(
                     record_id=record_id,
                 )
             else:
+                keywords_value = keywords
                 if not re.search(r"[A-Za-z]", keywords):
                     add_error(
                         "query_pairs",
@@ -1121,22 +1278,237 @@ def validate_r_dataset(
                         line=line,
                         record_id=record_id,
                     )
-            if queries.get("keywords_review_status") != KEYWORDS_REVIEW_STATUS:
-                add_error(
-                    "review_honesty",
-                    "queries.keywords_review_status",
-                    f"自动提案关键词必须标记为 {KEYWORDS_REVIEW_STATUS}",
-                    line=line,
-                    record_id=record_id,
-                )
-            if queries.get("keywords_human_reviewed") is not False:
-                add_error(
-                    "review_honesty",
-                    "queries.keywords_human_reviewed",
-                    "关键词尚未人工复核，keywords_human_reviewed 必须为 false",
-                    line=line,
-                    record_id=record_id,
-                )
+                if is_frozen:
+                    tokens = _keyword_tokens(keywords.strip())
+                    keyword_token_histogram[len(tokens)] += 1
+                    if not (
+                        KEYWORD_MIN_TOKENS
+                        <= len(tokens)
+                        <= KEYWORD_MAX_TOKENS
+                    ):
+                        keyword_out_of_range_ids.append(record_id)
+                        add_error(
+                            "keyword_range",
+                            "queries.english_keywords",
+                            f"冻结版英文关键词应为 {KEYWORD_MIN_TOKENS}～"
+                            f"{KEYWORD_MAX_TOKENS} 个空白分隔词，实际为 "
+                            f"{len(tokens)} 个：{keywords!r}",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    declared_token_count = queries.get(
+                        "keywords_token_count"
+                    )
+                    if declared_token_count != len(tokens):
+                        add_error(
+                            "keyword_range",
+                            "queries.keywords_token_count",
+                            f"keywords_token_count 应为 {len(tokens)}，"
+                            f"实际为 {declared_token_count!r}",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    keywords_review = queries.get("keywords_review")
+                    if not isinstance(keywords_review, dict):
+                        add_error(
+                            "keyword_records",
+                            "queries.keywords_review",
+                            "冻结版必须记录关键词保留/修改/提议决策对象",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    else:
+                        decision = keywords_review.get("decision")
+                        before = keywords_review.get("before")
+                        after = keywords_review.get("after")
+                        reviewer = keywords_review.get("reviewer")
+                        simulation = keywords_review.get("simulation")
+                        if decision not in {"pass", "revise", "proposed"}:
+                            add_error(
+                                "keyword_records",
+                                "queries.keywords_review.decision",
+                                f"关键词决策必须是 pass/revise/proposed，"
+                                f"实际为 {decision!r}",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if after != keywords:
+                            add_error(
+                                "keyword_records",
+                                "queries.keywords_review.after",
+                                "keywords_review.after 必须等于当前 english_keywords",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if decision == "pass":
+                            if before != after:
+                                add_error(
+                                    "keyword_records",
+                                    "queries.keywords_review.before",
+                                    "pass 决策的 before 必须等于 after",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        elif decision == "revise":
+                            if (
+                                not isinstance(before, str)
+                                or not before.strip()
+                                or before == after
+                            ):
+                                add_error(
+                                    "keyword_records",
+                                    "queries.keywords_review.before",
+                                    "revise 决策必须保留与 after 不同的原关键词",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        elif decision == "proposed":
+                            if before not in (None, ""):
+                                add_error(
+                                    "keyword_records",
+                                    "queries.keywords_review.before",
+                                    "proposed 决策的 before 必须为空",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        for field_name in ("reason", "source_artifact"):
+                            if not isinstance(
+                                keywords_review.get(field_name), str
+                            ) or not keywords_review.get(field_name, "").strip():
+                                add_error(
+                                    "keyword_records",
+                                    f"queries.keywords_review.{field_name}",
+                                    f"{field_name} 不能为空",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        keywords_human_reviewed = queries.get(
+                            "keywords_human_reviewed"
+                        )
+                        if reviewer == SIMULATED_REVIEWER_AGENT:
+                            if simulation is not True:
+                                add_error(
+                                    "review_honesty",
+                                    "queries.keywords_review.simulation",
+                                    "模拟复核关键词必须标记 simulation=true",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                            if keywords_human_reviewed is not False:
+                                add_error(
+                                    "review_honesty",
+                                    "queries.keywords_human_reviewed",
+                                    "模拟复核关键词不能冒充真实人工复核，"
+                                    "keywords_human_reviewed 必须为 false",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        elif reviewer == "learner":
+                            if simulation is not False:
+                                add_error(
+                                    "review_honesty",
+                                    "queries.keywords_review.simulation",
+                                    "真实学习者复核关键词必须标记 simulation=false",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                            if keywords_human_reviewed is not True:
+                                add_error(
+                                    "review_honesty",
+                                    "queries.keywords_human_reviewed",
+                                    "真实学习者复核关键词应标记 keywords_human_reviewed=true",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        elif reviewer is None:
+                            if decision != "proposed" or simulation is not False:
+                                add_error(
+                                    "review_honesty",
+                                    "queries.keywords_review.reviewer",
+                                    "无复核人的关键词提议必须为 proposed 且 simulation=false",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                            if keywords_human_reviewed is not False:
+                                add_error(
+                                    "review_honesty",
+                                    "queries.keywords_human_reviewed",
+                                    "未复核关键词 keywords_human_reviewed 必须为 false",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        else:
+                            add_error(
+                                "review_honesty",
+                                "queries.keywords_review.reviewer",
+                                f"未知关键词复核身份：{reviewer!r}",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        expected_statuses = {
+                            (
+                                "pass",
+                                SIMULATED_REVIEWER_AGENT,
+                            ): KEYWORDS_REVIEW_STATUS_SIM_APPROVED,
+                            (
+                                "revise",
+                                SIMULATED_REVIEWER_AGENT,
+                            ): KEYWORDS_REVIEW_STATUS_SIM_REVISED,
+                            ("proposed", None): KEYWORDS_REVIEW_STATUS,
+                        }
+                        status = queries.get("keywords_review_status")
+                        if reviewer == "learner":
+                            if not isinstance(
+                                status, str
+                            ) or not status.startswith("learner_"):
+                                add_error(
+                                    "review_honesty",
+                                    "queries.keywords_review_status",
+                                    "真实学习者复核关键词的状态应以 learner_ 开头",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        elif (decision, reviewer) in expected_statuses:
+                            expected_status = expected_statuses[
+                                (decision, reviewer)
+                            ]
+                            if status != expected_status:
+                                add_error(
+                                    "review_honesty",
+                                    "queries.keywords_review_status",
+                                    f"关键词状态应为 {expected_status}，"
+                                    f"实际为 {status!r}",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+                        if queries.get("keywords_simulation") is not simulation:
+                            add_error(
+                                "review_honesty",
+                                "queries.keywords_simulation",
+                                "keywords_simulation 必须与 keywords_review.simulation 一致",
+                                line=line,
+                                record_id=record_id,
+                            )
+            if not is_frozen:
+                if (
+                    queries.get("keywords_review_status")
+                    != KEYWORDS_REVIEW_STATUS
+                ):
+                    add_error(
+                        "review_honesty",
+                        "queries.keywords_review_status",
+                        f"自动提案关键词必须标记为 {KEYWORDS_REVIEW_STATUS}",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if queries.get("keywords_human_reviewed") is not False:
+                    add_error(
+                        "review_honesty",
+                        "queries.keywords_human_reviewed",
+                        "关键词尚未人工复核，keywords_human_reviewed 必须为 false",
+                        line=line,
+                        record_id=record_id,
+                    )
             keywords_review_counts[
                 str(queries.get("keywords_review_status", ""))
             ] += 1
@@ -1150,7 +1522,7 @@ def validate_r_dataset(
                 line=line,
                 record_id=record_id,
             )
-        else:
+        elif not is_frozen:
             if review.get("status") != REVIEW_STATUS:
                 add_error(
                     "review_honesty",
@@ -1176,6 +1548,197 @@ def validate_r_dataset(
                     record_id=record_id,
                 )
             review_counts[str(review.get("status", ""))] += 1
+        else:
+            review_status = review.get("status")
+            human_reviewed = review.get("human_reviewed")
+            reviewer = review.get("reviewer")
+            simulation = review.get("simulation")
+            learner_handwritten = review.get("learner_handwritten")
+            if review_status not in FROZEN_REVIEW_STATUSES:
+                add_error(
+                    "review_honesty",
+                    "review.status",
+                    f"冻结版复核状态未知：{review_status!r}",
+                    line=line,
+                    record_id=record_id,
+                )
+            if human_reviewed is True:
+                human_reviewed_count += 1
+                if review_status not in FROZEN_LEARNER_REVIEW_STATUSES:
+                    add_error(
+                        "review_honesty",
+                        "review.status",
+                        "human_reviewed=true 时 review.status 必须对应真实学习者复核记录",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if reviewer != "learner":
+                    add_error(
+                        "review_honesty",
+                        "review.reviewer",
+                        "human_reviewed=true 时 reviewer 必须为 learner，不能冒充真实人工",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if simulation is not False:
+                    add_error(
+                        "review_honesty",
+                        "review.simulation",
+                        "真实学习者复核必须标记 simulation=false",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if not str(review.get("reviewed_at") or "").strip():
+                    add_error(
+                        "review_honesty",
+                        "review.reviewed_at",
+                        "真实学习者复核必须记录 reviewed_at",
+                        line=line,
+                        record_id=record_id,
+                    )
+            elif human_reviewed is False:
+                if reviewer == "learner":
+                    add_error(
+                        "review_honesty",
+                        "review.reviewer",
+                        "human_reviewed=false 时 reviewer 不能标为 learner",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if review_status in FROZEN_LEARNER_REVIEW_STATUSES:
+                    add_error(
+                        "review_honesty",
+                        "review.status",
+                        "learner 复核状态与 human_reviewed=false 矛盾",
+                        line=line,
+                        record_id=record_id,
+                    )
+            else:
+                add_error(
+                    "review_honesty",
+                    "review.human_reviewed",
+                    "review.human_reviewed 必须是布尔值",
+                    line=line,
+                    record_id=record_id,
+                )
+            if review_status in FROZEN_SIMULATED_REVIEW_STATUSES:
+                simulated_reviewed_count += 1
+                if human_reviewed is not False:
+                    add_error(
+                        "review_honesty",
+                        "review.human_reviewed",
+                        "模拟人类复核不能声明 human_reviewed=true，不能冒充真实人工",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if reviewer != SIMULATED_REVIEWER_AGENT:
+                    add_error(
+                        "review_honesty",
+                        "review.reviewer",
+                        f"模拟复核记录 reviewer 必须为 {SIMULATED_REVIEWER_AGENT}",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if simulation is not True:
+                    add_error(
+                        "review_honesty",
+                        "review.simulation",
+                        "模拟人类复核必须显式标记 simulation=true",
+                        line=line,
+                        record_id=record_id,
+                    )
+                simulated_decision = review.get(
+                    "simulated_reviewer_decision"
+                )
+                expected_simulated_decision = (
+                    "revise"
+                    if review_status == REVIEW_STATUS_SIM_REVISION_APPLIED
+                    else "pass"
+                )
+                if simulated_decision != expected_simulated_decision:
+                    add_error(
+                        "review_honesty",
+                        "review.simulated_reviewer_decision",
+                        f"review.status={review_status} 时 "
+                        f"simulated_reviewer_decision 应为 "
+                        f"{expected_simulated_decision}",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if review.get("simulated_reviewer") not in (
+                    None,
+                    SIMULATED_REVIEWER_AGENT,
+                ):
+                    add_error(
+                        "review_honesty",
+                        "review.simulated_reviewer",
+                        f"simulated_reviewer 必须为 {SIMULATED_REVIEWER_AGENT}",
+                        line=line,
+                        record_id=record_id,
+                    )
+            elif review_status == REVIEW_STATUS:
+                if reviewer not in (None, ""):
+                    add_error(
+                        "review_honesty",
+                        "review.reviewer",
+                        "未复核记录不应填写复核人",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if simulation is not False:
+                    add_error(
+                        "review_honesty",
+                        "review.simulation",
+                        "未复核记录 simulation 必须为 false",
+                        line=line,
+                        record_id=record_id,
+                    )
+            if review_status == REVIEW_STATUS_LEARNER_REVIEWED_EDITS:
+                if not review.get("post_review_edits"):
+                    add_error(
+                        "review_honesty",
+                        "review.post_review_edits",
+                        "真实学习者复核后又有 T09 修改时，必须列出 post_review_edits",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if not review.get("pending_learner_review"):
+                    add_error(
+                        "review_honesty",
+                        "review.pending_learner_review",
+                        "存在复核后修改时必须列出 pending_learner_review",
+                        line=line,
+                        record_id=record_id,
+                    )
+            if review_status == REVIEW_STATUS_LEARNER_WRITTEN_REVIEWED:
+                if learner_handwritten is not True:
+                    add_error(
+                        "review_honesty",
+                        "review.learner_handwritten",
+                        "真实学习者手写复核通过时 learner_handwritten 必须为 true",
+                        line=line,
+                        record_id=record_id,
+                    )
+            if learner_handwritten is True and (
+                review_status in FROZEN_SIMULATED_REVIEW_STATUSES
+                or review.get("simulation") is True
+            ):
+                add_error(
+                    "review_honesty",
+                    "review.learner_handwritten",
+                    "模拟人类产物不能冒充学习者手写，learner_handwritten 必须为 false",
+                    line=line,
+                    record_id=record_id,
+                )
+            if learner_handwritten not in (True, False):
+                add_error(
+                    "review_honesty",
+                    "review.learner_handwritten",
+                    "review.learner_handwritten 必须是布尔值",
+                    line=line,
+                    record_id=record_id,
+                )
+            review_counts[str(review_status or "")] += 1
 
         mapping = record.get("mapping")
         if not isinstance(mapping, dict):
@@ -1190,16 +1753,37 @@ def validate_r_dataset(
         if (
             isinstance(mapping.get("revision"), bool)
             or not isinstance(mapping.get("revision"), int)
-            or mapping.get("revision", 0) < 1
+            or mapping.get("revision", 0) < (2 if is_frozen else 1)
         ):
             add_error(
                 "schema",
                 "mapping.revision",
-                "mapping.revision 必须是正整数",
+                (
+                    "冻结版 mapping.revision 必须是不小于 2 的整数"
+                    if is_frozen
+                    else "mapping.revision 必须是正整数"
+                ),
                 line=line,
                 record_id=record_id,
             )
-        if mapping.get("rule_version") != MAPPING_RULE_VERSION:
+        if is_frozen:
+            if mapping.get("rule_version") != FREEZE_MAPPING_RULE_VERSION:
+                add_error(
+                    "schema",
+                    "mapping.rule_version",
+                    f"冻结版 mapping.rule_version 应为 {FREEZE_MAPPING_RULE_VERSION}",
+                    line=line,
+                    record_id=record_id,
+                )
+            if mapping.get("base_rule_version") != MAPPING_RULE_VERSION:
+                add_error(
+                    "schema",
+                    "mapping.base_rule_version",
+                    f"冻结版 mapping.base_rule_version 应为 {MAPPING_RULE_VERSION}",
+                    line=line,
+                    record_id=record_id,
+                )
+        elif mapping.get("rule_version") != MAPPING_RULE_VERSION:
             add_error(
                 "schema",
                 "mapping.rule_version",
@@ -1242,8 +1826,63 @@ def validate_r_dataset(
                 line=line,
                 record_id=record_id,
             )
+        record_kind = str(source.get("record_kind") or "reference")
+        if is_frozen:
+            if record_kind not in {"reference", "handwritten"}:
+                add_error(
+                    "schema",
+                    "source.record_kind",
+                    f"未知记录类型：{record_kind!r}",
+                    line=line,
+                    record_id=record_id,
+                )
+            if record_kind == "reference" and not re.fullmatch(
+                r"R-\d{3}", record_id
+            ):
+                add_error(
+                    "record_id_format",
+                    "id",
+                    f"参考题题号格式应为 R-000，实际为 {record_id!r}",
+                    line=line,
+                    record_id=record_id,
+                )
+            if record_kind == "handwritten" and not re.fullmatch(
+                r"R-H\d{2}", record_id
+            ):
+                add_error(
+                    "record_id_format",
+                    "id",
+                    f"手写题题号格式应为 R-H00，实际为 {record_id!r}",
+                    line=line,
+                    record_id=record_id,
+                )
+        record_kind_counts[record_kind] += 1
+        if split_name in {"dev", "val"}:
+            if record_kind == "handwritten":
+                handwritten_kind_by_split[split_name] += 1
+                handwritten_kind_by_paper[paper_id] += 1
+            else:
+                reference_kind_by_split[split_name] += 1
         old_ids = source.get("old_ground_truth_chunk_ids")
-        if not isinstance(old_ids, list) or not old_ids:
+        if record_kind == "handwritten":
+            if not isinstance(old_ids, list):
+                add_error(
+                    "schema",
+                    "source.old_ground_truth_chunk_ids",
+                    "手写题的旧证据 ID 列表必须为空列表",
+                    line=line,
+                    record_id=record_id,
+                )
+                old_ids = []
+            elif old_ids:
+                add_error(
+                    "quote_source_consistency",
+                    "source.old_ground_truth_chunk_ids",
+                    "手写题没有旧块证据，old_ground_truth_chunk_ids 必须为空",
+                    line=line,
+                    record_id=record_id,
+                )
+        elif not isinstance(old_ids, list) or not old_ids:
             add_error(
                 "quote_source_consistency",
                 "source.old_ground_truth_chunk_ids",
@@ -1253,6 +1892,124 @@ def validate_r_dataset(
             )
             old_ids = []
         old_ids = [str(item) for item in old_ids]
+
+        if is_frozen:
+            origin = source.get("handwritten_origin")
+            source_simulation = source.get("simulation")
+            if record_kind == "handwritten":
+                if origin not in {"learner", SIMULATED_WRITER_AGENT}:
+                    add_error(
+                        "review_honesty",
+                        "source.handwritten_origin",
+                        f"手写题来源必须是 learner 或 {SIMULATED_WRITER_AGENT}，"
+                        f"实际为 {origin!r}",
+                        line=line,
+                        record_id=record_id,
+                    )
+                else:
+                    handwritten_origin_counts[str(origin)] += 1
+                if isinstance(review, dict):
+                    if origin == "learner":
+                        if source_simulation is not False:
+                            add_error(
+                                "review_honesty",
+                                "source.simulation",
+                                "真实学习者手写题不能标记为模拟产物",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if review.get("learner_handwritten") is not True:
+                            add_error(
+                                "review_honesty",
+                                "review.learner_handwritten",
+                                "真实学习者手写题必须标记 learner_handwritten=true",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        learner_handwritten_count += 1
+                    elif origin == SIMULATED_WRITER_AGENT:
+                        if source_simulation is not True:
+                            add_error(
+                                "review_honesty",
+                                "source.simulation",
+                                "模拟人类写题代理产物必须显式标记 simulation=true",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if source.get("simulated_writer_agent") != (
+                            SIMULATED_WRITER_AGENT
+                        ):
+                            add_error(
+                                "review_honesty",
+                                "source.simulated_writer_agent",
+                                f"模拟写题身份必须为 {SIMULATED_WRITER_AGENT}",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if source.get("simulated_reviewer_agent") != (
+                            SIMULATED_REVIEWER_AGENT
+                        ):
+                            add_error(
+                                "review_honesty",
+                                "source.simulated_reviewer_agent",
+                                f"模拟复核身份必须为 {SIMULATED_REVIEWER_AGENT}",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if review.get("human_reviewed") is not False:
+                            add_error(
+                                "review_honesty",
+                                "review.human_reviewed",
+                                "模拟人类写题产物不能冒充真实人工复核，"
+                                "human_reviewed 必须为 false",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if review.get("learner_handwritten") is not False:
+                            add_error(
+                                "review_honesty",
+                                "review.learner_handwritten",
+                                "模拟人类写题产物不能冒充学习者手写，"
+                                "learner_handwritten 必须为 false",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if review.get("reviewer") != SIMULATED_REVIEWER_AGENT:
+                            add_error(
+                                "review_honesty",
+                                "review.reviewer",
+                                f"模拟人类写题产物的复核人必须为 "
+                                f"{SIMULATED_REVIEWER_AGENT}",
+                                line=line,
+                                record_id=record_id,
+                            )
+            else:
+                if origin not in (None, ""):
+                    add_error(
+                        "review_honesty",
+                        "source.handwritten_origin",
+                        "参考题不能标记手写来源",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if source_simulation is not False:
+                    add_error(
+                        "review_honesty",
+                        "source.simulation",
+                        "参考题记录 source.simulation 必须为 false",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if isinstance(review, dict) and review.get(
+                    "learner_handwritten"
+                ) is not False:
+                    add_error(
+                        "review_honesty",
+                        "review.learner_handwritten",
+                        "参考题不能冒充学习者手写题，learner_handwritten 必须为 false",
+                        line=line,
+                        record_id=record_id,
+                    )
 
         quote = record.get("support_quote")
         if not isinstance(quote, str) or not normalize_whitespace(quote):
@@ -1279,6 +2036,8 @@ def validate_r_dataset(
         evidence_old_ids: list[str] = []
         evidence_statuses: list[str] = []
         expected_standard_ids: list[str] = []
+        allowed_resolution_ids: set[str] = set()
+        quote_intervals: list[tuple[int, int]] = []
         for index, evidence in enumerate(evidence_list):
             prefix = f"evidence[{index}]"
             if not isinstance(evidence, dict):
@@ -1290,7 +2049,10 @@ def validate_r_dataset(
                     record_id=record_id,
                 )
                 continue
-            old_chunk_id = str(evidence.get("old_chunk_id", ""))
+            old_chunk_id_raw = evidence.get("old_chunk_id")
+            old_chunk_id = (
+                "" if old_chunk_id_raw is None else str(old_chunk_id_raw)
+            )
             evidence_old_ids.append(old_chunk_id)
             evidence_quote = evidence.get("support_quote", quote)
             if not isinstance(evidence_quote, str) or not normalize_whitespace(
@@ -1314,40 +2076,55 @@ def validate_r_dataset(
                 )
             normalized_evidence_quote = normalize_whitespace(evidence_quote)
 
-            old_chunk = old_chunks.get(old_chunk_id)
-            if old_chunk is None:
-                add_error(
-                    "quote_source_consistency",
-                    f"{prefix}.old_chunk_id",
-                    f"旧证据 ID 不存在于旧块库：{old_chunk_id}",
-                    line=line,
-                    record_id=record_id,
-                )
-            else:
-                old_paper_id = str(
-                    old_chunk.get("paper_id", old_chunk_id.split(":", 1)[0])
-                )
-                if old_paper_id != paper_id:
-                    add_error(
-                        "paper_ownership",
-                        f"{prefix}.old_chunk_id",
-                        f"旧证据 {old_chunk_id} 属于论文 {old_paper_id}，"
-                        f"与题目论文 {paper_id} 不一致",
-                        line=line,
-                        record_id=record_id,
-                    )
-                if (
-                    normalized_evidence_quote
-                    and normalized_evidence_quote
-                    not in normalize_whitespace(str(old_chunk.get("text", "")))
-                ):
+            if record_kind == "handwritten":
+                if old_chunk_id_raw not in (None, ""):
                     add_error(
                         "quote_source_consistency",
-                        f"{prefix}.support_quote",
-                        f"support_quote 不在旧证据 {old_chunk_id} 的正文中",
+                        f"{prefix}.old_chunk_id",
+                        "手写题 evidence 不应引用旧块证据",
                         line=line,
                         record_id=record_id,
                     )
+            else:
+                old_chunk = old_chunks.get(old_chunk_id)
+                if old_chunk is None:
+                    add_error(
+                        "quote_source_consistency",
+                        f"{prefix}.old_chunk_id",
+                        f"旧证据 ID 不存在于旧块库：{old_chunk_id}",
+                        line=line,
+                        record_id=record_id,
+                    )
+                else:
+                    old_paper_id = str(
+                        old_chunk.get(
+                            "paper_id", old_chunk_id.split(":", 1)[0]
+                        )
+                    )
+                    if old_paper_id != paper_id:
+                        add_error(
+                            "paper_ownership",
+                            f"{prefix}.old_chunk_id",
+                            f"旧证据 {old_chunk_id} 属于论文 {old_paper_id}，"
+                            f"与题目论文 {paper_id} 不一致",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if (
+                        normalized_evidence_quote
+                        and _quote_in_text(
+                            normalized_evidence_quote,
+                            str(old_chunk.get("text", "")),
+                        )
+                        is None
+                    ):
+                        add_error(
+                            "quote_source_consistency",
+                            f"{prefix}.support_quote",
+                            f"support_quote 不在旧证据 {old_chunk_id} 的正文中",
+                            line=line,
+                            record_id=record_id,
+                        )
 
             candidate_ids = evidence.get("candidate_new_chunk_ids", [])
             overlap_ids = evidence.get("overlap_new_chunk_ids", [])
@@ -1376,6 +2153,7 @@ def validate_r_dataset(
             ):
                 for id_index, chunk_id in enumerate(id_list):
                     chunk_id = str(chunk_id)
+                    allowed_resolution_ids.add(chunk_id)
                     chunk = chunk_by_id.get(chunk_id)
                     if chunk is None:
                         add_error(
@@ -1483,8 +2261,24 @@ def validate_r_dataset(
                             line=line,
                             record_id=record_id,
                         )
+                    if (
+                        expected["occurrences_in_source"] == 1
+                        and expected["clean_char_start"] is not None
+                        and expected["clean_char_end"] is not None
+                    ):
+                        quote_intervals.append(
+                            (
+                                int(expected["clean_char_start"]),
+                                int(expected["clean_char_end"]),
+                            )
+                        )
 
-        if old_ids and evidence_old_ids and old_ids != evidence_old_ids:
+        if (
+            record_kind != "handwritten"
+            and old_ids
+            and evidence_old_ids
+            and old_ids != evidence_old_ids
+        ):
             add_error(
                 "quote_source_consistency",
                 "source.old_ground_truth_chunk_ids",
@@ -1522,7 +2316,203 @@ def validate_r_dataset(
                     line=line,
                     record_id=record_id,
                 )
-        if [str(item) for item in standard_ids] != expected_standard_ids:
+        standard_id_strings = [str(item) for item in standard_ids]
+        if is_frozen:
+            if not standard_id_strings:
+                add_error(
+                    "mapping_resolution",
+                    "ground_truth_chunk_ids",
+                    "冻结版每道题必须至少有 1 个标准块",
+                    line=line,
+                    record_id=record_id,
+                )
+            resolution = mapping.get("resolution")
+            if resolution is not None:
+                if not isinstance(resolution, dict):
+                    add_error(
+                        "mapping_resolution",
+                        "mapping.resolution",
+                        "mapping.resolution 必须是 JSON 对象或 null",
+                        line=line,
+                        record_id=record_id,
+                    )
+                else:
+                    decision = resolution.get("decision")
+                    base_status = resolution.get("base_mapping_status")
+                    resolved = resolution.get(
+                        "resolved_ground_truth_chunk_ids"
+                    )
+                    resolver_role = resolution.get("resolver_role")
+                    simulation = resolution.get("simulation")
+                    if decision not in {"keep_single", "keep_joint"}:
+                        add_error(
+                            "mapping_resolution",
+                            "mapping.resolution.decision",
+                            f"裁决 decisions 必须是 keep_single/keep_joint，"
+                            f"实际为 {decision!r}",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if base_status not in MAPPING_STATUSES:
+                        add_error(
+                            "mapping_resolution",
+                            "mapping.resolution.base_mapping_status",
+                            f"未知原始映射状态：{base_status!r}",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if not isinstance(resolved, list) or not resolved:
+                        add_error(
+                            "mapping_resolution",
+                            "mapping.resolution.resolved_ground_truth_chunk_ids",
+                            "裁决必须给出非空的 resolved_ground_truth_chunk_ids",
+                            line=line,
+                            record_id=record_id,
+                        )
+                        resolved = []
+                    resolved = [str(item) for item in resolved]
+                    if resolved != standard_id_strings:
+                        add_error(
+                            "mapping_resolution",
+                            "mapping.resolution.resolved_ground_truth_chunk_ids",
+                            "裁决的 resolved_ground_truth_chunk_ids 必须与 "
+                            "ground_truth_chunk_ids 完全一致",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if resolver_role == SIMULATED_REVIEWER_AGENT:
+                        if simulation is not True:
+                            add_error(
+                                "review_honesty",
+                                "mapping.resolution.simulation",
+                                "模拟复核裁决必须标记 simulation=true",
+                                line=line,
+                                record_id=record_id,
+                            )
+                    elif resolver_role == "learner":
+                        if simulation is not False:
+                            add_error(
+                                "review_honesty",
+                                "mapping.resolution.simulation",
+                                "真实学习者裁决必须标记 simulation=false",
+                                line=line,
+                                record_id=record_id,
+                            )
+                    else:
+                        add_error(
+                            "review_honesty",
+                            "mapping.resolution.resolver_role",
+                            f"未知裁决身份：{resolver_role!r}",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    for field_name in ("reason", "source_artifact"):
+                        if not isinstance(
+                            resolution.get(field_name), str
+                        ) or not resolution.get(field_name, "").strip():
+                            add_error(
+                                "mapping_resolution",
+                                f"mapping.resolution.{field_name}",
+                                f"{field_name} 不能为空",
+                                line=line,
+                                record_id=record_id,
+                            )
+                    for chunk_id in resolved:
+                        if chunk_id not in allowed_resolution_ids:
+                            add_error(
+                                "mapping_resolution",
+                                "mapping.resolution.resolved_ground_truth_chunk_ids",
+                                f"裁决块 {chunk_id} 不在该题候选/相交块中",
+                                line=line,
+                                record_id=record_id,
+                            )
+                    if decision == "keep_single":
+                        resolution_counts["keep_single"] += 1
+                        if len(resolved) != 1:
+                            add_error(
+                                "mapping_resolution",
+                                "mapping.resolution.decision",
+                                "keep_single 必须恰好给出 1 个标准块",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if (
+                            expected_standard_ids
+                            and resolved != expected_standard_ids
+                        ):
+                            add_error(
+                                "mapping_resolution",
+                                "mapping.resolution.resolved_ground_truth_chunk_ids",
+                                "原文可唯一定位时，keep_single 必须选自动唯一块",
+                                line=line,
+                                record_id=record_id,
+                            )
+                    elif decision == "keep_joint":
+                        resolution_counts["keep_joint"] += 1
+                        if len(resolved) < 2:
+                            add_error(
+                                "mapping_resolution",
+                                "mapping.resolution.decision",
+                                "keep_joint 必须给出至少 2 个联合标准块",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        if quote_intervals:
+                            quote_start = min(
+                                start for start, _ in quote_intervals
+                            )
+                            quote_end = max(end for _, end in quote_intervals)
+                            clipped: list[tuple[int, int]] = []
+                            for chunk_id in resolved:
+                                chunk = chunk_by_id.get(chunk_id)
+                                if chunk is None:
+                                    continue
+                                chunk_start = int(chunk["char_start"])
+                                chunk_end = int(chunk["char_end"])
+                                if (
+                                    chunk_start < quote_end
+                                    and quote_start < chunk_end
+                                ):
+                                    clipped.append(
+                                        (
+                                            max(chunk_start, quote_start),
+                                            min(chunk_end, quote_end),
+                                        )
+                                    )
+                                else:
+                                    add_error(
+                                        "mapping_resolution",
+                                        "mapping.resolution."
+                                        "resolved_ground_truth_chunk_ids",
+                                        f"联合裁决块 {chunk_id} 与引句不相交",
+                                        line=line,
+                                        record_id=record_id,
+                                    )
+                            clipped.sort()
+                            covered = quote_start
+                            for start, end in clipped:
+                                if start > covered:
+                                    break
+                                covered = max(covered, end)
+                            if covered < quote_end:
+                                add_error(
+                                    "mapping_resolution",
+                                    "mapping.resolution."
+                                    "resolved_ground_truth_chunk_ids",
+                                    "联合裁决块未能连续覆盖完整引句",
+                                    line=line,
+                                    record_id=record_id,
+                                )
+            else:
+                if standard_id_strings != expected_standard_ids:
+                    add_error(
+                        "quote_source_consistency",
+                        "ground_truth_chunk_ids",
+                        "无裁决时标准块 ID 必须与自动唯一映射结果一致",
+                        line=line,
+                        record_id=record_id,
+                    )
+        elif standard_id_strings != expected_standard_ids:
             add_error(
                 "quote_source_consistency",
                 "ground_truth_chunk_ids",
@@ -1532,12 +2522,96 @@ def validate_r_dataset(
                 record_id=record_id,
             )
 
-        if (
+        if is_frozen:
+            if len(standard_ids) > 1 or len(evidence_list) > 1:
+                multi_evidence_count += 1
+                multi_evidence_ids.append(record_id)
+        elif (
             not isinstance(standard_ids, list)
             or len(evidence_list) > 1
             or len(standard_ids) > 1
         ):
             multi_evidence_count += 1
+
+        if is_frozen:
+            revisions = record.get("revisions")
+            if not isinstance(revisions, list):
+                add_error(
+                    "revision_records",
+                    "revisions",
+                    "冻结版必须提供逐项修改记录列表 revisions",
+                    line=line,
+                    record_id=record_id,
+                )
+            else:
+                expected_revision_values = {
+                    "support_quote": quote,
+                    "query": query,
+                    "reference_answer": record.get("reference_answer"),
+                    "queries.english_keywords": keywords_value,
+                }
+                for revision_index, revision in enumerate(revisions):
+                    revision_prefix = f"revisions[{revision_index}]"
+                    if not isinstance(revision, dict):
+                        add_error(
+                            "revision_records",
+                            revision_prefix,
+                            "修改记录必须是 JSON 对象",
+                            line=line,
+                            record_id=record_id,
+                        )
+                        continue
+                    field = revision.get("field")
+                    if not isinstance(field, str) or not field.strip():
+                        add_error(
+                            "revision_records",
+                            f"{revision_prefix}.field",
+                            "修改记录必须注明 field",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    for field_name in ("reason", "stage", "changed_by"):
+                        if not isinstance(
+                            revision.get(field_name), str
+                        ) or not revision.get(field_name, "").strip():
+                            add_error(
+                                "revision_records",
+                                f"{revision_prefix}.{field_name}",
+                                f"{field_name} 不能为空",
+                                line=line,
+                                record_id=record_id,
+                            )
+                    if not isinstance(
+                        revision.get("simulation_basis"), bool
+                    ):
+                        add_error(
+                            "revision_records",
+                            f"{revision_prefix}.simulation_basis",
+                            "修改记录必须显式标注 simulation_basis 布尔值",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    before = revision.get("before")
+                    after = revision.get("after")
+                    if before == after:
+                        add_error(
+                            "revision_records",
+                            revision_prefix,
+                            "修改记录的 before 与 after 不能相同",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if (
+                        field in expected_revision_values
+                        and after != expected_revision_values[field]
+                    ):
+                        add_error(
+                            "revision_records",
+                            f"{revision_prefix}.after",
+                            f"修改记录的 after 与当前字段 {field} 不一致",
+                            line=line,
+                            record_id=record_id,
+                        )
 
         expected_overall = _overall_mapping_status(
             evidence_statuses or ["unlocated"]
@@ -1589,6 +2663,48 @@ def validate_r_dataset(
             f"实际为 {len(records)}",
         )
 
+    if is_frozen:
+        total_reference = record_kind_counts.get("reference", 0)
+        total_handwritten = record_kind_counts.get("handwritten", 0)
+        if (
+            total_reference != FROZEN_REFERENCE_COUNT
+            or total_handwritten != FROZEN_HANDWRITTEN_COUNT
+        ):
+            add_error(
+                "frozen_composition",
+                "records",
+                f"冻结版应由 {FROZEN_REFERENCE_COUNT} 道参考题 + "
+                f"{FROZEN_HANDWRITTEN_COUNT} 道手写题组成，实际为 "
+                f"{total_reference} + {total_handwritten}",
+            )
+        if (
+            reference_kind_by_split["dev"] != 40
+            or reference_kind_by_split["val"] != 50
+            or handwritten_kind_by_split["dev"] != 10
+            or handwritten_kind_by_split["val"] != 0
+        ):
+            add_error(
+                "frozen_composition",
+                "split",
+                f"冻结版应为开发 40 参考 + 10 手写、验证 50 参考 + 0 手写；"
+                f"实际为开发 {reference_kind_by_split['dev']} 参考 + "
+                f"{handwritten_kind_by_split['dev']} 手写、验证 "
+                f"{reference_kind_by_split['val']} 参考 + "
+                f"{handwritten_kind_by_split['val']} 手写",
+            )
+        for paper_id in sorted(paper_to_split):
+            paper_split = paper_to_split[paper_id]
+            expected_handwritten = 1 if paper_split == "dev" else 0
+            actual_handwritten = handwritten_kind_by_paper.get(paper_id, 0)
+            if actual_handwritten != expected_handwritten:
+                add_error(
+                    "frozen_composition",
+                    f"handwritten_quota[{paper_id}]",
+                    f"论文 {paper_id}（{paper_split}）应有 "
+                    f"{expected_handwritten} 道手写题，实际为 "
+                    f"{actual_handwritten} 道",
+                )
+
     def check(category: str, detail: str, *, count: int | None = None) -> dict:
         payload: dict[str, Any] = {
             "passed": category not in error_categories,
@@ -1599,22 +2715,48 @@ def validate_r_dataset(
         return payload
 
     warnings: list[str] = []
-    if multi_evidence_count == 0:
+    if is_frozen:
+        warnings.append(
+            "冻结版含 9 道 simulated_human_writer_agent / "
+            "simulated_human_reviewer_agent 标注的手写题，以及 simulated 复核"
+            "标记的参考题修订与关键词复核；这些均非真实人工，仍需学习者复核。"
+        )
+        if human_reviewed_count < len(records):
+            warnings.append(
+                f"真实学习者已复核 {human_reviewed_count}/"
+                f"{len(records)} 题；其余仍为待学习者复核或模拟复核标记。"
+            )
+    elif multi_evidence_count == 0:
         warnings.append(
             "当前候选数据没有多证据题（参考 R100 每条仅 1 个旧证据 ID）；"
             "计划要求的至少 1 道多证据题需由学习者在手写题/人工复核阶段补充，本任务未伪造。"
         )
-    if not errors:
+    if not errors and not is_frozen:
         warnings.append(
             "100 条参考题均为 model_assisted_pending_human_review；"
             "A/B 查询中的英文关键词为 model_proposed_pending_learner_review，"
             "均需学习者逐题复核。"
         )
 
+    if report_path is None:
+        report_path = (
+            DEFAULT_R100_VALIDATION_REPORT_PATH
+            if is_frozen
+            else DEFAULT_R_VALIDATION_REPORT_PATH
+        )
+
+    papers_with_five = sum(
+        1
+        for pid in paper_to_split
+        if paper_counts.get(pid, 0) == QUOTA_PER_PAPER
+    )
+
     report = {
         "schema_version": SCHEMA_VERSION,
-        "task": TASK_NAME,
+        "task": TASK_NAME if not is_frozen else "D03 T09",
         "status": "passed" if not errors else "failed",
+        "stage": stage,
+        "report_path": display_path(report_path),
         "dataset": {
             "path": dataset_label,
             "sha256": (
@@ -1640,9 +2782,20 @@ def validate_r_dataset(
             "val_papers": val_papers,
         },
         "summary": {
+            "stage": stage,
             "record_count": len(records),
             "paper_count": len(paper_counts),
             "split_record_counts": split_counts,
+            "record_kind_counts": dict(record_kind_counts),
+            "dev_record_kind_counts": {
+                "reference": reference_kind_by_split["dev"],
+                "handwritten": handwritten_kind_by_split["dev"],
+            },
+            "val_record_kind_counts": {
+                "reference": reference_kind_by_split["val"],
+                "handwritten": handwritten_kind_by_split["val"],
+            },
+            "handwritten_origin_counts": dict(handwritten_origin_counts),
             "per_paper_record_counts": {
                 paper_id: paper_counts.get(paper_id, 0)
                 for paper_id in sorted(paper_to_split)
@@ -1650,8 +2803,19 @@ def validate_r_dataset(
             "mapping_statuses": mapping_status_counts,
             "quote_match_modes": match_mode_counts,
             "multi_evidence_item_count": multi_evidence_count,
+            "multi_evidence_item_ids": multi_evidence_ids,
+            "resolution_counts": dict(resolution_counts),
             "review_status_counts": dict(review_counts),
             "keywords_review_status_counts": dict(keywords_review_counts),
+            "keyword_token_histogram": {
+                str(key): value
+                for key, value in sorted(keyword_token_histogram.items())
+            },
+            "keywords_out_of_range_count": len(keyword_out_of_range_ids),
+            "keywords_out_of_range_ids": keyword_out_of_range_ids,
+            "human_reviewed_count": human_reviewed_count,
+            "simulated_reviewed_count": simulated_reviewed_count,
+            "learner_handwritten_count": learner_handwritten_count,
         },
         "checks": {
             "unique_ids": check(
@@ -1675,7 +2839,7 @@ def validate_r_dataset(
             ),
             "five_per_paper_quota": check(
                 "five_per_paper_quota",
-                f"{sum(1 for pid in paper_to_split if paper_counts.get(pid, 0) == QUOTA_PER_PAPER)}"
+                f"{papers_with_five}"
                 f"/{len(paper_to_split)} 篇论文各 {QUOTA_PER_PAPER} 题",
             ),
             "split_50_50": check(
@@ -1696,16 +2860,51 @@ def validate_r_dataset(
             ),
             "review_honesty": check(
                 "review_honesty",
-                "复核状态与关键词状态均明确标为待学习者/人工复核",
+                (
+                    "真实学习者复核、模拟复核与待复核身份显式区分，"
+                    "未冒充真实人工"
+                    if is_frozen
+                    else "复核状态与关键词状态均明确标为待学习者/人工复核"
+                ),
             ),
             "multi_evidence_items": check(
                 "multi_evidence_items",
                 (
                     f"发现 {multi_evidence_count} 道多证据题，已逐条校验"
                     if multi_evidence_count
-                    else "未发现多证据题（参考 R100 均为单证据草稿）"
+                    else (
+                        "未发现多证据题（冻结版应至少 1 道）"
+                        if is_frozen
+                        else "未发现多证据题（参考 R100 均为单证据草稿）"
+                    )
                 ),
                 count=multi_evidence_count,
+            ),
+            "record_id_format": check(
+                "record_id_format",
+                "冻结版题号按参考题 R-000 / 手写题 R-H00 格式校验",
+            ),
+            "frozen_composition": check(
+                "frozen_composition",
+                "90 参考题 + 10 手写题；开发 40 参考 + 10 手写、"
+                "验证 50 参考；每篇开发论文恰好 1 道手写题",
+            ),
+            "keyword_range": check(
+                "keyword_range",
+                f"冻结版每题英文关键词均为 {KEYWORD_MIN_TOKENS}～"
+                f"{KEYWORD_MAX_TOKENS} 个空白分隔词",
+            ),
+            "keyword_records": check(
+                "keyword_records",
+                "逐题保留关键词 pass/revise/proposed 决策与 before/after",
+            ),
+            "mapping_resolution": check(
+                "mapping_resolution",
+                "多块联合与单块选择裁决均已逐题校验，并与标准块一致",
+            ),
+            "revision_records": check(
+                "revision_records",
+                "冻结版逐题修改记录包含 before/after、reason、stage 与 simulation 标记",
             ),
         },
         "warnings": warnings,

@@ -1,0 +1,22 @@
+{
+  "paper_id": "swebench",
+  "split": "dev",
+  "source_role": "simulated_human_writer_agent",
+  "simulation": true,
+  "simulation_reason": "用户明确要求由模拟人类出题者智能体为 SWE-bench 新增一条 dev 题；该题基于当前语料分块撰写，并非学习者手写或人工复核题，故 simulation 为 true。",
+  "query": "SWE-bench 在推理时为什么每个任务实例只生成一个补丁文件，解码时采用什么策略？",
+  "reference_answer": "由于生成补丁相对昂贵，作者每个任务实例只生成一个补丁文件；同时遵循代码生成评估中 Pass@1 的惯例，对所有模型采用贪心解码。",
+  "support_quote": "Since generations are relatively expensive, we only generate a single patch file per instance. Following precedent in code generation for evaluation in Pass@1 (Chen et al., 2021; Rozi`ere et al., 2023), we simply use greedy decoding for all models.",
+  "ground_truth_chunk_ids": [
+    "swebench:appendix:l3341-3382:c103200-104200:46d3ab48f613"
+  ],
+  "english_keywords": "SWE-bench inference settings single patch greedy decoding Pass@1 generation cost",
+  "why_chunk_complete": "所选分块包含完整的“D.2 INFERENCE SETTINGS”段落，直接说明生成补丁成本相对较高、每个任务实例只生成一个补丁文件、遵循 Pass@1 惯例以及对所有模型采用贪心解码，单个分块即可自足回答该问题，无需跨块补充。",
+  "existing_reference_questions_checked": [
+    "SWE-bench 的核心贡献是什么？",
+    "SWE-bench 如何通过执行式过滤筛选任务实例？",
+    "SWE-bench 中 SWE-Llama 的训练数据是如何避免数据污染的？",
+    "在 SWE-bench 的 BM25 检索设置下，各模型解决任务的比例分别是多少？",
+    "SWE-bench 的定性分析如何说明模型补丁与参考补丁在复杂度上的差异？"
+  ]
+}

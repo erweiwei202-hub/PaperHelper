@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "task": "D03 T09",
+  "source_role": "assistant_applying_simulated_human_reviewer_agent_suggestions",
+  "simulation_basis": true,
+  "notes": "所有修改均依据 data/t09_simulation/reference-keyword-review.json 与 ambiguity-resolutions.json 中的具体建议，由实现代理写出精确 before/after；模拟复核不等于真实学习者复核，也不代表真实人工批准。",
+  "revisions": [
+    {
+      "id": "R-068",
+      "paper_id": "selfrefine",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [
+        "query",
+        "reference_answer"
+      ],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "Similarly, in Acronym Generation, without actionable feedback, performance drops from 56.4 to 48.0, even with iterative refinements.",
+          "after": "We find that the model tends to either repeat the same output in each iteration or to make unrelated changes. Since the scores in this task are the relative improvement increase in human preference, a score of 0 means that “No feedback” did not improve over the base model outputs. Similarly, in Acronym Generation, without actionable feedback, performance drops from 56.4 to 48.0, even with iterative refinements. These results highlight the importance of specific, actionable feedback in our approach.",
+          "reason": "真实学习者已通过的题面与答案保持不变；按模拟复核意见扩展引句，使其覆盖答案中的“重复输出/无关修改”和“具体可操作反馈的重要性”两项断言。"
+        }
+      ]
+    },
+    {
+      "id": "R-059",
+      "paper_id": "agentboard",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "progress rate is often able to differentiate models that have similar success rates",
+          "after": "progress rate is often able to differentiate models that have similar success rates – for instance, on the Embodied AI and Game categories, the success rates of most of the open-weight models are similarly low, while they are able to make meaningfully different progresses. Also, the success rate can be influenced by specific characteristics of agents, for example, an agent like CodeLlama-34b often fails to generate the action “finish” when performing tool-using tasks, leading to a higher progress rate and lower success rate compared to CodeLlama-13b. In contrast, progress rate is less susceptible to these agent-specific features",
+          "reason": "按模拟复核意见扩展引句至块内第二点所在句，覆盖“区分成功率相近模型”和“较少受智能体特定特征（如未生成 finish）影响”两项主张；引句止于块内可定位的文字。"
+        }
+      ]
+    },
+    {
+      "id": "R-080",
+      "paper_id": "rap",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "In this work, we mainly focus on utilizing frozen LLMs, whose abilities might be bounded by the pre-training.",
+          "after": "In this work, we mainly focus on utilizing frozen LLMs, whose abilities might be bounded by the pre-training. In the future, it is worth exploring how to fine-tune LLMs to better reason and serve as a world model (Xiang et al., 2023), as well as how to combine external tools (Hao et al., 2023a; Schick et al., 2023) with RAP to solve more complex realworld problems.",
+          "reason": "按模拟复核意见把引句扩为整段 Limitations，覆盖答案中的冻结模型局限、未来微调与外部工具两项要点；与歧义裁决选择块 49 一致。"
+        }
+      ]
+    },
+    {
+      "id": "R-054",
+      "paper_id": "osworld",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "Mixtral-8x7B 12.50% 1.01% 4.79% 6.12% 0.09% 2.98% Llama-3-70B 4.17% 1.87% 2.71% 0.00% 0.93% 1.61%",
+          "after": "Inputs Model Success Rate (↑) OS Office Daily Profess. Workflow Overall A11y tree Mixtral-8x7B 12.50% 1.01% 4.79% 6.12% 0.09% 2.98% Llama-3-70B 4.17% 1.87% 2.71% 0.00% 0.93% 1.61% GPT-3.5 4.17% 4.43% 2.71% 0.00% 1.62% 2.69% GPT-4 20.83% 3.58% 25.64% 26.53% 2.97% 12.24% Gemini-Pro 4.17% 1.71% 3.99% 4.08% 0.63% 2.37% Gemini-Pro-1.5 12.50% 2.56% 7.83% 4.08% 3.60% 4.81% Qwen-Max 29.17% 3.58% 8.36% 10.20% 2.61% 6.87% GPT-4o 20.83% 6.99% 16.81% 16.33% 7.56% 11.36%",
+          "reason": "按模拟复核意见把引句扩到表头、A11y tree 行及 GPT-4/GPT-4o 行，使答案中的 12.24%、11.36%、2.98%、1.61% 均能在同一引句和 Overall 列核对。"
+        }
+      ]
+    },
+    {
+      "id": "R-024",
+      "paper_id": "selfrag",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "reference_answer",
+          "before": "Self-RAG 在六个任务上的实验表明，它显著优于参数更多、采用广泛 RAG 方法的预训练和指令微调语言模型，并在四个任务上优于检索增强的 ChatGPT。",
+          "after": "Self-RAG 在六个任务上的实验表明，它显著优于参数更多、采用广泛 RAG 方法的预训练和指令微调语言模型，并具有更高的引用准确率；在四个任务上优于检索增强的 ChatGPT，在所有任务上优于 Llama2-chat 和 Alpaca。",
+          "reason": "按模拟复核意见补上映射块明确列出的 Llama2-chat 和 Alpaca 比较对象，并保留引用准确率这一整体结果。"
+        },
+        {
+          "field": "support_quote",
+          "before": "Empirical results on six tasks, including reasoning and long-form generation, demonstrate that SELFRAG significantly outperforms pre-trained and instruction-tuned LLMs that have more parameters and widely adopted RAG approaches with higher citation accuracy.",
+          "after": "Empirical results on six tasks, including reasoning and long-form generation, demonstrate that SELF-RAG significantly outperforms pre-trained and instruction-tuned LLMs that have more parameters and widely adopted RAG approaches with higher citation accuracy. In particular, SELF-RAG outperforms retrieval-augmented ChatGPT on four tasks, Llama2-chat (Touvron et al., 2023) and Alpaca (Dubois et al., 2023) on all tasks.",
+          "reason": "按模拟复核意见恢复原文 SELF-RAG 连字符并扩引句到 In particular 句；修正后与清理正文一致。"
+        }
+      ]
+    },
+    {
+      "id": "R-012",
+      "paper_id": "swebench",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "We filter out task instances without at least one test where its status changes from a fail to pass (henceforth referred to as fail-to-pass test). We also filter out instances that result in installation or runtime errors.",
+          "after": "For each candidate task, we apply the PR’s test content, and log the associated test results before and after the PR’s other content is applied. We filter out task instances without at least one test where its status changes from a fail to pass (henceforth referred to as fail-to-pass test). We also filter out instances that result in installation or runtime errors.",
+          "reason": "按模拟复核意见将引句前移到 For each candidate task，覆盖答案开头“应用测试内容并记录前后结果”的过程描述。"
+        }
+      ]
+    },
+    {
+      "id": "R-033",
+      "paper_id": "anytool",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "If the API retriever selects candidates completely unrelated to the user’s query, GPT-4 may classify all queries as “non- 4 solvable”, leading to an artificially high pass rate, despite the queries remaining unsolved.",
+          "after": "If the API retriever selects candidates completely unrelated to the user’s query, GPT-4 may classify all queries as “non- 4 solvable”, leading to an artificially high pass rate, despite the queries remaining unsolved. Our experimental evidence confirms this issue, showing that when API candidates are randomly selected for each query, GPT-4 predominantly labels them as “non-solvable”, resulting in an inflated pass rate of 99.0% through the metric defined in Eq 1.",
+          "reason": "按模拟复核意见扩引句到 Our experimental evidence confirms 句，覆盖答案中的随机候选与 99.0% 虚高证据。"
+        }
+      ]
+    },
+    {
+      "id": "R-097",
+      "paper_id": "promptbench",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "query",
+          "before": "PromptBench 在提示方面提供了哪些类型和工程方法？",
+          "after": "PromptBench 提供多少种提示类型和提示工程方法，用户如何自定义提示，方法细节列在哪里？",
+          "reason": "按模拟复核意见把题面收窄到单块可支持的数量、自定义接口与细节位置，避免要求枚举块内无法完整给出的类型与方法名称。"
+        },
+        {
+          "field": "reference_answer",
+          "before": "PromptBench 提供 4 种不同的提示类型，用户还可通过 Prompt 接口自定义提示；同时目前包含 6 种主要的提示工程方法。",
+          "after": "PromptBench 提供 4 种提示类型，其中块内明确点名了 task-oriented 与 role-oriented 两类；用户可通过 Prompt 接口自定义提示；同时目前包含 6 种主要的提示工程方法，具体细节列在附录 B.4.2。",
+          "reason": "按模拟复核意见把答案限定在单块能够支持的事实：4 类、已点名的两类、Prompt 自定义接口、6 种方法及附录 B.4.2 位置。"
+        },
+        {
+          "field": "support_quote",
+          "before": "PromptBench offers a suite of 4 distinct prompt types, and additionally, users have the flexibility to craft custom prompts using the Prompt interface.",
+          "after": "PromptBench offers a suite of 4 distinct prompt types, and additionally, users have the flexibility to craft custom prompts using the Prompt interface. Task-oriented prompts are structured to clearly delineate the specific task expected of the model, whereas role-oriented prompts position the model in a defined role, such as an expert, advisor, or translator. These prompt categories are adaptable for both zero-shot and few-shot learning contexts, offering diverse application possibilities. Moreover, PromptBench currently includes 6 prominent prompt engineering methods, details can be found in Appendix B.4.2.",
+          "reason": "按模拟复核意见扩引句到 6 种方法句，并覆盖已点名的 task-oriented 与 role-oriented 类型。"
+        }
+      ]
+    },
+    {
+      "id": "R-008",
+      "paper_id": "webarena",
+      "basis": {
+        "artifact": "data/t09_simulation/reference-keyword-review.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "revise"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "To start with, our annotators were guided to spend a few minutes exploring the websites to familiarize themselves with the websites’ content and functionalities.",
+          "after": "To start with, our annotators were guided to spend a few minutes exploring the websites to familiarize themselves with the websites’ content and functionalities. As most of our websites are virtually identical to their open-web counterparts, despite having sampled data, most annotators can quickly comprehend the websites. Next, we instructed the annotators to formulate intents based on the following criteria: (1) The intent should be abstract and high-level, implying that the task cannot be fulfilled with merely one or two actions.",
+          "reason": "按模拟复核意见扩引句到意图标准句，覆盖答案后半“意图应抽象且高层，不能仅靠一两个动作完成”；扩句跨相邻两块重叠区，按多块联合证据处理。"
+        }
+      ]
+    },
+    {
+      "id": "R-046",
+      "paper_id": "sweagent",
+      "basis": {
+        "artifact": "data/t09_simulation/ambiguity-resolutions.json",
+        "reviewer_role": "simulated_human_reviewer_agent",
+        "simulation": true,
+        "review_decision": "keep"
+      },
+      "keep_learner_approved_fields": [],
+      "changes": [
+        {
+          "field": "support_quote",
+          "before": "we introduce SWE-agent: a system that facilitates LM agents to autonomously use computers to solve software engineering tasks. SWE-agent’s custom agent-computer interface (ACI) significantly enhances an agent’s ability",
+          "after": "introduce SWE-agent: a system that facilitates LM agents to autonomously use computers to solve software engineering tasks. SWE-agent’s custom agent-computer interface (ACI) significantly enhances an agent’s ability",
+          "reason": "按歧义裁决把引句起点对齐到块 1 开头的 introduce，去掉跨块前三字符“we ”，使引句完整落在块 1 内；原裁决已说明该 3 字符前缀差异。"
+        }
+      ]
+    }
+  ]
+}

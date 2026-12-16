@@ -1,0 +1,37 @@
+{
+  "paper_id": "rap",
+  "source_role": "simulated_human_reviewer_agent",
+  "simulation": true,
+  "simulation_reason": "受用户委托，由模拟人类审题智能体对模拟出题草稿做独立严格复核；复核依据仅限本地语料、R.jsonl 既有题与项目规则，不代表真实学习者手写或人工复核。",
+  "decision": "pass",
+  "checks": {
+    "question": {
+      "status": "pass",
+      "note": "问题「RAP 中的 RAP-Aggregation 是什么机制，适用于哪些任务？」语义清晰：前问要求说明机制定义，后问要求说明适用任务范围；「适用于哪些任务」虽省略主语，但紧承「RAP-Aggregation 是什么机制」，指代明确、无歧义，且两个问点均能在单个分块内回答。"
+    },
+    "answer_support": {
+      "status": "pass",
+      "note": "逐句核对引句：1)「将不同 MCTS 迭代产生的多条推理轨迹和答案聚合为最终答案的机制」对应原文 multiple traces and answers from different MCTS iterations → aggregated to produce the final answer → such a mechanism as RAP-Aggregation；2)「适用于数学推理这类只需要最终答案的问题」对应 For problems, such as math reasoning ... where only the final answer is required；3)「计划生成或逻辑推理这类需要输出完整推理轨迹的问题不适用」对应 problems like plan generation or logical inference require a complete reasoning trace as output; thus, RAP-Aggregation will not be applied。参考答案没有把聚合具体方式写成多数投票等原文未载内容，也没有把 such as 的示例误写成穷举，未发现过度推断或条件错配。"
+    },
+    "chunk_complete": {
+      "status": "pass",
+      "note": "所引分块 rap:unknown:l721-749:c21600-22600:0fe483803fbc 的 section_candidates 包含 3.4 RAP-Aggregation，分块正文在字符 308 处起完整包含 3.4 节标题与整段定义（机制定义、聚合对象、适用任务、不适用任务均在同一段内）。分块首尾虽各带 3.3 节与第 4 节的残句，但不影响 3.4 节自足；在全部 chunks.jsonl 中，该定义引句仅出现于此块一次，无需跨块拼接即可回答全部问点。"
+    },
+    "provenance": {
+      "status": "pass",
+      "note": "support_quote 与所引分块 text 完全一致，为连续子串且仅出现 1 次（起始索引 308）；分块 text_sha256 实际计算值与记录值 0fe483803fbc9fb738ef655372b8f9219b5627120992475c938c56adea0d24d8 一致。回溯至 reference/corpus/papers/text/rap.txt 第 731–739 行（3.4 RAP-Aggregation 节），原文因 PDF 折行存在 differ-/ent、mech-/anism、RAP-/Aggregation 三处连字符断行，分块清洗后为 different、mechanism、RAP-Aggregation，与引句逐词相符，无改写或外部拼接；ground_truth_chunk_ids 与引句唯一落点一致。"
+    },
+    "duplicate": {
+      "status": "pass",
+      "note": "核对 data/R.jsonl：RAP 既有 5 题（R-076 至 R-080）分别问核心贡献、MDP 形式化、基础模型与采样温度、GSM8k 准确率、主要局限；全库仅 R-079 答题中出现「聚合」一词。本题聚焦 RAP-Aggregation 的定义与任务适用范围，与既有题的问点及答案均不重复；草稿自列的 5 条既有题文本与 R.jsonl 实际记录逐条一致。"
+    },
+    "keywords": {
+      "status": "pass",
+      "note": "english_keywords 按空白切分共 9 个词（6 个词组：RAP、RAP-Aggregation、multiple traces、MCTS、final answer、math reasoning），符合 5–10 个范围。逐项在分块内核实：RAP 出现 5 次、RAP-Aggregation 出现 3 次、multiple traces 出现 1 次、MCTS 出现 1 次、final answer 出现 2 次、math reasoning 出现 1 次；无分块外或错误指向词，作为 B 组中—英配对查询关键词清晰且不误导。非阻塞提示：RAP 与 RAP-Aggregation 分词后共享 rap 词项，且 RAP 在 RAP 论文各块普遍出现、区分度较低；如需覆盖「不适用任务」一侧也可考虑加入 plan generation / logical inference，但当前关键词已可用。"
+    }
+  },
+  "issues": [],
+  "keywords_decision": "pass",
+  "required_edits": [],
+  "independent_note": "独立复核结论：通过。我未采信草稿的 why_chunk_complete 自述，而是独立检查了所引分块全文、源 TXT 对应位置、全库分块中该定义引句的出现情况、R.jsonl 既有 RAP 题以及关键词在原句中的落点。两项非阻塞提示供后续冻结参考：(1) 源 TXT 含 PDF 折行连字符，support_quote 以清洗后的分块文本为准，若后续做原句自动回查，宜沿用 T08 的连字符修复规则或明确记录清洗方式；(2) 关键词中 RAP 区分度较低且与 RAP-Aggregation 子串重叠，可在 B 组调参记录中留意其 BM25 权重，但无需为此修改本题。"
+}
