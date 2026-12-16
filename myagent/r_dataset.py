@@ -122,6 +122,10 @@ FROZEN_KEYWORD_REVIEW_STATUSES = {
 }
 MAPPING_STATUSES = ("unique", "multiple", "cross_block", "unlocated")
 MATCH_MODES = ("exact", "hyphen_repair", "unlocated")
+EVIDENCE_ROLE_INDEPENDENT = "independent_support"
+EVIDENCE_ROLE_JOINT = "joint_required"
+EVIDENCE_ROLES = (EVIDENCE_ROLE_INDEPENDENT, EVIDENCE_ROLE_JOINT)
+EVIDENCE_ADDED_STAGE = "t09_freeze"
 QUOTA_PER_PAPER = 5
 EXPECTED_PAPER_COUNT = 20
 EXPECTED_DEV_RECORDS = 50
@@ -1109,6 +1113,7 @@ def validate_r_dataset(
     simulated_reviewed_count = 0
     learner_handwritten_count = 0
     multi_evidence_ids: list[str] = []
+    independent_evidence_ids: list[str] = []
     resolution_counts: Counter[str] = Counter()
     multi_evidence_count = 0
 
@@ -2038,6 +2043,7 @@ def validate_r_dataset(
         expected_standard_ids: list[str] = []
         allowed_resolution_ids: set[str] = set()
         quote_intervals: list[tuple[int, int]] = []
+        evidence_role_entries: list[dict[str, Any]] = []
         for index, evidence in enumerate(evidence_list):
             prefix = f"evidence[{index}]"
             if not isinstance(evidence, dict):
@@ -2053,7 +2059,135 @@ def validate_r_dataset(
             old_chunk_id = (
                 "" if old_chunk_id_raw is None else str(old_chunk_id_raw)
             )
-            evidence_old_ids.append(old_chunk_id)
+            is_added_evidence = (
+                "added_in_stage" in evidence
+                or (
+                    record_kind != "handwritten"
+                    and old_chunk_id_raw is None
+                )
+            )
+            if old_chunk_id_raw not in (None, ""):
+                evidence_old_ids.append(old_chunk_id)
+            if is_frozen:
+                evidence_role = evidence.get("evidence_role")
+                if evidence_role not in EVIDENCE_ROLES:
+                    add_error(
+                        "multi_evidence_items",
+                        f"{prefix}.evidence_role",
+                        "冻结版每条证据必须标明 evidence_role="
+                        "independent_support 或 joint_required，"
+                        f"实际为 {evidence_role!r}",
+                        line=line,
+                        record_id=record_id,
+                    )
+                if is_added_evidence:
+                    if evidence.get("added_in_stage") != EVIDENCE_ADDED_STAGE:
+                        add_error(
+                            "multi_evidence_items",
+                            f"{prefix}.added_in_stage",
+                            "补充独立证据 added_in_stage 必须为 "
+                            f"{EVIDENCE_ADDED_STAGE}",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if old_chunk_id_raw is not None:
+                        add_error(
+                            "multi_evidence_items",
+                            f"{prefix}.old_chunk_id",
+                            "补充独立证据不来自旧块，old_chunk_id 必须为 null",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if evidence_role != EVIDENCE_ROLE_INDEPENDENT:
+                        add_error(
+                            "multi_evidence_items",
+                            f"{prefix}.evidence_role",
+                            "补充独立证据必须标记为 independent_support",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if evidence.get("annotator") != SIMULATED_REVIEWER_AGENT:
+                        add_error(
+                            "review_honesty",
+                            f"{prefix}.annotator",
+                            "补充独立证据必须标明由 "
+                            f"{SIMULATED_REVIEWER_AGENT} 模拟核对",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if evidence.get("simulation") is not True:
+                        add_error(
+                            "review_honesty",
+                            f"{prefix}.simulation",
+                            "补充独立证据必须显式标记 simulation=true",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if evidence.get("human_reviewed") is not False:
+                        add_error(
+                            "review_honesty",
+                            f"{prefix}.human_reviewed",
+                            "补充独立证据不能冒充真实人工复核，"
+                            "human_reviewed 必须为 false",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if evidence.get("pending_learner_review") is not True:
+                        add_error(
+                            "review_honesty",
+                            f"{prefix}.pending_learner_review",
+                            "补充独立证据必须标记 pending_learner_review=true",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if (
+                        evidence.get("review_decision")
+                        != "add_independent_evidence"
+                    ):
+                        add_error(
+                            "multi_evidence_items",
+                            f"{prefix}.review_decision",
+                            "补充独立证据 review_decision 必须为 "
+                            "add_independent_evidence",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    for field_name in (
+                        "rationale",
+                        "source_artifact",
+                        "source_sha256",
+                    ):
+                        if not str(evidence.get(field_name) or "").strip():
+                            add_error(
+                                "multi_evidence_items",
+                                f"{prefix}.{field_name}",
+                                f"补充独立证据缺少 {field_name}",
+                                line=line,
+                                record_id=record_id,
+                            )
+                elif "human_reviewed" in evidence:
+                    if not isinstance(evidence.get("human_reviewed"), bool):
+                        add_error(
+                            "review_honesty",
+                            f"{prefix}.human_reviewed",
+                            "证据条目的 human_reviewed 必须是布尔值",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    elif evidence.get("human_reviewed") is True:
+                        review_payload = record.get("review")
+                        if not (
+                            isinstance(review_payload, dict)
+                            and review_payload.get("human_reviewed") is True
+                        ):
+                            add_error(
+                                "review_honesty",
+                                f"{prefix}.human_reviewed",
+                                "模拟复核或未复核记录的证据条目不能声明 "
+                                "human_reviewed=true，不能冒充真实人工复核",
+                                line=line,
+                                record_id=record_id,
+                            )
             evidence_quote = evidence.get("support_quote", quote)
             if not isinstance(evidence_quote, str) or not normalize_whitespace(
                 evidence_quote
@@ -2085,7 +2219,7 @@ def validate_r_dataset(
                         line=line,
                         record_id=record_id,
                     )
-            else:
+            elif not is_added_evidence:
                 old_chunk = old_chunks.get(old_chunk_id)
                 if old_chunk is None:
                     add_error(
@@ -2183,6 +2317,18 @@ def validate_r_dataset(
                     record_id=record_id,
                 )
             evidence_statuses.append(status)
+            if is_frozen:
+                evidence_role_entries.append(
+                    {
+                        "index": index,
+                        "role": evidence.get("evidence_role"),
+                        "status": status,
+                        "candidate_ids": [
+                            str(item) for item in candidate_ids
+                        ],
+                        "is_added": is_added_evidence,
+                    }
+                )
             if status == "unique":
                 for chunk_id in candidate_ids:
                     if str(chunk_id) not in expected_standard_ids:
@@ -2317,6 +2463,292 @@ def validate_r_dataset(
                     record_id=record_id,
                 )
         standard_id_strings = [str(item) for item in standard_ids]
+        if is_frozen:
+            resolution_payload = mapping.get("resolution")
+            resolution_decision = (
+                resolution_payload.get("decision")
+                if isinstance(resolution_payload, dict)
+                else None
+            )
+            resolution_ids: list[str] = []
+            if isinstance(resolution_payload, dict):
+                resolved_ids = resolution_payload.get(
+                    "resolved_ground_truth_chunk_ids"
+                )
+                if isinstance(resolved_ids, list):
+                    resolution_ids = [str(item) for item in resolved_ids]
+            independent_support_pairs: list[tuple[int, str]] = []
+            independent_support_chunk_ids: list[str] = []
+            added_evidence_chunk_ids: list[str] = []
+            joint_role_count = 0
+            for role_entry in evidence_role_entries:
+                evidence_index = int(role_entry["index"])
+                prefix = f"evidence[{evidence_index}]"
+                role = role_entry["role"]
+                status = role_entry["status"]
+                candidate_ids_for_role = role_entry["candidate_ids"]
+                is_added = bool(role_entry["is_added"])
+                if role == EVIDENCE_ROLE_INDEPENDENT:
+                    support_chunk_id: str | None = None
+                    if status == "unique":
+                        if len(candidate_ids_for_role) != 1:
+                            add_error(
+                                "multi_evidence_items",
+                                f"{prefix}.candidate_new_chunk_ids",
+                                "独立证据必须唯一映射到恰好 1 个标准块",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        else:
+                            support_chunk_id = candidate_ids_for_role[0]
+                    elif status == "multiple":
+                        if (
+                            resolution_decision == "keep_single"
+                            and len(standard_id_strings) == 1
+                            and standard_id_strings[0]
+                            in candidate_ids_for_role
+                        ):
+                            support_chunk_id = standard_id_strings[0]
+                        else:
+                            add_error(
+                                "multi_evidence_items",
+                                f"{prefix}.mapping_status",
+                                "独立证据存在多个重叠候选块时，必须有 "
+                                "keep_single 裁决并选定唯一标准块",
+                                line=line,
+                                record_id=record_id,
+                            )
+                    else:
+                        add_error(
+                            "multi_evidence_items",
+                            f"{prefix}.evidence_role",
+                            f"映射状态为 {status} 的证据不能标记为 "
+                            "independent_support",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if support_chunk_id is not None:
+                        if support_chunk_id not in standard_id_strings:
+                            add_error(
+                                "multi_evidence_items",
+                                f"{prefix}.candidate_new_chunk_ids",
+                                f"独立支持块 {support_chunk_id} 不在该题 "
+                                "ground_truth_chunk_ids 中",
+                                line=line,
+                                record_id=record_id,
+                            )
+                        independent_support_chunk_ids.append(
+                            support_chunk_id
+                        )
+                        independent_support_pairs.append(
+                            (evidence_index, support_chunk_id)
+                        )
+                        if is_added:
+                            added_evidence_chunk_ids.append(
+                                support_chunk_id
+                            )
+                elif role == EVIDENCE_ROLE_JOINT:
+                    joint_role_count += 1
+                    if (
+                        resolution_decision != "keep_joint"
+                        or len(resolution_ids) < 2
+                        or status == "unique"
+                    ):
+                        add_error(
+                            "multi_evidence_items",
+                            f"{prefix}.evidence_role",
+                            "joint_required 证据必须属于至少 2 块的联合裁决，"
+                            "不能当作独立证据",
+                            line=line,
+                            record_id=record_id,
+                        )
+            seen_support_indices: dict[str, int] = {}
+            for evidence_index, chunk_id in independent_support_pairs:
+                prefix = f"evidence[{evidence_index}]"
+                if chunk_id in seen_support_indices:
+                    add_error(
+                        "multi_evidence_items",
+                        f"{prefix}.candidate_new_chunk_ids",
+                        "独立证据支持块必须彼此不同："
+                        f"{chunk_id} 与 "
+                        f"evidence[{seen_support_indices[chunk_id]}] 重复",
+                        line=line,
+                        record_id=record_id,
+                    )
+                    continue
+                current_chunk = chunk_by_id.get(chunk_id)
+                if current_chunk is not None:
+                    current_start = int(current_chunk["char_start"])
+                    current_end = int(current_chunk["char_end"])
+                    for (
+                        other_chunk_id,
+                        other_index,
+                    ) in seen_support_indices.items():
+                        other_chunk = chunk_by_id.get(other_chunk_id)
+                        if other_chunk is None:
+                            continue
+                        if (
+                            current_start
+                            < int(other_chunk["char_end"])
+                            and int(other_chunk["char_start"])
+                            < current_end
+                        ):
+                            add_error(
+                                "multi_evidence_items",
+                                f"{prefix}.candidate_new_chunk_ids",
+                                "独立证据块字符区间不能重叠："
+                                f"{chunk_id} 与 evidence[{other_index}] 的 "
+                                f"{other_chunk_id}",
+                                line=line,
+                                record_id=record_id,
+                            )
+                seen_support_indices[chunk_id] = evidence_index
+            if len(evidence_list) > 1 and not independent_support_pairs:
+                add_error(
+                    "multi_evidence_items",
+                    "evidence",
+                    "多证据题至少需要 1 条独立支持证据，"
+                    "不能全部依赖联合拼接",
+                    line=line,
+                    record_id=record_id,
+                )
+            if not independent_support_pairs:
+                joint_only_ok = (
+                    joint_role_count > 0
+                    and resolution_decision == "keep_joint"
+                    and len(standard_id_strings) >= 2
+                )
+                if not joint_only_ok:
+                    add_error(
+                        "multi_evidence_items",
+                        "evidence",
+                        "冻结版每道题必须有独立支持证据，"
+                        "或由至少 2 块联合证据完整支持",
+                        line=line,
+                        record_id=record_id,
+                    )
+            if len(set(independent_support_chunk_ids)) >= 2:
+                independent_evidence_ids.append(record_id)
+            review_payload = record.get("review")
+            independent_review = (
+                review_payload.get("independent_evidence_review")
+                if isinstance(review_payload, dict)
+                else None
+            )
+            if added_evidence_chunk_ids:
+                if not isinstance(independent_review, dict):
+                    add_error(
+                        "review_honesty",
+                        "review.independent_evidence_review",
+                        "存在补充独立证据时必须记录 "
+                        "review.independent_evidence_review",
+                        line=line,
+                        record_id=record_id,
+                    )
+                else:
+                    if (
+                        independent_review.get("reviewer")
+                        != SIMULATED_REVIEWER_AGENT
+                    ):
+                        add_error(
+                            "review_honesty",
+                            "review.independent_evidence_review.reviewer",
+                            f"独立证据模拟复核人必须为 "
+                            f"{SIMULATED_REVIEWER_AGENT}",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if independent_review.get("simulation") is not True:
+                        add_error(
+                            "review_honesty",
+                            "review.independent_evidence_review.simulation",
+                            "独立证据模拟复核必须标记 simulation=true",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if independent_review.get("human_reviewed") is not False:
+                        add_error(
+                            "review_honesty",
+                            "review.independent_evidence_review.human_reviewed",
+                            "独立证据模拟复核不能冒充真实人工，"
+                            "human_reviewed 必须为 false",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if (
+                        independent_review.get("pending_learner_review")
+                        is not True
+                    ):
+                        add_error(
+                            "review_honesty",
+                            "review.independent_evidence_review."
+                            "pending_learner_review",
+                            "独立证据模拟复核必须标记待学习者复核",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if (
+                        independent_review.get("decision")
+                        != "add_independent_evidence"
+                    ):
+                        add_error(
+                            "review_honesty",
+                            "review.independent_evidence_review.decision",
+                            "独立证据模拟复核 decision 必须为 "
+                            "add_independent_evidence",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    if independent_review.get(
+                        "added_evidence_chunk_ids"
+                    ) != added_evidence_chunk_ids:
+                        add_error(
+                            "review_honesty",
+                            "review.independent_evidence_review."
+                            "added_evidence_chunk_ids",
+                            "independent_evidence_review 记录的新增证据块"
+                            "必须与实际补充证据一致",
+                            line=line,
+                            record_id=record_id,
+                        )
+                    for field_name in ("source_artifact", "source_sha256"):
+                        if not str(
+                            independent_review.get(field_name) or ""
+                        ).strip():
+                            add_error(
+                                "review_honesty",
+                                "review.independent_evidence_review."
+                                f"{field_name}",
+                                f"independent_evidence_review 缺少 "
+                                f"{field_name}",
+                                line=line,
+                                record_id=record_id,
+                            )
+                if isinstance(review_payload, dict):
+                    pending = review_payload.get(
+                        "pending_learner_review"
+                    )
+                    if (
+                        not isinstance(pending, list)
+                        or "independent_evidence" not in pending
+                    ):
+                        add_error(
+                            "review_honesty",
+                            "review.pending_learner_review",
+                            "存在补充独立证据时，review.pending_learner_review "
+                            "必须包含 independent_evidence",
+                            line=line,
+                            record_id=record_id,
+                        )
+            elif independent_review is not None:
+                add_error(
+                    "review_honesty",
+                    "review.independent_evidence_review",
+                    "没有补充独立证据时不应声明 "
+                    "independent_evidence_review",
+                    line=line,
+                    record_id=record_id,
+                )
         if is_frozen:
             if not standard_id_strings:
                 add_error(
@@ -2726,6 +3158,13 @@ def validate_r_dataset(
                 f"真实学习者已复核 {human_reviewed_count}/"
                 f"{len(records)} 题；其余仍为待学习者复核或模拟复核标记。"
             )
+        if independent_evidence_ids:
+            warnings.append(
+                f"独立支持多证据题 {len(independent_evidence_ids)} 道"
+                f"（{'、'.join(independent_evidence_ids)}）由 "
+                f"{SIMULATED_REVIEWER_AGENT} 补充并模拟核对，"
+                "不是真实人工复核，仍需学习者复核。"
+            )
     elif multi_evidence_count == 0:
         warnings.append(
             "当前候选数据没有多证据题（参考 R100 每条仅 1 个旧证据 ID）；"
@@ -2750,6 +3189,14 @@ def validate_r_dataset(
         for pid in paper_to_split
         if paper_counts.get(pid, 0) == QUOTA_PER_PAPER
     )
+    independent_evidence_id_set = set(independent_evidence_ids)
+    joint_evidence_ids = [
+        record_id
+        for record_id in multi_evidence_ids
+        if record_id not in independent_evidence_id_set
+    ]
+    independent_ids_text = "、".join(independent_evidence_ids) or "无"
+    joint_ids_text = "、".join(joint_evidence_ids) or "无"
 
     report = {
         "schema_version": SCHEMA_VERSION,
@@ -2804,6 +3251,10 @@ def validate_r_dataset(
             "quote_match_modes": match_mode_counts,
             "multi_evidence_item_count": multi_evidence_count,
             "multi_evidence_item_ids": multi_evidence_ids,
+            "independent_evidence_item_count": len(
+                independent_evidence_ids
+            ),
+            "independent_evidence_item_ids": independent_evidence_ids,
             "resolution_counts": dict(resolution_counts),
             "review_status_counts": dict(review_counts),
             "keywords_review_status_counts": dict(keywords_review_counts),
@@ -2870,7 +3321,11 @@ def validate_r_dataset(
             "multi_evidence_items": check(
                 "multi_evidence_items",
                 (
-                    f"发现 {multi_evidence_count} 道多证据题，已逐条校验"
+                    f"发现 {multi_evidence_count} 道多证据题"
+                    f"（独立证据 {len(independent_evidence_ids)} 道："
+                    f"{independent_ids_text}；联合证据 "
+                    f"{len(joint_evidence_ids)} 道：{joint_ids_text}），"
+                    "已逐条校验"
                     if multi_evidence_count
                     else (
                         "未发现多证据题（冻结版应至少 1 道）"

@@ -282,6 +282,53 @@ def test_question_ids_subset_and_validation_never_selects_val(
         )
 
 
+def test_subset_selection_shares_version_and_resumes_to_full_run(
+    tmp_path: Path,
+) -> None:
+    pilot = FakeRetriever(pilot_answers())
+    pilot_summary, run_dir = run_in_process(
+        tmp_path, pilot_questions(), pilot, limit=2
+    )
+
+    resumed_retriever = FakeRetriever(pilot_answers())
+    resumed_summary, resumed_dir = run_in_process(
+        tmp_path,
+        pilot_questions(),
+        resumed_retriever,
+        run_name=run_dir.name,
+    )
+    assert resumed_dir == run_dir
+
+    full_version = resumed_summary["methods"]["fake"]["version"]
+    assert pilot_summary["methods"]["fake"]["version"] == full_version
+    assert len(resumed_retriever.calls) == 4
+    assert len(read_jsonl(run_dir / "predictions.jsonl")) == 8
+    assert resumed_summary["planned_questions"] == 4
+    assert resumed_summary["completed_question_ids"] == [
+        "Q-1",
+        "Q-2",
+        "Q-3",
+        "Q-4",
+    ]
+    manifest = json.loads(
+        (run_dir / "manifest.json").read_text(encoding="utf-8")
+    )
+    assert manifest["versions"]["fake"]["version"] == full_version
+    assert manifest["resume"]["existing_records"] == 4
+    assert manifest["resume"]["reused"] == 4
+    assert manifest["resume"]["executed"] == 4
+
+    explicit_retriever = FakeRetriever(pilot_answers())
+    explicit_summary, _ = run_in_process(
+        tmp_path,
+        pilot_questions(),
+        explicit_retriever,
+        question_ids=["Q-2"],
+        run_name="explicit-run",
+    )
+    assert explicit_summary["methods"]["fake"]["version"] == full_version
+
+
 def test_interrupted_run_manifest_records_completed_and_remaining_ids(
     tmp_path: Path,
 ) -> None:

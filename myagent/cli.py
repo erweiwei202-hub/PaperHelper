@@ -1291,6 +1291,17 @@ def _run_validate(args: Namespace, parser: ArgumentParser) -> int:
             f"多证据题：{summary['multi_evidence_item_count']} 道"
             f"{multi_suffix}"
         )
+        independent_ids = summary.get(
+            "independent_evidence_item_ids", []
+        )
+        independent_suffix = (
+            f"（{'、'.join(independent_ids)}）" if independent_ids else ""
+        )
+        print(
+            f"独立多证据："
+            f"{summary.get('independent_evidence_item_count', 0)} 道"
+            f"{independent_suffix}"
+        )
         print(
             f"真实学习者已复核 {summary['human_reviewed_count']} 题；"
             f"关键词越界 {summary['keywords_out_of_range_count']} 题"
