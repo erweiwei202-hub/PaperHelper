@@ -1,5 +1,6 @@
 import hashlib
 import sqlite3
+import sys
 from argparse import ArgumentParser, ArgumentTypeError, Namespace
 from pathlib import Path
 from typing import Sequence
@@ -52,6 +53,19 @@ from myagent.search import DEFAULT_CORPUS_DIR, format_hits, search_papers
 from myagent.toy_bm25 import (
     DEFAULT_TOY_REPORT_PATH,
     build_toy_bm25_report,
+)
+from myagent.r_dataset import (
+    DEFAULT_OLD_CHUNKS_PATH,
+    DEFAULT_R_CANDIDATE_PATH,
+    DEFAULT_R_KEYWORD_PROPOSALS_PATH,
+    DEFAULT_R_MAPPING_REPORT_PATH,
+    DEFAULT_R_SOURCE_PATH,
+    DEFAULT_R_VALIDATION_REPORT_PATH,
+    KEYWORDS_REVIEW_STATUS,
+    QUOTA_PER_PAPER,
+    RValidationError,
+    map_r_dataset,
+    validate_r_dataset,
 )
 
 
@@ -438,6 +452,135 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_TOY_METRICS_PATH,
         help="玩具指标报告输出路径",
     )
+
+    map_command = commands.add_parser(
+        "map",
+        help="把参考题库的证据映射到当前块库（当前支持 R）",
+    )
+    map_command.add_argument(
+        "dataset",
+        choices=("R",),
+        help="要映射的数据集（当前支持 R）",
+    )
+    map_command.add_argument(
+        "--source",
+        type=Path,
+        default=DEFAULT_R_SOURCE_PATH,
+        help="参考 R 草稿 JSONL 路径",
+    )
+    map_command.add_argument(
+        "--old-chunks",
+        type=Path,
+        default=DEFAULT_OLD_CHUNKS_PATH,
+        help="旧块库 JSONL 路径（保留旧证据 ID 供追溯）",
+    )
+    map_command.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="当前块文件 chunks.jsonl 路径",
+    )
+    map_command.add_argument(
+        "--chunks-manifest",
+        type=Path,
+        default=DEFAULT_STORE_MANIFEST_PATH,
+        help="当前块库清单 manifest.json 路径",
+    )
+    map_command.add_argument(
+        "--split",
+        type=Path,
+        default=DEFAULT_SPLIT_PATH,
+        help="固定开发/验证论文划分 JSON 路径",
+    )
+    map_command.add_argument(
+        "--metadata",
+        type=Path,
+        default=DEFAULT_METADATA_PATH,
+        help="论文元数据 JSONL 路径",
+    )
+    map_command.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录",
+    )
+    map_command.add_argument(
+        "--keywords",
+        type=Path,
+        default=DEFAULT_R_KEYWORD_PROPOSALS_PATH,
+        help="自动英文关键词提案 JSON 路径（待学习者复核）",
+    )
+    map_command.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_R_CANDIDATE_PATH,
+        help="候选 R 数据集输出路径",
+    )
+    map_command.add_argument(
+        "--report",
+        type=Path,
+        default=DEFAULT_R_MAPPING_REPORT_PATH,
+        help="证据映射报告输出路径",
+    )
+
+    validate_command = commands.add_parser(
+        "validate",
+        help="校验评测数据集（当前支持 R）",
+    )
+    validate_command.add_argument(
+        "dataset",
+        choices=("R",),
+        help="要校验的数据集（当前支持 R）",
+    )
+    validate_command.add_argument(
+        "--dataset",
+        dest="dataset_path",
+        type=Path,
+        default=DEFAULT_R_CANDIDATE_PATH,
+        help="待校验的候选数据 JSONL 路径（可传入错误副本做定位测试）",
+    )
+    validate_command.add_argument(
+        "--old-chunks",
+        type=Path,
+        default=DEFAULT_OLD_CHUNKS_PATH,
+        help="旧块库 JSONL 路径",
+    )
+    validate_command.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="当前块文件 chunks.jsonl 路径",
+    )
+    validate_command.add_argument(
+        "--chunks-manifest",
+        type=Path,
+        default=DEFAULT_STORE_MANIFEST_PATH,
+        help="当前块库清单 manifest.json 路径",
+    )
+    validate_command.add_argument(
+        "--split",
+        type=Path,
+        default=DEFAULT_SPLIT_PATH,
+        help="固定开发/验证论文划分 JSON 路径",
+    )
+    validate_command.add_argument(
+        "--metadata",
+        type=Path,
+        default=DEFAULT_METADATA_PATH,
+        help="论文元数据 JSONL 路径",
+    )
+    validate_command.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录",
+    )
+    validate_command.add_argument(
+        "--report",
+        type=Path,
+        default=DEFAULT_R_VALIDATION_REPORT_PATH,
+        help="校验报告输出路径",
+    )
     return parser
 
 
@@ -491,6 +634,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_chunks(args, parser)
     if args.command == "eval":
         return _run_eval(args, parser)
+    if args.command == "map":
+        return _run_map(args, parser)
+    if args.command == "validate":
+        return _run_validate(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -898,4 +1045,100 @@ def _run_eval_toy(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
     print(format_toy_metrics_report(report))
     print(f"报告已写入：{display_path(args.output)}")
+    return 0
+
+
+def _run_map(args: Namespace, parser: ArgumentParser) -> int:
+    if args.dataset != "R":
+        parser.error(f"不支持的数据集：{args.dataset}")
+    try:
+        report = map_r_dataset(
+            source_path=args.source,
+            old_chunks_path=args.old_chunks,
+            chunks_path=args.chunks,
+            chunks_manifest_path=args.chunks_manifest,
+            split_path=args.split,
+            metadata_path=args.metadata,
+            text_dir=args.text_dir,
+            keyword_proposals_path=args.keywords,
+            output_path=args.output,
+            report_path=args.report,
+        )
+    except (FileNotFoundError, KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+
+    summary = report["summary"]
+    modes = summary["quote_match_modes"]
+    statuses = summary["mapping_statuses"]
+    print(
+        f"R 题库映射完成：{summary['record_count']} 题"
+        f"（{summary['paper_count']} 篇论文）"
+    )
+    print(
+        f"引句定位：exact={modes['exact']}，"
+        f"hyphen_repair={modes['hyphen_repair']}，"
+        f"unlocated={modes['unlocated']}"
+    )
+    print(
+        f"块映射：unique={statuses['unique']}，"
+        f"multiple={statuses['multiple']}，"
+        f"cross_block={statuses['cross_block']}，"
+        f"unlocated={statuses['unlocated']}"
+    )
+    print(
+        f"标准证据可用：{summary['standard_evidence_records']}/"
+        f"{summary['record_count']} 题；"
+        f"歧义/无标准块 {summary['ambiguous_record_count']} 题"
+    )
+    print(f"候选数据：{display_path(args.output)}")
+    print(f"映射报告：{display_path(args.report)}")
+    return 0
+
+
+def _run_validate(args: Namespace, parser: ArgumentParser) -> int:
+    if args.dataset != "R":
+        parser.error(f"不支持的数据集：{args.dataset}")
+    try:
+        report = validate_r_dataset(
+            dataset_path=args.dataset_path,
+            chunks_path=args.chunks,
+            chunks_manifest_path=args.chunks_manifest,
+            split_path=args.split,
+            metadata_path=args.metadata,
+            text_dir=args.text_dir,
+            old_chunks_path=args.old_chunks,
+            report_path=args.report,
+        )
+    except RValidationError as error:
+        for item in error.errors:
+            print(f"校验失败：{item['location']}", file=sys.stderr)
+        return 1
+    except (FileNotFoundError, KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+
+    summary = report["summary"]
+    modes = summary["quote_match_modes"]
+    statuses = summary["mapping_statuses"]
+    print(
+        f"R 题库校验通过：{summary['record_count']} 题"
+        f"（{summary['paper_count']} 篇论文，每篇 {QUOTA_PER_PAPER} 题）"
+    )
+    print(
+        f"固定划分：开发 {summary['split_record_counts']['dev']} 题 / "
+        f"验证 {summary['split_record_counts']['val']} 题；开发与验证论文互斥"
+    )
+    print(
+        f"证据映射：unique={statuses['unique']}，"
+        f"multiple={statuses['multiple']}，"
+        f"cross_block={statuses['cross_block']}，"
+        f"unlocated={statuses['unlocated']}；"
+        f"引句 exact={modes['exact']} / "
+        f"hyphen_repair={modes['hyphen_repair']}"
+    )
+    print(
+        f"多证据题：{summary['multi_evidence_item_count']} 道；"
+        f"英文关键词待学习者复核："
+        f"{summary['keywords_review_status_counts'].get(KEYWORDS_REVIEW_STATUS, 0)} 题"
+    )
+    print(f"校验报告：{display_path(args.report)}")
     return 0
