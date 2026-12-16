@@ -9,6 +9,7 @@ import os
 import time
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from myagent.client import (
@@ -20,6 +21,12 @@ from myagent.client import (
     unknown_usage,
 )
 from myagent.retrieval import DEFAULT_TOP_K, PaperRetriever
+from myagent.session import (
+    SessionInputError,
+    SessionStore,
+    new_session_id,
+    normalize_session_id,
+)
 
 
 ALLOWED_INTENTS = ("answer", "clarify", "out_of_scope")
@@ -754,10 +761,24 @@ def run_chat_turn(
     retriever: Any = None,
     history: Sequence[Mapping[str, Any]] | None = None,
     session_id: str | None = None,
+    session_store: SessionStore | None = None,
+    session_dir: Path | str | None = None,
     top_k: int = DEFAULT_TOP_K,
     turn_id: str | None = None,
 ) -> dict[str, Any]:
     """执行一轮 NLU → Retrieve → Generate；模型和检索器均可在入口注入。"""
+    if session_store is not None or session_dir is not None:
+        return chat(
+            message,
+            model=model,
+            retriever=retriever,
+            history=history,
+            session_id=session_id,
+            session_store=session_store,
+            session_dir=session_dir,
+            top_k=top_k,
+            turn_id=turn_id,
+        )
     if not isinstance(message, str):
         raise ChatInputError("消息必须是字符串")
     if not message.strip():
@@ -1047,10 +1068,37 @@ def chat(
     retriever: Any = None,
     history: Sequence[Mapping[str, Any]] | None = None,
     session_id: str | None = None,
+    session_store: SessionStore | None = None,
+    session_dir: Path | str | None = None,
     top_k: int = DEFAULT_TOP_K,
     turn_id: str | None = None,
 ) -> dict[str, Any]:
-    """`chat` 入口别名，便于脚本直接注入模型与检索器。"""
+    """`chat` 入口：无存档时执行单轮问答，有存档时加载并保存会话。"""
+    if session_store is None and session_dir is not None:
+        session_store = SessionStore(session_dir)
+    if session_store is not None:
+        if history is not None:
+            raise ChatInputError("使用会话存档时不能同时传入 history。")
+        if session_id is None:
+            resolved_session_id = new_session_id()
+        else:
+            try:
+                resolved_session_id = normalize_session_id(session_id)
+            except SessionInputError as error:
+                raise ChatInputError(str(error)) from error
+        session = session_store.load(resolved_session_id)
+        stored_history = session_store.history_for(session)
+        result = run_chat_turn(
+            message,
+            model=model,
+            retriever=retriever,
+            history=stored_history,
+            session_id=resolved_session_id,
+            top_k=top_k,
+            turn_id=turn_id,
+        )
+        session_store.append_result(resolved_session_id, result)
+        return result
     return run_chat_turn(
         message,
         model=model,
@@ -1065,6 +1113,9 @@ def chat(
 def format_chat_result(result: Mapping[str, Any]) -> str:
     """把单轮结果渲染为终端可读文本。"""
     lines: list[str] = []
+    if result.get("session_id"):
+        lines.append(f"会话：{result['session_id']}")
+        lines.append(f"轮次：{result['turn_id']}")
     nlu = result.get("nlu")
     if isinstance(nlu, Mapping):
         lines.append(
