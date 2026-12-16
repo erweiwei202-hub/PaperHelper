@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "task": "D02 T07",
+  "method": "bm25",
+  "index_backend": "sqlite_fts5",
+  "sqlite_version": "3.50.4",
+  "config": {
+    "path": "configs/bm25.json",
+    "sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+    "tokenizer": {
+      "fts5": "unicode61",
+      "remove_diacritics": 1
+    },
+    "query_tokenizer": {
+      "case_fold": "lower",
+      "diacritics": "unstripped when remove_diacritics=1 via NFKD + combining marks removed",
+      "word": "Unicode alphanumeric runs excluding CJK",
+      "cjk": "contiguous U+4E00..U+9FFF runs as one token"
+    },
+    "query_composition": {
+      "deduplicate": true,
+      "quote_tokens": true,
+      "operator": "OR",
+      "deduplicate_order": "first occurrence preserved"
+    },
+    "bm25": {
+      "implementation": "sqlite_fts5_bm25",
+      "k1": 1.2,
+      "b": 0.75,
+      "idf_floor": 1e-06
+    },
+    "score": {
+      "raw_direction": "negative_is_better",
+      "reported_formula": "-bm25(chunks_fts)",
+      "reported_direction": "higher_is_better"
+    },
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ],
+    "default_top_k": 5
+  },
+  "corpus": {
+    "chunks_path": "corpus/chunks.jsonl",
+    "chunks_manifest_path": "corpus/manifest.json",
+    "chunking_config_path": "configs/chunking.json",
+    "chunking_config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "store_manifest_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+    "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunk_count": 2858,
+    "paper_count": 20,
+    "chunk_chars_total": 2849590,
+    "chunk_chars_unique": 2281990,
+    "overlap_chars": 567600
+  },
+  "index": {
+    "row_count": 2858,
+    "fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+    "index_size_bytes": 6467584,
+    "token_count": 468358,
+    "vocab_size": 20499,
+    "external_content": true,
+    "tables": [
+      "chunks",
+      "chunks_fts",
+      "index_meta"
+    ]
+  }
+}
