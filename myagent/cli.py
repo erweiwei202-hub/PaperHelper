@@ -1,7 +1,15 @@
+import hashlib
 from argparse import ArgumentParser, ArgumentTypeError, Namespace
 from pathlib import Path
 from typing import Sequence
 
+from myagent.chunk_store import (
+    DEFAULT_CHUNKS_PATH,
+    DEFAULT_STORE_MANIFEST_PATH,
+    build_chunk_store,
+    check_chunk_store,
+    lookup_chunk,
+)
 from myagent.chunk_compare import (
     DEFAULT_FACTS_PATH,
     DEFAULT_REPORT_PATH,
@@ -130,7 +138,72 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_REPORT_PATH,
         help="对照报告输出路径",
     )
+
+    chunks_command = commands.add_parser(
+        "chunks",
+        help="构建、校验和按块 ID 回查带原始位置的论文块库",
+    )
+    chunks_actions = chunks_command.add_subparsers(
+        dest="chunks_action", required=True
+    )
+    chunks_build = chunks_actions.add_parser(
+        "build", help="按分块配置构建 20 篇论文块库"
+    )
+    _add_chunk_store_arguments(chunks_build)
+    chunks_check = chunks_actions.add_parser(
+        "check", help="校验块库完整性、指纹与过期状态"
+    )
+    _add_chunk_store_arguments(chunks_check)
+    chunks_get = chunks_actions.add_parser(
+        "get", help="按稳定块 ID 回查正文和原始 TXT 行"
+    )
+    chunks_get.add_argument("chunk_id", help="要回查的稳定块 ID")
+    chunks_get.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="块文件 chunks.jsonl 路径",
+    )
+    chunks_get.add_argument(
+        "--manifest",
+        type=Path,
+        default=DEFAULT_STORE_MANIFEST_PATH,
+        help="块库清单 manifest.json 路径",
+    )
     return parser
+
+
+def _add_chunk_store_arguments(parser: ArgumentParser) -> None:
+    parser.add_argument(
+        "--metadata",
+        type=Path,
+        default=DEFAULT_METADATA_PATH,
+        help="论文元数据 JSONL 路径",
+    )
+    parser.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录",
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_CONFIG_PATH,
+        help="分块策略配置 JSON 路径",
+    )
+    parser.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="块文件输出/校验路径",
+    )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=DEFAULT_STORE_MANIFEST_PATH,
+        help="块库清单输出/校验路径",
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -142,6 +215,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_corpus(args, parser)
     if args.command == "chunk-compare":
         return _run_chunk_compare(args, parser)
+    if args.command == "chunks":
+        return _run_chunks(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -216,4 +291,125 @@ def _run_chunk_compare(args: Namespace, parser: ArgumentParser) -> int:
     )
     print(f"已选择策略：{chosen_label}")
     print(f"对照报告已写入：{display_path(args.output)}")
+    return 0
+
+
+def _run_chunks(args: Namespace, parser: ArgumentParser) -> int:
+    if args.chunks_action == "build":
+        return _run_chunks_build(args, parser)
+    if args.chunks_action == "check":
+        return _run_chunks_check(args, parser)
+    if args.chunks_action == "get":
+        return _run_chunks_get(args, parser)
+    parser.error(f"未知 chunks 子命令：{args.chunks_action}")
+    return 2
+
+
+def _run_chunks_build(args: Namespace, parser: ArgumentParser) -> int:
+    try:
+        manifest = build_chunk_store(
+            metadata_path=args.metadata,
+            text_dir=args.text_dir,
+            config_path=args.config,
+            chunks_path=args.chunks,
+            manifest_path=args.manifest,
+        )
+        manifest_text = Path(args.manifest).read_text(encoding="utf-8")
+    except (FileNotFoundError, KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+
+    manifest_sha256 = hashlib.sha256(
+        manifest_text.encode("utf-8")
+    ).hexdigest()
+    policy = manifest["policy"]
+    store = manifest["store"]
+    print(
+        f"块库构建完成：{manifest['corpus']['paper_count']} 篇论文，"
+        f"{store['chunk_count']} 块"
+    )
+    print(
+        f"块文件：{display_path(args.chunks)}"
+        f"（sha256={store['chunks_sha256']}）"
+    )
+    print(
+        f"清单文件：{display_path(args.manifest)}"
+        f"（sha256={manifest_sha256}）"
+    )
+    print(
+        f"分块策略：{policy['policy_id']}"
+        f"（{policy['window_size']}/{policy['overlap']}，"
+        f"step={policy['step']}）"
+    )
+    print(f"配置指纹：{policy['config_sha256']}")
+    print(f"语料指纹：{manifest['corpus']['fingerprint_sha256']}")
+    print(
+        f"论文覆盖：{store['paper_count_with_chunks']}/"
+        f"{manifest['corpus']['paper_count']} 篇有块；"
+        f"未知章节块 {store['unknown_section_chunks']}"
+        f"（跨章节 {store['cross_section_chunks']}）"
+    )
+    return 0
+
+
+def _run_chunks_check(args: Namespace, parser: ArgumentParser) -> int:
+    try:
+        summary = check_chunk_store(
+            chunks_path=args.chunks,
+            manifest_path=args.manifest,
+            metadata_path=args.metadata,
+            text_dir=args.text_dir,
+            config_path=args.config,
+        )
+    except (FileNotFoundError, KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+
+    print(
+        f"块库校验通过：{summary['paper_count']} 篇论文，"
+        f"{summary['chunk_count']} 块（所有论文均有块）"
+    )
+    print(f"分块策略：{summary['policy_id']}")
+    print("块 ID 唯一且与内容一致")
+    print(f"配置指纹一致：{summary['config_sha256']}")
+    print(f"语料指纹一致：{summary['corpus_fingerprint_sha256']}")
+    print(f"块文件摘要一致：{summary['chunks_sha256']}")
+    print(
+        f"块长范围：{summary['chunk_chars_min']}～"
+        f"{summary['chunk_chars_max']} 字符；"
+        f"未知章节块 {summary['unknown_section_chunks']}"
+        f"（跨章节 {summary['cross_section_chunks']}）"
+    )
+    return 0
+
+
+def _run_chunks_get(args: Namespace, parser: ArgumentParser) -> int:
+    try:
+        result = lookup_chunk(
+            args.chunk_id,
+            chunks_path=args.chunks,
+            manifest_path=args.manifest,
+        )
+    except (FileNotFoundError, KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+
+    chunk = result["chunk"]
+    heading_line = chunk.get("section_heading_line")
+    if heading_line is None:
+        section_label = f"{chunk['section']}（无可靠标题行）"
+    else:
+        section_label = f"{chunk['section']}（标题行 {heading_line}）"
+    print(f"块 ID：{chunk['chunk_id']}")
+    print(f"论文：{chunk['paper_id']}（{chunk['title']}）")
+    print(f"章节：{section_label}")
+    print(
+        f"原始行号：{chunk['line_start']}-{chunk['line_end']}；"
+        f"清洗文本偏移：{chunk['char_start']}-{chunk['char_end']}"
+    )
+    print(f"来源 TXT：{result['source_path']}")
+    print("正文：")
+    print(chunk["text"])
+    print(
+        f"原文对应行（第 {chunk['line_start']}-{chunk['line_end']} 行）："
+    )
+    for item in result["source_lines"]:
+        print(f"  {item['line']} | {item['text']}")
     return 0
