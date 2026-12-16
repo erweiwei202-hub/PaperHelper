@@ -103,4 +103,3 @@ def format_hits(query: str, hits: list[SearchHit]) -> str:
             block.append(f"   下一行：{hit.next_line}")
         blocks.append("\n".join(block))
     return "\n\n".join(blocks)
-
