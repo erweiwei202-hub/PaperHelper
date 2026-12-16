@@ -11,14 +11,19 @@ _SENTENCE_END = re.compile(r'[.!?]["\')\]]*(?=\s|$)')
 
 
 @dataclass(frozen=True)
+class SourceLine:
+    number: int
+    text: str
+
+
+@dataclass(frozen=True)
 class SearchHit:
     rank: int
     paper_id: str
     start_line: int
     end_line: int
     sentence: str
-    previous_line: str | None
-    next_line: str | None
+    context: tuple[SourceLine, ...]
 
 
 def search_papers(
@@ -26,12 +31,15 @@ def search_papers(
     corpus_dir: Path = DEFAULT_CORPUS_DIR,
     paper_ids: tuple[str, ...] = DEFAULT_PAPER_IDS,
     limit: int = 10,
+    context_lines: int = 3,
 ) -> list[SearchHit]:
     terms = query.strip().split()
     if not terms:
         raise ValueError("检索词不能为空")
     if limit < 1:
         raise ValueError("返回条数必须大于 0")
+    if context_lines < 0:
+        raise ValueError("上下文行数不能小于 0")
 
     pattern = re.compile(r"\s+".join(re.escape(term) for term in terms), re.IGNORECASE)
     hits: list[SearchHit] = []
@@ -53,8 +61,15 @@ def search_papers(
 
             start_line = _line_number(line_starts, sentence_start)
             end_line = _line_number(line_starts, sentence_end - 1)
-            previous_line = lines[start_line - 2].strip() if start_line > 1 else None
-            next_line = lines[end_line].strip() if end_line < len(lines) else None
+            if context_lines > 0:
+                context_start = max(1, start_line - context_lines)
+                context_end = min(len(lines), end_line + context_lines)
+                context = tuple(
+                    SourceLine(number=number, text=lines[number - 1])
+                    for number in range(context_start, context_end + 1)
+                )
+            else:
+                context = ()
             hits.append(
                 SearchHit(
                     rank=len(hits) + 1,
@@ -62,8 +77,7 @@ def search_papers(
                     start_line=start_line,
                     end_line=end_line,
                     sentence=text[sentence_start:sentence_end].strip(),
-                    previous_line=previous_line or None,
-                    next_line=next_line or None,
+                    context=context,
                 )
             )
             if len(hits) == limit:
@@ -97,9 +111,12 @@ def format_hits(query: str, hits: list[SearchHit]) -> str:
             f"{hit.rank}. {hit.paper_id}（第 {hit.start_line}-{hit.end_line} 行）",
             f"   命中句：{hit.sentence}",
         ]
-        if hit.previous_line is not None:
-            block.append(f"   上一行：{hit.previous_line}")
-        if hit.next_line is not None:
-            block.append(f"   下一行：{hit.next_line}")
+        if hit.context:
+            block.append(
+                f"   原文上下文（第 {hit.context[0].number}-{hit.context[-1].number} 行）："
+            )
+            block.extend(
+                f"     {line.number} | {line.text}" for line in hit.context
+            )
         blocks.append("\n".join(block))
     return "\n\n".join(blocks)
