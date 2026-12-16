@@ -1,8 +1,17 @@
 import hashlib
+import sqlite3
 from argparse import ArgumentParser, ArgumentTypeError, Namespace
 from pathlib import Path
 from typing import Sequence
 
+from myagent.bm25 import (
+    DEFAULT_BM25_CONFIG_PATH,
+    DEFAULT_BM25_INDEX_PATH,
+    DEFAULT_BM25_MANIFEST_PATH,
+    build_bm25_index,
+    format_bm25_results,
+    search_bm25,
+)
 from myagent.chunk_store import (
     DEFAULT_CHUNKS_PATH,
     DEFAULT_STORE_MANIFEST_PATH,
@@ -28,6 +37,10 @@ from myagent.corpus import (
     write_json,
 )
 from myagent.search import DEFAULT_CORPUS_DIR, format_hits, search_papers
+from myagent.toy_bm25 import (
+    DEFAULT_TOY_REPORT_PATH,
+    build_toy_bm25_report,
+)
 
 
 def _positive_integer(value: str) -> int:
@@ -51,10 +64,16 @@ def build_parser() -> ArgumentParser:
     search_command = commands.add_parser("search", help="在两篇演示论文中检索短语")
     search_command.add_argument("query", help="要检索的英文短语")
     search_command.add_argument(
+        "--mode",
+        choices=("phrase", "bm25"),
+        default="phrase",
+        help="检索模式：phrase（默认，D01 短语匹配）或 bm25（SQLite FTS5 BM25）",
+    )
+    search_command.add_argument(
         "--limit",
         type=_positive_integer,
-        default=10,
-        help="最多返回多少条命中句（默认 10）",
+        default=None,
+        help="最多返回多少条命中（默认：phrase 10，bm25 5）",
     )
     search_command.add_argument(
         "--corpus-dir",
@@ -67,6 +86,130 @@ def build_parser() -> ArgumentParser:
         type=_non_negative_integer,
         default=3,
         help="命中句前后各展示多少行原文（默认 3，0 表示只显示命中句）",
+    )
+    search_command.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_BM25_CONFIG_PATH,
+        help="BM25 配置文件路径（仅 --mode bm25）",
+    )
+    search_command.add_argument(
+        "--index",
+        type=Path,
+        default=DEFAULT_BM25_INDEX_PATH,
+        help="BM25 SQLite 索引路径（仅 --mode bm25）",
+    )
+    search_command.add_argument(
+        "--index-manifest",
+        type=Path,
+        default=DEFAULT_BM25_MANIFEST_PATH,
+        help="BM25 索引清单路径（仅 --mode bm25）",
+    )
+    search_command.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="块文件 chunks.jsonl 路径（仅 --mode bm25）",
+    )
+    search_command.add_argument(
+        "--chunks-manifest",
+        type=Path,
+        default=DEFAULT_STORE_MANIFEST_PATH,
+        help="块库清单 manifest.json 路径（仅 --mode bm25）",
+    )
+    search_command.add_argument(
+        "--chunk-config",
+        type=Path,
+        default=DEFAULT_CONFIG_PATH,
+        help="分块配置路径（仅 --mode bm25）",
+    )
+    search_command.add_argument(
+        "--metadata",
+        type=Path,
+        default=DEFAULT_METADATA_PATH,
+        help="论文元数据路径（仅 --mode bm25）",
+    )
+    search_command.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录（仅 --mode bm25）",
+    )
+
+    index_command = commands.add_parser(
+        "index",
+        help="构建检索索引（当前支持 --method bm25）",
+    )
+    index_command.add_argument(
+        "--method",
+        choices=("bm25",),
+        required=True,
+        help="索引方法（当前支持 bm25）",
+    )
+    index_command.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_BM25_CONFIG_PATH,
+        help="BM25 配置文件路径",
+    )
+    index_command.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="块文件 chunks.jsonl 路径",
+    )
+    index_command.add_argument(
+        "--chunks-manifest",
+        type=Path,
+        default=DEFAULT_STORE_MANIFEST_PATH,
+        help="块库清单 manifest.json 路径",
+    )
+    index_command.add_argument(
+        "--chunk-config",
+        type=Path,
+        default=DEFAULT_CONFIG_PATH,
+        help="分块配置路径",
+    )
+    index_command.add_argument(
+        "--metadata",
+        type=Path,
+        default=DEFAULT_METADATA_PATH,
+        help="论文元数据路径",
+    )
+    index_command.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录",
+    )
+    index_command.add_argument(
+        "--index",
+        type=Path,
+        default=DEFAULT_BM25_INDEX_PATH,
+        help="BM25 SQLite 索引输出路径",
+    )
+    index_command.add_argument(
+        "--manifest",
+        type=Path,
+        default=DEFAULT_BM25_MANIFEST_PATH,
+        help="BM25 索引清单输出路径",
+    )
+
+    toy_command = commands.add_parser(
+        "bm25-toy",
+        help="运行六文档 BM25 手算并输出加长文档前后的排名变化",
+    )
+    toy_command.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_BM25_CONFIG_PATH,
+        help="BM25 配置文件路径",
+    )
+    toy_command.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_TOY_REPORT_PATH,
+        help="玩具手算报告输出路径",
     )
 
     corpus_command = commands.add_parser(
@@ -211,6 +354,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "search":
         return _run_search(args, parser)
+    if args.command == "index":
+        return _run_index(args, parser)
+    if args.command == "bm25-toy":
+        return _run_bm25_toy(args, parser)
     if args.command == "corpus":
         return _run_corpus(args, parser)
     if args.command == "chunk-compare":
@@ -222,16 +369,139 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def _run_search(args: Namespace, parser: ArgumentParser) -> int:
+    if args.mode == "bm25":
+        return _run_bm25_search(args, parser)
     try:
+        limit = 10 if args.limit is None else args.limit
         hits = search_papers(
             args.query,
             corpus_dir=args.corpus_dir,
-            limit=args.limit,
+            limit=limit,
             context_lines=args.context,
         )
     except (FileNotFoundError, ValueError) as error:
         parser.error(str(error))
     print(format_hits(args.query, hits))
+    return 0
+
+
+def _run_bm25_search(args: Namespace, parser: ArgumentParser) -> int:
+    try:
+        result = search_bm25(
+            args.query,
+            limit=args.limit,
+            config_path=args.config,
+            index_path=args.index,
+            manifest_path=args.index_manifest,
+            chunks_path=args.chunks,
+            chunks_manifest_path=args.chunks_manifest,
+            chunk_config_path=args.chunk_config,
+            metadata_path=args.metadata,
+            text_dir=args.text_dir,
+        )
+    except (
+        FileNotFoundError,
+        KeyError,
+        TypeError,
+        ValueError,
+        sqlite3.Error,
+    ) as error:
+        parser.error(str(error))
+    print(format_bm25_results(result))
+    return 0
+
+
+def _run_index(args: Namespace, parser: ArgumentParser) -> int:
+    if args.method != "bm25":
+        parser.error(f"不支持的索引方法：{args.method}")
+    try:
+        manifest = build_bm25_index(
+            chunks_path=args.chunks,
+            chunks_manifest_path=args.chunks_manifest,
+            chunk_config_path=args.chunk_config,
+            metadata_path=args.metadata,
+            text_dir=args.text_dir,
+            config_path=args.config,
+            index_path=args.index,
+            manifest_path=args.manifest,
+        )
+    except (
+        FileNotFoundError,
+        KeyError,
+        TypeError,
+        ValueError,
+        sqlite3.Error,
+    ) as error:
+        parser.error(str(error))
+
+    config = manifest["config"]
+    corpus = manifest["corpus"]
+    index = manifest["index"]
+    tokenizer = config["tokenizer"]
+    print(
+        f"BM25 索引构建完成：{corpus['paper_count']} 篇论文，"
+        f"{index['row_count']} 块"
+    )
+    print(
+        f"索引文件：{display_path(args.index)}"
+        f"（{index['index_size_bytes']} 字节）"
+    )
+    print(f"清单文件：{display_path(args.manifest)}")
+    print(
+        f"分词器：{tokenizer['fts5']}"
+        f"（remove_diacritics={tokenizer['remove_diacritics']}）"
+    )
+    print("查询组合：去重词元逐个加双引号，以 OR 连接")
+    print(
+        "计分方向：SQLite bm25() 为负值且越小越相关；"
+        "对外 score=-bm25()，越大越相关"
+    )
+    print("同分规则：score 降序，chunk_id 升序")
+    print(f"配置指纹：{config['sha256']}")
+    print(f"语料指纹：{corpus['corpus_fingerprint_sha256']}")
+    print(f"块文件指纹：{corpus['chunks_sha256']}")
+    print(f"索引指纹：{index['fingerprint_sha256']}")
+    return 0
+
+
+def _run_bm25_toy(args: Namespace, parser: ArgumentParser) -> int:
+    try:
+        report = build_toy_bm25_report(config_path=args.config)
+        write_json(args.output, report)
+    except (FileNotFoundError, KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+
+    stats = report["corpus_stats"]
+    print(
+        "BM25 玩具手算完成：6 篇文档，"
+        f"k1={report['formula']['k1']}，b={report['formula']['b']}，"
+        f"idf_floor={report['formula']['idf_floor']}"
+    )
+    print(
+        f"文档长度：加长前 avgdl={stats['before']['avgdl']:.6f}；"
+        f"加长后 toy-doc1 3→15 词，"
+        f"avgdl={stats['after']['avgdl']:.6f}"
+    )
+    for query in report["queries"]:
+        before_order = " > ".join(
+            hit["doc_id"] for hit in query["before"]["hits"]
+        )
+        after_order = " > ".join(
+            hit["doc_id"] for hit in query["after"]["hits"]
+        )
+        changes = query["rank_changes"]
+        if changes:
+            change_text = "，".join(
+                f"{doc_id}: {change['before']}→{change['after']}"
+                for doc_id, change in changes.items()
+            )
+        else:
+            change_text = "名次不变"
+        print(
+            f"{query['query']}：加长前 {before_order}；"
+            f"加长后 {after_order}；{change_text}"
+        )
+    print(f"报告已写入：{display_path(args.output)}")
     return 0
 
 

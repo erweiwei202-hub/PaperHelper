@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "task": "D02 T07",
+  "purpose": "用 6 篇玩具文档手算 TF/DF 与 BM25；加长第一篇文档，观察长度归一化如何改变排名",
+  "config": {
+    "sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+    "tokenizer": {
+      "fts5": "unicode61",
+      "remove_diacritics": 1
+    },
+    "query_composition": {
+      "deduplicate": true,
+      "quote_tokens": true,
+      "operator": "OR",
+      "deduplicate_order": "first occurrence preserved"
+    },
+    "bm25": {
+      "implementation": "sqlite_fts5_bm25",
+      "k1": 1.2,
+      "b": 0.75,
+      "idf_floor": 1e-06
+    }
+  },
+  "formula": {
+    "idf": "ln((N - df + 0.5) / (df + 0.5))，小于 1e-6 时截断到 1e-6",
+    "score": "sum_t idf(t) * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * dl / avgdl))",
+    "k1": 1.2,
+    "b": 0.75,
+    "idf_floor": 1e-06,
+    "raw_direction": "negative_is_better",
+    "reported_score": "-bm25(chunks_fts)，越大越相关"
+  },
+  "documents": {
+    "before": {
+      "toy-doc1": "episodic memory memory",
+      "toy-doc2": "episodic memory buffer",
+      "toy-doc3": "reflection tokens",
+      "toy-doc4": "reflection tokens reflection tokens",
+      "toy-doc5": "alpha beta gamma",
+      "toy-doc6": "delta epsilon zeta"
+    },
+    "lengthened_document_id": "toy-doc1",
+    "appended_filler": "filler one two three four five six seven eight nine ten eleven",
+    "after": {
+      "toy-doc1": "episodic memory memory filler one two three four five six seven eight nine ten eleven",
+      "toy-doc2": "episodic memory buffer",
+      "toy-doc3": "reflection tokens",
+      "toy-doc4": "reflection tokens reflection tokens",
+      "toy-doc5": "alpha beta gamma",
+      "toy-doc6": "delta epsilon zeta"
+    }
+  },
+  "corpus_stats": {
+    "before": {
+      "document_count": 6,
+      "total_tokens": 18,
+      "avgdl": 3.0
+    },
+    "after": {
+      "document_count": 6,
+      "total_tokens": 30,
+      "avgdl": 5.0
+    }
+  },
+  "document_lengths": {
+    "before": {
+      "toy-doc1": 3,
+      "toy-doc2": 3,
+      "toy-doc3": 2,
+      "toy-doc4": 4,
+      "toy-doc5": 3,
+      "toy-doc6": 3
+    },
+    "after": {
+      "toy-doc1": 15,
+      "toy-doc2": 3,
+      "toy-doc3": 2,
+      "toy-doc4": 4,
+      "toy-doc5": 3,
+      "toy-doc6": 3
+    }
+  },
+  "queries": [
+    {
+      "query": "memory memory",
+      "query_occurrences": {
+        "memory": 2
+      },
+      "query_tokens": [
+        "memory"
+      ],
+      "fts_query": "\"memory\"",
+      "terms": {
+        "memory": {
+          "df": 2,
+          "doc_ids": [
+            "toy-doc1",
+            "toy-doc2"
+          ],
+          "idf": 0.5877866649021191
+        }
+      },
+      "before": {
+        "avgdl": 3.0,
+        "total_tokens": 18,
+        "formula_matches_fts5": true,
+        "rank_order": [
+          "toy-doc1",
+          "toy-doc2"
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "doc_id": "toy-doc1",
+            "score": 0.8082066642404138,
+            "raw_bm25": -0.8082066642404138,
+            "dl": 3,
+            "tf": {
+              "memory": 2
+            },
+            "term_components": {
+              "memory": {
+                "tf": 2,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.375,
+                "contribution": 0.8082066642404138
+              }
+            },
+            "formula_score": 0.8082066642404138,
+            "formula_matches_fts5": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "toy-doc2",
+            "score": 0.5877866649021191,
+            "raw_bm25": -0.5877866649021191,
+            "dl": 3,
+            "tf": {
+              "memory": 1
+            },
+            "term_components": {
+              "memory": {
+                "tf": 1,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.0,
+                "contribution": 0.5877866649021191
+              }
+            },
+            "formula_score": 0.5877866649021191,
+            "formula_matches_fts5": true
+          }
+        ]
+      },
+      "after": {
+        "avgdl": 5.0,
+        "total_tokens": 30,
+        "formula_matches_fts5": true,
+        "rank_order": [
+          "toy-doc2",
+          "toy-doc1"
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "doc_id": "toy-doc2",
+            "score": 0.7027884036873164,
+            "raw_bm25": -0.7027884036873164,
+            "dl": 3,
+            "tf": {
+              "memory": 1
+            },
+            "term_components": {
+              "memory": {
+                "tf": 1,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.1956521739130437,
+                "contribution": 0.7027884036873164
+              }
+            },
+            "formula_score": 0.7027884036873164,
+            "formula_matches_fts5": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "toy-doc1",
+            "score": 0.5172522651138648,
+            "raw_bm25": -0.5172522651138648,
+            "dl": 15,
+            "tf": {
+              "memory": 2
+            },
+            "term_components": {
+              "memory": {
+                "tf": 2,
+                "dl": 15,
+                "idf": 0.5877866649021191,
+                "tf_part": 0.8800000000000001,
+                "contribution": 0.5172522651138648
+              }
+            },
+            "formula_score": 0.5172522651138648,
+            "formula_matches_fts5": true
+          }
+        ]
+      },
+      "rank_changes": {
+        "toy-doc1": {
+          "before": 1,
+          "after": 2
+        },
+        "toy-doc2": {
+          "before": 2,
+          "after": 1
+        }
+      }
+    },
+    {
+      "query": "episodic memory",
+      "query_occurrences": {
+        "episodic": 1,
+        "memory": 1
+      },
+      "query_tokens": [
+        "episodic",
+        "memory"
+      ],
+      "fts_query": "\"episodic\" OR \"memory\"",
+      "terms": {
+        "episodic": {
+          "df": 2,
+          "doc_ids": [
+            "toy-doc1",
+            "toy-doc2"
+          ],
+          "idf": 0.5877866649021191
+        },
+        "memory": {
+          "df": 2,
+          "doc_ids": [
+            "toy-doc1",
+            "toy-doc2"
+          ],
+          "idf": 0.5877866649021191
+        }
+      },
+      "before": {
+        "avgdl": 3.0,
+        "total_tokens": 18,
+        "formula_matches_fts5": true,
+        "rank_order": [
+          "toy-doc1",
+          "toy-doc2"
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "doc_id": "toy-doc1",
+            "score": 1.3959933291425328,
+            "raw_bm25": -1.3959933291425328,
+            "dl": 3,
+            "tf": {
+              "episodic": 1,
+              "memory": 2
+            },
+            "term_components": {
+              "episodic": {
+                "tf": 1,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.0,
+                "contribution": 0.5877866649021191
+              },
+              "memory": {
+                "tf": 2,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.375,
+                "contribution": 0.8082066642404138
+              }
+            },
+            "formula_score": 1.3959933291425328,
+            "formula_matches_fts5": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "toy-doc2",
+            "score": 1.1755733298042381,
+            "raw_bm25": -1.1755733298042381,
+            "dl": 3,
+            "tf": {
+              "episodic": 1,
+              "memory": 1
+            },
+            "term_components": {
+              "episodic": {
+                "tf": 1,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.0,
+                "contribution": 0.5877866649021191
+              },
+              "memory": {
+                "tf": 1,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.0,
+                "contribution": 0.5877866649021191
+              }
+            },
+            "formula_score": 1.1755733298042381,
+            "formula_matches_fts5": true
+          }
+        ]
+      },
+      "after": {
+        "avgdl": 5.0,
+        "total_tokens": 30,
+        "formula_matches_fts5": true,
+        "rank_order": [
+          "toy-doc2",
+          "toy-doc1"
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "doc_id": "toy-doc2",
+            "score": 1.4055768073746329,
+            "raw_bm25": -1.4055768073746329,
+            "dl": 3,
+            "tf": {
+              "episodic": 1,
+              "memory": 1
+            },
+            "term_components": {
+              "episodic": {
+                "tf": 1,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.1956521739130437,
+                "contribution": 0.7027884036873164
+              },
+              "memory": {
+                "tf": 1,
+                "dl": 3,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.1956521739130437,
+                "contribution": 0.7027884036873164
+              }
+            },
+            "formula_score": 1.4055768073746329,
+            "formula_matches_fts5": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "toy-doc1",
+            "score": 0.8405349308100303,
+            "raw_bm25": -0.8405349308100303,
+            "dl": 15,
+            "tf": {
+              "episodic": 1,
+              "memory": 2
+            },
+            "term_components": {
+              "episodic": {
+                "tf": 1,
+                "dl": 15,
+                "idf": 0.5877866649021191,
+                "tf_part": 0.55,
+                "contribution": 0.3232826656961655
+              },
+              "memory": {
+                "tf": 2,
+                "dl": 15,
+                "idf": 0.5877866649021191,
+                "tf_part": 0.8800000000000001,
+                "contribution": 0.5172522651138648
+              }
+            },
+            "formula_score": 0.8405349308100303,
+            "formula_matches_fts5": true
+          }
+        ]
+      },
+      "rank_changes": {
+        "toy-doc1": {
+          "before": 1,
+          "after": 2
+        },
+        "toy-doc2": {
+          "before": 2,
+          "after": 1
+        }
+      }
+    },
+    {
+      "query": "reflection tokens",
+      "query_occurrences": {
+        "reflection": 1,
+        "tokens": 1
+      },
+      "query_tokens": [
+        "reflection",
+        "tokens"
+      ],
+      "fts_query": "\"reflection\" OR \"tokens\"",
+      "terms": {
+        "reflection": {
+          "df": 2,
+          "doc_ids": [
+            "toy-doc3",
+            "toy-doc4"
+          ],
+          "idf": 0.5877866649021191
+        },
+        "tokens": {
+          "df": 2,
+          "doc_ids": [
+            "toy-doc3",
+            "toy-doc4"
+          ],
+          "idf": 0.5877866649021191
+        }
+      },
+      "before": {
+        "avgdl": 3.0,
+        "total_tokens": 18,
+        "formula_matches_fts5": true,
+        "rank_order": [
+          "toy-doc4",
+          "toy-doc3"
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "doc_id": "toy-doc4",
+            "score": 1.4778636146110424,
+            "raw_bm25": -1.4778636146110424,
+            "dl": 4,
+            "tf": {
+              "reflection": 2,
+              "tokens": 2
+            },
+            "term_components": {
+              "reflection": {
+                "tf": 2,
+                "dl": 4,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.2571428571428573,
+                "contribution": 0.7389318073055212
+              },
+              "tokens": {
+                "tf": 2,
+                "dl": 4,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.2571428571428573,
+                "contribution": 0.7389318073055212
+              }
+            },
+            "formula_score": 1.4778636146110424,
+            "formula_matches_fts5": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "toy-doc3",
+            "score": 1.3611901713522758,
+            "raw_bm25": -1.3611901713522758,
+            "dl": 2,
+            "tf": {
+              "reflection": 1,
+              "tokens": 1
+            },
+            "term_components": {
+              "reflection": {
+                "tf": 1,
+                "dl": 2,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.1578947368421053,
+                "contribution": 0.6805950856761379
+              },
+              "tokens": {
+                "tf": 1,
+                "dl": 2,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.1578947368421053,
+                "contribution": 0.6805950856761379
+              }
+            },
+            "formula_score": 1.3611901713522758,
+            "formula_matches_fts5": true
+          }
+        ]
+      },
+      "after": {
+        "avgdl": 5.0,
+        "total_tokens": 30,
+        "formula_matches_fts5": true,
+        "rank_order": [
+          "toy-doc4",
+          "toy-doc3"
+        ],
+        "hits": [
+          {
+            "rank": 1,
+            "doc_id": "toy-doc4",
+            "score": 1.7127558447478968,
+            "raw_bm25": -1.7127558447478968,
+            "dl": 4,
+            "tf": {
+              "reflection": 2,
+              "tokens": 2
+            },
+            "term_components": {
+              "reflection": {
+                "tf": 2,
+                "dl": 4,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.456953642384106,
+                "contribution": 0.8563779223739484
+              },
+              "tokens": {
+                "tf": 2,
+                "dl": 4,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.456953642384106,
+                "contribution": 0.8563779223739484
+              }
+            },
+            "formula_score": 1.7127558447478968,
+            "formula_matches_fts5": true
+          },
+          {
+            "rank": 2,
+            "doc_id": "toy-doc3",
+            "score": 1.5579887503429661,
+            "raw_bm25": -1.5579887503429661,
+            "dl": 2,
+            "tf": {
+              "reflection": 1,
+              "tokens": 1
+            },
+            "term_components": {
+              "reflection": {
+                "tf": 1,
+                "dl": 2,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.3253012048192772,
+                "contribution": 0.7789943751714831
+              },
+              "tokens": {
+                "tf": 1,
+                "dl": 2,
+                "idf": 0.5877866649021191,
+                "tf_part": 1.3253012048192772,
+                "contribution": 0.7789943751714831
+              }
+            },
+            "formula_score": 1.5579887503429661,
+            "formula_matches_fts5": true
+          }
+        ]
+      },
+      "rank_changes": {}
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "method": "bm25",
+  "index_backend": "sqlite_fts5",
+  "tokenizer": {
+    "fts5": "unicode61",
+    "remove_diacritics": 1
+  },
+  "query_tokenizer": {
+    "case_fold": "lower",
+    "diacritics": "unstripped when remove_diacritics=1 via NFKD + combining marks removed",
+    "word": "Unicode alphanumeric runs excluding CJK",
+    "cjk": "contiguous U+4E00..U+9FFF runs as one token"
+  },
+  "query_composition": {
+    "deduplicate": true,
+    "quote_tokens": true,
+    "operator": "OR",
+    "deduplicate_order": "first occurrence preserved"
+  },
+  "bm25": {
+    "implementation": "sqlite_fts5_bm25",
+    "k1": 1.2,
+    "b": 0.75,
+    "idf_floor": 1e-6
+  },
+  "score": {
+    "raw_direction": "negative_is_better",
+    "reported_formula": "-bm25(chunks_fts)",
+    "reported_direction": "higher_is_better"
+  },
+  "tie_breaking": [
+    "score desc",
+    "chunk_id asc"
+  ],
+  "default_top_k": 5
+}
