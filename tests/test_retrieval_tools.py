@@ -1,0 +1,172 @@
+import json
+from pathlib import Path
+
+import pytest
+
+
+def build_toy_retriever(tmp_path: Path):
+    from myagent.bm25 import build_bm25_index
+    from myagent.chunk_store import build_chunk_store
+    from myagent.retrieval import PaperRetriever
+
+    texts = {
+        "toy-a": ("Paper A", "retrieval retrieval retrieval\n"),
+        "toy-b": ("Paper B", "retrieval retrieval\n"),
+        "toy-c": ("Paper C", "retrieval reflection\n"),
+        "toy-d": ("Paper D", "retrieval memory\n"),
+        "toy-e": ("Paper E", "retrieval buffer\n"),
+        "toy-f": ("Paper F", "retrieval tokens\n"),
+    }
+    metadata_path = tmp_path / "papers_meta.jsonl"
+    metadata_path.write_text(
+        "\n".join(
+            json.dumps({"paper_id": paper_id, "title": title}, ensure_ascii=False)
+            for paper_id, (title, _) in texts.items()
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    text_dir = tmp_path / "text"
+    text_dir.mkdir()
+    for paper_id, (_, text) in texts.items():
+        (text_dir / f"{paper_id}.txt").write_text(
+            text, encoding="utf-8", newline="\n"
+        )
+    chunk_config_path = tmp_path / "chunking.json"
+    chunk_config_path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "policy_id": "window_1000_200",
+                "method": "window",
+                "window_size": 1000,
+                "overlap": 200,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    chunks_path = tmp_path / "store" / "chunks.jsonl"
+    chunks_manifest_path = tmp_path / "store" / "manifest.json"
+    build_chunk_store(
+        metadata_path=metadata_path,
+        text_dir=text_dir,
+        config_path=chunk_config_path,
+        chunks_path=chunks_path,
+        manifest_path=chunks_manifest_path,
+    )
+    bm25_config_path = tmp_path / "bm25.json"
+    bm25_config_path.write_text(
+        Path("configs/bm25.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+        newline="\n",
+    )
+    index_path = tmp_path / "index" / "bm25.sqlite"
+    manifest_path = tmp_path / "index" / "bm25_manifest.json"
+    build_bm25_index(
+        chunks_path=chunks_path,
+        chunks_manifest_path=chunks_manifest_path,
+        chunk_config_path=chunk_config_path,
+        metadata_path=metadata_path,
+        text_dir=text_dir,
+        config_path=bm25_config_path,
+        index_path=index_path,
+        manifest_path=manifest_path,
+    )
+    return PaperRetriever(
+        config_path=bm25_config_path,
+        index_path=index_path,
+        manifest_path=manifest_path,
+        chunks_path=chunks_path,
+        chunks_manifest_path=chunks_manifest_path,
+        chunk_config_path=chunk_config_path,
+        metadata_path=metadata_path,
+        text_dir=text_dir,
+    )
+
+
+def test_search_papers_reuses_bm25_and_returns_top_five_evidence_blocks(
+    tmp_path: Path,
+) -> None:
+    retriever = build_toy_retriever(tmp_path)
+
+    result = retriever.search_papers("retrieval", top_k=5)
+
+    assert result["tool"] == "search_papers"
+    assert result["query"] == "retrieval"
+    assert result["top_k"] == 5
+    hits = result["hits"]
+    assert len(hits) == 5
+    assert [hit["rank"] for hit in hits] == [1, 2, 3, 4, 5]
+    required_fields = {
+        "rank",
+        "score",
+        "chunk_id",
+        "paper_id",
+        "title",
+        "section",
+        "line_start",
+        "line_end",
+        "text",
+    }
+    for hit in hits:
+        assert required_fields <= set(hit)
+        assert hit["score"] > 0
+        assert hit["text"].startswith("retrieval")
+
+
+def test_retrieve_chunk_resolves_a_bm25_candidate_to_source_lines(
+    tmp_path: Path,
+) -> None:
+    retriever = build_toy_retriever(tmp_path)
+    hit = retriever.search_papers("reflection", top_k=1)["hits"][0]
+
+    resolved = retriever.retrieve_chunk(hit["chunk_id"])
+
+    assert resolved["chunk"]["chunk_id"] == hit["chunk_id"]
+    assert resolved["chunk"]["paper_id"] == hit["paper_id"] == "toy-c"
+    assert resolved["chunk"]["section"] == hit["section"]
+    assert resolved["chunk"]["line_start"] == hit["line_start"]
+    assert resolved["chunk"]["line_end"] == hit["line_end"]
+    assert resolved["paper"]["title"] == hit["title"] == "Paper C"
+    assert resolved["source_lines"] == [
+        {"line": 1, "text": "retrieval reflection"}
+    ]
+
+
+def test_search_papers_returns_empty_hits_and_rejects_more_than_top_five(
+    tmp_path: Path,
+) -> None:
+    retriever = build_toy_retriever(tmp_path)
+
+    empty = retriever.search_papers("zzqxjv", top_k=5)
+
+    assert empty["hits"] == []
+
+    with pytest.raises(ValueError, match="不能超过 5"):
+        retriever.search_papers("retrieval", top_k=6)
+
+
+def test_retrieve_chunk_rejects_unknown_id_in_toy_store(
+    tmp_path: Path,
+) -> None:
+    retriever = build_toy_retriever(tmp_path)
+
+    with pytest.raises(ValueError, match="未找到块 ID"):
+        retriever.retrieve_chunk("toy:missing:l1-1:c0-1:000000000000")
+
+
+def test_retrieve_chunk_reports_missing_store_files(tmp_path: Path) -> None:
+    from myagent.retrieval import PaperRetriever
+
+    retriever = PaperRetriever(
+        chunks_path=tmp_path / "missing-chunks.jsonl",
+        manifest_path=tmp_path / "missing-manifest.json",
+    )
+
+    with pytest.raises(FileNotFoundError):
+        retriever.retrieve_chunk("not-a-real-chunk")
