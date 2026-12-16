@@ -3,7 +3,7 @@ import sqlite3
 import sys
 from argparse import ArgumentParser, ArgumentTypeError, Namespace
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Sequence
 
 from myagent.bm25 import (
     DEFAULT_BM25_CONFIG_PATH,
@@ -12,6 +12,16 @@ from myagent.bm25 import (
     build_bm25_index,
     format_bm25_results,
     search_bm25,
+)
+from myagent.chat import (
+    format_chat_error,
+    format_chat_result,
+    run_chat_turn,
+)
+from myagent.client import (
+    ModelConfigurationError,
+    OpenAICompatibleClient,
+    load_model_config,
 )
 from myagent.chunk_store import (
     DEFAULT_CHUNKS_PATH,
@@ -75,6 +85,7 @@ from myagent.r_dataset import (
     validate_r_dataset,
 )
 from myagent.r100_freeze import freeze_r_dataset
+from myagent.retrieval import PaperRetriever
 
 
 def _positive_integer(value: str) -> int:
@@ -713,6 +724,16 @@ def build_parser() -> ArgumentParser:
         default=None,
         help="校验报告输出路径；默认按阶段写入 t09_r100 或 t08_r 校验报告",
     )
+
+    chat_command = commands.add_parser(
+        "chat",
+        help="运行单轮论文问答（NLU → Retrieve → Generate）",
+    )
+    chat_command.add_argument(
+        "--message",
+        required=True,
+        help="本轮用户消息",
+    )
     return parser
 
 
@@ -749,9 +770,16 @@ def _add_chunk_store_arguments(parser: ArgumentParser) -> None:
     )
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    model: Any = None,
+    retriever: Any = None,
+) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command == "chat":
+        return _run_chat(args, parser, model=model, retriever=retriever)
     if args.command == "search":
         return _run_search(args, parser)
     if args.command == "index":
@@ -774,6 +802,34 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_validate(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
+
+
+def _run_chat(
+    args: Namespace,
+    parser: ArgumentParser,
+    *,
+    model: Any = None,
+    retriever: Any = None,
+) -> int:
+    if not isinstance(args.message, str) or not args.message.strip():
+        parser.error("消息不能为空，请输入论文相关问题。")
+    chat_model = model
+    if chat_model is None:
+        try:
+            chat_model = OpenAICompatibleClient(load_model_config())
+        except ModelConfigurationError as error:
+            parser.error(str(error))
+    chat_retriever = retriever if retriever is not None else PaperRetriever()
+    result = run_chat_turn(
+        args.message,
+        model=chat_model,
+        retriever=chat_retriever,
+    )
+    if result["status"] == "error":
+        print(format_chat_error(result), file=sys.stderr)
+        return 1
+    print(format_chat_result(result))
+    return 0
 
 
 def _run_search(args: Namespace, parser: ArgumentParser) -> int:
