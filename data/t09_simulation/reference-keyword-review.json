@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "source_role": "simulated_human_reviewer_agent",
+  "simulation": true,
+  "simulation_note": "本文件由 simulated_human_reviewer_agent 生成，仅模拟人类复核；不代表真实学习者手写题或真实人工复核。",
+  "drop_policy_evaluated": {
+    "dev_papers": [
+      "selfrefine",
+      "agentboard",
+      "rap",
+      "osworld",
+      "selfrag",
+      "swebench",
+      "anytool",
+      "reflexion",
+      "promptbench",
+      "webarena"
+    ],
+    "rule": "每篇 dev 原 5 道参考题；显式删 R-069（selfrefine）、R-015（swebench）、R-079（rap），其余 7 篇删各自题号最大的 1 道，再加每篇 1 道手写题，目标为每篇 5 题。",
+    "drop_set": [
+      {
+        "r_id": "R-069",
+        "paper_id": "selfrefine",
+        "mapping_status": "cross_block",
+        "note": "跨块且无唯一标准块，显式删除合理。"
+      },
+      {
+        "r_id": "R-015",
+        "paper_id": "swebench",
+        "mapping_status": "cross_block",
+        "note": "跨块且无唯一标准块，显式删除合理。"
+      },
+      {
+        "r_id": "R-079",
+        "paper_id": "rap",
+        "mapping_status": "multiple",
+        "note": "落入两个重叠块且无标准块，显式删除合理；但同类 R-080 仍留在保留集。"
+      },
+      {
+        "r_id": "R-060",
+        "paper_id": "agentboard",
+        "mapping_status": "unique",
+        "note": "最高题号删除；映射唯一，support_quote 仅覆盖 hard 判定、未覆盖 hard/easy 整句。"
+      },
+      {
+        "r_id": "R-055",
+        "paper_id": "osworld",
+        "mapping_status": "unique",
+        "note": "最高题号删除；映射唯一，support_quote 仅覆盖人类表现，未覆盖智能体 CLI/GUI 与工作流差异。"
+      },
+      {
+        "r_id": "R-025",
+        "paper_id": "selfrag",
+        "mapping_status": "unique",
+        "note": "最高题号删除；映射唯一且引句与答案一致，属于可用的参考题。"
+      },
+      {
+        "r_id": "R-035",
+        "paper_id": "anytool",
+        "mapping_status": "unique",
+        "note": "最高题号删除；映射唯一，但 support_quote 从 substituting 截成 ubstituting，属引句截断缺陷。"
+      },
+      {
+        "r_id": "R-065",
+        "paper_id": "reflexion",
+        "mapping_status": "unique",
+        "note": "最高题号删除；映射唯一，但 support_quote 只覆盖 WebShop 探索局限，未覆盖自我评估与无形式化保证。"
+      },
+      {
+        "r_id": "R-100",
+        "paper_id": "promptbench",
+        "mapping_status": "unique",
+        "note": "最高题号删除；映射唯一且引句、答案与块内容一致。"
+      },
+      {
+        "r_id": "R-010",
+        "paper_id": "webarena",
+        "mapping_status": "unique",
+        "note": "最高题号删除；映射唯一，但 support_quote 只覆盖 exact_match，映射块未含答案所列 fuzzy_match 的完整说明。"
+      }
+    ],
+    "counts": {
+      "reference_per_paper_before": 5,
+      "dropped_per_paper": 1,
+      "reference_per_paper_after": 4,
+      "handwritten_per_paper": 1,
+      "target_per_paper": 5,
+      "dev_total_after_add": 50
+    },
+    "decision": "accept_with_caveat",
+    "assessment": "计数上可行：10 篇开发论文各删 1 条参考题并补 1 条手写题后，正好每篇 5 题、开发集共 50 题。显式删除的 R-069、R-015、R-079 都消除了无唯一标准块的映射；其余 7 篇按最高题号删除虽未按质量评估，但也能稳定保留每篇 4 条参考题。",
+    "caveats": [
+      "rap 的 R-080 也是 multiple 且 ground_truth_chunk_ids 为空；只删 R-079 后 R-080 仍在拟保留集合内。冻结前必须人工指定主块或显式允许多块证据；候选块 rap:unknown:l1291-1327:c39200-40200:b7d6605c3649 已完整包含 Limitations 段，可作为单块主证据候选。",
+      "其余 7 篇的“最高题号”规则与题目质量无关：R-025、R-100 等唯一映射且引句完整，删去会损失可用题；若目标是按质量清理，建议改为按映射状态或引句缺陷筛选。",
+      "该规则偶然删除了若干有引句不完整问题的题（如 R-035、R-065、R-055、R-060、R-010），但这不能替代逐题复核。"
+    ]
+  },
+  "per_paper_reviews": [
+    {
+      "paper_id": "selfrefine",
+      "r_id": "R-068",
+      "decision": "revise",
+      "notes": "题面清晰，答案中的“重复原输出或做无关修改”与“Acronym Generation 从 56.4 降到 48.0”均由唯一映射块 selfrefine:4-analysis:l475-536:c20800-21800:598c2c22fa9f 支持，引句在块内精确命中 1 次。问题：support_quote 只引用了 Acronym Generation 一句，未覆盖答案前两项断言（块内前文有 repeat the same output ... unrelated changes 和 importance of specific, actionable feedback）。建议保留题面和答案，把 support_quote 扩展到块内前两句。"
+    },
+    {
+      "paper_id": "agentboard",
+      "r_id": "R-059",
+      "decision": "revise",
+      "notes": "题面问进度率相对成功率的优势，清晰；答案两点均由唯一映射块 agentboard:4-2-main-results:l1028-1037:c31200-32200:04a51c819a34 支持，块内含 progress rate is less susceptible to these agent-specific features 及 CodeLlama-34b 的 finish 示例。问题：support_quote 只覆盖第一点“能区分成功率相近模型”，未覆盖第二点；块首尾有滑窗截断，但支撑内容完整。建议把 support_quote 扩到第二点所在句。"
+    },
+    {
+      "paper_id": "rap",
+      "r_id": "R-080",
+      "decision": "revise",
+      "notes": "题面清晰；答案两点（冻结 LLM 受预训练限制、未来探索微调与外部工具）完整出现在候选块 rap:unknown:l1291-1327:c39200-40200:b7d6605c3649 的 Limitations 段；另一候选块 rap:unknown:l1270-1300:c38400-39400:3fd8ef74f79c 在微调句处截断，缺外部工具。问题：mapping.overall_status=multiple 且 ground_truth_chunk_ids 为空，support_quote 也只引第一句，未覆盖未来方向；拟议删 R-079 后本题仍在 rap 保留集。建议人工指定第二块为主证据（或标为多块），并把引句扩为整段 Limitations。"
+    },
+    {
+      "paper_id": "osworld",
+      "r_id": "R-054",
+      "decision": "revise",
+      "notes": "题面问整体成功率，答案明确限定 A11y tree 设置并给出 GPT-4 12.24%、GPT-4o 11.36%、Mixtral 2.98%、Llama-3-70B 1.61%，均可在唯一映射块 osworld:4-1-llm-and-vlm-agent-baselines:l910-1043:c28000-29000:a6eef4c01a80 的 Overall 列核对。问题：support_quote 仅截 Mixtral 与 Llama-3 两行数字，不含 A11y tree/Overall 表头，也未覆盖 GPT-4/GPT-4o 行，单独看引句无法确定数值含义。建议扩展 support_quote 到表头及 GPT-4/GPT-4o 行，题面和答案保留。"
+    },
+    {
+      "paper_id": "selfrag",
+      "r_id": "R-024",
+      "decision": "revise",
+      "notes": "题面问比较对象与整体结果；唯一映射块 selfrag:1-introduction:l172-184:c7200-8200:3bc5408cf815 同时包含 SELF-RAG outperforms retrieval-augmented ChatGPT on four tasks, Llama2-chat ... and Alpaca ... on all tasks。问题一：support_quote 写成 SELFRAG，是原文 SELF- 与 RAG 跨行时经连字符修复去掉了连字符，导致引句在清洗正文和映射块中都不逐字匹配（正文均为 SELF-RAG），与 hyphen_repair 定位记录不一致。问题二：答案只写检索增强 ChatGPT，遗漏块中明确列出的 Llama2-chat 和 Alpaca，且引句未覆盖四任务优于 ChatGPT。建议恢复 SELF-RAG 连字符、扩引句到 In particular 句，并在答案补上 Llama2-chat/Alpaca。"
+    },
+    {
+      "paper_id": "swebench",
+      "r_id": "R-012",
+      "decision": "revise",
+      "notes": "题面清晰，答案所述执行式过滤步骤（应用 PR 测试内容并记录前后结果、保留至少一个 fail-to-pass 测试、剔除安装/运行时错误实例）全部在唯一映射块 swebench:2-1-benchmark-construction:l179-196:c6400-7400:1d287dd7dd2e 内。问题：support_quote 只覆盖后两句过滤条件，未覆盖答案开头的 apply the PR's test content and log ... before and after 步骤。建议扩引句到 For each candidate task 一句，或删去答案中的过程描述。"
+    },
+    {
+      "paper_id": "anytool",
+      "r_id": "R-033",
+      "decision": "revise",
+      "notes": "题面问 AnyTool 指出 ToolLLM 评估协议的什么问题，清晰；唯一映射块 anytool:3-2-problem-formulation-and-evaluation:l421-446:c14400-15400:ab679ed31222 既含 non-solvable 导致通过率虚高的机制，也含随机选候选时通过率被抬高到 99.0% 的实验证据。问题：support_quote 只引机制句，未覆盖答案中的随机候选与 99.0% 证据。建议把引句扩到 Our experimental evidence confirms 句。"
+    },
+    {
+      "paper_id": "reflexion",
+      "r_id": "R-063",
+      "decision": "pass",
+      "notes": "题面、答案、support_quote 与唯一映射块 reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3 一致：答案中的决策/推理/代码生成三类任务及 HotPotQA、AlfWorld、HumanEval、MBPP、LeetcodeHard 均在引句和块正文中逐项列明，无额外推断。引句在源 TXT 和块内均精确命中 1 次，ground_truth_chunk_ids 正确，块首虽有前文截断但引句完整。通过。"
+    },
+    {
+      "paper_id": "promptbench",
+      "r_id": "R-097",
+      "decision": "revise",
+      "notes": "题面问提供了哪些类型和工程方法，但答案只给出数量（4 种提示类型、6 种提示工程方法）和自定义提示，未列出具体名称；唯一映射块 promptbench:2-1-components:l317-329:c8000-9000:287d8afb2642 只点名 task-oriented/role-oriented，并把 6 种方法指向 Appendix B.4.2，单块不足以完整枚举。support_quote 也只覆盖 4 种提示类型与自定义接口，未覆盖块内 6 prominent prompt engineering methods 一句。建议改写题面为问数量与自定义能力，或把答案/证据扩到附录；同时扩引句到 6 种方法句。"
+    },
+    {
+      "paper_id": "webarena",
+      "r_id": "R-008",
+      "decision": "revise",
+      "notes": "题面问基准任务如何收集。答案前半（标注者探索网站）由映射块 webarena:unknown:l417-434:c17600-18600:28111da25877 支持，但答案后半“意图应抽象且高层，不能靠一两个动作完成”不在该块（块在 most annotators can quickly 处截断），而位于下一块 webarena:3-1-intent-collection:l432-450:c18400-19400:51e84d2b80b1 的 criteria 段；support_quote 也只引探索网站一句，当前 unique 仅针对该短引句。建议把下一块加入证据、扩展引句至意图标准，或把答案收窄到探索步骤。"
+    }
+  ],
+  "keyword_summary": {
+    "reviewed_count": 100,
+    "source_field": "queries.english_keywords",
+    "count_rule": "whitespace_delimited_tokens",
+    "required_count_range": [
+      5,
+      10
+    ],
+    "fixed_before_retrieval_metrics": true,
+    "retrieval_metrics_used": false,
+    "tuned_on_retrieval_results": false,
+    "before": {
+      "within_range_count": 82,
+      "below_5_count": 0,
+      "above_10_count": 18,
+      "count_histogram": {
+        "5": 1,
+        "6": 5,
+        "7": 15,
+        "8": 28,
+        "9": 22,
+        "10": 11,
+        "11": 13,
+        "12": 4,
+        "13": 1
+      }
+    },
+    "decisions": {
+      "total": 100,
+      "pass_count": 79,
+      "revise_count": 21,
+      "drop_count": 0
+    },
+    "after_recommended_changes": {
+      "all_within_5_to_10": true,
+      "below_5_count": 0,
+      "above_10_count": 0,
+      "count_histogram": {
+        "5": 2,
+        "6": 5,
+        "7": 15,
+        "8": 32,
+        "9": 28,
+        "10": 18
+      }
+    },
+    "checks": {
+      "relevance": "100/100 关键词与所属论文、题面和目标内容相关；未发现跨论文、离题或误导性词项。",
+      "block_ids": "0/100 含 chunk_id、块 ID、文件路径或哈希；未发现答案块 ID 泄漏。",
+      "english_terms": "100/100 仅含 ASCII 英文词、论文专名、数字或指标符号，无中文；建议替换后的 21 条更贴合 BM25 unicode61 的字面匹配。",
+      "bm25_usability": "未运行任何检索指标、排名或命中率；只依据题面、参考答案、引句与映射块文本做静态词面检查。BM25 会对查询词去重，因此 R-022、R-068、R-094 等轻微重复词不构成阻塞问题。",
+      "revision_breakdown": "21 条 revise 中，18 条因原字符串超过 10 词；另外 3 条原在 5–10 词内，但含不利于 BM25 的符号化写法或块内不一致词形：R-028（n=5、k=50）、R-049（独立 % 与 runs/Running 不匹配）、R-079（RAP(1)、RAP(10) 与 aggregation/aggr 不匹配）。",
+      "answer_values": "部分 5–10 词原串保留了参考答案中的数字结果；它们不是块 ID，且仍与题面检索目标相关，故未仅因含数字而强制替换。"
+    },
+    "notes": "通过项保留原字符串；revise 项给出 suggested_keywords，建议词数均在 5–10。所有建议仅在运行任何检索指标之前依据静态文本审查给出，不依据检索结果调词。"
+  },
+  "keyword_decisions": {
+    "R-001": {
+      "decision": "pass"
+    },
+    "R-002": {
+      "decision": "pass"
+    },
+    "R-003": {
+      "decision": "pass"
+    },
+    "R-004": {
+      "decision": "revise",
+      "suggested_keywords": "AgentBench GPT-4 best performance House Holding datasets",
+      "reason": "原 11 词，超过 10 词；删去过细答案数字 6/8 与 78%，保留 7 个主题词。"
+    },
+    "R-005": {
+      "decision": "pass"
+    },
+    "R-006": {
+      "decision": "pass"
+    },
+    "R-007": {
+      "decision": "pass"
+    },
+    "R-008": {
+      "decision": "pass"
+    },
+    "R-009": {
+      "decision": "pass"
+    },
+    "R-010": {
+      "decision": "pass"
+    },
+    "R-011": {
+      "decision": "revise",
+      "suggested_keywords": "SWE-bench software engineering problems GitHub issues pull requests",
+      "reason": "原 11 词，超过 10 词；删去 2294 与 core contribution，保留 8 词。"
+    },
+    "R-012": {
+      "decision": "pass"
+    },
+    "R-013": {
+      "decision": "pass"
+    },
+    "R-014": {
+      "decision": "revise",
+      "suggested_keywords": "SWE-bench BM25 retrieval model resolved Claude ChatGPT GPT-4 SWE-Llama",
+      "reason": "原 11 词，超过 10 词；合并版本号写法并压缩模型列表，保留 9 词。"
+    },
+    "R-015": {
+      "decision": "revise",
+      "suggested_keywords": "SWE-bench qualitative analysis model reference patch HTTPAdapter cyclomatic complexity",
+      "reason": "原 11 词，超过 10 词；删去重复的 patch/complexity，保留 9 词。"
+    },
+    "R-016": {
+      "decision": "pass"
+    },
+    "R-017": {
+      "decision": "revise",
+      "suggested_keywords": "ToolLLM multi-tool instructions tool composition sparsity RapidAPI tools APIs",
+      "reason": "原 11 词，超过 10 词；删去 2-5/3 过细答案数字，保留 9 词。"
+    },
+    "R-018": {
+      "decision": "pass"
+    },
+    "R-019": {
+      "decision": "revise",
+      "suggested_keywords": "ToolLLM ToolBench main experiment DFSDT ReACT pass rate Vicuna Alpaca",
+      "reason": "原 12 词，超过 10 词；保留主实验、DFSDT/ReACT、通过率与代表模型，10 词。"
+    },
+    "R-020": {
+      "decision": "revise",
+      "suggested_keywords": "ToolLLM OOD ToolLLaMA API retriever HuggingFace TorchHub AST Gorilla BM25",
+      "reason": "原 12 词，超过 10 词；用 OOD 并保留模型、检索器、数据集、AST 与基线，10 词。"
+    },
+    "R-021": {
+      "decision": "pass"
+    },
+    "R-022": {
+      "decision": "pass"
+    },
+    "R-023": {
+      "decision": "pass"
+    },
+    "R-024": {
+      "decision": "pass"
+    },
+    "R-025": {
+      "decision": "pass"
+    },
+    "R-026": {
+      "decision": "pass"
+    },
+    "R-027": {
+      "decision": "revise",
+      "suggested_keywords": "LATS MCTS language agents state evaluator feedback generator",
+      "reason": "原 11 词，且 Monte Carlo 未在目标块字面出现；改用块内实际出现的 MCTS，8 词。"
+    },
+    "R-028": {
+      "decision": "revise",
+      "suggested_keywords": "LATS HotPotQA sample children trajectories",
+      "reason": "原 7 词但含 n=5/k=50 变量赋值符号，BM25 会拆成单字母与数字；改为块内可匹配的 5 词。"
+    },
+    "R-029": {
+      "decision": "pass"
+    },
+    "R-030": {
+      "decision": "pass"
+    },
+    "R-031": {
+      "decision": "revise",
+      "suggested_keywords": "AnyTool GPT-4 function calling hierarchical API retriever solver self-reflection",
+      "reason": "原 11 词，超过 10 词；删去 core contribution，保留 9 词。"
+    },
+    "R-032": {
+      "decision": "revise",
+      "suggested_keywords": "AnyTool API retriever Rapid API hierarchical structure categorization search scope",
+      "reason": "原 11 词且含重复 API，RapidAPI 与块内 Rapid API 不一致；改为块内可匹配的 10 词。"
+    },
+    "R-033": {
+      "decision": "pass"
+    },
+    "R-034": {
+      "decision": "revise",
+      "suggested_keywords": "AnyTool ToolBench results average pass rate ToolLLM GPT-4 reference APIs",
+      "reason": "原 11 词，超过 10 词；压缩 main results 等词，保留 10 词。"
+    },
+    "R-035": {
+      "decision": "pass"
+    },
+    "R-036": {
+      "decision": "revise",
+      "suggested_keywords": "WorkArena core contribution ServiceNow tasks task instances enterprise web agents",
+      "reason": "原 12 词，超过 10 词；删去 33/19912 过细数字，保留 10 词。"
+    },
+    "R-037": {
+      "decision": "pass"
+    },
+    "R-038": {
+      "decision": "pass"
+    },
+    "R-039": {
+      "decision": "pass"
+    },
+    "R-040": {
+      "decision": "pass"
+    },
+    "R-041": {
+      "decision": "revise",
+      "suggested_keywords": "DS-Agent data science automation LLM agent case-based reasoning CBR",
+      "reason": "原 11 词，超过 10 词；删去 core contribution，保留 9 词。"
+    },
+    "R-042": {
+      "decision": "pass"
+    },
+    "R-043": {
+      "decision": "pass"
+    },
+    "R-044": {
+      "decision": "pass"
+    },
+    "R-045": {
+      "decision": "pass"
+    },
+    "R-046": {
+      "decision": "pass"
+    },
+    "R-047": {
+      "decision": "pass"
+    },
+    "R-048": {
+      "decision": "pass"
+    },
+    "R-049": {
+      "decision": "revise",
+      "suggested_keywords": "SWE-agent multiple times variance resolved metrics distribution",
+      "reason": "原 7 词含独立 % 且 runs 与块内 Running 不字面匹配；改为块内可匹配的 7 词。"
+    },
+    "R-050": {
+      "decision": "pass"
+    },
+    "R-051": {
+      "decision": "revise",
+      "suggested_keywords": "OSWorld scalable real computer environment multimodal agents 369 tasks",
+      "reason": "原 11 词，超过 10 词；删去 core contribution，保留 9 词。"
+    },
+    "R-052": {
+      "decision": "pass"
+    },
+    "R-053": {
+      "decision": "revise",
+      "suggested_keywords": "OSWorld benchmark tasks distribution statistics single application workflow",
+      "reason": "原 12 词，超过 10 词；删去 369/268/101 过细答案数字，保留 8 词。"
+    },
+    "R-054": {
+      "decision": "revise",
+      "suggested_keywords": "OSWorld LLM VLM agents overall success rate accessibility tree GPT-4",
+      "reason": "原 13 词，超过 10 词；压缩模型堆叠并保留整体成功率主题，10 词。"
+    },
+    "R-055": {
+      "decision": "pass"
+    },
+    "R-056": {
+      "decision": "pass"
+    },
+    "R-057": {
+      "decision": "pass"
+    },
+    "R-058": {
+      "decision": "pass"
+    },
+    "R-059": {
+      "decision": "pass"
+    },
+    "R-060": {
+      "decision": "pass"
+    },
+    "R-061": {
+      "decision": "pass"
+    },
+    "R-062": {
+      "decision": "pass"
+    },
+    "R-063": {
+      "decision": "pass"
+    },
+    "R-064": {
+      "decision": "pass"
+    },
+    "R-065": {
+      "decision": "pass"
+    },
+    "R-066": {
+      "decision": "pass"
+    },
+    "R-067": {
+      "decision": "pass"
+    },
+    "R-068": {
+      "decision": "pass"
+    },
+    "R-069": {
+      "decision": "pass"
+    },
+    "R-070": {
+      "decision": "pass"
+    },
+    "R-071": {
+      "decision": "pass"
+    },
+    "R-072": {
+      "decision": "pass"
+    },
+    "R-073": {
+      "decision": "pass"
+    },
+    "R-074": {
+      "decision": "pass"
+    },
+    "R-075": {
+      "decision": "pass"
+    },
+    "R-076": {
+      "decision": "revise",
+      "suggested_keywords": "RAP reasoning framework world model agent Monte Carlo tree search",
+      "reason": "原 11 词，MCTS 未在目标块字面出现且 reasoning 重复；改为块内完整写法，10 词。"
+    },
+    "R-077": {
+      "decision": "pass"
+    },
+    "R-078": {
+      "decision": "pass"
+    },
+    "R-079": {
+      "decision": "revise",
+      "suggested_keywords": "RAP GSM8k accuracy sampled paths iterations",
+      "reason": "原 6 词含 RAP(1)/RAP(10) 符号且 aggregation 与块内 aggr 不匹配；改为块内可匹配的 6 词。"
+    },
+    "R-080": {
+      "decision": "pass"
+    },
+    "R-081": {
+      "decision": "revise",
+      "suggested_keywords": "LongBench bilingual multi-task long context understanding benchmark datasets",
+      "reason": "原 11 词，超过 10 词；删去 core contribution 与 21，保留 8 词。"
+    },
+    "R-082": {
+      "decision": "pass"
+    },
+    "R-083": {
+      "decision": "pass"
+    },
+    "R-084": {
+      "decision": "pass"
+    },
+    "R-085": {
+      "decision": "pass"
+    },
+    "R-086": {
+      "decision": "pass"
+    },
+    "R-087": {
+      "decision": "pass"
+    },
+    "R-088": {
+      "decision": "pass"
+    },
+    "R-089": {
+      "decision": "pass"
+    },
+    "R-090": {
+      "decision": "pass"
+    },
+    "R-091": {
+      "decision": "pass"
+    },
+    "R-092": {
+      "decision": "pass"
+    },
+    "R-093": {
+      "decision": "pass"
+    },
+    "R-094": {
+      "decision": "pass"
+    },
+    "R-095": {
+      "decision": "pass"
+    },
+    "R-096": {
+      "decision": "pass"
+    },
+    "R-097": {
+      "decision": "pass"
+    },
+    "R-098": {
+      "decision": "pass"
+    },
+    "R-099": {
+      "decision": "pass"
+    },
+    "R-100": {
+      "decision": "pass"
+    }
+  }
+}

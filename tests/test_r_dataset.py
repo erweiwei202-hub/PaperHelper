@@ -1083,6 +1083,10 @@ def test_project_r_mapping_is_reproducible_and_committed_candidate_passes(
     validation_result = run_cli(
         "validate",
         "R",
+        "--stage",
+        "candidate",
+        "--dataset",
+        str(DEFAULT_R_CANDIDATE_PATH),
         "--report",
         str(tmp_path / "validation_report.json"),
     )

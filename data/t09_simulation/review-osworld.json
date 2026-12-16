@@ -1,0 +1,37 @@
+{
+  "paper_id": "osworld",
+  "source_role": "simulated_human_reviewer_agent",
+  "simulation": true,
+  "simulation_reason": "受用户委托，由模拟人类审题智能体对模拟出题草稿做独立严格复核；不代表真实学习者手写或人工复核。",
+  "decision": "pass",
+  "checks": {
+    "question": {
+      "status": "pass",
+      "note": "问题「人类在 OSWorld 任务与 WebArena 任务上的完成时间和准确率有何差异？」指向两个清晰可比较的维度（完成用时与准确率），无歧义，且答案所需的全部数字与比较关系均可在被引分块中找到。问题未限定「中位」完成时间，但分块只报告了中位用时与 900 秒及以上的分布尾段，参考答案按证据写成中位用时与尾段，未外推均值；若想更贴合证据，可在冻结时把问法细化为「中位完成时间」并注明 WebArena 侧为抽样 100 个示例，但当前问法本身可理解、可回答。"
+    },
+    "answer_support": {
+      "status": "pass",
+      "note": "逐项核对：111.94 秒中位用时、35.38 秒 WebArena 对照、significant number at 900 seconds or even more、OSWorld 人类准确率约 72.36%、纯网页任务数据集 88% 且 significantly lower，均与引句和原文字面一致；约数（approximately/约为）与比较级（significantly lower/显著低于）均沿用论文原措辞，未加入原文没有的统计显著性检验、因果解释或额外数字，不构成过度声称。非阻塞精度建议：(1) 补上同块中「we also sampled 100 examples from WebArena」这一抽样范围，避免「WebArena 的 35.38 秒」被读成覆盖整个 WebArena 基准；(2) 将「纯网页任务数据集上的 88%」明确写为「WebArena（即纯网页任务数据集）的 88%」，使答案与问题中的 WebArena 名称直接对应；(3)「且相当多示例」可写为「其中相当多 OSWorld 示例」以明确 900 秒尾段仅指 OSWorld。以上均为非阻塞措辞完善，现状已受引句直接支持。"
+    },
+    "chunk_complete": {
+      "status": "pass",
+      "note": "单一分块 osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3 独立包含全部必要事实与比较：先给出「we also sampled 100 examples from WebArena [71] under the same evaluation setup」这一对照条件与样本数，再给出「Ours median: 111.94s」「WebArena median: 35.38s」，正文原句给出 111.94 秒对 35.38 秒的中位完成时间、900 秒及以上的相当多样例，以及人类准确率约 72.36% 对纯网页任务数据集 88% 的显著更低比较；无需拼接其他分块。边界提示：该块首句从「not been exposed...」开始（前半句在相邻块），末句截断在「higher level of unders」，且分块正文中没有字面词「OSWorld」，论文身份依赖分块元数据 paper_id/title/section=3.4 Human Performance（相邻重叠块含图注「Figure 4: Human operation time and accuracy on OSWORLD and WebArena」）。这些是滑窗边界现象，不影响所问数字与比较在本块内的完整性。"
+    },
+    "provenance": {
+      "status": "pass",
+      "note": "support_quote 经空白折叠后与原文 reference/corpus/papers/text/osworld.txt 第 866–873 行逐字一致（无需断词修复），在原文中唯一出现 1 次；被引分块全文 1,000 字符（清洗字符 25600–26600，行 823–875），引句位于分块内偏移 394–796（约清洗字符 25994–26396），完整落在该块内且仅此 1 块包含完整引句，无第二块重复支持、无跨块截断。"
+    },
+    "duplicate": {
+      "status": "pass",
+      "note": "核对 data/R.jsonl 全部 100 条既有题及 OSWorld 现有 5 题（R-051 核心贡献、R-052 GA-POMDP 形式化、R-053 任务分布统计、R-054 LLM/VLM 智能体成功率、R-055 智能体与人类在不同类型任务上的表现差异），并结合全库关键词检索（WebArena、111.94、35.38、72.36、时间、准确率、人类），未发现相同或语义重复的查询。本题聚焦人类在 OSWorld 与 WebArena 两个基准上的完成时间与准确率对比，与 R-054（智能体成功率）和 R-055（智能体 vs 人类跨任务类型）不重叠。"
+    },
+    "keywords": {
+      "status": "pass",
+      "note": "英文关键词按空白切分共 10 个（OSWorld、human、performance、time、accuracy、WebArena、111.94、35.38、72.36、88%），处于 5–10 范围，全部取自问题或分块核心数字，无虚构、无跑题、无误导。只读本地 BM25 实测（现有 corpus/bm25.sqlite，未改动任何文件）：仅 A 组中文原问的前五不含目标块（首位是只含图注「Figure 4: Human operation time and accuracy on OSWORLD and WebArena」的相邻块 osworld:unknown:l873-901:c26400-27400:2f7090e54697）；追加这 10 个关键词后的 B 组把目标块排到第 1（score=48.704230，第 2 名 21.254518），说明关键词对配对 B 查询有实质增益。细节提示：FTS5 只索引分块正文，而「OSWorld」不在该块正文中（且 A 问中已有 osworld，会被查询词元去重），词元「WebArena」也与另一篇 WebArena 论文共享；数字经 unicode61 切分为 111/94、35/38、72/36、88，但组合后仍有效。如需进一步优化，可考虑把「OSWorld」换成块内字面词「median」或「900」，但当前 10 词清晰、无误导且实测有效，判通过。"
+    }
+  },
+  "issues": [],
+  "keywords_decision": "pass",
+  "required_edits": [],
+  "independent_note": "独立核对结论：草稿满足通过条件，无需强制修改。非阻塞完善建议供冻结 R100 时参考：(1) 参考答案可补「在从 WebArena 抽取的 100 个示例上」并把「纯网页任务数据集」明确为「WebArena（纯网页任务数据集）」，使比较范围和名称与问题完全对齐；(2) 分块正文不含字面词「OSWorld」且首尾为滑窗截断，依赖元数据确认论文身份，若后续引用展示需注意图注在同一区域的下一重叠块；(3) 关键词「OSWorld」在该目标块正文中无词项命中，但 B 组 BM25 实测仍将目标块排到第 1，故保留亦可。"
+}

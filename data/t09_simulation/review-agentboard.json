@@ -1,0 +1,37 @@
+{
+  "paper_id": "agentboard",
+  "source_role": "simulated_human_reviewer_agent",
+  "simulation": true,
+  "simulation_reason": "受用户委托，由模拟人类审题智能体对模拟出题草稿做独立严格复核；不代表真实学习者手写或人工复核。",
+  "decision": "pass",
+  "checks": {
+    "question": {
+      "status": "pass",
+      "note": "问题「AgentBoard 在评测 LLM 时采用什么解码策略和温度设置，目的是什么？」包含三个明确问点（解码策略、温度设置、目的），无歧义，且都能在单个分块内回答。"
+    },
+    "answer_support": {
+      "status": "pass",
+      "note": "参考答案的三项内容均可由引句直接支持：greedy decoding strategy → 贪心解码策略；set temperature to zero → 温度设为 0；for better replicacy → 更好的复现性。未加入「所有模型」等原文之外的量化或范围限定，也未把目的夸大为已证实的复现保证。附录 D 另称专有模型偏差较大、开源模型用了较小温度以保证 reproducibility，但不与附录 I.1 的设置陈述冲突，答案措辞忠实于引句。"
+    },
+    "chunk_complete": {
+      "status": "pass",
+      "note": "分块 agentboard:appendix:l2371-2429:c70400-71400:014fdd7d96e6 在正文第 82 字符处完整包含引句及小节标题「I.1 Evaluation Setup」，解码策略、温度值、目的三要素齐全，无需跨块拼接。"
+    },
+    "provenance": {
+      "status": "pass",
+      "note": "support_quote 与源文本 reference/corpus/papers/text/agentboard.txt 第 2379 行及被引分块中的文字逐字一致（含原文拼写 replicacy），且为连续子串。提示：相邻块 agentboard:appendix:l2353-2380:c69600-70600:70f1392a920e 与所引块存在 200 字符重叠，也完整包含同一引句；按 T08 约定可在冻结时另记 overlap_new_chunk_ids。"
+    },
+    "duplicate": {
+      "status": "pass",
+      "note": "在 data/R.jsonl 全部 100 条既有问题中未发现相同或语义重复的问题；AgentBoard 既有 5 题（R-056 至 R-060）分别涉及核心贡献、中间状态进度、工具包功能、进度率优势、难易样本定义，与本题的解码/温度评测设置不同。"
+    },
+    "keywords": {
+      "status": "pass",
+      "note": "英文关键词按空白切分共 8 个词（5 个词组：AgentBoard、evaluation setup、greedy decoding、temperature zero、reproducibility），在 5–10 个范围内；AgentBoard、evaluation setup、greedy decoding、temperature zero 均与分块标题或原句直接对应，reproducibility 虽非该句字面词（原文为 replicacy，附录 D 使用 reproducibility），但语义一致、不构成误导，可用于 B 组配对查询。"
+    }
+  },
+  "issues": [],
+  "keywords_decision": "pass",
+  "required_edits": [],
+  "independent_note": "独立核对结论：草稿满足通过条件。两点非阻塞提示供冻结 R100 时参考：(1) 该引句位于两个相邻分块的 200 字符重叠区，若评测只按 ground_truth_chunk_ids 单块判定 Hit@k，建议按 T08 的 overlap_new_chunk_ids 规则把 agentboard:appendix:l2353-2380:c69600-70600:70f1392a920e 记为重叠块，避免命中同句重叠块被误判未命中；(2) 关键词中的 reproducibility 是语义同义词而非分块字面词，若希望 B 组在 BM25 下也命中该句字面词，可保留 reproducibility 同时补入 replicacy（原文拼写）或改用 replicability；但当前 8 词已清晰、无误导，不影响通过。"
+}
