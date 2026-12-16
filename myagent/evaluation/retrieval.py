@@ -1214,6 +1214,107 @@ def _parse_method_list(methods: Sequence[str]) -> tuple[str, ...]:
     return tuple(normalized)
 
 
+def _select_prediction_tasks(
+    all_tasks: Sequence[PredictionTask],
+    *,
+    split: str,
+    limit: int | None,
+    question_ids: Sequence[str] | None,
+) -> tuple[list[PredictionTask], dict[str, Any]]:
+    """在当前划分内选择试跑/追踪子集；绝不跨划分选题。"""
+    if limit is not None and question_ids is not None:
+        raise ValueError("limit 与 question_ids 不能同时使用")
+    requested: list[str] | None = None
+    if limit is not None:
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise ValueError("limit 必须是大于 0 的整数")
+        selected = list(all_tasks)[:limit]
+        mode = "limit"
+    elif question_ids is not None:
+        requested = [str(item).strip() for item in question_ids]
+        if not requested or any(not item for item in requested):
+            raise ValueError("question_ids 不能为空且不能包含空题号")
+        duplicates = sorted(
+            {
+                item
+                for item in requested
+                if requested.count(item) > 1
+            }
+        )
+        if duplicates:
+            raise ValueError(
+                "question_ids 存在重复项：" + "、".join(duplicates)
+            )
+        available = {task.question_id for task in all_tasks}
+        unknown = [item for item in requested if item not in available]
+        if unknown:
+            raise ValueError(
+                f"以下题号不在当前 split={split} 的计划题中："
+                + "、".join(unknown)
+            )
+        requested_set = set(requested)
+        selected = [
+            task for task in all_tasks if task.question_id in requested_set
+        ]
+        mode = "question_ids"
+    else:
+        selected = list(all_tasks)
+        mode = "full"
+
+    selected_ids = {task.question_id for task in selected}
+    deferred_ids = [
+        task.question_id
+        for task in all_tasks
+        if task.question_id not in selected_ids
+    ]
+    selection = {
+        "mode": mode,
+        "limit": limit,
+        "requested_question_ids": requested,
+        "split_question_count": len(all_tasks),
+        "selected_question_count": len(selected),
+        "selected_question_ids": [task.question_id for task in selected],
+        "deferred_split_question_ids": deferred_ids,
+    }
+    return selected, selection
+
+
+def _compute_progress(
+    *,
+    planned_ids: Sequence[str],
+    method_names: Sequence[str],
+    group_names: Sequence[str],
+    method_versions: Mapping[str, Mapping[str, str]],
+    existing: Mapping[tuple[str, str, str], Mapping[str, Any]],
+) -> dict[str, Any]:
+    completed_ids = [
+        question_id
+        for question_id in planned_ids
+        if all(
+            (
+                method_versions[method]["version"],
+                group,
+                question_id,
+            )
+            in existing
+            for method in method_names
+            for group in group_names
+        )
+    ]
+    completed_set = set(completed_ids)
+    remaining_ids = [
+        question_id
+        for question_id in planned_ids
+        if question_id not in completed_set
+    ]
+    return {
+        "selected_question_count": len(planned_ids),
+        "completed_question_count": len(completed_ids),
+        "completed_question_ids": completed_ids,
+        "remaining_question_ids": remaining_ids,
+    }
+
+
 def run_retrieval_evaluation(
     *,
     questions_path: Path,
@@ -1224,6 +1325,8 @@ def run_retrieval_evaluation(
     queries_path: Path | None = None,
     split_path: Path | None = DEFAULT_SPLIT_PATH,
     retrievers: Mapping[str, Any] | None = None,
+    limit: int | None = None,
+    question_ids: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """先逐题保存预测，再读取标准答案评分，最后写出汇总。"""
     questions_path = Path(questions_path)
@@ -1234,11 +1337,14 @@ def run_retrieval_evaluation(
         raise ValueError("split 不能为空")
     split = split.strip()
 
-    tasks = load_prediction_tasks(
+    all_tasks = load_prediction_tasks(
         questions_path,
         split=split,
         queries_path=queries_path,
         split_path=split_path,
+    )
+    tasks, selection = _select_prediction_tasks(
+        all_tasks, split=split, limit=limit, question_ids=question_ids
     )
     planned_ids = [task.question_id for task in tasks]
 
@@ -1301,6 +1407,13 @@ def run_retrieval_evaluation(
 
     existing, load_stats = _load_existing_predictions(predictions_path)
     initial_existing_count = len(existing)
+    progress = _compute_progress(
+        planned_ids=planned_ids,
+        method_names=method_names,
+        group_names=group_names,
+        method_versions=method_versions,
+        existing=existing,
+    )
     manifest: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "task": TASK_NAME,
@@ -1317,8 +1430,10 @@ def run_retrieval_evaluation(
             else None
         ),
         "split_path": str(split_path) if split_path else None,
+        "selection": selection,
         "planned_question_count": len(tasks),
         "planned_question_ids": planned_ids,
+        "progress": progress,
         "versions": {
             method: {
                 "version": method_versions[method]["version"],
@@ -1337,37 +1452,48 @@ def run_retrieval_evaluation(
 
     reused = 0
     executed = 0
-    for method in method_names:
-        version = method_versions[method]["version"]
-        retriever = retrievers[method]
-        for group in group_names:
-            for task in tasks:
-                query = task.query_for_group(group)
-                key = (version, group, task.question_id)
-                if key in existing:
-                    record = existing[key]
-                    if (
-                        record.get("method") != method
-                        or record.get("query") != query
-                    ):
-                        raise ValueError(
-                            "续跑记录与当前版本/组别/题号的查询不一致："
-                            f"{version}/{group}/{task.question_id}"
-                        )
-                    reused += 1
-                    continue
-                record = _predict_one(
-                    retriever=retriever,
-                    method=method,
-                    version=version,
-                    split=split,
-                    group=group,
-                    task=task,
-                    query=query,
-                )
-                _append_jsonl(predictions_path, record)
-                existing[key] = record
-                executed += 1
+    try:
+        for method in method_names:
+            version = method_versions[method]["version"]
+            retriever = retrievers[method]
+            for group in group_names:
+                for task in tasks:
+                    query = task.query_for_group(group)
+                    key = (version, group, task.question_id)
+                    if key in existing:
+                        record = existing[key]
+                        if (
+                            record.get("method") != method
+                            or record.get("query") != query
+                        ):
+                            raise ValueError(
+                                "续跑记录与当前版本/组别/题号的查询不一致："
+                                f"{version}/{group}/{task.question_id}"
+                            )
+                        reused += 1
+                        continue
+                    record = _predict_one(
+                        retriever=retriever,
+                        method=method,
+                        version=version,
+                        split=split,
+                        group=group,
+                        task=task,
+                        query=query,
+                    )
+                    _append_jsonl(predictions_path, record)
+                    existing[key] = record
+                    executed += 1
+    finally:
+        manifest["progress"] = _compute_progress(
+            planned_ids=planned_ids,
+            method_names=method_names,
+            group_names=group_names,
+            method_versions=method_versions,
+            existing=existing,
+        )
+        _write_json(manifest_path, manifest)
+    progress = manifest["progress"]
 
     annotations = load_annotations(questions_path, planned_ids)
 
@@ -1404,8 +1530,11 @@ def run_retrieval_evaluation(
         "split": split,
         "top_k": TOP_K,
         "groups": list(group_names),
+        "selection": selection,
         "planned_questions": len(tasks),
         "planned_question_ids": planned_ids,
+        "completed_question_ids": progress["completed_question_ids"],
+        "remaining_question_ids": progress["remaining_question_ids"],
         "methods": {},
     }
     for method in method_names:
@@ -1444,6 +1573,13 @@ def run_retrieval_evaluation(
         "executed": executed,
         **load_stats,
     }
+    manifest["progress"] = _compute_progress(
+        planned_ids=planned_ids,
+        method_names=method_names,
+        group_names=group_names,
+        method_versions=method_versions,
+        existing=existing,
+    )
     _write_json(manifest_path, manifest)
     return summary
 
@@ -1476,6 +1612,29 @@ def format_retrieval_summary(summary: Mapping[str, Any]) -> str:
         f"计划题数={summary['planned_questions']}，"
         f"Top-{summary['top_k']}"
     ]
+    selection = summary.get("selection")
+    if isinstance(selection, Mapping):
+        if selection.get("mode") == "full":
+            lines.append(
+                f"  范围：全部 {selection['split_question_count']} 道 "
+                f"{summary['split']} 题"
+            )
+        else:
+            lines.append(
+                f"  试跑范围：{selection['selected_question_count']}/"
+                f"{selection['split_question_count']} 道 {summary['split']} 题"
+                f"（模式 {selection['mode']}）；本划分未覆盖题号："
+                f"{_format_ids(selection['deferred_split_question_ids'])}"
+            )
+    if (
+        "completed_question_ids" in summary
+        and "remaining_question_ids" in summary
+    ):
+        lines.append(
+            f"  进度：已完成 {len(summary['completed_question_ids'])}/"
+            f"{summary['planned_questions']} 题；本次剩余题号："
+            f"{_format_ids(summary['remaining_question_ids'])}"
+        )
     for method, method_summary in summary["methods"].items():
         lines.append(
             f"方法 {method}（版本 {method_summary['version']}）"
@@ -1488,7 +1647,8 @@ def format_retrieval_summary(summary: Mapping[str, Any]) -> str:
                 f"计划分母 {group_summary['planned_denominator']}；"
                 f"Hit@5（有效）{_format_rate(group_summary['hit_at_5_valid'])}；"
                 f"Hit@5（计划）{_format_rate(group_summary['hit_at_5_planned'])}；"
-                f"空结果 {group_summary['empty_result_count']}；"
+                f"空结果 {group_summary['empty_result_count']}"
+                f"（{_format_ids(group_summary['empty_result_ids'])}）；"
                 f"异常 {group_summary['error_count']}"
             )
             if group_summary["error_ids"]:

@@ -1,0 +1,466 @@
+{
+  "cases": {
+    "R-007": {
+      "answer_group_A": {
+        "gold_ranks_in_full_index": {
+          "webarena:unknown:l151-170:c7200-8200:aa326b96dab6": {
+            "rank": 50,
+            "score": 3.6472108035712885
+          }
+        },
+        "hit_at_5": 0.0,
+        "query": "WebArena 如何保证环境的可复现性？",
+        "status": "ok",
+        "top_k_hits": [
+          {
+            "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+            "is_gold": false,
+            "rank": 1,
+            "score": 6.306909788033137
+          },
+          {
+            "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+            "is_gold": false,
+            "rank": 2,
+            "score": 6.24580709474866
+          },
+          {
+            "chunk_id": "webarena:2-we-bar-e-n-a-websites-as-an-environment-for-autonomous-agents:l163-200:c8000-9000:46311a7587bf",
+            "is_gold": false,
+            "rank": 3,
+            "score": 6.192479038159444
+          },
+          {
+            "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+            "is_gold": false,
+            "rank": 4,
+            "score": 5.873557444976717
+          },
+          {
+            "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+            "is_gold": false,
+            "rank": 5,
+            "score": 5.803063398536909
+          }
+        ],
+        "total_hits_in_full_index": 74,
+        "valid": true
+      },
+      "answer_group_B": {
+        "gold_ranks_in_full_index": {
+          "webarena:unknown:l151-170:c7200-8200:aa326b96dab6": {
+            "rank": 1,
+            "score": 31.718427992192563
+          }
+        },
+        "hit_at_5": 1.0,
+        "query": "WebArena 如何保证环境的可复现性？ WebArena reproducibility standalone environment without live websites",
+        "status": "ok",
+        "top_k_hits": [
+          {
+            "chunk_id": "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+            "is_gold": true,
+            "rank": 1,
+            "score": 31.718427992192563
+          },
+          {
+            "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+            "is_gold": false,
+            "rank": 2,
+            "score": 19.470877436116222
+          },
+          {
+            "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+            "is_gold": false,
+            "rank": 3,
+            "score": 14.859320935323248
+          },
+          {
+            "chunk_id": "webarena:appendix:l1328-1342:c59200-60200:b69caecb20da",
+            "is_gold": false,
+            "rank": 4,
+            "score": 14.711896662414148
+          },
+          {
+            "chunk_id": "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+            "is_gold": false,
+            "rank": 5,
+            "score": 13.781847348792562
+          }
+        ],
+        "total_hits_in_full_index": 543,
+        "valid": true
+      },
+      "case_type": "gained_A_miss_to_B_hit",
+      "current_top_chunks": [
+        {
+          "char_end": 5800,
+          "char_start": 4800,
+          "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+          "line_end": 135,
+          "line_start": 123,
+          "rank": 1,
+          "score": 6.306909788033137,
+          "section": "1 INTRODUCTION",
+          "text": "neralizability of AI agents to successfully understand, adapt, and operate within complex real-world situations. We introduce WebArena, a realistic and reproducible web environment designed to facilitate the development of autonomous agents capable of executing tasks (§2). An overview of WebArena is in Figure 1. Our environment comprises four fully operational, self-hosted web applications, each representing a distinct domain prevalent on the internet: online shopping, discussion forums, collaborative development, and business content management. Furthermore, WebArena incorporates several utility tools, such as map, calculator, and scratchpad, to best support possible human-like task executions. Lastly, WebArena is complemented by an extensive collection of documentation and knowledge bases that vary from general resources like English Wikipedia to more domain-specific references, such as manuals for using the integrated development tool (Fan et al., 2022). The content populating these"
+        }
+      ],
+      "english_keywords": "WebArena reproducibility standalone environment without live websites",
+      "explanation": "中文原问在 FTS5 unicode61 下被切成英文专名 webarena 与一整段 OOV 中文串；中文串在英文语料中零命中，OR 查询退化为只用 webarena 单 Token 排序，同一论文的 4 道开发题得到完全相同的 Top-5，标准块仅排第 50（3.647211）。B 组追加 7 个英文关键词后，标准块命中 reproducibility、standalone、environment、without、live、websites 六词，升至第 1（31.718428），Hit@5 由 0 变 1。",
+      "gold_chunks": [
+        {
+          "char_end": 8200,
+          "char_start": 7200,
+          "chunk_id": "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+          "line_end": 170,
+          "line_start": 151,
+          "section": "Unknown",
+          "source_lines": [
+            {
+              "line": 151,
+              "text": "based tasks (§4). These agents are implemented in a few-shot in-context learning fashion with"
+            },
+            {
+              "line": 152,
+              "text": "powerful large language models (LLMs) such as GPT-4 and PALM-2. Experiment results show that"
+            },
+            {
+              "line": 153,
+              "text": "the best GPT-4 agent performance is somewhat limited, with an end-to-end task success rate of only"
+            },
+            {
+              "line": 154,
+              "text": "14.41%, while the human performance is 78.24%. We hypothesize that the limited performance of"
+            },
+            {
+              "line": 155,
+              "text": "current LLMs stems from a lack of crucial capabilities such as active exploration and failure recovery"
+            },
+            {
+              "line": 156,
+              "text": "to successfully perform complex tasks (§5.1). These outcomes underscore the necessity for further"
+            },
+            {
+              "line": 157,
+              "text": "development towards robust and effective agents (LeCun, 2022) in WebArena."
+            },
+            {
+              "line": 158,
+              "text": ""
+            },
+            {
+              "line": 159,
+              "text": "2"
+            },
+            {
+              "line": 160,
+              "text": "WE BAR E N A: WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS"
+            },
+            {
+              "line": 161,
+              "text": ""
+            },
+            {
+              "line": 162,
+              "text": "Our goal is to create a realistic and reproducible web environment. We achieve reproducibility by"
+            },
+            {
+              "line": 163,
+              "text": "making the environment standalone, without relying on live websites. This circumvents technical"
+            },
+            {
+              "line": 164,
+              "text": ""
+            },
+            {
+              "line": 165,
+              "text": "2"
+            },
+            {
+              "line": 166,
+              "text": ""
+            },
+            {
+              "line": 167,
+              "text": "Published as a conference paper at ICLR 2024"
+            },
+            {
+              "line": 168,
+              "text": ""
+            },
+            {
+              "line": 169,
+              "text": "Create an efficient itinerary to visit all of Pittsburgh's art museums with minimal driving distance "
+            },
+            {
+              "line": 170,
+              "text": "starting from Schenley Park. Log the order in my “awesome-northeast-us-travel” repository"
+            }
+          ],
+          "text": "ing fashion with powerful large language models (LLMs) such as GPT-4 and PALM-2. Experiment results show that the best GPT-4 agent performance is somewhat limited, with an end-to-end task success rate of only 14.41%, while the human performance is 78.24%. We hypothesize that the limited performance of current LLMs stems from a lack of crucial capabilities such as active exploration and failure recovery to successfully perform complex tasks (§5.1). These outcomes underscore the necessity for further development towards robust and effective agents (LeCun, 2022) in WebArena. 2 WE BAR E N A: WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS Our goal is to create a realistic and reproducible web environment. We achieve reproducibility by making the environment standalone, without relying on live websites. This circumvents technical 2 Published as a conference paper at ICLR 2024 Create an efficient itinerary to visit all of Pittsburgh's art museums with minimal driving distance starting from "
+        }
+      ],
+      "overlap": {
+        "top_k_overlap_with_gold": [
+          {
+            "chunk_id": "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+            "gold_chunk_id": "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+            "overlap_chars": 1000,
+            "rank": 1
+          }
+        ],
+        "top_k_overlapping_pairs": []
+      },
+      "paper_id": "webarena",
+      "query_a": "WebArena 如何保证环境的可复现性？",
+      "query_b": "WebArena 如何保证环境的可复现性？ WebArena reproducibility standalone environment without live websites",
+      "question_id": "R-007",
+      "standard_evidence": {
+        "ground_truth_chunk_ids": [
+          "webarena:unknown:l151-170:c7200-8200:aa326b96dab6"
+        ],
+        "mapping_status": "unique",
+        "old_chunk_ids": [
+          "webarena:0010:26afef7e6491"
+        ],
+        "support_quote": "Our goal is to create a realistic and reproducible web environment. We achieve reproducibility by making the environment standalone, without relying on live websites."
+      },
+      "tokens_a": [
+        "webarena",
+        "如何保证环境的可复现性"
+      ],
+      "tokens_a_in_gold_text": {
+        "webarena": true,
+        "如何保证环境的可复现性": false
+      },
+      "tokens_b": [
+        "webarena",
+        "如何保证环境的可复现性",
+        "reproducibility",
+        "standalone",
+        "environment",
+        "without",
+        "live",
+        "websites"
+      ],
+      "tokens_b_in_gold_text": {
+        "environment": true,
+        "live": true,
+        "reproducibility": true,
+        "standalone": true,
+        "webarena": true,
+        "websites": true,
+        "without": true,
+        "如何保证环境的可复现性": false
+      }
+    },
+    "R-054": {
+      "answer_group_A": {
+        "gold_ranks_in_full_index": {
+          "osworld:4-1-llm-and-vlm-agent-baselines:l910-1043:c28000-29000:a6eef4c01a80": null
+        },
+        "hit_at_5": 0.0,
+        "query": "在 OSWorld 上评估的 LLM/VLM 智能体整体成功率表现如何？",
+        "status": "ok",
+        "top_k_hits": [
+          {
+            "chunk_id": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+            "is_gold": false,
+            "rank": 1,
+            "score": 16.6443406980207
+          },
+          {
+            "chunk_id": "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+            "is_gold": false,
+            "rank": 2,
+            "score": 13.512208378248843
+          },
+          {
+            "chunk_id": "osworld:4-1-llm-and-vlm-agent-baselines:l899-924:c27200-28200:912250fb5ad5",
+            "is_gold": false,
+            "rank": 3,
+            "score": 11.741353196904392
+          },
+          {
+            "chunk_id": "osworld:references:l5106-5120:c164000-165000:600157d920b6",
+            "is_gold": false,
+            "rank": 4,
+            "score": 10.945777026791797
+          },
+          {
+            "chunk_id": "osworld:1-introduction:l123-135:c5600-6600:5a060cb15920",
+            "is_gold": false,
+            "rank": 5,
+            "score": 10.861946302273605
+          }
+        ],
+        "total_hits_in_full_index": 455,
+        "valid": true
+      },
+      "answer_group_B": {
+        "gold_ranks_in_full_index": {
+          "osworld:4-1-llm-and-vlm-agent-baselines:l910-1043:c28000-29000:a6eef4c01a80": {
+            "rank": 25,
+            "score": 13.830806775119981
+          }
+        },
+        "hit_at_5": 0.0,
+        "query": "在 OSWorld 上评估的 LLM/VLM 智能体整体成功率表现如何？ OSWorld LLM VLM agents overall success rate accessibility tree GPT-4",
+        "status": "ok",
+        "top_k_hits": [
+          {
+            "chunk_id": "osworld:unknown:l1121-1139:c29600-30600:2d21ffb6ac71",
+            "is_gold": false,
+            "rank": 1,
+            "score": 29.754660940853135
+          },
+          {
+            "chunk_id": "osworld:4-1-llm-and-vlm-agent-baselines:l899-924:c27200-28200:912250fb5ad5",
+            "is_gold": false,
+            "rank": 2,
+            "score": 25.662344028944435
+          },
+          {
+            "chunk_id": "osworld:references:l3209-3357:c97600-98600:1be37a627c9c",
+            "is_gold": false,
+            "rank": 3,
+            "score": 23.387185918553033
+          },
+          {
+            "chunk_id": "osworld:references:l3139-3202:c96000-97000:288c07142f61",
+            "is_gold": false,
+            "rank": 4,
+            "score": 22.17415382055134
+          },
+          {
+            "chunk_id": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+            "is_gold": false,
+            "rank": 5,
+            "score": 21.53291930257192
+          }
+        ],
+        "total_hits_in_full_index": 1724,
+        "valid": true
+      },
+      "case_type": "both_miss",
+      "current_top_chunks": [
+        {
+          "char_end": 27400,
+          "char_start": 26400,
+          "chunk_id": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+          "line_end": 901,
+          "line_start": 873,
+          "rank": 1,
+          "score": 16.6443406980207,
+          "section": "Unknown",
+          "text": "se findings highlight the complexity and challenge of tasks in our dataset, which demand more time and effort. The lower accuracy rate further indicates that our tasks require a higher level of understanding and proficiency, underscoring the need for advanced models and techniques to tackle them effectively. 100 0 WebArena Ours 30 Figure 4: Human operation time and accuracy on OSWORLD and WebArena. 4 Benchmarking LLM and VLM Agent Baselines In this section, we present the implementation details and experimental settings for several state-ofthe-art LLM and VLM agent baselines on OSWORLD benchmark, as well as their performance. 4.1 LLM and VLM Agent Baselines We evaluate state-of-the-art open-source LLMs and VLMs such as Mixtral [23] and Llama-3 [39], and closed-source ones such as GPT, Gemini, Claude on OSWORLD. We also explore methods such as the Set-of-Marks aided approach [61, 14], which has been demonstrated to improve spatial capabilities for visual reasoning. For each method, we p"
+        }
+      ],
+      "english_keywords": "OSWorld LLM VLM agents overall success rate accessibility tree GPT-4",
+      "explanation": "标准块是 1,000 字符的 OSWorld 结果表，块内不含 OSWorld、LLM、VLM 等词，A 组纯中文与专名查询在全部 455 条命中中都找不到它。B 组追加英文关键词后它仅排第 25（13.830807，仍在 Top-5 之外）。同时，B 组 Top-5 第 2 名与标准块按 200 字符重叠区相交，第 5 名又与第 2 名重叠 200 字符；两个 Top-5 名额被相邻重叠窗占用，却没有带回标准块，体现 1,000/200 滑窗的重叠代价。",
+      "gold_chunks": [
+        {
+          "char_end": 29000,
+          "char_start": 28000,
+          "chunk_id": "osworld:4-1-llm-and-vlm-agent-baselines:l910-1043:c28000-29000:a6eef4c01a80",
+          "line_end": 1043,
+          "line_start": 910,
+          "section": "4.1 LLM and VLM Agent Baselines",
+          "text": "pps), for gaining insights from interfaces and operation logic. See C.1 and C.6 for more details. Inputs Model Success Rate (↑) OS Office Daily Profess. Workflow Overall A11y tree Mixtral-8x7B 12.50% 1.01% 4.79% 6.12% 0.09% 2.98% Llama-3-70B 4.17% 1.87% 2.71% 0.00% 0.93% 1.61% GPT-3.5 4.17% 4.43% 2.71% 0.00% 1.62% 2.69% GPT-4 20.83% 3.58% 25.64% 26.53% 2.97% 12.24% Gemini-Pro 4.17% 1.71% 3.99% 4.08% 0.63% 2.37% Gemini-Pro-1.5 12.50% 2.56% 7.83% 4.08% 3.60% 4.81% Qwen-Max 29.17% 3.58% 8.36% 10.20% 2.61% 6.87% GPT-4o 20.83% 6.99% 16.81% 16.33% 7.56% 11.36% Screenshot CogAgent 4.17% 0.85% 2.71% 0.00% 0.00% 1.11% GPT-4V 12.50% 1.86% 7.58% 4.08% 6.04% 5.26% Gemini-ProV 8.33% 3.58% 6.55% 16.33% 2.08% 5.80% Gemini-Pro-1.5 12.50% 6.99% 2.71% 6.12% 3.60% 5.40% Claude-3-Opus 4.17% 1.87% 2.71% 2.04% 2.61% 2.42% GPT-4o 8.33% 3.58% 6.07% 4.08% 5.58% 5.03% Screenshot CogAgent 4.17% 0.85% 2.71% 0.62% 0.09% 1.32% + A11y tree GPT-4V 16.66% 6.99% 24.50% 18.37% 4.64% 12.17% Gemini-ProV 4.17% 4.43% 6.55% "
+        }
+      ],
+      "overlap": {
+        "top_k_overlap_with_gold": [
+          {
+            "chunk_id": "osworld:4-1-llm-and-vlm-agent-baselines:l899-924:c27200-28200:912250fb5ad5",
+            "gold_chunk_id": "osworld:4-1-llm-and-vlm-agent-baselines:l910-1043:c28000-29000:a6eef4c01a80",
+            "overlap_chars": 200,
+            "rank": 2
+          }
+        ],
+        "top_k_overlapping_pairs": [
+          {
+            "chunk_a": "osworld:4-1-llm-and-vlm-agent-baselines:l899-924:c27200-28200:912250fb5ad5",
+            "chunk_b": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+            "overlap_chars": 200,
+            "rank_a": 2,
+            "rank_b": 5
+          }
+        ]
+      },
+      "paper_id": "osworld",
+      "query_a": "在 OSWorld 上评估的 LLM/VLM 智能体整体成功率表现如何？",
+      "query_b": "在 OSWorld 上评估的 LLM/VLM 智能体整体成功率表现如何？ OSWorld LLM VLM agents overall success rate accessibility tree GPT-4",
+      "question_id": "R-054",
+      "standard_evidence": {
+        "ground_truth_chunk_ids": [
+          "osworld:4-1-llm-and-vlm-agent-baselines:l910-1043:c28000-29000:a6eef4c01a80"
+        ],
+        "mapping_status": "unique",
+        "old_chunk_ids": [
+          "osworld:0036:b936a926b036"
+        ],
+        "support_quote": "Inputs Model Success Rate (↑) OS Office Daily Profess. Workflow Overall A11y tree Mixtral-8x7B 12.50% 1.01% 4.79% 6.12% 0.09% 2.98% Llama-3-70B 4.17% 1.87% 2.71% 0.00% 0.93% 1.61% GPT-3.5 4.17% 4.43% 2.71% 0.00% 1.62% 2.69% GPT-4 20.83% 3.58% 25.64% 26.53% 2.97% 12.24% Gemini-Pro 4.17% 1.71% 3.99% 4.08% 0.63% 2.37% Gemini-Pro-1.5 12.50% 2.56% 7.83% 4.08% 3.60% 4.81% Qwen-Max 29.17% 3.58% 8.36% 10.20% 2.61% 6.87% GPT-4o 20.83% 6.99% 16.81% 16.33% 7.56% 11.36%"
+      },
+      "tokens_a": [
+        "在",
+        "osworld",
+        "上评估的",
+        "llm",
+        "vlm",
+        "智能体整体成功率表现如何"
+      ],
+      "tokens_a_in_gold_text": {
+        "llm": false,
+        "osworld": false,
+        "vlm": false,
+        "上评估的": false,
+        "在": false,
+        "智能体整体成功率表现如何": false
+      },
+      "tokens_b": [
+        "在",
+        "osworld",
+        "上评估的",
+        "llm",
+        "vlm",
+        "智能体整体成功率表现如何",
+        "agents",
+        "overall",
+        "success",
+        "rate",
+        "accessibility",
+        "tree",
+        "gpt",
+        "4"
+      ],
+      "tokens_b_in_gold_text": {
+        "4": true,
+        "accessibility": false,
+        "agents": false,
+        "gpt": true,
+        "llm": false,
+        "osworld": false,
+        "overall": true,
+        "rate": true,
+        "success": true,
+        "tree": true,
+        "vlm": false,
+        "上评估的": false,
+        "在": false,
+        "智能体整体成功率表现如何": false
+      }
+    }
+  },
+  "pending_learner_review": true,
+  "review_note": "本文件是已落盘运行结果的结构化失分回查；成绩表与技术取舍仍需真实学习者复核，三条复盘尚未填写。",
+  "schema_version": 1,
+  "source_run": {
+    "chunks": "corpus/chunks.jsonl",
+    "queries": "data/t09_r100_queries.jsonl",
+    "questions": "data/R100.jsonl",
+    "run_dir": "runs/d03-t11-bm25-dev-50"
+  },
+  "split": "dev",
+  "task": "D03 T11"
+}
