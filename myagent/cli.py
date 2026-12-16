@@ -18,6 +18,7 @@ from myagent.chat import (
     format_chat_error,
     format_chat_result,
 )
+from myagent.interactive import run_interactive_chat
 from myagent.client import (
     ModelConfigurationError,
     OpenAICompatibleClient,
@@ -92,6 +93,11 @@ from myagent.session import (
     SessionStore,
     SessionStoreError,
     normalize_session_id,
+)
+from myagent.trace import (
+    DEFAULT_TRACE_DIR,
+    TraceStore,
+    TraceStoreError,
 )
 
 
@@ -734,12 +740,15 @@ def build_parser() -> ArgumentParser:
 
     chat_command = commands.add_parser(
         "chat",
-        help="运行论文问答（NLU → Retrieve → Generate），可指定会话续聊",
+        help=(
+            "运行论文问答（NLU → Retrieve → Generate）："
+            "指定 --message 为单条模式，省略则进入交互模式"
+        ),
     )
     chat_command.add_argument(
         "--message",
-        required=True,
-        help="本轮用户消息",
+        default=None,
+        help="本轮用户消息；省略时进入可输入 /corpus、/trace、/new、/exit 的交互模式",
     )
     chat_command.add_argument(
         "--session",
@@ -751,6 +760,12 @@ def build_parser() -> ArgumentParser:
         type=Path,
         default=None,
         help="会话存档目录（默认 runs/sessions，已被 .gitignore 忽略）",
+    )
+    chat_command.add_argument(
+        "--trace-dir",
+        type=Path,
+        default=None,
+        help="轮次追踪 JSONL 目录（默认 runs/traces，已被 .gitignore 忽略）",
     )
     return parser
 
@@ -795,6 +810,11 @@ def main(
     retriever: Any = None,
     session_store: SessionStore | None = None,
     session_dir: Path | str | None = None,
+    trace_store: TraceStore | None = None,
+    trace_dir: Path | str | None = None,
+    input_stream: Any = None,
+    output_stream: Any = None,
+    error_stream: Any = None,
 ) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -806,6 +826,11 @@ def main(
             retriever=retriever,
             session_store=session_store,
             session_dir=session_dir,
+            trace_store=trace_store,
+            trace_dir=trace_dir,
+            input_stream=input_stream,
+            output_stream=output_stream,
+            error_stream=error_stream,
         )
     if args.command == "search":
         return _run_search(args, parser)
@@ -839,8 +864,19 @@ def _run_chat(
     retriever: Any = None,
     session_store: SessionStore | None = None,
     session_dir: Path | str | None = None,
+    trace_store: TraceStore | None = None,
+    trace_dir: Path | str | None = None,
+    input_stream: Any = None,
+    output_stream: Any = None,
+    error_stream: Any = None,
 ) -> int:
-    if not isinstance(args.message, str) or not args.message.strip():
+    output_stream = output_stream if output_stream is not None else sys.stdout
+    error_stream = error_stream if error_stream is not None else sys.stderr
+    input_stream = input_stream if input_stream is not None else sys.stdin
+    single_message = args.message is not None
+    if single_message and (
+        not isinstance(args.message, str) or not args.message.strip()
+    ):
         parser.error("消息不能为空，请输入论文相关问题。")
     resolved_session_id: str | None = None
     if args.session is not None:
@@ -848,6 +884,57 @@ def _run_chat(
             resolved_session_id = normalize_session_id(args.session)
         except SessionInputError as error:
             parser.error(str(error))
+
+    chat_model = model
+    if chat_model is None:
+        try:
+            chat_model = OpenAICompatibleClient(load_model_config())
+        except ModelConfigurationError as error:
+            parser.error(str(error))
+    chat_retriever = retriever if retriever is not None else PaperRetriever()
+
+    active_trace_store = trace_store
+    if active_trace_store is None:
+        configured_trace_dir = (
+            args.trace_dir
+            if args.trace_dir is not None
+            else trace_dir
+        )
+        active_trace_store = TraceStore(
+            configured_trace_dir
+            if configured_trace_dir is not None
+            else DEFAULT_TRACE_DIR
+        )
+
+    if not single_message:
+        active_store = session_store
+        if active_store is None:
+            configured_dir = (
+                args.session_dir
+                if args.session_dir is not None
+                else session_dir
+            )
+            active_store = SessionStore(
+                configured_dir
+                if configured_dir is not None
+                else DEFAULT_SESSION_DIR
+            )
+        if resolved_session_id is not None:
+            try:
+                active_store.load(resolved_session_id)
+            except SessionStoreError as error:
+                print(f"会话存档错误：{error}", file=error_stream)
+                return 1
+        return run_interactive_chat(
+            model=chat_model,
+            retriever=chat_retriever,
+            session_store=active_store,
+            trace_store=active_trace_store,
+            session_id=resolved_session_id,
+            input_stream=input_stream,
+            output_stream=output_stream,
+            error_stream=error_stream,
+        )
 
     active_store = session_store
     if active_store is None:
@@ -862,16 +949,9 @@ def _run_chat(
         try:
             active_store.load(resolved_session_id)
         except SessionStoreError as error:
-            print(f"会话存档错误：{error}", file=sys.stderr)
+            print(f"会话存档错误：{error}", file=error_stream)
             return 1
 
-    chat_model = model
-    if chat_model is None:
-        try:
-            chat_model = OpenAICompatibleClient(load_model_config())
-        except ModelConfigurationError as error:
-            parser.error(str(error))
-    chat_retriever = retriever if retriever is not None else PaperRetriever()
     try:
         result = chat(
             args.message,
@@ -879,14 +959,15 @@ def _run_chat(
             retriever=chat_retriever,
             session_id=resolved_session_id,
             session_store=active_store,
+            trace_store=active_trace_store,
         )
-    except SessionStoreError as error:
-        print(f"会话存档错误：{error}", file=sys.stderr)
+    except (SessionStoreError, TraceStoreError) as error:
+        print(f"存档错误：{error}", file=error_stream)
         return 1
     if result["status"] == "error":
-        print(format_chat_error(result), file=sys.stderr)
+        print(format_chat_error(result), file=error_stream)
         return 1
-    print(format_chat_result(result))
+    print(format_chat_result(result), file=output_stream)
     return 0
 
 
