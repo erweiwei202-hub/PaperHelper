@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "task": "D02 T05",
+  "facts_source": "data/t05_facts.json",
+  "facts_sha256": "103f2b065595c368a073c091a4f7689ed5ace68ae695361be69087853b6f78c3",
+  "split_source": "data/split.json",
+  "split_sha256": "e2b193b9778b0584a1ba0a693439987711ef6bb8338ac31a744d614a1cc45820",
+  "dev_papers": [
+    "selfrefine",
+    "agentboard",
+    "rap",
+    "osworld",
+    "selfrag",
+    "swebench",
+    "anytool",
+    "reflexion",
+    "promptbench",
+    "webarena"
+  ],
+  "dev_corpus_stats": {
+    "paper_count": 10,
+    "paragraph_chunks": 6898,
+    "window_policy_id": "window_1000_200",
+    "window_chunks": 1315,
+    "max_paragraph_chunk_chars": 3663,
+    "min_window_chunk_chars": 267,
+    "max_window_chunk_chars": 1000
+  },
+  "window_policy": {
+    "policy_id": "window_1000_200",
+    "method": "window",
+    "window_size": 1000,
+    "overlap": 200,
+    "step": 800
+  },
+  "chosen_policy": {
+    "policy_id": "window_1000_200",
+    "method": "window",
+    "window_size": 1000,
+    "overlap": 200,
+    "step": 800,
+    "config_path": "configs/chunking.json",
+    "config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "selected_option": "A",
+    "selected_by": "learner",
+    "selected_on": "2026-12-16",
+    "decision": "1000-character windows with 200-character overlap",
+    "cleaning_rules": {
+      "paragraph_boundary": "blank_line",
+      "line_fold": "collapse_whitespace_and_join_with_single_space",
+      "line_end_hyphen": "remove_only_between_ascii_letter_and_lowercase_ascii_letter; otherwise keep hyphen without space",
+      "line_provenance": "original_line_number_per_cleaned_character"
+    }
+  },
+  "review_summary": {
+    "origin": "ai_proposed_from_dev_corpus_exploration",
+    "independent_per_fact_human_annotation": false,
+    "learner_decision": "Learner reviewed the indicative Self-Refine example and chose Option A: 1000-character windows with 200-character overlap; the five AI-proposed facts were accepted as the basis of that choice.",
+    "note": "以下 5 条事实与主体/条件/结论锚点由 AI 从开发集论文提出，用于对比段落拼接与 1000 字符滑窗（重叠 200）。学习者在 D02 T05 审阅决定性 Self-Refine 示例后选择方案 A，并接受这 5 条事实作为比较基础；这不等于逐条独立人工标注。"
+  },
+  "methodology": {
+    "complete_definition": "单个块同时包含主体、条件、结论三组全部锚点（忽略大小写的精确子串）才计完整",
+    "quote_cross_check": "每个块同时核对是否包含清洗后的完整引句；锚点完整性与整句包含性必须一致，不一致即报错",
+    "extra_duplicate_blocks_definition": "对每个事实计 max(0, 完整覆盖该事实的块数 - 1)，再对全部事实求和"
+  },
+  "summary": {
+    "fact_count": 5,
+    "chosen_method": "window_1000_200",
+    "methods": {
+      "paragraph": {
+        "policy_id": "paragraph",
+        "complete_facts": 2,
+        "total_facts": 5,
+        "complete_fact_ids": [
+          "F1_reflexion_linguistic_feedback",
+          "F2_selfrag_then_retrieve"
+        ],
+        "incomplete_fact_ids": [
+          "F3_selfrefine_bbh_gain",
+          "F4_agentboard_final_success_metric",
+          "F5_webarena_information_seeking"
+        ],
+        "extra_duplicate_blocks": 0
+      },
+      "window_1000_200": {
+        "policy_id": "window_1000_200",
+        "complete_facts": 4,
+        "total_facts": 5,
+        "complete_fact_ids": [
+          "F2_selfrag_then_retrieve",
+          "F3_selfrefine_bbh_gain",
+          "F4_agentboard_final_success_metric",
+          "F5_webarena_information_seeking"
+        ],
+        "incomplete_fact_ids": [
+          "F1_reflexion_linguistic_feedback"
+        ],
+        "extra_duplicate_blocks": 0
+      }
+    }
+  },
+  "facts": [
+    {
+      "fact_id": "F1_reflexion_linguistic_feedback",
+      "paper_id": "reflexion",
+      "source_line_start": 33,
+      "source_line_end": 37,
+      "quote_line_start": 33,
+      "quote_line_end": 37,
+      "raw_quote": "We propose Reflexion, a\nnovel framework to reinforce language agents not by updating weights, but in-\nstead through linguistic feedback. Concretely, Reflexion agents verbally reflect\non task feedback signals, then maintain their own reflective text in an episodic\nmemory buffer to induce better decision-making in subsequent trials.",
+      "clean_quote": "We propose Reflexion, a novel framework to reinforce language agents not by updating weights, but instead through linguistic feedback. Concretely, Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective text in an episodic memory buffer to induce better decision-making in subsequent trials.",
+      "clean_quote_chars": 330,
+      "quote_span": {
+        "char_start": 724,
+        "char_end": 1054
+      },
+      "anchors": {
+        "主体": [
+          "We propose Reflexion",
+          "language agents"
+        ],
+        "条件": [
+          "not by updating weights, but instead through linguistic feedback",
+          "verbally reflect on task feedback signals",
+          "episodic memory buffer"
+        ],
+        "结论": [
+          "induce better decision-making in subsequent trials"
+        ]
+      },
+      "review": {
+        "origin": "ai_proposed",
+        "per_fact_human_verified": false,
+        "accepted_as_policy_basis": true,
+        "note": "AI 提案；学习者在 D02 T05 审阅决定性 Self-Refine 示例后选择方案 A，并接受这 5 条事实作为比较基础；未逐条独立人工标注。"
+      },
+      "methods": {
+        "paragraph": {
+          "chunk_count": 351,
+          "complete_chunk_count": 1,
+          "complete_chunk_ids": [
+            10
+          ],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [
+            {
+              "chunk_index": 10,
+              "line_start": 29,
+              "line_end": 46,
+              "char_start": 348,
+              "char_end": 1782,
+              "contains_clean_quote": true
+            }
+          ],
+          "partial_chunks": []
+        },
+        "window_1000_200": {
+          "chunk_count": 74,
+          "complete_chunk_count": 0,
+          "complete_chunk_ids": [],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [],
+          "partial_chunks": [
+            {
+              "chunk_index": 0,
+              "line_start": 1,
+              "line_end": 37,
+              "char_start": 0,
+              "char_end": 1000,
+              "contains_clean_quote": false,
+              "overlap_chars": 276,
+              "missing_anchors": [
+                {
+                  "group": "结论",
+                  "anchor": "induce better decision-making in subsequent trials"
+                }
+              ]
+            },
+            {
+              "chunk_index": 1,
+              "line_start": 34,
+              "line_end": 51,
+              "char_start": 800,
+              "char_end": 1800,
+              "contains_clean_quote": false,
+              "overlap_chars": 254,
+              "missing_anchors": [
+                {
+                  "group": "主体",
+                  "anchor": "We propose Reflexion"
+                },
+                {
+                  "group": "主体",
+                  "anchor": "language agents"
+                },
+                {
+                  "group": "条件",
+                  "anchor": "not by updating weights, but instead through linguistic feedback"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fact_id": "F2_selfrag_then_retrieve",
+      "paper_id": "selfrag",
+      "source_line_start": 268,
+      "source_line_end": 273,
+      "quote_line_start": 268,
+      "quote_line_end": 273,
+      "raw_quote": "Inference overview. Figure 1 and Algorithm 1 present an overview of SELF-RAG at inference. For\nevery x and preceding generation y<t, the model decodes a retrieval token to evaluate the utility\nof retrieval. If retrieval is not required, the model predicts the next output segment, as it does in a\nstandard LM. If retrieval is needed, the model generates: a critique token to evaluate the retrieved\npassage’s relevance, the next response segment, and a critique token to evaluate if the information in\nthe response segment is supported by the passage.",
+      "clean_quote": "Inference overview. Figure 1 and Algorithm 1 present an overview of SELF-RAG at inference. For every x and preceding generation y<t, the model decodes a retrieval token to evaluate the utility of retrieval. If retrieval is not required, the model predicts the next output segment, as it does in a standard LM. If retrieval is needed, the model generates: a critique token to evaluate the retrieved passage’s relevance, the next response segment, and a critique token to evaluate if the information in the response segment is supported by the passage.",
+      "clean_quote_chars": 550,
+      "quote_span": {
+        "char_start": 12240,
+        "char_end": 12790
+      },
+      "anchors": {
+        "主体": [
+          "overview of SELF-RAG at inference",
+          "the model"
+        ],
+        "条件": [
+          "For every x and preceding generation y<t, the model decodes a retrieval token to evaluate the utility of retrieval",
+          "If retrieval is not required",
+          "If retrieval is needed"
+        ],
+        "结论": [
+          "predicts the next output segment, as it does in a standard LM",
+          "generates: a critique token to evaluate the retrieved passage’s relevance",
+          "supported by the passage"
+        ]
+      },
+      "review": {
+        "origin": "ai_proposed",
+        "per_fact_human_verified": false,
+        "accepted_as_policy_basis": true,
+        "note": "AI 提案；学习者在 D02 T05 审阅决定性 Self-Refine 示例后选择方案 A，并接受这 5 条事实作为比较基础；未逐条独立人工标注。"
+      },
+      "methods": {
+        "paragraph": {
+          "chunk_count": 520,
+          "complete_chunk_count": 1,
+          "complete_chunk_ids": [
+            65
+          ],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [
+            {
+              "chunk_index": 65,
+              "line_start": 268,
+              "line_end": 275,
+              "char_start": 12240,
+              "char_end": 13046,
+              "contains_clean_quote": true
+            }
+          ],
+          "partial_chunks": []
+        },
+        "window_1000_200": {
+          "chunk_count": 134,
+          "complete_chunk_count": 1,
+          "complete_chunk_ids": [
+            15
+          ],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [
+            {
+              "chunk_index": 15,
+              "line_start": 264,
+              "line_end": 275,
+              "char_start": 12000,
+              "char_end": 13000,
+              "contains_clean_quote": true
+            }
+          ],
+          "partial_chunks": []
+        }
+      }
+    },
+    {
+      "fact_id": "F3_selfrefine_bbh_gain",
+      "paper_id": "selfrefine",
+      "source_line_start": 416,
+      "source_line_end": 421,
+      "quote_line_start": 416,
+      "quote_line_end": 421,
+      "raw_quote": "Although SELF-REFINE demonstrates limited efficacy in Math Reasoning, we observe gains with\n\nSELF-REFINE in a subset of Big-Bench Hard (Suzgun et al., 2022) tasks that typically require\na combination of commonsense reasoning and logic, such as date reasoning (Appendix D). This\nsuggests that SELF-REFINE may be more effective in scenarios where the interplay of logical analysis\nand knowledge acquired through pre-training facilitates self-verification.",
+      "clean_quote": "Although SELF-REFINE demonstrates limited efficacy in Math Reasoning, we observe gains with SELF-REFINE in a subset of Big-Bench Hard (Suzgun et al., 2022) tasks that typically require a combination of commonsense reasoning and logic, such as date reasoning (Appendix D). This suggests that SELF-REFINE may be more effective in scenarios where the interplay of logical analysis and knowledge acquired through pre-training facilitates self-verification.",
+      "clean_quote_chars": 452,
+      "quote_span": {
+        "char_start": 17887,
+        "char_end": 18339
+      },
+      "anchors": {
+        "主体": [
+          "SELF-REFINE"
+        ],
+        "条件": [
+          "subset of Big-Bench Hard",
+          "combination of commonsense reasoning and logic",
+          "interplay of logical analysis and knowledge acquired through pre-training"
+        ],
+        "结论": [
+          "observe gains with SELF-REFINE",
+          "may be more effective in scenarios",
+          "facilitates self-verification"
+        ]
+      },
+      "review": {
+        "origin": "ai_proposed",
+        "per_fact_human_verified": false,
+        "accepted_as_policy_basis": true,
+        "note": "AI 提案；学习者在 D02 T05 审阅决定性 Self-Refine 示例后选择方案 A，并接受这 5 条事实作为比较基础；未逐条独立人工标注。"
+      },
+      "methods": {
+        "paragraph": {
+          "chunk_count": 1091,
+          "complete_chunk_count": 0,
+          "complete_chunk_ids": [],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [],
+          "partial_chunks": [
+            {
+              "chunk_index": 93,
+              "line_start": 410,
+              "line_end": 416,
+              "char_start": 17314,
+              "char_end": 17978,
+              "contains_clean_quote": false,
+              "overlap_chars": 91,
+              "missing_anchors": [
+                {
+                  "group": "条件",
+                  "anchor": "subset of Big-Bench Hard"
+                },
+                {
+                  "group": "条件",
+                  "anchor": "combination of commonsense reasoning and logic"
+                },
+                {
+                  "group": "条件",
+                  "anchor": "interplay of logical analysis and knowledge acquired through pre-training"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "observe gains with SELF-REFINE"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "may be more effective in scenarios"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "facilitates self-verification"
+                }
+              ]
+            },
+            {
+              "chunk_index": 94,
+              "line_start": 418,
+              "line_end": 421,
+              "char_start": 17979,
+              "char_end": 18339,
+              "contains_clean_quote": false,
+              "overlap_chars": 360,
+              "missing_anchors": [
+                {
+                  "group": "结论",
+                  "anchor": "observe gains with SELF-REFINE"
+                }
+              ]
+            }
+          ]
+        },
+        "window_1000_200": {
+          "chunk_count": 180,
+          "complete_chunk_count": 1,
+          "complete_chunk_ids": [
+            22
+          ],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [
+            {
+              "chunk_index": 22,
+              "line_start": 412,
+              "line_end": 425,
+              "char_start": 17600,
+              "char_end": 18600,
+              "contains_clean_quote": true
+            }
+          ],
+          "partial_chunks": []
+        }
+      }
+    },
+    {
+      "fact_id": "F4_agentboard_final_success_metric",
+      "paper_id": "agentboard",
+      "source_line_start": 233,
+      "source_line_end": 238,
+      "quote_line_start": 233,
+      "quote_line_end": 238,
+      "raw_quote": "Nonetheless, most current evaluations predominantly rely on the final success rate as their metric,\nwhich provides limited insights into these intricate processes (Liu et al., 2023a; Wang et al., 2023b;\nYao et al., 2023; Liu et al., 2023b; Mialon et al., 2023). This simplified evaluation is particularly\n\ninadequate in challenging environments where most models demonstrate nearly zero success rates,\nconsequently blurring finer distinctions and obscuring underlying mechanisms (Liu et al., 2023a).",
+      "clean_quote": "Nonetheless, most current evaluations predominantly rely on the final success rate as their metric, which provides limited insights into these intricate processes (Liu et al., 2023a; Wang et al., 2023b; Yao et al., 2023; Liu et al., 2023b; Mialon et al., 2023). This simplified evaluation is particularly inadequate in challenging environments where most models demonstrate nearly zero success rates, consequently blurring finer distinctions and obscuring underlying mechanisms (Liu et al., 2023a).",
+      "clean_quote_chars": 498,
+      "quote_span": {
+        "char_start": 4832,
+        "char_end": 5330
+      },
+      "anchors": {
+        "主体": [
+          "most current evaluations",
+          "final success rate as their metric",
+          "This simplified evaluation"
+        ],
+        "条件": [
+          "challenging environments where most models demonstrate nearly zero success rates"
+        ],
+        "结论": [
+          "particularly inadequate",
+          "blurring finer distinctions and obscuring underlying mechanisms"
+        ]
+      },
+      "review": {
+        "origin": "ai_proposed",
+        "per_fact_human_verified": false,
+        "accepted_as_policy_basis": true,
+        "note": "AI 提案；学习者在 D02 T05 审阅决定性 Self-Refine 示例后选择方案 A，并接受这 5 条事实作为比较基础；未逐条独立人工标注。"
+      },
+      "methods": {
+        "paragraph": {
+          "chunk_count": 836,
+          "complete_chunk_count": 0,
+          "complete_chunk_ids": [],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [],
+          "partial_chunks": [
+            {
+              "chunk_index": 68,
+              "line_start": 230,
+              "line_end": 235,
+              "char_start": 4531,
+              "char_end": 5136,
+              "contains_clean_quote": false,
+              "overlap_chars": 304,
+              "missing_anchors": [
+                {
+                  "group": "条件",
+                  "anchor": "challenging environments where most models demonstrate nearly zero success rates"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "particularly inadequate"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "blurring finer distinctions and obscuring underlying mechanisms"
+                }
+              ]
+            },
+            {
+              "chunk_index": 69,
+              "line_start": 237,
+              "line_end": 238,
+              "char_start": 5137,
+              "char_end": 5330,
+              "contains_clean_quote": false,
+              "overlap_chars": 193,
+              "missing_anchors": [
+                {
+                  "group": "主体",
+                  "anchor": "most current evaluations"
+                },
+                {
+                  "group": "主体",
+                  "anchor": "final success rate as their metric"
+                },
+                {
+                  "group": "主体",
+                  "anchor": "This simplified evaluation"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "particularly inadequate"
+                }
+              ]
+            }
+          ]
+        },
+        "window_1000_200": {
+          "chunk_count": 167,
+          "complete_chunk_count": 1,
+          "complete_chunk_ids": [
+            6
+          ],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [
+            {
+              "chunk_index": 6,
+              "line_start": 232,
+              "line_end": 245,
+              "char_start": 4800,
+              "char_end": 5800,
+              "contains_clean_quote": true
+            }
+          ],
+          "partial_chunks": [
+            {
+              "chunk_index": 5,
+              "line_start": 192,
+              "line_end": 234,
+              "char_start": 4000,
+              "char_end": 5000,
+              "contains_clean_quote": false,
+              "overlap_chars": 168,
+              "missing_anchors": [
+                {
+                  "group": "主体",
+                  "anchor": "This simplified evaluation"
+                },
+                {
+                  "group": "条件",
+                  "anchor": "challenging environments where most models demonstrate nearly zero success rates"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "particularly inadequate"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "blurring finer distinctions and obscuring underlying mechanisms"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fact_id": "F5_webarena_information_seeking",
+      "paper_id": "webarena",
+      "source_line_start": 472,
+      "source_line_end": 476,
+      "quote_line_start": 472,
+      "quote_line_end": 476,
+      "raw_quote": "(1) Information-seeking tasks expect a textual response. Importantly, these tasks in WebArena\n\noften require navigation across multiple pages or focus on user-centric content. This makes\nthem distinct from open-domain question-answering (Yang et al., 2018; Kwiatkowski et al.,\n2019), which focuses on querying general knowledge with a simple retrieval step.",
+      "clean_quote": "(1) Information-seeking tasks expect a textual response. Importantly, these tasks in WebArena often require navigation across multiple pages or focus on user-centric content. This makes them distinct from open-domain question-answering (Yang et al., 2018; Kwiatkowski et al., 2019), which focuses on querying general knowledge with a simple retrieval step.",
+      "clean_quote_chars": 356,
+      "quote_span": {
+        "char_start": 20599,
+        "char_end": 20955
+      },
+      "anchors": {
+        "主体": [
+          "Information-seeking tasks",
+          "tasks in WebArena"
+        ],
+        "条件": [
+          "require navigation across multiple pages or focus on user-centric content"
+        ],
+        "结论": [
+          "distinct from open-domain question-answering",
+          "simple retrieval step"
+        ]
+      },
+      "review": {
+        "origin": "ai_proposed",
+        "per_fact_human_verified": false,
+        "accepted_as_policy_basis": true,
+        "note": "AI 提案；学习者在 D02 T05 审阅决定性 Self-Refine 示例后选择方案 A，并接受这 5 条事实作为比较基础；未逐条独立人工标注。"
+      },
+      "methods": {
+        "paragraph": {
+          "chunk_count": 405,
+          "complete_chunk_count": 0,
+          "complete_chunk_ids": [],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [],
+          "partial_chunks": [
+            {
+              "chunk_index": 113,
+              "line_start": 472,
+              "line_end": 472,
+              "char_start": 20599,
+              "char_end": 20692,
+              "contains_clean_quote": false,
+              "overlap_chars": 93,
+              "missing_anchors": [
+                {
+                  "group": "条件",
+                  "anchor": "require navigation across multiple pages or focus on user-centric content"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "distinct from open-domain question-answering"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "simple retrieval step"
+                }
+              ]
+            },
+            {
+              "chunk_index": 114,
+              "line_start": 474,
+              "line_end": 479,
+              "char_start": 20693,
+              "char_end": 21241,
+              "contains_clean_quote": false,
+              "overlap_chars": 262,
+              "missing_anchors": [
+                {
+                  "group": "主体",
+                  "anchor": "Information-seeking tasks"
+                },
+                {
+                  "group": "主体",
+                  "anchor": "tasks in WebArena"
+                }
+              ]
+            }
+          ]
+        },
+        "window_1000_200": {
+          "chunk_count": 98,
+          "complete_chunk_count": 1,
+          "complete_chunk_ids": [
+            25
+          ],
+          "extra_duplicate_blocks": 0,
+          "complete_chunks": [
+            {
+              "chunk_index": 25,
+              "line_start": 457,
+              "line_end": 477,
+              "char_start": 20000,
+              "char_end": 21000,
+              "contains_clean_quote": true
+            }
+          ],
+          "partial_chunks": [
+            {
+              "chunk_index": 26,
+              "line_start": 475,
+              "line_end": 488,
+              "char_start": 20800,
+              "char_end": 21800,
+              "contains_clean_quote": false,
+              "overlap_chars": 155,
+              "missing_anchors": [
+                {
+                  "group": "主体",
+                  "anchor": "Information-seeking tasks"
+                },
+                {
+                  "group": "主体",
+                  "anchor": "tasks in WebArena"
+                },
+                {
+                  "group": "条件",
+                  "anchor": "require navigation across multiple pages or focus on user-centric content"
+                },
+                {
+                  "group": "结论",
+                  "anchor": "distinct from open-domain question-answering"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
