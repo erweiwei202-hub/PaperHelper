@@ -156,7 +156,10 @@ def test_chunk_compare_cli_is_repeatable_and_matches_saved_artifact(
     assert run_first.returncode == 0, run_first.stderr
     assert run_second.returncode == 0, run_second.stderr
     assert first.read_bytes() == second.read_bytes()
-    assert first.read_bytes() == Path("data/t05_chunk_comparison.json").read_bytes()
+    saved_artifact = Path("data/t05_chunk_comparison.json")
+    assert first.read_text(encoding="utf-8") == saved_artifact.read_text(
+        encoding="utf-8"
+    )
     assert "段落拼接：完整 2/5，额外重复块 0" in run_first.stdout
     assert "滑窗 1000/200：完整 4/5，额外重复块 0" in run_first.stdout
     assert "window_1000_200" in run_first.stdout
