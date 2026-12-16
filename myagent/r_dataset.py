@@ -7,6 +7,7 @@ import json
 import os
 import re
 import tempfile
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Sequence
@@ -68,7 +69,9 @@ def normalize_whitespace(text: str) -> str:
 
 
 def normalize_question(text: str) -> str:
-    normalized = re.sub(r"\s+", " ", text).strip().casefold()
+    normalized = re.sub(
+        r"\s+", " ", unicodedata.normalize("NFKC", text)
+    ).strip().casefold()
     return normalized.rstrip("?？。.!！")
 
 

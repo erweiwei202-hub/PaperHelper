@@ -762,7 +762,11 @@ def test_validate_r_rejects_duplicate_id_and_normalized_duplicate_question(
 
     workspace = build_valid_r_workspace(tmp_path)
     records = load_dataset(workspace["dataset"])
-    records[1]["query"] = f"  {records[0]['query'].upper()}  "
+    fullwidth_question = "".join(
+        chr(ord(char) + 0xFEE0) if "!" <= char <= "~" else char
+        for char in records[0]["query"].upper()
+    )
+    records[1]["query"] = f"  {fullwidth_question}  "
     records[2]["id"] = records[0]["id"]
     records[2]["source"]["source_id"] = records[0]["id"]
     bad_path = write_dataset(tmp_path / "R_duplicate.jsonl", records)
