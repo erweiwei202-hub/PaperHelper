@@ -101,6 +101,8 @@ def run_in_process(
     *,
     groups: tuple[str, ...] = ("A", "B"),
     run_name: str = "run",
+    limit: int | None = None,
+    question_ids: list[str] | None = None,
 ) -> tuple[dict[str, object], Path]:
     from myagent.evaluation.retrieval import run_retrieval_evaluation
 
@@ -113,8 +115,273 @@ def run_in_process(
         methods=("fake",),
         groups=groups,
         retrievers={"fake": retriever},
+        limit=limit,
+        question_ids=question_ids,
     )
     return summary, run_dir
+
+
+def pilot_questions() -> list[dict[str, object]]:
+    return [
+        {
+            "id": "Q-1",
+            "split": "dev",
+            "query": "题一",
+            "english_keywords": "alpha",
+            "ground_truth_chunk_ids": ["c-1"],
+        },
+        {
+            "id": "Q-2",
+            "split": "dev",
+            "query": "题二",
+            "english_keywords": "beta",
+            "ground_truth_chunk_ids": ["c-2"],
+        },
+        {
+            "id": "Q-3",
+            "split": "dev",
+            "query": "题三",
+            "english_keywords": "gamma",
+            "ground_truth_chunk_ids": ["c-3"],
+        },
+        {
+            "id": "Q-4",
+            "split": "dev",
+            "query": "题四",
+            "english_keywords": "delta",
+            "ground_truth_chunk_ids": ["c-4"],
+        },
+        {
+            "id": "Q-val",
+            "split": "val",
+            "query": "验证题不参与开发试跑",
+            "english_keywords": "secret",
+            "ground_truth_chunk_ids": ["c-9"],
+        },
+    ]
+
+
+def pilot_answers() -> dict[str, object]:
+    return {
+        "题一": [{"chunk_id": "c-1", "score": 1.0}],
+        "题一 alpha": [{"chunk_id": "c-1", "score": 2.0}],
+        "题二": [{"chunk_id": "c-3", "score": 0.5}],
+        "题二 beta": [{"chunk_id": "c-2", "score": 2.0}],
+        "题三": [],
+        "题三 gamma": [],
+        "题四": [],
+        "题四 delta": [],
+    }
+
+
+def test_pilot_limit_selects_subset_and_reports_remaining_dev_ids(
+    tmp_path: Path,
+) -> None:
+    retriever = FakeRetriever(pilot_answers())
+    summary, run_dir = run_in_process(
+        tmp_path, pilot_questions(), retriever, limit=2
+    )
+
+    predictions = read_jsonl(run_dir / "predictions.jsonl")
+    assert [row["question_id"] for row in predictions] == [
+        "Q-1",
+        "Q-2",
+        "Q-1",
+        "Q-2",
+    ]
+    assert all(row["question_id"] != "Q-val" for row in predictions)
+    assert len(retriever.calls) == 4
+
+    selection = summary["selection"]
+    assert selection == {
+        "mode": "limit",
+        "limit": 2,
+        "requested_question_ids": None,
+        "split_question_count": 4,
+        "selected_question_count": 2,
+        "selected_question_ids": ["Q-1", "Q-2"],
+        "deferred_split_question_ids": ["Q-3", "Q-4"],
+    }
+    assert summary["planned_questions"] == 2
+    assert summary["planned_question_ids"] == ["Q-1", "Q-2"]
+    assert summary["completed_question_ids"] == ["Q-1", "Q-2"]
+    assert summary["remaining_question_ids"] == []
+    assert summary["methods"]["fake"]["groups"]["A"]["planned_denominator"] == 2
+    assert summary["methods"]["fake"]["paired"]["gained_ids"] == ["Q-2"]
+
+    manifest = json.loads(
+        (run_dir / "manifest.json").read_text(encoding="utf-8")
+    )
+    assert manifest["selection"] == selection
+    assert manifest["planned_question_ids"] == ["Q-1", "Q-2"]
+    assert manifest["progress"] == {
+        "selected_question_count": 2,
+        "completed_question_count": 2,
+        "completed_question_ids": ["Q-1", "Q-2"],
+        "remaining_question_ids": [],
+    }
+
+
+def test_question_ids_subset_and_validation_never_selects_val(
+    tmp_path: Path,
+) -> None:
+    retriever = FakeRetriever(pilot_answers())
+    summary, run_dir = run_in_process(
+        tmp_path,
+        pilot_questions(),
+        retriever,
+        question_ids=["Q-2"],
+        run_name="q2",
+    )
+    predictions = read_jsonl(run_dir / "predictions.jsonl")
+    assert [row["question_id"] for row in predictions] == ["Q-2", "Q-2"]
+    selection = summary["selection"]
+    assert selection["mode"] == "question_ids"
+    assert selection["requested_question_ids"] == ["Q-2"]
+    assert selection["selected_question_ids"] == ["Q-2"]
+    assert selection["deferred_split_question_ids"] == ["Q-1", "Q-3", "Q-4"]
+    assert summary["completed_question_ids"] == ["Q-2"]
+    assert summary["remaining_question_ids"] == []
+
+    with pytest.raises(ValueError, match="不在当前"):
+        run_in_process(
+            tmp_path,
+            pilot_questions(),
+            FakeRetriever({}),
+            question_ids=["Q-val"],
+            run_name="bad-val",
+        )
+    assert not (tmp_path / "bad-val" / "predictions.jsonl").exists()
+
+    with pytest.raises(ValueError, match="重复"):
+        run_in_process(
+            tmp_path,
+            pilot_questions(),
+            FakeRetriever({}),
+            question_ids=["Q-1", "Q-1"],
+            run_name="bad-dup",
+        )
+
+    with pytest.raises(ValueError, match="不能同时"):
+        run_in_process(
+            tmp_path,
+            pilot_questions(),
+            FakeRetriever({}),
+            limit=1,
+            question_ids=["Q-1"],
+            run_name="bad-both",
+        )
+
+    with pytest.raises(ValueError, match="limit"):
+        run_in_process(
+            tmp_path,
+            pilot_questions(),
+            FakeRetriever({}),
+            limit=0,
+            run_name="bad-limit",
+        )
+
+
+def test_interrupted_run_manifest_records_completed_and_remaining_ids(
+    tmp_path: Path,
+) -> None:
+    questions = pilot_questions()[:2]
+
+    def interrupt_on_fourth(call: int, _query: str) -> None:
+        if call == 4:
+            raise KeyboardInterrupt
+
+    interrupted = FakeRetriever(pilot_answers(), on_call=interrupt_on_fourth)
+    with pytest.raises(KeyboardInterrupt):
+        run_in_process(tmp_path, questions, interrupted)
+
+    manifest_path = tmp_path / "run" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["progress"] == {
+        "selected_question_count": 2,
+        "completed_question_count": 1,
+        "completed_question_ids": ["Q-1"],
+        "remaining_question_ids": ["Q-2"],
+    }
+
+    resumed = FakeRetriever(pilot_answers())
+    summary, _ = run_in_process(tmp_path, questions, resumed)
+    assert resumed.calls == [("题二 beta", 5)]
+    assert summary["completed_question_ids"] == ["Q-1", "Q-2"]
+    assert summary["remaining_question_ids"] == []
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["resume"]["reused"] == 3
+    assert manifest["resume"]["executed"] == 1
+
+
+def test_cli_limit_pilot_reports_remaining_ids(tmp_path: Path) -> None:
+    paths = _write_toy_bm25_corpus(tmp_path)
+    chunk_by_paper = paths["chunk_by_paper"]
+    questions = write_jsonl(
+        tmp_path / "questions.jsonl",
+        [
+            {
+                "id": "Q-1",
+                "split": "dev",
+                "query": "记忆机制是什么？",
+                "english_keywords": "memory",
+                "ground_truth_chunk_ids": [chunk_by_paper["toy-a"]],
+            },
+            {
+                "id": "Q-2",
+                "split": "dev",
+                "query": "反思标记是什么？",
+                "english_keywords": "reflection tokens",
+                "ground_truth_chunk_ids": [chunk_by_paper["toy-c"]],
+            },
+            {
+                "id": "Q-val",
+                "split": "val",
+                "query": "验证题",
+                "english_keywords": "memory",
+                "ground_truth_chunk_ids": [chunk_by_paper["toy-a"]],
+            },
+        ],
+    )
+    run_dir = tmp_path / "pilot"
+    args = _eval_cli_args(questions, run_dir, paths) + ["--limit", "1"]
+    result = subprocess.run(
+        [sys.executable, "-m", "myagent", *args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "试跑范围：1/2" in result.stdout
+    assert "本划分未覆盖题号：Q-2" in result.stdout
+    assert "本次剩余题号：无" in result.stdout
+    assert "Q-val" not in result.stdout
+    summary = json.loads(
+        (run_dir / "summary.json").read_text(encoding="utf-8")
+    )
+    assert summary["selection"]["selected_question_ids"] == ["Q-1"]
+    assert summary["selection"]["deferred_split_question_ids"] == ["Q-2"]
+    assert len(read_jsonl(run_dir / "predictions.jsonl")) == 2
+
+    explicit_dir = tmp_path / "explicit"
+    explicit_args = _eval_cli_args(
+        questions, explicit_dir, paths
+    ) + ["--question-ids", "Q-2"]
+    explicit = subprocess.run(
+        [sys.executable, "-m", "myagent", *explicit_args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert explicit.returncode == 0, explicit.stderr
+    explicit_summary = json.loads(
+        (explicit_dir / "summary.json").read_text(encoding="utf-8")
+    )
+    assert explicit_summary["selection"]["mode"] == "question_ids"
+    assert explicit_summary["selection"]["selected_question_ids"] == ["Q-2"]
+    assert len(read_jsonl(explicit_dir / "predictions.jsonl")) == 2
 
 
 def test_evaluation_saves_predictions_then_scores_and_summarizes_pairs(

@@ -396,6 +396,18 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_SPLIT_PATH,
         help="论文划分 JSON 路径（题目缺少 split 时用于推断）",
     )
+    pilot_selection = eval_retrieval.add_mutually_exclusive_group()
+    pilot_selection.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="试跑：仅评测排序后的前 N 道当前划分题",
+    )
+    pilot_selection.add_argument(
+        "--question-ids",
+        default=None,
+        help="逗号分隔的题号子集（仅允许当前划分内的题，用于试跑或定向重跑）",
+    )
     eval_retrieval.add_argument(
         "--run-dir",
         type=Path,
@@ -1103,6 +1115,11 @@ def _run_eval_retrieval(args: Namespace, parser: ArgumentParser) -> int:
     try:
         methods = _csv_values(args.methods, "methods")
         groups = _csv_values(args.groups, "groups")
+        question_ids = (
+            _csv_values(args.question_ids, "question_ids")
+            if args.question_ids is not None
+            else None
+        )
         unsupported = [method for method in methods if method != "bm25"]
         if unsupported:
             raise ValueError(
@@ -1141,6 +1158,8 @@ def _run_eval_retrieval(args: Namespace, parser: ArgumentParser) -> int:
             queries_path=args.queries,
             split_path=args.split_file,
             retrievers=retrievers,
+            limit=args.limit,
+            question_ids=question_ids,
         )
     except (
         FileNotFoundError,
