@@ -12,6 +12,13 @@ def _positive_integer(value: str) -> int:
     return number
 
 
+def _non_negative_integer(value: str) -> int:
+    number = int(value)
+    if number < 0:
+        raise ArgumentTypeError("不能小于 0")
+    return number
+
+
 def build_parser() -> ArgumentParser:
     parser = ArgumentParser(prog="python -m myagent")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -29,6 +36,12 @@ def build_parser() -> ArgumentParser:
         type=Path,
         default=DEFAULT_CORPUS_DIR,
         help="论文 TXT 所在目录",
+    )
+    search_command.add_argument(
+        "--context",
+        type=_non_negative_integer,
+        default=3,
+        help="命中句前后各展示多少行原文（默认 3，0 表示只显示命中句）",
     )
     return parser
 
@@ -48,6 +61,7 @@ def _run_search(args: Namespace, parser: ArgumentParser) -> int:
             args.query,
             corpus_dir=args.corpus_dir,
             limit=args.limit,
+            context_lines=args.context,
         )
     except (FileNotFoundError, ValueError) as error:
         parser.error(str(error))
