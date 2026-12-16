@@ -53,7 +53,9 @@ def write_jsonl(path: Path, records: list[dict]) -> Path:
 
 
 def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(
+        path.read_text(encoding="utf-8").encode("utf-8")
+    ).hexdigest()
 
 
 def validate_project_dataset(
