@@ -288,3 +288,60 @@ def test_corpus_status_detects_index_content_fingerprint_tampering(
     assert status["corpus"]["available"] is True
     assert status["index"]["available"] is False
     assert "指纹" in status["index"]["reason"]
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "store_not_object",
+        "policy_not_object",
+        "corpus_not_object",
+        "papers_not_object_list",
+        "paper_entry_without_id",
+        "paper_count_boolean",
+        "paper_count_string",
+        "paper_count_negative",
+        "paper_count_mismatch",
+    ],
+)
+def test_malformed_chunk_manifest_is_reported_as_structured_unavailable(
+    tmp_path: Path, case: str
+) -> None:
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
+
+    retriever = build_toy_retriever(tmp_path)
+    paths = infer_retriever_paths(retriever)
+    manifest_path = paths["chunks_manifest_path"]
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if case == "store_not_object":
+        manifest["store"] = []
+    elif case == "policy_not_object":
+        manifest["policy"] = []
+    elif case == "corpus_not_object":
+        manifest["corpus"] = []
+    elif case == "papers_not_object_list":
+        manifest["corpus"]["papers"] = ["toy-a"]
+    elif case == "paper_entry_without_id":
+        manifest["corpus"]["papers"][0] = {"title": "Paper A"}
+    elif case == "paper_count_boolean":
+        manifest["corpus"]["paper_count"] = True
+    elif case == "paper_count_string":
+        manifest["corpus"]["paper_count"] = "6"
+    elif case == "paper_count_negative":
+        manifest["corpus"]["paper_count"] = -1
+    elif case == "paper_count_mismatch":
+        manifest["corpus"]["paper_count"] = 5
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    status = inspect_corpus_status(**paths)
+
+    assert status["corpus"]["available"] is False
+    assert "块库清单" in status["corpus"]["reason"]
+    assert status["index"]["available"] is False
+    assert "语料不可用" in status["index"]["reason"]
+    with pytest.raises(ValueError, match="块库清单"):
+        retriever.search_papers("retrieval", top_k=1)

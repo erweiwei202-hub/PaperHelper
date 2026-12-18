@@ -68,6 +68,39 @@ def test_sanitize_sensitive_text_keeps_plain_language_and_redacts_standalone_cre
 
 
 @pytest.mark.parametrize(
+    ("credential_text", "forbidden"),
+    [
+        (
+            'Authorization: Digest username="alice", realm="example", '
+            'nonce="nonce-secret", response="resp-secret"',
+            ("Digest", "alice", "nonce-secret", "resp-secret"),
+        ),
+        (
+            "Proxy-Authorization: AWS4-HMAC-SHA256 "
+            "Credential=AKIAIOSFODNN7EXAMPLE/20261218/us-east-1/s3/aws4_request, "
+            "SignedHeaders=host;x-amz-date, "
+            "Signature=deadbeefcafebabe",
+            (
+                "AWS4-HMAC-SHA256",
+                "AKIAIOSFODNN7EXAMPLE",
+                "deadbeefcafebabe",
+            ),
+        ),
+    ],
+)
+def test_sanitize_sensitive_text_redacts_comma_separated_auth_parameters(
+    credential_text: str, forbidden: tuple[str, ...]
+) -> None:
+    from myagent.safety import sanitize_sensitive_text
+
+    cleaned = sanitize_sensitive_text(f"request failed: {credential_text}")
+
+    assert cleaned == "request failed: [REDACTED]"
+    for value in forbidden:
+        assert value not in cleaned
+
+
+@pytest.mark.parametrize(
     "session_id",
     [
         "CON",
