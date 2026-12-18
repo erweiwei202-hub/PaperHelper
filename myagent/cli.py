@@ -886,7 +886,7 @@ def _run_chat(
             parser.error(str(error))
 
     chat_model = model
-    if chat_model is None:
+    if single_message and chat_model is None:
         try:
             chat_model = OpenAICompatibleClient(load_model_config())
         except ModelConfigurationError as error:

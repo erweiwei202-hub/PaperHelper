@@ -3,45 +3,27 @@
 from __future__ import annotations
 
 import copy
-import hashlib
 import json
 import os
-import re
 import tempfile
-import uuid
 from collections.abc import Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from myagent.client import API_KEY_ENV, sanitize_sensitive_text
 from myagent.corpus import PROJECT_ROOT
+from myagent.safety import (
+    SessionInputError,
+    known_secrets,
+    new_session_id,
+    normalize_session_id,
+    safe_storage_path,
+    sanitize_value,
+)
 
 
 SESSION_SCHEMA_VERSION = 1
 DEFAULT_SESSION_DIR = PROJECT_ROOT / "runs" / "sessions"
-
-_SAFE_SESSION_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-_WINDOWS_RESERVED_NAMES = {
-    "CON",
-    "PRN",
-    "AUX",
-    "NUL",
-    *(f"COM{number}" for number in range(1, 10)),
-    *(f"LPT{number}" for number in range(1, 10)),
-}
-_SENSITIVE_KEYS = {
-    "authorization",
-    "proxy-authorization",
-    "api_key",
-    "apikey",
-    "x-api-key",
-}
-
-
-class SessionInputError(ValueError):
-    """会话 ID 或会话调用参数非法。"""
-
 
 class SessionStoreError(RuntimeError):
     """会话存档读取、校验或保存失败。"""
@@ -63,49 +45,6 @@ class SessionStoreError(RuntimeError):
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
-
-
-def normalize_session_id(session_id: str) -> str:
-    if not isinstance(session_id, str) or not session_id.strip():
-        raise SessionInputError("会话 ID 不能为空。")
-    return session_id.strip()
-
-
-def new_session_id() -> str:
-    return f"session-{uuid.uuid4().hex}"
-
-
-def _session_filename(session_id: str) -> str:
-    stem = session_id
-    if (
-        _SAFE_SESSION_ID.fullmatch(session_id)
-        and stem.upper() not in _WINDOWS_RESERVED_NAMES
-    ):
-        return f"{stem}.json"
-    digest = hashlib.sha256(session_id.encode("utf-8")).hexdigest()
-    return f"session-{digest}.json"
-
-
-def _known_secrets() -> tuple[str, ...]:
-    value = os.environ.get(API_KEY_ENV, "")
-    return (value,) if value else ()
-
-
-def _sanitize_value(value: Any, secrets: tuple[str, ...]) -> Any:
-    if isinstance(value, str):
-        return sanitize_sensitive_text(value, secrets)
-    if isinstance(value, Mapping):
-        cleaned: dict[str, Any] = {}
-        for key, item in value.items():
-            if str(key).lower() in _SENSITIVE_KEYS:
-                continue
-            cleaned[str(key)] = _sanitize_value(item, secrets)
-        return cleaned
-    if isinstance(value, list):
-        return [_sanitize_value(item, secrets) for item in value]
-    if isinstance(value, tuple):
-        return tuple(_sanitize_value(item, secrets) for item in value)
-    return value
 
 
 def _corrupt_error(path: Path, session_id: str, detail: str) -> SessionStoreError:
@@ -254,7 +193,7 @@ class SessionStore:
 
     def path_for(self, session_id: str) -> Path:
         normalized = normalize_session_id(session_id)
-        return self.session_dir / _session_filename(normalized)
+        return safe_storage_path(self.session_dir, normalized, ".json")
 
     def _new_session(self, session_id: str) -> dict[str, Any]:
         now = _utc_now()
@@ -286,11 +225,12 @@ class SessionStore:
             raise _corrupt_error(
                 path, normalized, f"不是合法 JSON：{error}"
             ) from error
-        return _validate_archive(
+        validated = _validate_archive(
             payload,
             expected_session_id=normalized,
             path=path,
         )
+        return sanitize_value(validated, known_secrets())
 
     def history_for(self, session: Mapping[str, Any]) -> list[dict[str, str]]:
         history: list[dict[str, str]] = []
@@ -314,7 +254,7 @@ class SessionStore:
         session_id: str,
         result: Mapping[str, Any],
     ) -> dict[str, Any]:
-        secrets = _known_secrets()
+        secrets = known_secrets()
         result_completed_at = result.get("completed_at")
         completed_at = (
             result_completed_at
@@ -342,7 +282,7 @@ class SessionStore:
             "error": copy.deepcopy(result.get("error")),
             "trace": copy.deepcopy(result.get("trace", [])),
         }
-        return _sanitize_value(record, secrets)
+        return sanitize_value(record, secrets)
 
     def append_result(
         self,

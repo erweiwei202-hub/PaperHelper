@@ -282,3 +282,69 @@ def test_real_call_mode_uses_local_bm25_and_writes_real_replay_directory(
     )
     assert (output_dir / "real-replay" / "traces" / "demo-c01.jsonl").is_file()
     assert not (output_dir / "real-replay" / "real-replay").exists()
+
+
+def test_real_mode_main_returns_nonzero_when_model_config_is_blocked(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import myagent.replay as replay
+
+    monkeypatch.delenv("PAPERHELPER_BASE_URL", raising=False)
+    monkeypatch.delenv("PAPERHELPER_API_KEY", raising=False)
+    output_dir = tmp_path / "replay"
+
+    exit_code = replay.main(["--real", "--output", str(output_dir)])
+
+    assert exit_code != 0
+    summary = json.loads(
+        (output_dir / "replay_summary.json").read_text(encoding="utf-8")
+    )
+    assert summary["offline_replay"]["completed"] == 6
+    assert summary["real_calls"]["status"] == "blocked"
+
+
+def test_real_mode_main_returns_nonzero_when_real_calls_are_incomplete(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    import myagent.replay as replay
+
+    def fake_run(
+        output_dir,
+        *,
+        fixture_path=None,
+        demo_path=None,
+        real_call: bool = False,
+    ) -> dict:
+        return {
+            "schema_version": 1,
+            "offline_replay": {
+                "attempted": 6,
+                "completed": 6,
+                "mode": "fixture",
+                "cases": [],
+            },
+            "real_calls": {
+                "attempted": 6,
+                "completed": 5,
+                "planned": 6,
+                "status": "incomplete",
+                "reason": "模拟一条真实调用未完成",
+                "cases": [],
+            },
+            "summary_path": str(tmp_path / "replay_summary.json"),
+        }
+
+    monkeypatch.setattr(replay, "run_demo_replay", fake_run)
+    assert replay.main(["--real", "--output", str(tmp_path)]) != 0
+    capsys.readouterr()
+
+    completed = fake_run(tmp_path, real_call=True)
+    completed["real_calls"]["completed"] = 6
+    completed["real_calls"]["status"] = "completed"
+    monkeypatch.setattr(
+        replay, "run_demo_replay", lambda *args, **kwargs: completed
+    )
+    assert replay.main(["--real", "--output", str(tmp_path)]) == 0

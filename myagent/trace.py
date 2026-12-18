@@ -3,18 +3,20 @@
 from __future__ import annotations
 
 import copy
-import hashlib
 import json
 import os
-import re
+import tempfile
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from myagent.client import API_KEY_ENV, sanitize_sensitive_text
 from myagent.corpus import PROJECT_ROOT
-from myagent.session import (
+from myagent.safety import (
+    known_secrets,
     normalize_session_id,
+    safe_storage_path,
+    sanitize_sensitive_text,
+    sanitize_value,
 )
 
 
@@ -22,24 +24,11 @@ TRACE_SCHEMA_VERSION = 1
 TRACE_RECORD_TYPE = "turn_trace"
 DEFAULT_TRACE_DIR = PROJECT_ROOT / "runs" / "traces"
 DEFAULT_RECENT_TRACE_TURNS = 5
-
-_SAFE_SESSION_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
-_WINDOWS_RESERVED_NAMES = {
-    "CON",
-    "PRN",
-    "AUX",
-    "NUL",
-    *(f"COM{number}" for number in range(1, 10)),
-    *(f"LPT{number}" for number in range(1, 10)),
+_LINE_SEPARATOR_ESCAPES = {
+    "\u2028": "\\u2028",
+    "\u2029": "\\u2029",
+    "\x85": "\\u0085",
 }
-_SENSITIVE_KEYS = {
-    "authorization",
-    "proxy-authorization",
-    "api_key",
-    "apikey",
-    "x-api-key",
-}
-
 
 class TraceStoreError(RuntimeError):
     """追踪文件读取、校验或追加失败。"""
@@ -59,39 +48,6 @@ class TraceStoreError(RuntimeError):
         super().__init__(message)
 
 
-def _known_secrets() -> tuple[str, ...]:
-    value = os.environ.get(API_KEY_ENV, "")
-    return (value,) if value else ()
-
-
-def _sanitize_value(value: Any, secrets: Sequence[str]) -> Any:
-    if isinstance(value, str):
-        return sanitize_sensitive_text(value, secrets)
-    if isinstance(value, Mapping):
-        cleaned: dict[str, Any] = {}
-        for key, item in value.items():
-            if str(key).lower() in _SENSITIVE_KEYS:
-                continue
-            cleaned[str(key)] = _sanitize_value(item, secrets)
-        return cleaned
-    if isinstance(value, list):
-        return [_sanitize_value(item, secrets) for item in value]
-    if isinstance(value, tuple):
-        return tuple(_sanitize_value(item, secrets) for item in value)
-    return value
-
-
-def _trace_filename(session_id: str) -> str:
-    stem = session_id
-    if (
-        _SAFE_SESSION_ID.fullmatch(session_id)
-        and stem.upper() not in _WINDOWS_RESERVED_NAMES
-    ):
-        return f"{stem}.jsonl"
-    digest = hashlib.sha256(session_id.encode("utf-8")).hexdigest()
-    return f"session-{digest}.jsonl"
-
-
 def _corrupt_error(path: Path, session_id: str, detail: str) -> TraceStoreError:
     return TraceStoreError(
         "corrupt_trace",
@@ -99,6 +55,13 @@ def _corrupt_error(path: Path, session_id: str, detail: str) -> TraceStoreError:
         session_id=session_id,
         path=path,
     )
+
+
+def _serialize_jsonl_record(record: Mapping[str, Any]) -> str:
+    line = json.dumps(record, ensure_ascii=False, separators=(",", ":"))
+    for character, escaped in _LINE_SEPARATOR_ESCAPES.items():
+        line = line.replace(character, escaped)
+    return line
 
 
 def _validate_record(
@@ -223,7 +186,7 @@ class TraceStore:
 
     def path_for(self, session_id: str) -> Path:
         normalized = normalize_session_id(session_id)
-        return self.trace_dir / _trace_filename(normalized)
+        return safe_storage_path(self.trace_dir, normalized, ".jsonl")
 
     def load(self, session_id: str) -> list[dict[str, Any]]:
         normalized = normalize_session_id(session_id)
@@ -241,7 +204,9 @@ class TraceStore:
             ) from error
         records: list[dict[str, Any]] = []
         seen_turn_ids: set[str] = set()
-        for position, line in enumerate(raw.splitlines(), start=1):
+        for position, line in enumerate(raw.split("\n"), start=1):
+            if line.endswith("\r"):
+                line = line[:-1]
             if not line.strip():
                 continue
             try:
@@ -263,7 +228,7 @@ class TraceStore:
                 )
             seen_turn_ids.add(turn_id)
             records.append(
-                _sanitize_value(record, _known_secrets())
+                sanitize_value(record, known_secrets())
             )
         return records
 
@@ -306,22 +271,51 @@ class TraceStore:
                 session_id=normalized,
                 path=path,
             )
-        cleaned = _sanitize_value(validated, _known_secrets())
-        line = json.dumps(cleaned, ensure_ascii=False, separators=(",", ":"))
+        cleaned = sanitize_value(validated, known_secrets())
+        new_bytes = (
+            _serialize_jsonl_record(cleaned) + "\n"
+        ).encode("utf-8")
+        existed = path.exists()
+        temp_path: str | None = None
+        fd: int | None = None
         try:
+            existing_bytes = path.read_bytes() if existed else b""
+            if existing_bytes and not existing_bytes.endswith(b"\n"):
+                existing_bytes += b"\n"
             path.parent.mkdir(parents=True, exist_ok=True)
-            with path.open("a", encoding="utf-8", newline="\n") as handle:
-                handle.write(line)
-                handle.write("\n")
+            fd, temp_path = tempfile.mkstemp(
+                prefix=f".{path.name}.",
+                suffix=".tmp",
+                dir=str(path.parent),
+            )
+            with os.fdopen(fd, "wb") as handle:
+                fd = None
+                handle.write(existing_bytes + new_bytes)
                 handle.flush()
                 os.fsync(handle.fileno())
+            os.replace(temp_path, path)
+            temp_path = None
         except OSError as error:
+            detail = (
+                "原有追踪未改动。" if existed else "未生成追踪文件。"
+            )
             raise TraceStoreError(
                 "save_failed",
-                f"保存追踪记录失败：{path}（{error}）；原有追踪已保留。",
+                f"保存追踪记录失败：{path}（{error}）；{detail}",
                 session_id=normalized,
                 path=path,
             ) from error
+        finally:
+            if fd is not None:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+            if temp_path is not None:
+                try:
+                    os.unlink(temp_path)
+                except OSError:
+                    pass
         return path
 
     def append_result(
@@ -654,7 +648,7 @@ def format_trace_turn(record: Mapping[str, Any]) -> str:
             f"类型={error.get('kind', 'unknown')}；"
             f"信息={error.get('message', '')}"
         )
-    return sanitize_sensitive_text("\n".join(lines), _known_secrets())
+    return sanitize_sensitive_text("\n".join(lines), known_secrets())
 
 
 def format_trace_records(

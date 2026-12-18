@@ -609,7 +609,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"状态={real['status']}；{real.get('reason', '')}"
     )
     print(f"回放汇总：{summary['summary_path']}")
-    return 0 if offline["completed"] == offline["attempted"] else 1
+    exit_code = (
+        0 if offline["completed"] == offline["attempted"] else 1
+    )
+    if args.real and not (
+        real.get("status") == "completed"
+        and real.get("completed") == real.get("planned")
+    ):
+        exit_code = 1
+    return exit_code
 
 
 if __name__ == "__main__":

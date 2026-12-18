@@ -170,3 +170,121 @@ def test_retrieve_chunk_reports_missing_store_files(tmp_path: Path) -> None:
 
     with pytest.raises(FileNotFoundError):
         retriever.retrieve_chunk("not-a-real-chunk")
+
+
+def test_corpus_status_validates_fresh_toy_store_and_index(
+    tmp_path: Path,
+) -> None:
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
+
+    retriever = build_toy_retriever(tmp_path)
+    paths = infer_retriever_paths(retriever)
+    status = inspect_corpus_status(**paths)
+
+    assert status["corpus"]["available"] is True
+    assert status["corpus"]["paper_count"] == 6
+    assert status["corpus"]["chunk_count"] > 0
+    assert status["corpus"]["fingerprint"]
+    assert status["index"]["available"] is True
+    assert status["index"]["row_count"] == status["corpus"]["chunk_count"]
+    assert status["index"]["fingerprint"]
+    search = retriever.search_papers("retrieval", top_k=1)
+    assert (
+        status["index"]["fingerprint"]
+        == search["index_fingerprint_sha256"]
+    )
+
+
+def test_corpus_status_detects_metadata_change_as_stale(
+    tmp_path: Path,
+) -> None:
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
+
+    retriever = build_toy_retriever(tmp_path)
+    paths = infer_retriever_paths(retriever)
+    metadata_path = paths["metadata_path"]
+    original = metadata_path.read_text(encoding="utf-8")
+    metadata_path.write_text(
+        original.replace("Paper A", "Paper A revised"),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    status = inspect_corpus_status(**paths)
+
+    assert status["corpus"]["available"] is False
+    assert "stale" in status["corpus"]["reason"]
+    assert "元数据" in status["corpus"]["reason"]
+    assert status["index"]["available"] is False
+    assert "语料不可用" in status["index"]["reason"]
+
+
+def test_corpus_status_detects_added_paper_in_metadata(
+    tmp_path: Path,
+) -> None:
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
+
+    retriever = build_toy_retriever(tmp_path)
+    paths = infer_retriever_paths(retriever)
+    metadata_path = paths["metadata_path"]
+    metadata_path.write_text(
+        metadata_path.read_text(encoding="utf-8")
+        + json.dumps({"paper_id": "toy-g", "title": "Paper G"})
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    (paths["text_dir"] / "toy-g.txt").write_text(
+        "retrieval extra\n", encoding="utf-8", newline="\n"
+    )
+
+    status = inspect_corpus_status(**paths)
+
+    assert status["corpus"]["available"] is False
+    assert "新增论文" in status["corpus"]["reason"]
+
+
+def test_corpus_status_detects_corpus_manifest_fingerprint_tampering(
+    tmp_path: Path,
+) -> None:
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
+
+    retriever = build_toy_retriever(tmp_path)
+    paths = infer_retriever_paths(retriever)
+    manifest_path = paths["chunks_manifest_path"]
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["corpus"]["fingerprint_sha256"] = "0" * 64
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    status = inspect_corpus_status(**paths)
+
+    assert status["corpus"]["available"] is False
+    assert "指纹" in status["corpus"]["reason"]
+
+
+def test_corpus_status_detects_index_content_fingerprint_tampering(
+    tmp_path: Path,
+) -> None:
+    import sqlite3
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
+
+    retriever = build_toy_retriever(tmp_path)
+    paths = infer_retriever_paths(retriever)
+    connection = sqlite3.connect(paths["bm25_index_path"])
+    try:
+        connection.execute(
+            "UPDATE chunks SET text = text || ' tampered' WHERE rowid = 1"
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    status = inspect_corpus_status(**paths)
+
+    assert status["corpus"]["available"] is True
+    assert status["index"]["available"] is False
+    assert "指纹" in status["index"]["reason"]

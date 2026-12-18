@@ -770,5 +770,3 @@ def test_chat_accepts_citations_alias_schema() -> None:
     assert result["status"] == "ok"
     assert result["action"] == "answer"
     assert result["claims"][0]["chunk_ids"] == [hit["chunk_id"]]
-
-

@@ -294,3 +294,200 @@ def test_client_reports_malformed_model_content_as_format_error() -> None:
     assert "响应格式异常" in (result.error or "")
     assert "Generate" in (result.error or "")
     assert result.usage["available"] is False
+
+
+def test_client_redacts_unknown_auth_schemes_distinct_from_configured_key() -> None:
+    import base64
+    from myagent.client import ModelConfig, OpenAICompatibleClient
+
+    configured_key = "sk-env-configured-111"
+    unknown_bearer = "sk-unknown-bearer-222"
+    unknown_basic = base64.b64encode(b"user:unknown-pass-333").decode("ascii")
+
+    def responder(
+        payload: dict[str, Any], headers: dict[str, str], path: str
+    ) -> tuple[int, bytes, float]:
+        body = json.dumps(
+            {
+                "error": (
+                    f"rejected Authorization: Bearer {unknown_bearer} "
+                    f"/ {configured_key}"
+                ),
+                "authorization": f"Authorization: Bearer {unknown_bearer}",
+                "proxy": f"Proxy-Authorization: Basic {unknown_basic}",
+                "basic": f"Basic {unknown_basic}",
+                "api_key": "unknown-scoped-key-444",
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        return 401, body, 0.0
+
+    with stub_openai_server(responder) as (base_url, _):
+        client = OpenAICompatibleClient(
+            ModelConfig(
+                base_url=base_url,
+                api_key=configured_key,
+                model="test-model",
+            )
+        )
+        result = client.complete_json(
+            [{"role": "user", "content": "测试"}], stage="Generate"
+        )
+
+    assert result.ok is False
+    serialized = json.dumps(result.to_trace(), ensure_ascii=False)
+    for forbidden in (
+        configured_key,
+        unknown_bearer,
+        unknown_basic,
+        "Authorization",
+        "Proxy-Authorization",
+        "Basic ",
+        "Bearer ",
+        "unknown-scoped-key-444",
+    ):
+        assert forbidden not in serialized
+
+
+def _capture_server(responder):
+    captured: list[dict[str, Any]] = []
+
+    class QuietServer(ThreadingHTTPServer):
+        daemon_threads = True
+
+        def handle_error(
+            self, request: Any, client_address: tuple[str, int]
+        ) -> None:
+            return
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            self._handle()
+
+        def do_POST(self) -> None:
+            length = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(length)
+            self._handle(raw_body)
+
+        def _handle(self, raw_body: bytes = b"") -> None:
+            captured.append(
+                {
+                    "path": self.path,
+                    "headers": {
+                        key: value for key, value in self.headers.items()
+                    },
+                    "body": raw_body,
+                }
+            )
+            status, response_body, extra_headers = responder(self.path)
+            self.send_response(status)
+            for name, value in extra_headers.items():
+                self.send_header(name, value)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(response_body)))
+            self.end_headers()
+            self.wfile.write(response_body)
+
+        def log_message(self, format: str, *args: Any) -> None:
+            return
+
+    server = QuietServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, captured
+
+
+@pytest.mark.parametrize("target_kind", ["port", "host", "scheme"])
+def test_client_rejects_cross_origin_redirect_without_forwarding_authorization(
+    target_kind: str,
+) -> None:
+    from myagent.client import ModelConfig, OpenAICompatibleClient
+
+    secret = "sk-redirect-secret-555"
+    target_server, target_captured = _capture_server(
+        lambda path: (
+            200,
+            openai_response('{"answer": "不应到达"}'),
+            {},
+        )
+    )
+    try:
+        target_port = target_server.server_port
+        if target_kind == "port":
+            target_url = f"http://127.0.0.1:{target_port}/v1/chat/completions"
+        elif target_kind == "host":
+            target_url = f"http://localhost:{target_port}/v1/chat/completions"
+        else:
+            target_url = f"https://127.0.0.1:{target_port}/v1/chat/completions"
+
+        redirect_server, redirect_captured = _capture_server(
+            lambda path: (302, b"", {"Location": target_url})
+        )
+        try:
+            base_url = (
+                f"http://127.0.0.1:{redirect_server.server_port}/v1"
+            )
+            client = OpenAICompatibleClient(
+                ModelConfig(
+                    base_url=base_url,
+                    api_key=secret,
+                    model="test-model",
+                    timeout_seconds=2.0,
+                )
+            )
+            result = client.complete_json(
+                [{"role": "user", "content": "测试"}], stage="NLU"
+            )
+        finally:
+            redirect_server.shutdown()
+            redirect_server.server_close()
+    finally:
+        target_server.shutdown()
+        target_server.server_close()
+
+    assert result.ok is False
+    assert result.error_kind == "http_redirect"
+    assert "重定向" in (result.error or "")
+    assert target_captured == []
+    assert redirect_captured
+    assert redirect_captured[0]["headers"]["Authorization"] == (
+        f"Bearer {secret}"
+    )
+    assert secret not in json.dumps(result.to_trace(), ensure_ascii=False)
+
+
+def test_client_follows_same_origin_redirect() -> None:
+    from myagent.client import ModelConfig, OpenAICompatibleClient
+
+    def responder(path: str) -> tuple[int, bytes, dict[str, str]]:
+        if path == "/v1/chat/completions":
+            return 302, b"", {"Location": "/v1/redirected/chat/completions"}
+        return (
+            200,
+            openai_response('{"answer": "同源重定向成功"}'),
+            {},
+        )
+
+    server, captured = _capture_server(responder)
+    try:
+        client = OpenAICompatibleClient(
+            ModelConfig(
+                base_url=f"http://127.0.0.1:{server.server_port}/v1",
+                api_key="sk-same-origin-secret",
+                model="test-model",
+                timeout_seconds=2.0,
+            )
+        )
+        result = client.complete_json(
+            [{"role": "user", "content": "测试"}], stage="NLU"
+        )
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    assert result.ok is True
+    assert result.content == {"answer": "同源重定向成功"}
+    assert [item["path"] for item in captured] == [
+        "/v1/chat/completions",
+        "/v1/redirected/chat/completions",
+    ]

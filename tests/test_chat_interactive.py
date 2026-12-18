@@ -654,3 +654,83 @@ def test_corpus_status_reports_availability_without_model_calls(
     assert "块文件不存在" in rendered_unavailable
     assert "索引状态：不可用" in rendered_unavailable
     assert "BM25 索引不存在" in rendered_unavailable
+
+
+def test_interactive_enters_without_model_config_for_local_commands(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("PAPERHELPER_BASE_URL", raising=False)
+    monkeypatch.delenv("PAPERHELPER_API_KEY", raising=False)
+    monkeypatch.delenv("PAPERHELPER_MODEL", raising=False)
+
+    exit_code, output, error = run_interactive_main(
+        tmp_path,
+        "/corpus\n/trace\n/exit\n",
+        model=None,
+        retriever=QueueRetriever([]),
+    )
+
+    assert exit_code == 0
+    assert error == ""
+    assert "语料状态：" in output
+    assert "索引状态：" in output
+    assert "暂无轮次追踪记录" in output
+    assert "PAPERHELPER_BASE_URL" not in output + error
+
+
+def test_interactive_lazily_requires_model_config_only_on_first_question(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("PAPERHELPER_BASE_URL", raising=False)
+    monkeypatch.delenv("PAPERHELPER_API_KEY", raising=False)
+    monkeypatch.delenv("PAPERHELPER_MODEL", raising=False)
+    retriever = QueueRetriever([])
+
+    exit_code, output, error = run_interactive_main(
+        tmp_path,
+        "第一次提问\n/exit\n",
+        model=None,
+        retriever=retriever,
+    )
+
+    assert exit_code == 0
+    assert "PAPERHELPER_BASE_URL" in error
+    assert "PAPERHELPER_API_KEY" in error
+    assert "已退出交互模式" in output
+    assert retriever.search_calls == []
+    assert not list((tmp_path / "sessions").glob("*"))
+    assert not list((tmp_path / "traces").glob("*"))
+
+
+def test_interactive_trace_failure_rolls_back_and_continues(
+    tmp_path: Path,
+) -> None:
+    from myagent.session import SessionStore
+    from myagent.trace import TraceStore
+
+    hit = evidence_hit(1, chunk_id="selfrag:interactive-rollback:l52-59")
+    trace_store = TraceStore(tmp_path / "traces")
+    trace_path = trace_store.path_for("interactive-rollback")
+    trace_path.parent.mkdir(parents=True, exist_ok=True)
+    trace_path.write_bytes(b"{broken trace\n")
+    model = SequenceModel(
+        {"NLU": [nlu_answer()], "Generate": [generate_answer(hit)]}
+    )
+
+    exit_code, output, error = run_interactive_main(
+        tmp_path,
+        "触发追踪保存失败\n/exit\n",
+        model=model,
+        retriever=QueueRetriever([[hit]]),
+        extra_args=["--session", "interactive-rollback"],
+    )
+
+    assert exit_code == 0
+    assert "存档错误" in error
+    assert "已退出交互模式" in output
+    assert not SessionStore(tmp_path / "sessions").path_for(
+        "interactive-rollback"
+    ).exists()
+    assert trace_path.read_bytes() == b"{broken trace\n"

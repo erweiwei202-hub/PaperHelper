@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import socket
 import time
 import urllib.error
@@ -13,19 +12,14 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Mapping, Sequence
 
+from myagent.safety import API_KEY_ENV, sanitize_sensitive_text
+
 
 BASE_URL_ENV = "PAPERHELPER_BASE_URL"
-API_KEY_ENV = "PAPERHELPER_API_KEY"
 MODEL_ENV = "PAPERHELPER_MODEL"
 TIMEOUT_ENV = "PAPERHELPER_TIMEOUT_SECONDS"
 DEFAULT_MODEL = "deepseek-v4.1-flash-1214"
 DEFAULT_TIMEOUT_SECONDS = 30.0
-
-_AUTH_HEADER_RE = re.compile(
-    r"(?i)[\"']?authorization[\"']?\s*[:=]\s*"
-    r"(?:\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|[^\s,;\"'}]+)"
-)
-_BEARER_RE = re.compile(r"(?i)\bbearer\s+[^\s,;\"'}]+")
 
 
 class ModelConfigurationError(ValueError):
@@ -42,19 +36,6 @@ class ModelConfigurationError(ValueError):
             f"{MODEL_ENV} 可选，默认 {DEFAULT_MODEL}。"
         )
         super().__init__(message)
-
-
-def sanitize_sensitive_text(
-    text: str, secrets: Sequence[str] = ()
-) -> str:
-    """移除文本中的认证头与已知密钥。"""
-    cleaned = str(text)
-    for secret in secrets:
-        if secret:
-            cleaned = cleaned.replace(secret, "[REDACTED]")
-    cleaned = _AUTH_HEADER_RE.sub("[REDACTED]", cleaned)
-    cleaned = _BEARER_RE.sub("[REDACTED]", cleaned)
-    return cleaned
 
 
 @dataclass(frozen=True)
@@ -224,11 +205,63 @@ def _parse_json_object(content: str) -> dict[str, Any]:
     )
 
 
+class _CrossOriginRedirectError(RuntimeError):
+    """检测到跨源重定向，拒绝继续发送凭据。"""
+
+
+def _url_origin(url: str) -> tuple[str, str, int] | None:
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        scheme = parsed.scheme.lower()
+        if scheme not in {"http", "https"} or not parsed.hostname:
+            return None
+        if parsed.username or parsed.password:
+            return None
+        port = parsed.port
+    except ValueError:
+        return None
+    if port is None:
+        port = 443 if scheme == "https" else 80
+    return (scheme, parsed.hostname.lower().rstrip("."), port)
+
+
+class _SameOriginRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """只允许同源重定向，拒绝跨 scheme、host、port 的重定向。"""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        old_origin = _url_origin(req.full_url)
+        new_origin = _url_origin(newurl)
+        if (
+            old_origin is None
+            or new_origin is None
+            or old_origin != new_origin
+        ):
+            raise _CrossOriginRedirectError(
+                f"跨源目标 {new_origin or newurl} 与原目标 "
+                f"{old_origin or req.full_url} 不一致"
+            )
+        new_request = super().redirect_request(
+            req, fp, code, msg, headers, newurl
+        )
+        return new_request
+
+
 class OpenAICompatibleClient:
     """标准库实现的 OpenAI 兼容 chat/completions 客户端。"""
 
     def __init__(self, config: ModelConfig) -> None:
         self.config = config
+        self._opener = urllib.request.build_opener(
+            _SameOriginRedirectHandler()
+        )
 
     def _result(
         self,
@@ -283,11 +316,19 @@ class OpenAICompatibleClient:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(
+            with self._opener.open(
                 request, timeout=self.config.timeout_seconds
             ) as response:
                 status_code = int(getattr(response, "status", 200))
                 raw_body = response.read()
+        except _CrossOriginRedirectError as error:
+            return self._result(
+                stage=stage,
+                start=start,
+                ok=False,
+                error_kind="http_redirect",
+                error=f"模型服务重定向被拒绝（{stage}）：{error}",
+            )
         except urllib.error.HTTPError as error:
             detail = ""
             try:

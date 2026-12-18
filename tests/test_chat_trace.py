@@ -490,3 +490,363 @@ def test_trace_format_locates_slowest_model_and_tool_call() -> None:
     tool_slowest["tool_calls"][0]["elapsed_ms"] = 48.0
     rendered = format_trace_turn(tool_slowest)
     assert "最耗时调用：工具调用（工具=search_papers，阶段=Retrieve），耗时 48.000ms" in rendered
+
+
+def test_trace_append_handles_unicode_line_separators(tmp_path: Path) -> None:
+    from myagent.trace import TraceStore
+
+    store = TraceStore(tmp_path / "traces")
+    message = "第一行\u2028第二行\u2029第三行"
+    record = {
+        "schema_version": 1,
+        "record_type": "turn_trace",
+        "session_id": "separators",
+        "turn_id": "turn-sep-1",
+        "message": message,
+    }
+    store.append("separators", record)
+    path = store.path_for("separators")
+    raw = path.read_text(encoding="utf-8")
+    assert "\u2028" not in raw
+    assert "\u2029" not in raw
+    assert raw.count("\n") == 1
+    assert store.load("separators") == [record]
+
+    legacy_store = TraceStore(tmp_path / "legacy")
+    legacy_path = legacy_store.path_for("legacy")
+    legacy_path.parent.mkdir(parents=True, exist_ok=True)
+    legacy_record = {
+        "schema_version": 1,
+        "record_type": "turn_trace",
+        "session_id": "legacy",
+        "turn_id": "turn-legacy-1",
+        "message": "甲\u2028乙\u2029丙",
+    }
+    legacy_path.write_bytes(
+        (json.dumps(legacy_record, ensure_ascii=False) + "\n").encode("utf-8")
+    )
+    assert legacy_store.load("legacy") == [legacy_record]
+
+
+def test_trace_append_sync_and_replace_failures_preserve_old_content(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import os
+    import myagent.trace as trace_module
+    from myagent.trace import TraceStore, TraceStoreError
+
+    store = TraceStore(tmp_path / "traces")
+    first = {
+        "schema_version": 1,
+        "record_type": "turn_trace",
+        "session_id": "atomic",
+        "turn_id": "turn-1",
+    }
+    store.append("atomic", first)
+    path = store.path_for("atomic")
+    original = path.read_bytes()
+    original_entries = sorted(item.name for item in path.parent.iterdir())
+
+    def fail_fsync(fd: int) -> None:
+        raise OSError("模拟 fsync 失败")
+
+    monkeypatch.setattr(trace_module.os, "fsync", fail_fsync)
+    with pytest.raises(TraceStoreError) as sync_error:
+        store.append(
+            "atomic",
+            {
+                "schema_version": 1,
+                "record_type": "turn_trace",
+                "session_id": "atomic",
+                "turn_id": "turn-2",
+            },
+        )
+    assert sync_error.value.kind == "save_failed"
+    assert "原有追踪未改动" in str(sync_error.value)
+    assert path.read_bytes() == original
+    assert sorted(item.name for item in path.parent.iterdir()) == original_entries
+    assert [item["turn_id"] for item in store.load("atomic")] == ["turn-1"]
+
+    fresh_store = TraceStore(tmp_path / "fresh-traces")
+    with pytest.raises(TraceStoreError) as fresh_error:
+        fresh_store.append(
+            "fresh",
+            {
+                "schema_version": 1,
+                "record_type": "turn_trace",
+                "session_id": "fresh",
+                "turn_id": "turn-fresh",
+            },
+        )
+    assert fresh_error.value.kind == "save_failed"
+    assert "未生成追踪文件" in str(fresh_error.value)
+    assert not fresh_store.path_for("fresh").exists()
+
+    monkeypatch.undo()
+    monkeypatch.setattr(trace_module.os, "fsync", os.fsync)
+
+    def fail_replace(src: str, dst: str) -> None:
+        raise OSError("模拟原子替换失败")
+
+    monkeypatch.setattr(trace_module.os, "replace", fail_replace)
+    with pytest.raises(TraceStoreError) as replace_error:
+        store.append(
+            "atomic",
+            {
+                "schema_version": 1,
+                "record_type": "turn_trace",
+                "session_id": "atomic",
+                "turn_id": "turn-3",
+            },
+        )
+    assert replace_error.value.kind == "save_failed"
+    assert path.read_bytes() == original
+    assert sorted(item.name for item in path.parent.iterdir()) == original_entries
+
+
+def test_trace_append_partial_write_failure_leaves_no_partial_record(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import os
+    import myagent.trace as trace_module
+    from myagent.trace import TraceStore, TraceStoreError
+
+    store = TraceStore(tmp_path / "traces")
+    store.append(
+        "partial",
+        {
+            "schema_version": 1,
+            "record_type": "turn_trace",
+            "session_id": "partial",
+            "turn_id": "turn-1",
+        },
+    )
+    path = store.path_for("partial")
+    original = path.read_bytes()
+    real_fdopen = os.fdopen
+
+    class PartialWriter:
+        def __init__(self, handle: Any) -> None:
+            self._handle = handle
+            self._written = False
+
+        def __enter__(self) -> "PartialWriter":
+            self._handle.__enter__()
+            return self
+
+        def write(self, data: bytes) -> int:
+            if not self._written:
+                self._written = True
+                self._handle.write(data[: max(1, len(data) // 2)])
+                raise OSError("模拟写入中断")
+            return self._handle.write(data)
+
+        def flush(self) -> None:
+            self._handle.flush()
+
+        def fileno(self) -> int:
+            return self._handle.fileno()
+
+        def __exit__(self, *args: Any) -> Any:
+            return self._handle.__exit__(*args)
+
+    monkeypatch.setattr(
+        trace_module.os,
+        "fdopen",
+        lambda fd, *args, **kwargs: PartialWriter(
+            real_fdopen(fd, *args, **kwargs)
+        ),
+    )
+    with pytest.raises(TraceStoreError) as error:
+        store.append(
+            "partial",
+            {
+                "schema_version": 1,
+                "record_type": "turn_trace",
+                "session_id": "partial",
+                "turn_id": "turn-2",
+            },
+        )
+    assert error.value.kind == "save_failed"
+    assert path.read_bytes() == original
+    assert [item["turn_id"] for item in store.load("partial")] == ["turn-1"]
+    assert not any(
+        item.name.endswith(".tmp") for item in path.parent.iterdir()
+    )
+
+
+def test_trace_failure_rolls_back_new_session_turn(tmp_path: Path) -> None:
+    from myagent.chat import chat
+    from myagent.session import SessionStore
+    from myagent.trace import TraceStore, TraceStoreError
+
+    hit = evidence_hit(1)
+    session_store = SessionStore(tmp_path / "sessions")
+    trace_store = TraceStore(tmp_path / "traces")
+    chat(
+        "第一轮",
+        model=FakeModel(
+            {"NLU": nlu_answer(), "Generate": generate_answer(hit)}
+        ),
+        retriever=FakeRetriever([hit]),
+        session_id="rollback-existing",
+        session_store=session_store,
+        trace_store=trace_store,
+    )
+    session_path = session_store.path_for("rollback-existing")
+    session_before = session_path.read_bytes()
+    trace_path = trace_store.path_for("rollback-existing")
+    trace_path.write_bytes(b"{broken trace json\n")
+    trace_before = trace_path.read_bytes()
+
+    with pytest.raises(TraceStoreError):
+        chat(
+            "第二轮",
+            model=FakeModel(
+                {"NLU": nlu_answer(), "Generate": generate_answer(hit)}
+            ),
+            retriever=FakeRetriever([hit]),
+            session_id="rollback-existing",
+            session_store=session_store,
+            trace_store=trace_store,
+        )
+    assert session_path.read_bytes() == session_before
+    assert len(session_store.load("rollback-existing")["turns"]) == 1
+    assert trace_path.read_bytes() == trace_before
+
+    fresh_session_id = "rollback-fresh"
+    fresh_trace_path = trace_store.path_for(fresh_session_id)
+    fresh_trace_path.write_bytes(b"{broken fresh trace\n")
+    with pytest.raises(TraceStoreError):
+        chat(
+            "新会话遇到损坏追踪",
+            model=FakeModel(
+                {"NLU": nlu_answer(), "Generate": generate_answer(hit)}
+            ),
+            retriever=FakeRetriever([hit]),
+            session_id=fresh_session_id,
+            session_store=session_store,
+            trace_store=trace_store,
+        )
+    assert not session_store.path_for(fresh_session_id).exists()
+
+
+def test_session_append_failure_leaves_no_new_trace(tmp_path: Path) -> None:
+    from myagent.chat import chat
+    from myagent.session import SessionStore, SessionStoreError
+    from myagent.trace import TraceStore
+
+    class FailingSessionStore(SessionStore):
+        def append_result(self, session_id: str, result: Any) -> dict[str, Any]:
+            raise SessionStoreError(
+                "save_failed", "模拟会话存档保存失败"
+            )
+
+    hit = evidence_hit(1)
+    session_store = FailingSessionStore(tmp_path / "sessions")
+    trace_store = TraceStore(tmp_path / "traces")
+    with pytest.raises(SessionStoreError):
+        chat(
+            "会话保存失败",
+            model=FakeModel(
+                {"NLU": nlu_answer(), "Generate": generate_answer(hit)}
+            ),
+            retriever=FakeRetriever([hit]),
+            session_id="session-fail",
+            session_store=session_store,
+            trace_store=trace_store,
+        )
+    assert not session_store.path_for("session-fail").exists()
+    assert not trace_store.path_for("session-fail").exists()
+
+
+def test_chat_redacts_unknown_credentials_with_distinct_env_secret(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import base64
+    from myagent.chat import chat
+    from myagent.session import SessionStore
+    from myagent.trace import TraceStore
+
+    env_secret = "sk-env-known-800"
+    unknown_bearer = "tok-unknown-bearer-801"
+    unknown_basic = base64.b64encode(b"unknown:pass-802").decode("ascii")
+    monkeypatch.setenv("PAPERHELPER_API_KEY", env_secret)
+    model = FakeModel(
+        {
+            "NLU": RuntimeError(
+                f"Proxy-Authorization: Basic {unknown_basic}；"
+                f"Authorization: Bearer {unknown_bearer}；"
+                f"env={env_secret}"
+            )
+        }
+    )
+    session_dir = tmp_path / "sessions"
+    trace_dir = tmp_path / "traces"
+
+    result = chat(
+        "触发未知凭据回显",
+        model=model,
+        retriever=FakeRetriever([]),
+        session_id="credential-e2e",
+        session_dir=session_dir,
+        trace_dir=trace_dir,
+    )
+
+    assert result["status"] == "error"
+    combined = (
+        json.dumps(result, ensure_ascii=False)
+        + (session_dir / "credential-e2e.json").read_text(encoding="utf-8")
+        + (trace_dir / "credential-e2e.jsonl").read_text(encoding="utf-8")
+    )
+    for forbidden in (
+        env_secret,
+        unknown_bearer,
+        unknown_basic,
+        "Proxy-Authorization",
+        "Authorization",
+        "Bearer ",
+        "Basic ",
+    ):
+        assert forbidden not in combined
+
+
+def test_trace_append_removes_nested_sensitive_keys(tmp_path: Path) -> None:
+    import base64
+    from myagent.trace import TraceStore
+
+    secret_basic = base64.b64encode(b"nested:secret").decode("ascii")
+    store = TraceStore(tmp_path / "traces")
+    store.append(
+        "nested-keys",
+        {
+            "schema_version": 1,
+            "record_type": "turn_trace",
+            "session_id": "nested-keys",
+            "turn_id": "turn-nested",
+            "headers": {
+                "Authorization": "Bearer unknown-token-xyz",
+                "Proxy-Authorization": f"Basic {secret_basic}",
+                "X-API-Key": "unknown-key-xyz",
+                "Content-Type": "application/json",
+            },
+        },
+    )
+    path = store.path_for("nested-keys")
+    raw = path.read_text(encoding="utf-8")
+    loaded = store.load("nested-keys")[0]
+    serialized = json.dumps(loaded, ensure_ascii=False)
+    for forbidden in (
+        "unknown-token-xyz",
+        secret_basic,
+        "unknown-key-xyz",
+        "Authorization",
+        "Proxy-Authorization",
+        "X-API-Key",
+    ):
+        assert forbidden not in raw
+        assert forbidden not in serialized
+    assert loaded["headers"] == {"Content-Type": "application/json"}

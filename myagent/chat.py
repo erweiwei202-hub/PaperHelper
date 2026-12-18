@@ -6,6 +6,7 @@ import copy
 import inspect
 import json
 import os
+import tempfile
 import time
 import uuid
 from datetime import datetime, timezone
@@ -13,14 +14,13 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from myagent.client import (
-    API_KEY_ENV,
     ModelResult,
     OpenAICompatibleClient,
     load_model_config,
-    sanitize_sensitive_text,
     unknown_usage,
 )
 from myagent.retrieval import DEFAULT_TOP_K, PaperRetriever
+from myagent.safety import known_secrets, sanitize_value
 from myagent.session import (
     SessionInputError,
     SessionStore,
@@ -103,30 +103,11 @@ def _model_name(model: Any) -> str:
 
 
 def _known_secrets(model: Any) -> tuple[str, ...]:
-    secrets: list[str] = []
     config = getattr(model, "config", None)
     configured = getattr(config, "api_key", None)
-    if isinstance(configured, str) and configured:
-        secrets.append(configured)
-    environment_key = os.environ.get(API_KEY_ENV, "")
-    if environment_key:
-        secrets.append(environment_key)
-    return tuple(dict.fromkeys(secrets))
-
-
-def _sanitize_value(value: Any, secrets: Sequence[str]) -> Any:
-    if isinstance(value, str):
-        return sanitize_sensitive_text(value, secrets)
-    if isinstance(value, dict):
-        return {
-            key: _sanitize_value(item, secrets)
-            for key, item in value.items()
-        }
-    if isinstance(value, list):
-        return [_sanitize_value(item, secrets) for item in value]
-    if isinstance(value, tuple):
-        return tuple(_sanitize_value(item, secrets) for item in value)
-    return value
+    return known_secrets(
+        configured if isinstance(configured, str) else ""
+    )
 
 
 def _normalize_history(
@@ -944,7 +925,7 @@ def run_chat_turn(
         for stage_trace in result["trace"]:
             stage_trace.setdefault("turn_id", turn_id)
             stage_trace.setdefault("session_id", session_id)
-        return _sanitize_value(result, secrets)
+        return sanitize_value(result, secrets)
 
     nlu_started_at = _utc_now()
     nlu_messages = _nlu_messages(cleaned_message, history_items)
@@ -1279,9 +1260,40 @@ def chat(
             top_k=top_k,
             turn_id=turn_id,
         )
-        session_store.append_result(resolved_session_id, result)
+        session_path = session_store.path_for(resolved_session_id)
+        session_snapshot = _capture_file_snapshot(session_path)
+        trace_path: Path | None = None
+        trace_snapshot: tuple[bool | None, bytes | None] | None = None
         if trace_store is not None:
-            trace_store.append_result(resolved_session_id, result)
+            trace_path = trace_store.path_for(resolved_session_id)
+            trace_snapshot = _capture_file_snapshot(trace_path)
+        try:
+            session_store.append_result(resolved_session_id, result)
+            if trace_store is not None:
+                trace_store.append_result(resolved_session_id, result)
+        except Exception as error:
+            rollback_problems: list[str] = []
+            for path, snapshot in (
+                (session_path, session_snapshot),
+                (
+                    trace_path,
+                    trace_snapshot,
+                ),
+            ):
+                if path is None or snapshot is None:
+                    continue
+                try:
+                    _restore_if_changed(path, *snapshot)
+                except OSError as rollback_error:
+                    rollback_problems.append(
+                        f"{path}：{rollback_error}"
+                    )
+            if rollback_problems:
+                note = "；回滚失败：" + "；".join(rollback_problems)
+                if hasattr(error, "message"):
+                    error.message = f"{error.message}{note}"
+                error.args = (f"{error}{note}",)
+            raise
         return result
     trace_session_id = session_id
     if trace_store is not None:
@@ -1304,6 +1316,79 @@ def chat(
     if trace_store is not None and trace_session_id is not None:
         trace_store.append_result(trace_session_id, result)
     return result
+
+
+def _capture_file_snapshot(
+    path: Path,
+) -> tuple[bool | None, bytes | None]:
+    try:
+        return True, path.read_bytes()
+    except FileNotFoundError:
+        return False, None
+    except OSError:
+        return None, None
+
+
+def _restore_if_changed(
+    path: Path, existed: bool | None, content: bytes | None
+) -> None:
+    if existed is None:
+        return
+    if existed and content is not None:
+        try:
+            if path.exists() and path.read_bytes() == content:
+                return
+        except OSError:
+            pass
+    else:
+        try:
+            if not path.exists():
+                return
+        except OSError:
+            pass
+    _restore_file_snapshot(path, existed, content)
+
+
+def _restore_file_snapshot(
+    path: Path, existed: bool | None, content: bytes | None
+) -> None:
+    if existed is None:
+        return
+    if not existed:
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            return
+        return
+    if content is None:
+        return
+    fd: int | None = None
+    temp_path: str | None = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, temp_path = tempfile.mkstemp(
+            prefix=f".{path.name}.",
+            suffix=".rollback",
+            dir=str(path.parent),
+        )
+        with os.fdopen(fd, "wb") as handle:
+            fd = None
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_path, path)
+        temp_path = None
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        if temp_path is not None:
+            try:
+                os.unlink(temp_path)
+            except OSError:
+                pass
 
 
 def format_chat_result(result: Mapping[str, Any]) -> str:

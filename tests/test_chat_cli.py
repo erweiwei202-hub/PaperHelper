@@ -310,3 +310,55 @@ def test_chat_cli_subprocess_without_config_or_message_fails_locally() -> None:
     assert missing_config.returncode != 0
     assert "PAPERHELPER_BASE_URL" in missing_config.stderr
     assert "PAPERHELPER_API_KEY" in missing_config.stderr
+
+
+def test_chat_cli_reports_trace_failure_and_rolls_back_session(
+    tmp_path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from myagent.cli import main
+    from myagent.session import SessionStore
+    from myagent.trace import TraceStore
+
+    session_dir = tmp_path / "sessions"
+    trace_dir = tmp_path / "traces"
+    trace_path = TraceStore(trace_dir).path_for("cli-rollback")
+    trace_path.parent.mkdir(parents=True, exist_ok=True)
+    trace_path.write_bytes(b"{broken trace\n")
+    candidate = hit()
+    model = FakeModel(
+        {
+            "NLU": nlu_answer(),
+            "Generate": {
+                "answer": "不应保存。",
+                "claims": [
+                    {
+                        "text": "结论",
+                        "chunk_ids": [candidate["chunk_id"]],
+                    }
+                ],
+                "insufficient_evidence": False,
+            },
+        }
+    )
+
+    exit_code = main(
+        [
+            "chat",
+            "--message",
+            "Self-RAG 每一步都会检索吗？",
+            "--session",
+            "cli-rollback",
+            "--session-dir",
+            str(session_dir),
+            "--trace-dir",
+            str(trace_dir),
+        ],
+        model=model,
+        retriever=FakeRetriever([candidate]),
+    )
+    captured = capsys.readouterr()
+
+    assert exit_code == 1
+    assert "存档错误" in captured.err
+    assert not SessionStore(session_dir).path_for("cli-rollback").exists()

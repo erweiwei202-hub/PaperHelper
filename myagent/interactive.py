@@ -12,6 +12,11 @@ from myagent.chat import (
     format_chat_error,
     format_chat_result,
 )
+from myagent.client import (
+    ModelConfigurationError,
+    OpenAICompatibleClient,
+    load_model_config,
+)
 from myagent.diagnostics import (
     format_corpus_status,
     infer_retriever_paths,
@@ -65,7 +70,7 @@ def _parse_trace_limit(argument: str | None) -> int | None:
 
 def run_interactive_chat(
     *,
-    model: Any,
+    model: Any = None,
     retriever: Any,
     session_store: SessionStore,
     trace_store: TraceStore,
@@ -96,6 +101,7 @@ def run_interactive_chat(
     is_tty = bool(
         getattr(input_stream, "isatty", lambda: False)()
     )
+    active_model = model
     _print(
         "交互式论文问答（/corpus 语料与索引状态，/trace 当前会话追踪，"
         "/new 切换空会话，/exit 退出）",
@@ -165,10 +171,16 @@ def run_interactive_chat(
                 output_stream,
             )
             continue
+        if active_model is None:
+            try:
+                active_model = OpenAICompatibleClient(load_model_config())
+            except ModelConfigurationError as error:
+                _print(f"模型配置错误：{error}", error_stream)
+                continue
         try:
             result = chat(
                 text,
-                model=model,
+                model=active_model,
                 retriever=retriever,
                 session_id=current_session_id,
                 session_store=session_store,
