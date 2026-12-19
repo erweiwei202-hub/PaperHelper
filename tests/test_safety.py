@@ -122,8 +122,8 @@ def test_sanitize_sensitive_text_redacts_comma_separated_auth_parameters(
 def test_session_and_trace_share_safe_storage_paths(
     tmp_path: Path, session_id: str
 ) -> None:
-    from myagent.session import SessionStore
-    from myagent.trace import TraceStore
+    from myagent.chat.session import SessionStore
+    from myagent.chat.trace import TraceStore
 
     session_path = SessionStore(tmp_path / "sessions").path_for(session_id)
     trace_path = TraceStore(tmp_path / "traces").path_for(session_id)
@@ -158,8 +158,8 @@ def test_session_and_trace_share_safe_storage_paths(
 
 
 def test_case_insensitive_ids_do_not_collide_on_disk(tmp_path: Path) -> None:
-    from myagent.session import SessionStore
-    from myagent.trace import TraceStore
+    from myagent.chat.session import SessionStore
+    from myagent.chat.trace import TraceStore
 
     ids = ["Alpha", "alpha", "CON", "con", "CON.txt", "NUL.txt", "COM1.a"]
     session_store = SessionStore(tmp_path / "sessions")

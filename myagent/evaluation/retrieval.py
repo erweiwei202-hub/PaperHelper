@@ -11,20 +11,20 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from myagent.bm25 import (
+from myagent.retrieval.bm25 import (
     DEFAULT_BM25_CONFIG_PATH,
     DEFAULT_BM25_INDEX_PATH,
     DEFAULT_BM25_MANIFEST_PATH,
     load_bm25_config,
     search_bm25,
 )
-from myagent.chunk_store import (
+from myagent.corpus.chunk_store import (
     DEFAULT_CHUNKS_PATH,
     DEFAULT_STORE_MANIFEST_PATH,
     sha256_normalized_file,
 )
-from myagent.chunking import DEFAULT_CONFIG_PATH as DEFAULT_CHUNK_CONFIG_PATH
-from myagent.corpus import (
+from myagent.corpus.chunking import DEFAULT_CONFIG_PATH as DEFAULT_CHUNK_CONFIG_PATH
+from myagent.corpus.catalog import (
     DEFAULT_METADATA_PATH,
     DEFAULT_SPLIT_PATH,
     DEFAULT_TEXT_DIR,

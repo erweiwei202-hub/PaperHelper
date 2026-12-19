@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from myagent.corpus import PROJECT_ROOT
+from myagent.paths import PROJECT_ROOT
 from myagent.evaluation.metrics import ideal_dcg_at_k, score_ranking
 
 
