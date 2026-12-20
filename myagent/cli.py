@@ -45,6 +45,7 @@ from myagent.retrieval_batch import (
 )
 from myagent.review_pool import DEFAULT_REVIEW_ROOT
 from myagent.query_rewrite import (
+    DEFAULT_LOCAL_MODEL_DIR,
     DEFAULT_OUTPUT_DIR as DEFAULT_REWRITE_OUTPUT_DIR,
 )
 from myagent.search import DEFAULT_CORPUS_DIR, format_hits, search_papers
@@ -546,6 +547,41 @@ def build_parser() -> ArgumentParser:
         type=Path,
         default=DEFAULT_REWRITE_OUTPUT_DIR,
         help="P2 快照批次根目录",
+    )
+    rewrite_command.add_argument(
+        "--backend",
+        choices=("api", "local-onnx"),
+        default="api",
+        help="改写后端：OpenAI 兼容 API 或固定本地 ONNX 翻译模型",
+    )
+    rewrite_command.add_argument(
+        "--model-dir",
+        type=Path,
+        default=DEFAULT_LOCAL_MODEL_DIR,
+        help="本地 ONNX 模型目录（仅 --backend local-onnx）",
+    )
+    rewrite_command.add_argument(
+        "--download-model",
+        action="store_true",
+        help="显式按固定修订和摘要下载缺失的本地模型文件",
+    )
+    rewrite_command.add_argument(
+        "--threads",
+        type=_positive_integer,
+        default=4,
+        help="本地 ONNX Runtime CPU 线程数",
+    )
+    rewrite_command.add_argument(
+        "--max-input-tokens",
+        type=_positive_integer,
+        default=256,
+        help="本地模型单个输入的 token 上限（含结束标记）",
+    )
+    rewrite_command.add_argument(
+        "--max-new-tokens",
+        type=_positive_integer,
+        default=64,
+        help="本地模型单题最多生成的 token 数",
     )
 
     compare_command = commands.add_parser(
@@ -1412,12 +1448,26 @@ def _run_rewrite_batch(args: Namespace, parser: ArgumentParser) -> int:
     from myagent.query_rewrite import (
         ModelConfigurationError,
         format_rewrite_summary,
+        load_local_rewriter,
         load_rewriter_from_env,
         run_rewrite_batch,
     )
 
     try:
-        rewriter = load_rewriter_from_env()
+        if args.backend == "local-onnx":
+            rewriter = load_local_rewriter(
+                args.model_dir,
+                download_if_missing=args.download_model,
+                threads=args.threads,
+                max_input_tokens=args.max_input_tokens,
+                max_new_tokens=args.max_new_tokens,
+            )
+        else:
+            if args.download_model:
+                parser.error(
+                    "--download-model 只能与 --backend local-onnx 一起使用"
+                )
+            rewriter = load_rewriter_from_env()
         summary = run_rewrite_batch(
             questions_dir=args.questions_dir,
             split=args.split,
