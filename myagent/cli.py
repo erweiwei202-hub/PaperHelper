@@ -43,6 +43,13 @@ from myagent.retrieval_batch import (
     DEFAULT_OUTPUT_DIR as DEFAULT_BATCH_OUTPUT_DIR,
     DEFAULT_QUESTIONS_DIR,
 )
+from myagent.rerank import (
+    BATCH_SIZE as DEFAULT_RERANK_BATCH_SIZE,
+    DEFAULT_CACHE_DIR as DEFAULT_RERANK_CACHE_DIR,
+    INTRA_OP_THREADS as DEFAULT_RERANK_THREADS,
+    MAX_LENGTH as DEFAULT_RERANK_MAX_LENGTH,
+    MODEL_DIR as DEFAULT_RERANK_MODEL_DIR,
+)
 from myagent.review_pool import DEFAULT_REVIEW_ROOT
 from myagent.query_rewrite import (
     DEFAULT_LOCAL_MODEL_DIR,
@@ -517,6 +524,154 @@ def build_parser() -> ArgumentParser:
             help=help_text,
         )
 
+    rerank_command = commands.add_parser(
+        "rerank-batch",
+        help="复用直接检索候选快照，用固定 Cross-Encoder 重排并复用配对缓存",
+    )
+    rerank_command.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="直接检索批次目录（含 summary.json），可重复指定多个配置",
+    )
+    rerank_command.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_BATCH_OUTPUT_DIR,
+        help="重排批次输出根目录",
+    )
+    rerank_command.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=DEFAULT_RERANK_CACHE_DIR,
+        help="配对原始分数缓存目录",
+    )
+    rerank_command.add_argument(
+        "--cache-mode",
+        choices=("disabled", "fill"),
+        default="fill",
+        help="disabled 关闭缓存；fill 读取并补充有效缓存",
+    )
+    rerank_command.add_argument(
+        "--model-dir",
+        type=Path,
+        default=DEFAULT_RERANK_MODEL_DIR,
+        help="固定 BAAI/bge-reranker-v2-m3 ONNX 转换文件目录",
+    )
+    rerank_command.add_argument(
+        "--precision",
+        choices=("int8", "fp16"),
+        default="int8",
+        help="本地推理精度；第一版默认 ONNX INT8",
+    )
+    rerank_command.add_argument(
+        "--batch-size",
+        type=_positive_integer,
+        default=DEFAULT_RERANK_BATCH_SIZE,
+        help="推理批大小（默认 1；批大小 4 存在 INT8 批内分数漂移）",
+    )
+    rerank_command.add_argument(
+        "--max-length",
+        type=_positive_integer,
+        default=DEFAULT_RERANK_MAX_LENGTH,
+        help="查询、正文与特殊标记的合计 token 上限（默认 1024）",
+    )
+    rerank_command.add_argument(
+        "--threads",
+        type=_positive_integer,
+        default=DEFAULT_RERANK_THREADS,
+        help="ONNX Runtime CPU intra-op 线程数",
+    )
+    rerank_command.add_argument(
+        "--download-model",
+        action="store_true",
+        help="显式按固定修订与摘要下载缺失的模型文件",
+    )
+    rerank_command.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="当前块库 chunks.jsonl，用于把候选块 ID 回查为完整正文",
+    )
+    rerank_command.add_argument(
+        "--from-id",
+        default=None,
+        help="只重排该题号起点（含）之后的源结果",
+    )
+    rerank_command.add_argument(
+        "--to-id",
+        default=None,
+        help="只重排到该题号终点（含）为止的源结果",
+    )
+
+    rerank_validate = commands.add_parser(
+        "rerank-validate",
+        help="实测重排器精度对照、截断、批量一致性、缓存三态与耗时内存",
+    )
+    rerank_validate.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="含真实中文和英文查询的源检索批次，可重复指定",
+    )
+    rerank_validate.add_argument(
+        "--question-id",
+        default="DEV-001",
+        help="用于验收判例的题号（默认 DEV-001）",
+    )
+    rerank_validate.add_argument(
+        "--model-dir",
+        type=Path,
+        default=DEFAULT_RERANK_MODEL_DIR,
+        help="固定 BAAI/bge-reranker-v2-m3 ONNX 转换文件目录",
+    )
+    rerank_validate.add_argument(
+        "--compare-precision",
+        choices=("fp16", "none"),
+        default="fp16",
+        help="与 INT8 对照的高精度版本；none 只验证 INT8",
+    )
+    rerank_validate.add_argument(
+        "--batch-size",
+        type=_positive_integer,
+        default=DEFAULT_RERANK_BATCH_SIZE,
+    )
+    rerank_validate.add_argument(
+        "--max-length",
+        type=_positive_integer,
+        default=DEFAULT_RERANK_MAX_LENGTH,
+    )
+    rerank_validate.add_argument(
+        "--threads",
+        type=_positive_integer,
+        default=DEFAULT_RERANK_THREADS,
+    )
+    rerank_validate.add_argument(
+        "--download-model",
+        action="store_true",
+        help="显式下载缺失的固定精度模型文件",
+    )
+    rerank_validate.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+    )
+    rerank_validate.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=DEFAULT_RERANK_CACHE_DIR,
+    )
+    rerank_validate.add_argument(
+        "--output",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "rerank-validation.json",
+        help="验收报告输出路径",
+    )
+
     rewrite_command = commands.add_parser(
         "rewrite-batch",
         help="生成或续跑可复用的 P2 英文查询快照",
@@ -898,6 +1053,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_questions(args, parser)
     if args.command == "retrieve-batch":
         return _run_retrieve_batch(args, parser)
+    if args.command == "rerank-batch":
+        return _run_rerank_batch(args, parser)
+    if args.command == "rerank-validate":
+        return _run_rerank_validate(args, parser)
     if args.command == "rewrite-batch":
         return _run_rewrite_batch(args, parser)
     if args.command == "compare-rewrites":
@@ -1507,6 +1666,200 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
     else:
         print(format_batch_summary(summary))
     return 0 if summary["failed"] == 0 and summary["pending"] == 0 else 1
+
+
+def _run_rerank_batch(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.rerank import CrossEncoderReranker
+    from myagent.rerank_batch import (
+        format_rerank_summary,
+        run_rerank_batches,
+    )
+
+    try:
+        reranker = CrossEncoderReranker(
+            args.model_dir,
+            precision=args.precision,
+            max_length=args.max_length,
+            batch_size=args.batch_size,
+            threads=args.threads,
+            download_if_missing=args.download_model,
+        )
+        result = run_rerank_batches(
+            source_run_dirs=args.run_dirs,
+            output_dir=args.output_dir,
+            cache_dir=args.cache_dir,
+            cache_mode=args.cache_mode,
+            reranker=reranker,
+            chunks_path=args.chunks,
+            from_id=args.from_id,
+            to_id=args.to_id,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    for summary in result["runs"]:
+        print(format_rerank_summary(summary))
+        print()
+    print(
+        f"重排矩阵：{result['matrix_id']}；计划 {result['planned']}，"
+        f"完成 {result['completed']}，空结果 {result['empty']}，"
+        f"失败 {result['failed']}，待补 {result['pending']}"
+    )
+    print(f"矩阵文件：{display_path(Path(result['matrix_path']))}")
+    return 0 if result["failed"] == 0 and result["pending"] == 0 else 1
+
+
+def _run_rerank_validate(
+    args: Namespace, parser: ArgumentParser
+) -> int:
+    import gc
+
+    from myagent.rerank import CrossEncoderReranker
+    from myagent.rerank_batch import compare_rerank_cache
+    from myagent.rerank_validation import (
+        check_batch_consistency,
+        compare_score_runs,
+        load_validation_pairs,
+        run_truncation_probe,
+        validation_environment,
+    )
+
+    try:
+        low = CrossEncoderReranker(
+            args.model_dir,
+            precision="int8",
+            max_length=args.max_length,
+            batch_size=args.batch_size,
+            threads=args.threads,
+            download_if_missing=args.download_model,
+        )
+        pairs = load_validation_pairs(
+            args.run_dirs,
+            question_id=args.question_id,
+            chunks_path=args.chunks,
+        )
+        low_warmup = low.warmup()
+        batch_consistency = check_batch_consistency(low, pairs)
+        longest = max(pairs, key=lambda pair: len(pair["text"]))
+        truncation = run_truncation_probe(
+            low,
+            query=longest["query"],
+            document=longest["text"],
+        )
+        first_query = pairs[0]["query"]
+        same_query_pairs = [
+            pair for pair in pairs if pair["query"] == first_query
+        ][:8]
+        cache_candidates = [
+            {
+                "rank": rank,
+                "chunk_id": pair["chunk_id"],
+                "text": pair["text"],
+                "text_chars": len(pair["text"]),
+                "text_sha256": pair["text_sha256"],
+            }
+            for rank, pair in enumerate(same_query_pairs, start=1)
+        ]
+        cache_comparison = compare_rerank_cache(
+            cache_candidates,
+            query=first_query,
+            reranker=low,
+            cache_dir=args.cache_dir,
+        )
+        low_scores = low.score_pairs(pairs)["scores"]
+        low_identity = dict(low.identity)
+
+        precision_comparison: dict | None = None
+        high_warmup: dict | None = None
+        if args.compare_precision != "none":
+            low.session = None
+            gc.collect()
+            high = CrossEncoderReranker(
+                args.model_dir,
+                precision=args.compare_precision,
+                max_length=args.max_length,
+                batch_size=args.batch_size,
+                threads=args.threads,
+                download_if_missing=args.download_model,
+            )
+            high_warmup = high.warmup()
+            high_scores = high.score_pairs(pairs)["scores"]
+            precision_comparison = compare_score_runs(
+                pairs,
+                low_scores=low_scores,
+                high_scores=high_scores,
+                low_identity=low_identity,
+                high_identity=dict(high.identity),
+            )
+
+        report = {
+            "schema_version": 1,
+            "question_id": args.question_id,
+            "pairs": [
+                {
+                    "query": pair["query"],
+                    "chunk_id": pair["chunk_id"],
+                    "text_sha256": pair["text_sha256"],
+                    "source_run_id": pair.get("source_run_id"),
+                    "source_protocol": pair.get("source_protocol"),
+                }
+                for pair in pairs
+            ],
+            "warmup": {
+                "int8": low_warmup,
+                "high_precision": high_warmup,
+            },
+            "batch_vs_single": batch_consistency,
+            "truncation_probe": truncation,
+            "cache_comparison": cache_comparison,
+            "precision_comparison": precision_comparison,
+            "environment": validation_environment(),
+            "checks": {
+                "batch_scores_match_single": batch_consistency[
+                    "max_score_abs_difference"
+                ]
+                <= 1e-5,
+                "batch_order_matches_single": batch_consistency[
+                    "rank_order_equal"
+                ],
+                "truncation_is_finite": truncation["score_finite"],
+                "cache_ranking_identical": cache_comparison[
+                    "ranking_identical"
+                ],
+                "cache_top5_identical": cache_comparison[
+                    "top5_identical"
+                ],
+                "high_precision_compared": precision_comparison
+                is not None,
+            },
+        }
+        report["status"] = (
+            "passed" if all(report["checks"].values()) else "failed"
+        )
+        from myagent.corpus import write_json
+
+        write_json(args.output, report)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    print(f"重排验收：{report['status']}")
+    print(
+        f"配对 {len(pairs)}；批量/逐对最大分差 "
+        f"{batch_consistency['max_score_abs_difference']:.9f}"
+    )
+    print(
+        "缓存排序一致："
+        f"{cache_comparison['ranking_identical']}；"
+        "前五一致："
+        f"{cache_comparison['top5_identical']}"
+    )
+    if precision_comparison is not None:
+        print(
+            "INT8/高精度最大分差："
+            f"{precision_comparison['max_score_abs_difference']:.9f}；"
+            "前五集合一致："
+            f"{precision_comparison['top5_set_equal']}"
+        )
+    print(f"验收报告：{display_path(args.output)}")
+    return 0 if report["status"] == "passed" else 1
 
 
 def _run_rewrite_batch(args: Namespace, parser: ArgumentParser) -> int:
