@@ -25,3 +25,5 @@ P2 BM25 只使用当前题目版本、模型和提示词一致的成功快照；
 2026-12-21 本地真实 ONNX 补齐：接入固定修订 `Xenova/opus-mt-zh-en@39d480d52a9ea3065a1f117adfe4dbc55de10e6f` 的量化编码器/合并解码器，逐文件校验大小与 SHA-256；用 `sentencepiece 0.2.3` 忠实加载 source/target 分词器，CPU 4 线程贪心解码。快照保留模型原始 `native_output`，JSON 封装仅由 `json-envelope-v1` 适配器添加，未加关键词修正或按题规则。真实运行 `p2-rewrite-1b1c1d37fd14` 完成 12/12、失败 0；再次运行处理 0、复用 12。单题调用中位 `1122 ms`、最长 `1892 ms`，进程峰值工作集约 `550 MiB`；费用因本地无 API 单价明确记为不可用。
 
 同一工作区重跑 P1 `p1-bm25-91c62f490154`（11 非空、1 成功空结果）与 P2 `p2-bm25-c33409dc74dc`（12 非空、0 失败），检索配置一致。`runs/rewrite-comparison.json` 记录 12 个完整配对，12 题前五均变化；DEV-004 `PromptBench→PromptBnch`、DEV-007 `OSWorld→OOSWorld`、DEV-008 丢失百分号均被字面检查提示；DEV-001 的“回答依据”译成回答自身等语义退化需人工复核。没有针对 12 题修词。工程测试覆盖缺失/损坏诊断、固定修订与摘要、真实模型推理、白名单与原始输出保留；真实结果只作改写行为观察，不冒充人工语义裁决或检索得分提升。合入前完整测试为 `81 passed, 1 skipped`。
+
+集成后核对：本地真实 P2 专项以非快进合并提交 `7d37b65` 合入集成分支，冲突为 0。主工作区同步被忽略的固定模型文件后，`tests/test_query_rewrite.py`、`tests/test_query_rewrite_local.py` 与 `tests/test_retrieval_batch.py` 共 17 项通过，其中包含真实 OPUS 模型推理；完整 `pytest` 为 105 项通过。三项验收均已勾选，真实 12/12、复跑复用 12 与 P1/P2 12 组配对证据均保留；真实结果仍只用于行为观察，语义退化与检索收益不作人工结论替代。
