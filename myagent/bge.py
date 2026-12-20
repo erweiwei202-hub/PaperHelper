@@ -22,6 +22,7 @@ FILES = {
 DIMENSION = 1024
 MAX_LENGTH = 8192
 BATCH_SIZE = 4
+INTRA_OP_THREADS = max(1, min(8, os.cpu_count() or 4))
 ENCODING = {
     "model": MODEL_NAME,
     "revision": REVISION,
@@ -134,10 +135,11 @@ class BgeEncoder:
                 "请恢复固定版本的 tokenizer.json 后重试。"
             )
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 4
+        options.intra_op_num_threads = INTRA_OP_THREADS
         options.inter_op_num_threads = 1
         options.enable_cpu_mem_arena = False
         options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+        self.intra_op_threads = INTRA_OP_THREADS
         try:
             self.session = ort.InferenceSession(
                 str(model_dir / "model_int8.onnx"),
