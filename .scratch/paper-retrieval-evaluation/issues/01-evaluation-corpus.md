@@ -17,3 +17,4 @@
 
 - 2026-12-21：交付 `data/retrieval/bank_manifest.json`、两个划分的 120 个题目 JSON、`retrieval-bank-v1` 冻结快照与质量报告。严格校验命令 `questions validate --split dev|val` 均通过；最高查询相似度分别为 0.750 与 0.877，均低于 0.92 阈值。
 - 2026-12-21：人工核验尚未覆盖新增题。新增 108 题的题意、要点和证据语义需共同复核；用户报告的 12 条原文核验仍按未拆分范围单列。
+- 2026-12-21 集成核验：分支 `codex/ticket-01-evaluation-corpus` 已合入 `codex/paper-retrieval-evaluation`。`questions validate --split dev|val` 均通过，独立清点确认 120 个唯一题号、开发/验证各 60 题、六类各 20 题、难度分布为 basic 16 / medium 54 / hard 50；全套 `pytest` 70 项通过。
