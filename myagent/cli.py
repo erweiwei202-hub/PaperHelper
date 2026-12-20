@@ -12,6 +12,7 @@ from myagent.bm25 import (
     format_bm25_results,
     search_bm25,
 )
+from myagent.bge import MODEL_DIR
 from myagent.chunk_store import (
     DEFAULT_CHUNKS_PATH,
     DEFAULT_STORE_MANIFEST_PATH,
@@ -208,6 +209,12 @@ def build_parser() -> ArgumentParser:
             "--dense-dir", type=Path, default=PROJECT_ROOT / ".cache" / "dense",
             help="FAISS 向量索引与检查点目录",
         )
+        command.add_argument(
+            "--model-dir",
+            type=Path,
+            default=MODEL_DIR,
+            help="BGE-M3 ONNX 权重与分词器目录",
+        )
 
     toy_command = commands.add_parser(
         "bm25-toy",
@@ -334,9 +341,21 @@ def build_parser() -> ArgumentParser:
     )
     batch_command.add_argument(
         "--method",
-        choices=("bm25",),
+        choices=("bm25", "dense"),
         required=True,
         help="当前支持的检索方法",
+    )
+    batch_command.add_argument(
+        "--dense-dir",
+        type=Path,
+        default=PROJECT_ROOT / ".cache" / "dense",
+        help="FAISS 向量索引目录",
+    )
+    batch_command.add_argument(
+        "--model-dir",
+        type=Path,
+        default=MODEL_DIR,
+        help="BGE-M3 ONNX 权重与分词器目录",
     )
     batch_command.add_argument(
         "--questions-dir",
@@ -537,11 +556,27 @@ def _run_vector_search(args: Namespace, parser: ArgumentParser) -> int:
             "config_path": args.config,
         }
     try:
-        retriever = PaperRetriever(args.dense_dir, _store_options(args))
-        hits = retriever.search(args.query, bm25_options=bm25_options)
+        retriever = PaperRetriever(
+            args.dense_dir,
+            _store_options(args),
+            model_dir=args.model_dir,
+        )
+        result = retriever.search_timed(
+            args.query,
+            bm25_options=bm25_options,
+        )
+        hits = result["hits"]
     except (OSError, ValueError, KeyError, RuntimeError, sqlite3.Error) as error:
         parser.error(str(error))
     print(f"{args.mode} 检索：{args.query}")
+    timings = result["timings"]
+    print(
+        "在线耗时："
+        f"查询分词 {timings['query_tokenize_ms']:.3f} ms，"
+        f"查询编码 {timings['query_encode_ms']:.3f} ms，"
+        f"FAISS 搜索 {timings['dense_search_ms']:.3f} ms，"
+        f"总计 {timings['total_query_ms']:.3f} ms"
+    )
     for hit in hits[:limit]:
         ranks = "，".join(f"{source} 第 {rank} 名" for source, rank in hit["ranks"].items())
         print(f"{hit['rank']}. score={hit['score']:.6f}（{ranks}）")
@@ -601,9 +636,50 @@ def _run_index(args: Namespace, parser: ArgumentParser) -> int:
         from myagent.vector_store import build_index
 
         try:
-            build_index(args.dense_dir, _store_options(args))
+            report = build_index(
+                args.dense_dir,
+                _store_options(args),
+                model_dir=args.model_dir,
+            )
         except (OSError, ValueError, KeyError, RuntimeError) as error:
             parser.error(str(error))
+        index = report["index"]
+        timings = report["timings"]
+        truncation = report["truncation"]
+        checkpoint = report["checkpoint"]
+        print(
+            f"Dense 索引构建完成：{report['chunk_count']} × "
+            f"{index['dimension']}，FAISS IndexFlatIP"
+        )
+        print(
+            f"索引文件：{display_path(Path(index['path']))}"
+            f"（{index['file_bytes']} 字节；"
+            f"向量 {index['vector_bytes']} 字节）"
+        )
+        print(f"版本指纹：{report['version_sha256']}")
+        print(
+            "耗时："
+            f"快照 {timings['snapshot_seconds']:.3f} 秒，"
+            f"模型加载 {timings['model_load_seconds']:.3f} 秒，"
+            f"编码 {timings['encode_seconds']:.3f} 秒，"
+            f"建索引 {timings['index_build_seconds']:.3f} 秒，"
+            f"发布 {timings['publish_seconds']:.3f} 秒，"
+            f"总计 {timings['total_seconds']:.3f} 秒"
+        )
+        print(
+            f"输入：最长 {truncation['max_observed_tokens']} tokens，"
+            f"上限 {truncation['max_length']}，"
+            f"截断 {truncation['truncated_count']} 块"
+        )
+        print(
+            f"检查点：{checkpoint['batch_count']} 批，"
+            f"本次编码 {checkpoint['encoded_chunks']} 块，"
+            f"复用 {checkpoint['reused_chunks']} 块"
+        )
+        print(
+            "资源：峰值常驻内存 "
+            f"{report['resources']['peak_working_set_bytes'] / (1024 * 1024):.1f} MiB"
+        )
         return 0
     try:
         manifest = build_bm25_index(
@@ -877,30 +953,47 @@ def _run_chunks_get(args: Namespace, parser: ArgumentParser) -> int:
 
 
 def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.dense_batch import (
+        format_dense_batch_summary,
+        run_dense_batch,
+    )
     from myagent.retrieval_batch import (
         format_batch_summary,
         run_bm25_batch,
     )
 
     try:
-        summary = run_bm25_batch(
-            questions_dir=args.questions_dir,
-            split=args.split,
-            from_id=args.from_id,
-            to_id=args.to_id,
-            output_dir=args.output_dir,
-            config_path=args.config,
-            index_path=args.index,
-            manifest_path=args.index_manifest,
-            chunks_path=args.chunks,
-            chunks_manifest_path=args.chunks_manifest,
-            chunk_config_path=args.chunk_config,
-            metadata_path=args.metadata,
-            text_dir=args.text_dir,
-        )
+        common = {
+            "questions_dir": args.questions_dir,
+            "split": args.split,
+            "from_id": args.from_id,
+            "to_id": args.to_id,
+            "output_dir": args.output_dir,
+            "chunks_path": args.chunks,
+            "chunks_manifest_path": args.chunks_manifest,
+            "chunk_config_path": args.chunk_config,
+            "metadata_path": args.metadata,
+            "text_dir": args.text_dir,
+        }
+        if args.method == "dense":
+            summary = run_dense_batch(
+                **common,
+                dense_dir=args.dense_dir,
+                model_dir=args.model_dir,
+            )
+        else:
+            summary = run_bm25_batch(
+                **common,
+                config_path=args.config,
+                index_path=args.index,
+                manifest_path=args.index_manifest,
+            )
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
         parser.error(str(error))
-    print(format_batch_summary(summary))
+    if args.method == "dense":
+        print(format_dense_batch_summary(summary))
+    else:
+        print(format_batch_summary(summary))
     return 0 if summary["failed"] == 0 and summary["pending"] == 0 else 1
 
 
