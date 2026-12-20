@@ -1,0 +1,64 @@
+{
+  "id": "DEV-006",
+  "split": "dev",
+  "type": "semantic_paraphrase",
+  "question": "那个涵盖九种任务的多轮智能体评测里，两个智能体都失败了，一个差一步做完，另一个几乎没动。只看成功率会漏掉什么？论文用什么办法体现这种差距？",
+  "standalone_query": "那个涵盖九种任务的多轮智能体评测里，两个智能体都失败了，一个差一步做完，另一个几乎没动。只看成功率会漏掉什么？论文用什么办法体现这种差距？",
+  "paper_ids": [
+    "agentboard"
+  ],
+  "paper_hint": "implicit",
+  "evidence_scope": "single",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "只看成功率会把接近完成和几乎没有执行的任务都记为失败，掩盖部分完成程度的差异",
+    "F2": "用进度率跟踪智能体在不同阶段接近任务目标的程度"
+  },
+  "evidence": [
+    {
+      "paper_id": "agentboard",
+      "start_line": 517,
+      "end_line": 520,
+      "quote": "Recent studies highlight the predominant use of success rate as the main metric for agent evaluation, which fails\nto capture the nuances of partial task completion by language model agents (Liu et al., 2023a; Li et al., 2023).\nThis approach does not differentiate between near-complete tasks and minimal task execution, treating both\nas equivalent failures.",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "paper_id": "agentboard",
+      "start_line": 521,
+      "end_line": 522,
+      "quote": "To mitigate this issue, we introduce a progress rate metric to accurately\nreflect LM agents’ goal attainment at various stages.",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "paper_id": "agentboard",
+      "start_line": 246,
+      "end_line": 247,
+      "quote": "Notably, we have defined or manually annotated subgoals for each data sample, introducing\na unified progress rate metric to track the agents’ detailed advancements.",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "paper_id": "agentboard",
+      "start_line": 528,
+      "end_line": 530,
+      "quote": "matching score f(·, g) →[0, 1] that quantifies the similarity between the current state and the goal state. The\ninitial value of rt is set to 0, indicating no progress. The progress rate rt reflects the highest matching score\nachieved, reaching 1 when the task is completed.",
+      "facets": [
+        "F2"
+      ]
+    }
+  ],
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": true,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  }
+}

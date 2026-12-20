@@ -31,6 +31,7 @@ from myagent.corpus import (
     DEFAULT_PDF_DIR,
     DEFAULT_SPLIT_PATH,
     DEFAULT_TEXT_DIR,
+    PROJECT_ROOT,
     display_path,
     split_paper_ids,
     verify_corpus,
@@ -61,19 +62,22 @@ def build_parser() -> ArgumentParser:
     parser = ArgumentParser(prog="python -m myagent")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    search_command = commands.add_parser("search", help="在两篇演示论文中检索短语")
-    search_command.add_argument("query", help="要检索的英文短语")
+    evidence_command = commands.add_parser("check-evidence", help="核对检索题的原文与证据块")
+    evidence_command.add_argument("question", type=Path, help="单题 JSON 路径")
+
+    search_command = commands.add_parser("search", help="检索论文原文和证据块")
+    search_command.add_argument("query", help="短语或检索问题")
     search_command.add_argument(
         "--mode",
-        choices=("phrase", "bm25"),
+        choices=("phrase", "bm25", "dense", "hybrid"),
         default="phrase",
-        help="检索模式：phrase（默认，D01 短语匹配）或 bm25（SQLite FTS5 BM25）",
+        help="phrase 短语、bm25 关键词、dense 向量或 hybrid 双路融合",
     )
     search_command.add_argument(
         "--limit",
         type=_positive_integer,
         default=None,
-        help="最多返回多少条命中（默认：phrase 10，bm25 5）",
+        help="返回条数（默认短语 10，其余 5，dense 和 hybrid 上限 20）",
     )
     search_command.add_argument(
         "--corpus-dir",
@@ -138,13 +142,13 @@ def build_parser() -> ArgumentParser:
 
     index_command = commands.add_parser(
         "index",
-        help="构建检索索引（当前支持 --method bm25）",
+        help="构建 BM25 或 BGE-M3 向量索引",
     )
     index_command.add_argument(
         "--method",
-        choices=("bm25",),
+        choices=("bm25", "dense"),
         required=True,
-        help="索引方法（当前支持 bm25）",
+        help="索引方法",
     )
     index_command.add_argument(
         "--config",
@@ -194,6 +198,12 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_BM25_MANIFEST_PATH,
         help="BM25 索引清单输出路径",
     )
+
+    for command in (index_command, search_command):
+        command.add_argument(
+            "--dense-dir", type=Path, default=PROJECT_ROOT / ".cache" / "dense",
+            help="FAISS 向量索引与检查点目录",
+        )
 
     toy_command = commands.add_parser(
         "bm25-toy",
@@ -352,6 +362,14 @@ def _add_chunk_store_arguments(parser: ArgumentParser) -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command == "check-evidence":
+        from myagent.facet_eval import inspect_question
+
+        try:
+            inspect_question(args.question)
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            parser.error(str(error))
+        return 0
     if args.command == "search":
         return _run_search(args, parser)
     if args.command == "index":
@@ -368,7 +386,46 @@ def main(argv: Sequence[str] | None = None) -> int:
     return 2
 
 
+def _store_options(args: Namespace) -> dict:
+    return {
+        "chunks_path": args.chunks,
+        "manifest_path": args.chunks_manifest,
+        "config_path": args.chunk_config,
+        "metadata_path": args.metadata,
+        "text_dir": args.text_dir,
+    }
+
+
+def _run_vector_search(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.hybrid import CANDIDATES, PaperRetriever
+
+    limit = args.limit or 5
+    if limit > CANDIDATES:
+        parser.error(f"向量与混合检索最多返回 {CANDIDATES} 个候选")
+    bm25_options = None
+    if args.mode == "hybrid":
+        bm25_options = {
+            "index_path": args.index, "manifest_path": args.index_manifest,
+            "config_path": args.config,
+        }
+    try:
+        retriever = PaperRetriever(args.dense_dir, _store_options(args))
+        hits = retriever.search(args.query, bm25_options=bm25_options)
+    except (OSError, ValueError, KeyError, RuntimeError, sqlite3.Error) as error:
+        parser.error(str(error))
+    print(f"{args.mode} 检索：{args.query}")
+    for hit in hits[:limit]:
+        ranks = "，".join(f"{source} 第 {rank} 名" for source, rank in hit["ranks"].items())
+        print(f"{hit['rank']}. score={hit['score']:.6f}（{ranks}）")
+        print(f"   chunk_id：{hit['chunk_id']}")
+        print(f"   {hit['paper_id']} 第 {hit['line_start']}-{hit['line_end']} 行")
+        print(f"   {hit['text'][:320]}")
+    return 0
+
+
 def _run_search(args: Namespace, parser: ArgumentParser) -> int:
+    if args.mode in ("dense", "hybrid"):
+        return _run_vector_search(args, parser)
     if args.mode == "bm25":
         return _run_bm25_search(args, parser)
     try:
@@ -412,8 +469,14 @@ def _run_bm25_search(args: Namespace, parser: ArgumentParser) -> int:
 
 
 def _run_index(args: Namespace, parser: ArgumentParser) -> int:
-    if args.method != "bm25":
-        parser.error(f"不支持的索引方法：{args.method}")
+    if args.method == "dense":
+        from myagent.vector_store import build_index
+
+        try:
+            build_index(args.dense_dir, _store_options(args))
+        except (OSError, ValueError, KeyError, RuntimeError) as error:
+            parser.error(str(error))
+        return 0
     try:
         manifest = build_bm25_index(
             chunks_path=args.chunks,

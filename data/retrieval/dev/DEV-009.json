@@ -1,0 +1,82 @@
+{
+  "id": "DEV-009",
+  "split": "dev",
+  "type": "multi_evidence",
+  "question": "Self-Refine 用求和代码解释好反馈时，问题出在哪里、该怎么改？代码优化消融实验用什么指标衡量表现？具体反馈、泛泛反馈和没有反馈的结果各是多少？",
+  "standalone_query": "Self-Refine 用求和代码解释好反馈时，问题出在哪里、该怎么改？代码优化消融实验用什么指标衡量表现？具体反馈、泛泛反馈和没有反馈的结果各是多少？",
+  "paper_ids": [
+    "selfrefine"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "multi_chunk",
+  "requires_numeric": true,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "求和示例中的 for 循环逐项计算，效率低",
+    "F2": "用求和公式 n(n+1)/2 替换循环",
+    "F3": "代码优化消融中具体且可执行的反馈对应 27.5",
+    "F4": "代码优化消融中泛泛反馈对应 26.0",
+    "F5": "代码优化消融中无反馈对应 24.8",
+    "F6": "代码优化指标是得到优化的程序所占百分比"
+  },
+  "evidence": [
+    {
+      "paper_id": "selfrefine",
+      "start_line": 245,
+      "end_line": 247,
+      "quote": "For example, the feedback in Figure 2(e) is “This code is slow as it uses a for loop which is brute\nforce. A better approach is to use the formula ... (n(n+1))/2 ”. This feedback is actionable, since it\nsuggests the action ‘use the formula...’. The feedback is specific since it mentions the ‘for loop’.",
+      "facets": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "paper_id": "selfrefine",
+      "start_line": 437,
+      "end_line": 445,
+      "quote": "Task\nSELF-REFINE feedback\nGeneric feedback\nNo feedback\n\nCode Optimization\n27.5\n26.0\n24.8",
+      "facets": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "paper_id": "selfrefine",
+      "start_line": 469,
+      "end_line": 471,
+      "quote": "In Code Optimization, performance slightly dips from 27.5 (SELF-REFINE feedback) to 26.0 (generic\nfeedback), and further to 24.8 (no feedback). This suggests that while generic feedback offers some\nguidance – specific, actionable feedback yields superior results.",
+      "facets": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "paper_id": "selfrefine",
+      "start_line": 369,
+      "end_line": 370,
+      "quote": "• Task specific metric: When available, we use automated metrics from prior work (Math Reasoning:\n% solve rate; Code Optimization: % programs optimized%).",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "paper_id": "selfrefine",
+      "start_line": 2665,
+      "end_line": 2666,
+      "quote": "Code Optimization uses the percentage\nof programs optimized",
+      "facets": [
+        "F6"
+      ]
+    }
+  ],
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": true,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  }
+}

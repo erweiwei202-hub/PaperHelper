@@ -1,0 +1,92 @@
+{
+  "id": "DEV-001",
+  "split": "dev",
+  "type": "mechanism",
+  "question": "Self-RAG 取回一段材料后，怎样判断它对问题有没有帮助？又怎样判断生成的回答有没有依据？",
+  "standalone_query": "Self-RAG 取回一段材料后，怎样判断它对问题有没有帮助？又怎样判断生成的回答有没有依据？",
+  "paper_ids": [
+    "selfrag"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "single",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "判断检索材料能否帮助解决问题",
+    "F2": "判断生成回答中的可核实陈述是否得到材料支持"
+  },
+  "evidence": [
+    {
+      "paper_id": "selfrag",
+      "start_line": 209,
+      "end_line": 212,
+      "quote": "ISREL\nx, d\n{relevant, irrelevant}\nd provides useful information to solve x.",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "paper_id": "selfrag",
+      "start_line": 213,
+      "end_line": 219,
+      "quote": "ISSUP\nx, d, y\n{fully supported, partially\nsupported, no support}\n\nAll of the verification-worthy statement in y\nis supported by d.",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "paper_id": "selfrag",
+      "start_line": 271,
+      "end_line": 273,
+      "quote": "standard LM. If retrieval is needed, the model generates: a critique token to evaluate the retrieved\npassage’s relevance, the next response segment, and a critique token to evaluate if the information in\nthe response segment is supported by the passage. Finally, a new critique token evaluates the overall",
+      "facets": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "paper_id": "selfrag",
+      "start_line": 2474,
+      "end_line": 2477,
+      "quote": "comes after them. Your job is to determine if the evidence is relevant to the initial instruction\nand the preceding context, and provides useful information to complete the task described in\nthe instruction. If the evidence meets this requirement, respond with [Relevant]; otherwise,\ngenerate [Irrelevant].",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "paper_id": "selfrag",
+      "start_line": 2511,
+      "end_line": 2512,
+      "quote": "sentences. Your task is to evaluate if the output is fully supported by the information provided\nin the evidence.",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "paper_id": "selfrag",
+      "start_line": 1525,
+      "end_line": 1527,
+      "quote": "• Relevant (\nISREL ): Retrieved knowledge may not be always relevant to the input. This aspect\nindicates whether the evidence provides useful information (Relevant) or not (Irrelevant).",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "paper_id": "selfrag",
+      "start_line": 1528,
+      "end_line": 1533,
+      "quote": "• Supported (\nISSUP ): Attribution is the concept of whether the output is fully supported by\ncertain evidence (Menick et al., 2022; Bohnet et al., 2022). This aspect judges how much infor-\nmation in the output is entailed by the evidence. We evaluate attributions in three scale, Fully\nsupported, Partially supported, and No support / Contradictory, follow-\ning Yue et al. (2023); Nakano et al. (2021).",
+      "facets": [
+        "F2"
+      ]
+    }
+  ],
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": true,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  }
+}

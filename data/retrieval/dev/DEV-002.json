@@ -1,0 +1,46 @@
+{
+  "id": "DEV-002",
+  "split": "dev",
+  "type": "mechanism",
+  "question": "RAP 在积木规划中选了一个动作后，怎么知道下一步积木会摆成什么样？推演时要真的去挪积木吗？",
+  "standalone_query": "RAP 在积木规划中选了一个动作后，怎么知道下一步积木会摆成什么样？推演时要真的去挪积木吗？",
+  "paper_ids": [
+    "rap"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "multi_chunk",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "同一个语言模型充当世界模型，根据前一状态和所选动作生成新积木布局的文字描述",
+    "F2": "模型内部模拟整条推理轨迹，无需与外部真实环境交互"
+  },
+  "evidence": [
+    {
+      "paper_id": "rap",
+      "start_line": 404,
+      "end_line": 410,
+      "quote": "Specifically, we repurpose\nthe same LLM to obtain a state transition distribu-\ntion p(st+1|st, at, c′), where c′ is another prompt\nto guide the LLM to generate a state. For instance,\nin Blocksworld, the LLM (as the world model) gen-\nerates text st+1 to describe the new configuration\nof blocks, given previous state st and the action at.",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "paper_id": "rap",
+      "start_line": 423,
+      "end_line": 426,
+      "quote": "Note that the full reasoning trace is simulated\nby the LLM itself (as a reasoning agent with an\ninternal world model) without interacting with the\nexternal real environment.",
+      "facets": [
+        "F2"
+      ]
+    }
+  ],
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": true,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  }
+}
