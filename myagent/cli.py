@@ -323,6 +323,40 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_STORE_MANIFEST_PATH,
         help="块库清单 manifest.json 路径",
     )
+
+    smoke_command = commands.add_parser(
+        "bge-smoke",
+        help="用真实 BGE-M3 INT8 模型核对跨语言编码与 FAISS 排序",
+    )
+    smoke_command.add_argument(
+        "--model-dir",
+        type=Path,
+        default=PROJECT_ROOT / "models" / "bge-m3",
+        help="BGE-M3 ONNX 权重与分词器目录",
+    )
+    smoke_command.add_argument(
+        "--question",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval" / "dev" / "DEV-001.json",
+        help="冒烟使用的题库 JSON 路径",
+    )
+    smoke_command.add_argument(
+        "--chunks",
+        type=Path,
+        default=DEFAULT_CHUNKS_PATH,
+        help="块文件 chunks.jsonl 路径",
+    )
+    smoke_command.add_argument(
+        "--output",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "ticket-03-bge-m3-smoke.json",
+        help="完整 JSON 报告输出路径",
+    )
+    smoke_command.add_argument(
+        "--assemble-parts",
+        action="store_true",
+        help="先从 parts/*.bin 校验并重组 model_int8.onnx",
+    )
     return parser
 
 
@@ -382,6 +416,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_chunk_compare(args, parser)
     if args.command == "chunks":
         return _run_chunks(args, parser)
+    if args.command == "bge-smoke":
+        return _run_bge_smoke(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -745,4 +781,29 @@ def _run_chunks_get(args: Namespace, parser: ArgumentParser) -> int:
     )
     for item in result["source_lines"]:
         print(f"  {item['line']} | {item['text']}")
+    return 0
+
+
+def _run_bge_smoke(args: Namespace, parser: ArgumentParser) -> int:
+    try:
+        if args.assemble_parts:
+            from myagent.bge import assemble_weight_parts
+
+            stats = assemble_weight_parts(args.model_dir)
+            print(
+                f"权重分片重组校验通过：{stats['shard_count']} 片，"
+                f"{stats['byte_count']} 字节，sha256={stats['sha256']}"
+            )
+        from myagent.bge_smoke import format_smoke_report, run_bge_smoke
+
+        report = run_bge_smoke(
+            model_dir=args.model_dir,
+            question_path=args.question,
+            chunks_path=args.chunks,
+        )
+        write_json(args.output, report)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+        parser.error(str(error))
+    print(format_smoke_report(report))
+    print(f"完整 JSON：{display_path(args.output)}")
     return 0
