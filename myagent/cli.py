@@ -323,6 +323,71 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_STORE_MANIFEST_PATH,
         help="块库清单 manifest.json 路径",
     )
+
+    questions_command = commands.add_parser(
+        "questions",
+        help="校验、查看和冻结检索评测题库",
+    )
+    questions_actions = questions_command.add_subparsers(
+        dest="questions_action", required=True
+    )
+    questions_validate = questions_actions.add_parser(
+        "validate", help="校验一个题库划分的题量、分布、原文和块映射"
+    )
+    questions_validate.add_argument(
+        "--split", choices=("dev", "val"), required=True, help="要校验的划分"
+    )
+    questions_validate.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录（只读取所选划分）",
+    )
+    questions_validate.add_argument(
+        "--report-out", type=Path, default=None, help="可选质量报告输出路径"
+    )
+    questions_freeze = questions_actions.add_parser(
+        "freeze", help="把通过校验的划分冻结为不可覆盖的快照"
+    )
+    questions_freeze.add_argument(
+        "--split", choices=("dev", "val"), required=True, help="要冻结的划分"
+    )
+    questions_freeze.add_argument(
+        "--version", required=True, help="题库冻结版本名"
+    )
+    questions_freeze.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    questions_freeze.add_argument(
+        "--frozen-root",
+        type=Path,
+        default=Path("data/retrieval/frozen"),
+        help="冻结快照根目录",
+    )
+    questions_freeze.add_argument(
+        "--report-out",
+        type=Path,
+        default=None,
+        help="质量报告输出路径",
+    )
+    questions_list = questions_actions.add_parser(
+        "list", help="只列出指定划分的题号与查询"
+    )
+    questions_list.add_argument(
+        "--split", choices=("dev", "val"), required=True, help="要读取的划分"
+    )
+    questions_list.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    questions_list.add_argument(
+        "--limit", type=_positive_integer, default=10, help="最多显示多少题"
+    )
     return parser
 
 
@@ -382,7 +447,69 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_chunk_compare(args, parser)
     if args.command == "chunks":
         return _run_chunks(args, parser)
+    if args.command == "questions":
+        return _run_questions(args, parser)
     parser.error(f"未知命令：{args.command}")
+    return 2
+
+
+def _run_questions(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.question_bank import (
+        QuestionBankError,
+        freeze_split,
+        load_split_questions,
+        validate_split,
+    )
+    from myagent.corpus import write_json
+
+    try:
+        if args.questions_action == "list":
+            questions = load_split_questions(
+                args.split, question_root=args.question_root
+            )
+            print(f"{args.split} 共 {len(questions)} 题")
+            for question in questions[: args.limit]:
+                print(
+                    f"{question['id']} [{question['type']}] "
+                    f"{question['question']}"
+                )
+            return 0
+        if args.questions_action == "validate":
+            report = validate_split(
+                args.split, question_root=args.question_root
+            )
+            if args.report_out is not None:
+                write_json(args.report_out, report)
+            print(
+                f"{args.split.upper()}：{report['question_count']} 题，"
+                f"六类各 10 题，隐含线索 {report['hint_counts']['implicit']} 题，"
+                "原文与块映射全部通过"
+            )
+            return 0
+        if args.questions_action == "freeze":
+            manifest = freeze_split(
+                args.split,
+                version=args.version,
+                question_root=args.question_root,
+                frozen_root=args.frozen_root,
+            )
+            if args.report_out is not None:
+                report = validate_split(
+                    args.split, question_root=args.question_root
+                )
+                write_json(
+                    args.report_out,
+                    {**report, "bank_version": args.version, "status": "frozen"},
+                )
+            print(
+                f"已冻结 {manifest['bank_version']}/{manifest['split']}："
+                f"{manifest['question_count']} 题，"
+                f"sha256={manifest['frozen_sha256']}"
+            )
+            return 0
+    except (QuestionBankError, OSError, ValueError) as error:
+        parser.error(str(error))
+    parser.error(f"未知题库操作：{args.questions_action}")
     return 2
 
 
