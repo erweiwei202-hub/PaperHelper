@@ -30,6 +30,8 @@ from myagent.corpus import (
     DEFAULT_TEXT_DIR,
     PROJECT_ROOT,
 )
+from myagent.query_rewrite import PROTOCOL as P2_PROTOCOL
+from myagent.query_rewrite import build_visible_input
 
 
 SCHEMA_VERSION = 1
@@ -290,29 +292,143 @@ def _resource_identity(
     }
 
 
+def _load_p2_snapshots(
+    rewrite_run_dir: Path,
+    questions: Sequence[dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+    """读取并核对 P2 快照；单题缺失只让该题的 P2 检索失败。"""
+    rewrite_run_dir = Path(rewrite_run_dir)
+    summary_path = rewrite_run_dir / "summary.json"
+    if not summary_path.is_file():
+        raise FileNotFoundError(f"P2 改写批次摘要不存在：{summary_path}")
+    summary = _read_json_object(summary_path, "P2 改写批次摘要")
+    if summary.get("protocol") != P2_PROTOCOL:
+        raise ValueError("改写批次不是 P2 协议")
+    rewrite_identity = {
+        "run_id": summary.get("run_id"),
+        "run_version": summary.get("run_version"),
+        "model": summary.get("model"),
+        "prompt_version": summary.get("prompt_version"),
+        "prompt_sha256": summary.get("prompt_sha256"),
+    }
+    snapshots: dict[str, dict[str, Any]] = {}
+    for question in questions:
+        question_id = question["id"]
+        path = rewrite_run_dir / "questions" / f"{question_id}.json"
+        failure = {
+            "available": False,
+            "query": None,
+            "snapshot": None,
+            "error_type": "rewrite_unavailable",
+            "error": "",
+        }
+        if not path.is_file():
+            failure["error"] = f"缺少 P2 快照：{path}"
+            snapshots[question_id] = failure
+            continue
+        try:
+            payload = _read_json_object(path, "P2 查询快照")
+            source_payload = _read_json_object(
+                question["source_path"], "题目文件"
+            )
+            expected_visible = build_visible_input(source_payload)
+            expected_visible_sha256 = _canonical_sha256(expected_visible)
+        except (OSError, ValueError, TypeError) as error:
+            failure["error"] = f"{type(error).__name__}: {error}"
+            snapshots[question_id] = failure
+            continue
+
+        if payload.get("status") != "completed":
+            failure["error"] = (
+                f"P2 快照未成功：{payload.get('error_kind') or 'unknown'}"
+            )
+            snapshots[question_id] = failure
+            continue
+        expected_checks = (
+            payload.get("protocol") == P2_PROTOCOL,
+            payload.get("question_id") == question_id,
+            payload.get("question_version")
+            == question["question_version"],
+            payload.get("visible_input") == expected_visible,
+            payload.get("visible_input_sha256") == expected_visible_sha256,
+            payload.get("model") == summary.get("model", {}).get("model"),
+            payload.get("model_identity") == summary.get("model"),
+            payload.get("prompt_version") == summary.get("prompt_version"),
+            payload.get("prompt_sha256") == summary.get("prompt_sha256"),
+        )
+        query = payload.get("query")
+        if (
+            not all(expected_checks)
+            or not isinstance(query, str)
+            or not query.strip()
+        ):
+            failure["error"] = "P2 快照与当前题目、模型或提示词版本不一致"
+            snapshots[question_id] = failure
+            continue
+
+        snapshots[question_id] = {
+            "available": True,
+            "query": query,
+            "snapshot": {
+                "path": str(path),
+                "sha256": _file_sha256(path),
+                "run_id": payload.get("run_id"),
+                "run_version": payload.get("run_version"),
+                "question_id": payload.get("question_id"),
+                "question_version": payload.get("question_version"),
+                "visible_input_sha256": payload.get(
+                    "visible_input_sha256"
+                ),
+                "model": payload.get("model"),
+                "model_identity": payload.get("model_identity"),
+                "prompt_version": payload.get("prompt_version"),
+                "prompt_sha256": payload.get("prompt_sha256"),
+                "attempt": payload.get("attempt"),
+            },
+            "error_type": None,
+            "error": None,
+        }
+    return snapshots, rewrite_identity
+
+
 def _run_identity(
     questions: Sequence[dict[str, Any]],
     resources: dict[str, Any],
+    *,
+    protocol: str = "P1",
+    rewrite_identity: dict[str, Any] | None = None,
 ) -> tuple[str, str, str]:
-    question_snapshot = [
-        {
-            "id": question["id"],
-            "split": question["split"],
-            "standalone_query": question["standalone_query"],
-            "question_version": question["question_version"],
-        }
-        for question in questions
-    ]
+    if protocol == "P1":
+        question_snapshot = [
+            {
+                "id": question["id"],
+                "split": question["split"],
+                "standalone_query": question["standalone_query"],
+                "question_version": question["question_version"],
+            }
+            for question in questions
+        ]
+    else:
+        question_snapshot = [
+            {
+                "id": question["id"],
+                "split": question["split"],
+                "question_version": question["question_version"],
+            }
+            for question in questions
+        ]
     payload = {
         "schema_version": SCHEMA_VERSION,
         "runner_version": RUNNER_VERSION,
-        "protocol": "P1",
+        "protocol": protocol,
         "method": "bm25",
         "question_snapshot": question_snapshot,
         "resources": resources,
     }
+    if protocol == "P2":
+        payload["rewrite"] = rewrite_identity
     digest = _canonical_sha256(payload)
-    return f"p1-bm25-{digest[:12]}", digest, _canonical_sha256(
+    return f"{protocol.lower()}-bm25-{digest[:12]}", digest, _canonical_sha256(
         question_snapshot
     )
 
@@ -356,12 +472,23 @@ def _result_matches_question(
     *,
     run_version: str,
     question: dict[str, Any],
+    protocol: str = "P1",
+    query: str | None = None,
+    query_source: str = "standalone_query",
+    rewrite_snapshot_sha256: str | None = None,
 ) -> bool:
+    if query is None:
+        query = question["standalone_query"]
     return (
         payload.get("run_version") == run_version
+        and payload.get("protocol") == protocol
         and payload.get("question_id") == question["id"]
-        and payload.get("query") == question["standalone_query"]
-        and payload.get("query_source") == "standalone_query"
+        and payload.get("query") == query
+        and payload.get("query_source") == query_source
+        and (
+            (payload.get("rewrite_snapshot") or {}).get("sha256")
+            == rewrite_snapshot_sha256
+        )
         and payload.get("status") in _SUCCESS_STATES
     )
 
@@ -403,6 +530,8 @@ def _summary_payload(
     run_dir: Path,
     processed_this_run: int,
     reused_this_run: int,
+    protocol: str = "P1",
+    rewrite_identity: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     statuses: dict[str, str] = {}
     entries: list[dict[str, Any]] = []
@@ -449,14 +578,16 @@ def _summary_payload(
     empty = counts["completed_empty"]
     failed = counts["failed"] + counts.get("corrupt_result", 0)
     pending = counts["pending"]
-    return {
+    summary = {
         "schema_version": SCHEMA_VERSION,
         "runner_version": RUNNER_VERSION,
         "run_id": run_id,
         "run_version": run_version,
-        "protocol": "P1",
+        "protocol": protocol,
         "method": "bm25",
-        "query_source": "standalone_query",
+        "query_source": (
+            "standalone_query" if protocol == "P1" else "auto_rewrite"
+        ),
         "candidate_depth": CANDIDATE_DEPTH,
         "final_depth": FINAL_DEPTH,
         "question_set_sha256": question_set_sha256,
@@ -500,6 +631,9 @@ def _summary_payload(
         "implementation_sha256": resources.get("implementation_sha256"),
         "questions": entries,
     }
+    if protocol == "P2":
+        summary["rewrite"] = rewrite_identity
+    return summary
 
 
 def run_bm25_batch(
@@ -517,13 +651,47 @@ def run_bm25_batch(
     chunk_config_path: Path = DEFAULT_CHUNK_CONFIG_PATH,
     metadata_path: Path = DEFAULT_METADATA_PATH,
     text_dir: Path = DEFAULT_TEXT_DIR,
+    protocol: str = "P1",
+    rewrite_run_dir: Path | None = None,
 ) -> dict[str, Any]:
+    normalized_protocol = protocol.strip().upper()
+    if normalized_protocol not in {"P1", "P2"}:
+        raise ValueError("检索协议只能是 P1 或 P2")
     questions = load_batch_questions(
         Path(questions_dir),
         split=split,
         from_id=from_id,
         to_id=to_id,
     )
+    snapshots: dict[str, dict[str, Any]] = {}
+    rewrite_identity: dict[str, Any] | None = None
+    if normalized_protocol == "P2":
+        if rewrite_run_dir is None:
+            raise ValueError("P2 检索必须指定 rewrite_run_dir")
+        snapshots, rewrite_identity = _load_p2_snapshots(
+            Path(rewrite_run_dir), questions
+        )
+    plans: dict[str, dict[str, Any]] = {}
+    for question in questions:
+        if normalized_protocol == "P1":
+            plans[question["id"]] = {
+                "available": True,
+                "query": question["standalone_query"],
+                "query_source": "standalone_query",
+                "rewrite_snapshot": None,
+                "rewrite_error_type": None,
+                "rewrite_error": None,
+            }
+        else:
+            snapshot = snapshots[question["id"]]
+            plans[question["id"]] = {
+                "available": snapshot["available"],
+                "query": snapshot["query"],
+                "query_source": "auto_rewrite",
+                "rewrite_snapshot": snapshot["snapshot"],
+                "rewrite_error_type": snapshot["error_type"],
+                "rewrite_error": snapshot["error"],
+            }
     resources = _resource_identity(
         config_path=Path(config_path),
         index_path=Path(index_path),
@@ -542,13 +710,20 @@ def run_bm25_batch(
         ]
     )
     run_id, run_version, question_set_sha256 = _run_identity(
-        questions, resources
+        questions,
+        resources,
+        protocol=normalized_protocol,
+        rewrite_identity=rewrite_identity,
     )
     selection = {
         "questions_dir": str(Path(questions_dir)),
         "split": split.strip().lower(),
         "from_id": from_id,
         "to_id": to_id,
+        "protocol": normalized_protocol,
+        "rewrite_run_dir": (
+            str(Path(rewrite_run_dir)) if rewrite_run_dir is not None else None
+        ),
     }
     run_dir = Path(output_dir) / run_id
     questions_output_dir = run_dir / "questions"
@@ -559,6 +734,13 @@ def run_bm25_batch(
     processed = 0
     reused = 0
     for question in questions:
+        plan = plans[question["id"]]
+        rewrite_snapshot = plan["rewrite_snapshot"]
+        rewrite_snapshot_sha256 = (
+            rewrite_snapshot.get("sha256")
+            if isinstance(rewrite_snapshot, dict)
+            else None
+        )
         result_path = questions_output_dir / f"{question['id']}.json"
         if result_path.is_file():
             try:
@@ -569,6 +751,10 @@ def run_bm25_batch(
                 existing,
                 run_version=run_version,
                 question=question,
+                protocol=normalized_protocol,
+                query=plan["query"],
+                query_source=plan["query_source"],
+                rewrite_snapshot_sha256=rewrite_snapshot_sha256,
             ):
                 reused += 1
                 continue
@@ -582,14 +768,14 @@ def run_bm25_batch(
             "runner_version": RUNNER_VERSION,
             "run_id": run_id,
             "run_version": run_version,
-            "protocol": "P1",
+            "protocol": normalized_protocol,
             "method": "bm25",
             "question_id": question["id"],
             "split": question["split"],
             "question_version": question["question_version"],
             "question_source_path": str(question["source_path"]),
-            "query": question["standalone_query"],
-            "query_source": "standalone_query",
+            "query": plan["query"],
+            "query_source": plan["query_source"],
             "candidate_depth": CANDIDATE_DEPTH,
             "final_depth": FINAL_DEPTH,
             "attempt": attempt_number,
@@ -621,66 +807,88 @@ def run_bm25_batch(
                 "chunk_count": resources.get("chunk_count"),
             },
         }
-        try:
-            search_result = search_bm25(
-                question["standalone_query"],
-                limit=CANDIDATE_DEPTH,
-                config_path=Path(config_path),
-                index_path=Path(index_path),
-                manifest_path=Path(manifest_path),
-                chunks_path=Path(chunks_path),
-                chunks_manifest_path=Path(chunks_manifest_path),
-                chunk_config_path=Path(chunk_config_path),
-                metadata_path=Path(metadata_path),
-                text_dir=Path(text_dir),
-            )
-            hits = search_result["hits"]
-            chunk_ids = [hit["chunk_id"] for hit in hits]
-            if len(chunk_ids) != len(set(chunk_ids)):
-                raise ValueError("BM25 返回了重复块 ID")
-            candidates = [
-                _candidate_payload(hit, rank)
-                for rank, hit in enumerate(hits[:CANDIDATE_DEPTH], start=1)
-            ]
-            status = "completed" if candidates else "completed_empty"
-            elapsed_ms = (time.perf_counter_ns() - started) / 1_000_000
-            base_payload.update(
-                {
-                    "status": status,
-                    "error_type": None,
-                    "error": None,
-                    "candidate_count": len(candidates),
-                    "candidates": candidates,
-                    "direct_top5": candidates[:FINAL_DEPTH],
-                    "elapsed_ms": elapsed_ms,
-                    "tokens": search_result["tokens"],
-                    "fts_query": search_result["fts_query"],
-                    "tie_breaking": search_result["tie_breaking"],
-                    "index_version": {
-                        **base_payload["index_version"],
-                        "fingerprint_sha256": search_result[
-                            "index_fingerprint_sha256"
-                        ],
-                        "config_sha256": search_result["config_sha256"],
-                        "corpus_fingerprint_sha256": search_result[
-                            "corpus_fingerprint_sha256"
-                        ],
-                    },
-                }
-            )
-        except Exception as error:
+        if normalized_protocol == "P2":
+            base_payload["rewrite_snapshot"] = rewrite_snapshot
+        if not plan["available"]:
             elapsed_ms = (time.perf_counter_ns() - started) / 1_000_000
             base_payload.update(
                 {
                     "status": "failed",
-                    "error_type": _classify_error(error),
-                    "error": f"{type(error).__name__}: {error}",
+                    "error_type": plan["rewrite_error_type"],
+                    "error": plan["rewrite_error"],
                     "candidate_count": 0,
                     "candidates": [],
                     "direct_top5": [],
                     "elapsed_ms": elapsed_ms,
                 }
             )
+        else:
+            try:
+                search_result = search_bm25(
+                    plan["query"],
+                    limit=CANDIDATE_DEPTH,
+                    config_path=Path(config_path),
+                    index_path=Path(index_path),
+                    manifest_path=Path(manifest_path),
+                    chunks_path=Path(chunks_path),
+                    chunks_manifest_path=Path(chunks_manifest_path),
+                    chunk_config_path=Path(chunk_config_path),
+                    metadata_path=Path(metadata_path),
+                    text_dir=Path(text_dir),
+                )
+                hits = search_result["hits"]
+                chunk_ids = [hit["chunk_id"] for hit in hits]
+                if len(chunk_ids) != len(set(chunk_ids)):
+                    raise ValueError("BM25 返回了重复块 ID")
+                candidates = [
+                    _candidate_payload(hit, rank)
+                    for rank, hit in enumerate(
+                        hits[:CANDIDATE_DEPTH], start=1
+                    )
+                ]
+                status = "completed" if candidates else "completed_empty"
+                elapsed_ms = (
+                    time.perf_counter_ns() - started
+                ) / 1_000_000
+                base_payload.update(
+                    {
+                        "status": status,
+                        "error_type": None,
+                        "error": None,
+                        "candidate_count": len(candidates),
+                        "candidates": candidates,
+                        "direct_top5": candidates[:FINAL_DEPTH],
+                        "elapsed_ms": elapsed_ms,
+                        "tokens": search_result["tokens"],
+                        "fts_query": search_result["fts_query"],
+                        "tie_breaking": search_result["tie_breaking"],
+                        "index_version": {
+                            **base_payload["index_version"],
+                            "fingerprint_sha256": search_result[
+                                "index_fingerprint_sha256"
+                            ],
+                            "config_sha256": search_result["config_sha256"],
+                            "corpus_fingerprint_sha256": search_result[
+                                "corpus_fingerprint_sha256"
+                            ],
+                        },
+                    }
+                )
+            except Exception as error:
+                elapsed_ms = (
+                    time.perf_counter_ns() - started
+                ) / 1_000_000
+                base_payload.update(
+                    {
+                        "status": "failed",
+                        "error_type": _classify_error(error),
+                        "error": f"{type(error).__name__}: {error}",
+                        "candidate_count": 0,
+                        "candidates": [],
+                        "direct_top5": [],
+                        "elapsed_ms": elapsed_ms,
+                    }
+                )
 
         _append_attempt(
             attempts_path,
@@ -707,6 +915,8 @@ def run_bm25_batch(
                 run_dir=run_dir,
                 processed_this_run=processed,
                 reused_this_run=reused,
+                protocol=normalized_protocol,
+                rewrite_identity=rewrite_identity,
             ),
         )
 
@@ -720,6 +930,8 @@ def run_bm25_batch(
         run_dir=run_dir,
         processed_this_run=processed,
         reused_this_run=reused,
+        protocol=normalized_protocol,
+        rewrite_identity=rewrite_identity,
     )
     _atomic_write_json(run_dir / "summary.json", summary)
     return {**summary, "run_dir": str(run_dir)}

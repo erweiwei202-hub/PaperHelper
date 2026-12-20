@@ -1,4 +1,5 @@
 import hashlib
+import json
 import sqlite3
 from argparse import ArgumentParser, ArgumentTypeError, Namespace
 from pathlib import Path
@@ -41,6 +42,10 @@ from myagent.corpus import (
 from myagent.retrieval_batch import (
     DEFAULT_OUTPUT_DIR as DEFAULT_BATCH_OUTPUT_DIR,
     DEFAULT_QUESTIONS_DIR,
+)
+from myagent.review_pool import DEFAULT_REVIEW_ROOT
+from myagent.query_rewrite import (
+    DEFAULT_OUTPUT_DIR as DEFAULT_REWRITE_OUTPUT_DIR,
 )
 from myagent.search import DEFAULT_CORPUS_DIR, format_hits, search_papers
 from myagent.toy_bm25 import (
@@ -335,6 +340,71 @@ def build_parser() -> ArgumentParser:
         help="块库清单 manifest.json 路径",
     )
 
+    questions_command = commands.add_parser(
+        "questions",
+        help="校验、查看和冻结检索评测题库",
+    )
+    questions_actions = questions_command.add_subparsers(
+        dest="questions_action", required=True
+    )
+    questions_validate = questions_actions.add_parser(
+        "validate", help="校验一个题库划分的题量、分布、原文和块映射"
+    )
+    questions_validate.add_argument(
+        "--split", choices=("dev", "val"), required=True, help="要校验的划分"
+    )
+    questions_validate.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录（只读取所选划分）",
+    )
+    questions_validate.add_argument(
+        "--report-out", type=Path, default=None, help="可选质量报告输出路径"
+    )
+    questions_freeze = questions_actions.add_parser(
+        "freeze", help="把通过校验的划分冻结为不可覆盖的快照"
+    )
+    questions_freeze.add_argument(
+        "--split", choices=("dev", "val"), required=True, help="要冻结的划分"
+    )
+    questions_freeze.add_argument(
+        "--version", required=True, help="题库冻结版本名"
+    )
+    questions_freeze.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    questions_freeze.add_argument(
+        "--frozen-root",
+        type=Path,
+        default=Path("data/retrieval/frozen"),
+        help="冻结快照根目录",
+    )
+    questions_freeze.add_argument(
+        "--report-out",
+        type=Path,
+        default=None,
+        help="质量报告输出路径",
+    )
+    questions_list = questions_actions.add_parser(
+        "list", help="只列出指定划分的题号与查询"
+    )
+    questions_list.add_argument(
+        "--split", choices=("dev", "val"), required=True, help="要读取的划分"
+    )
+    questions_list.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    questions_list.add_argument(
+        "--limit", type=_positive_integer, default=10, help="最多显示多少题"
+    )
+
     batch_command = commands.add_parser(
         "retrieve-batch",
         help="按题库划分和题号范围运行可续跑的固定查询检索批次",
@@ -356,6 +426,19 @@ def build_parser() -> ArgumentParser:
         type=Path,
         default=MODEL_DIR,
         help="BGE-M3 ONNX 权重与分词器目录",
+    )
+    batch_command.add_argument(
+        "--protocol",
+        type=str.upper,
+        choices=("P1", "P2"),
+        default="P1",
+        help="固定查询协议：P1 人工独立查询或 P2 自动英文改写",
+    )
+    batch_command.add_argument(
+        "--rewrite-run-dir",
+        type=Path,
+        default=None,
+        help="P2 使用的改写批次目录（含 summary.json）",
     )
     batch_command.add_argument(
         "--questions-dir",
@@ -433,6 +516,61 @@ def build_parser() -> ArgumentParser:
             help=help_text,
         )
 
+    rewrite_command = commands.add_parser(
+        "rewrite-batch",
+        help="生成或续跑可复用的 P2 英文查询快照",
+    )
+    rewrite_command.add_argument(
+        "--questions-dir",
+        type=Path,
+        default=DEFAULT_QUESTIONS_DIR,
+        help="题目 JSON 目录（默认 data/retrieval，按 --split 过滤）",
+    )
+    rewrite_command.add_argument(
+        "--split",
+        default="dev",
+        help="题库划分，如 dev 或 val",
+    )
+    rewrite_command.add_argument(
+        "--from-id",
+        default=None,
+        help="题号范围起点（含），如 DEV-001",
+    )
+    rewrite_command.add_argument(
+        "--to-id",
+        default=None,
+        help="题号范围终点（含），如 DEV-012",
+    )
+    rewrite_command.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_REWRITE_OUTPUT_DIR,
+        help="P2 快照批次根目录",
+    )
+
+    compare_command = commands.add_parser(
+        "compare-rewrites",
+        help="对照同题 P1 与 P2 的 BM25 留存排名和字面线索",
+    )
+    compare_command.add_argument(
+        "--p1-run",
+        type=Path,
+        required=True,
+        help="P1 BM25 批次目录（含 summary.json）",
+    )
+    compare_command.add_argument(
+        "--p2-run",
+        type=Path,
+        required=True,
+        help="P2 BM25 批次目录（含 summary.json）",
+    )
+    compare_command.add_argument(
+        "--output",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "rewrite-comparison.json",
+        help="对照报告 JSON 输出路径",
+    )
+
     smoke_command = commands.add_parser(
         "bge-smoke",
         help="用真实 BGE-M3 INT8 模型核对跨语言编码与 FAISS 排序",
@@ -465,6 +603,146 @@ def build_parser() -> ArgumentParser:
         "--assemble-parts",
         action="store_true",
         help="先从 parts/*.bin 校验并重组 model_int8.onnx",
+    )
+
+    review_command = commands.add_parser(
+        "review-pool",
+        help="合并候选证据、隐匿来源盲审、抽样并导出版本化已审池",
+    )
+    review_actions = review_command.add_subparsers(
+        dest="review_action", required=True
+    )
+    review_build = review_actions.add_parser(
+        "build", help="合并检索运行与初始正例，生成去重候选池"
+    )
+    review_build.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="检索运行目录，可重复传入",
+    )
+    review_build.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    review_build.add_argument(
+        "--chunks",
+        type=Path,
+        default=None,
+        help="可选块文件 JSONL；默认读取当前项目块库",
+    )
+    review_build.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_REVIEW_ROOT,
+        help="候选池与审核状态输出目录",
+    )
+
+    review_screen = review_actions.add_parser(
+        "ai-screen", help="为尚未初审的候选生成保守 AI 初筛记录"
+    )
+    review_screen.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+
+    review_import = review_actions.add_parser(
+        "ai-import", help="导入真实 AI 初审 JSON 决策"
+    )
+    review_import.add_argument("--input", type=Path, required=True)
+    review_import.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+
+    review_queue = review_actions.add_parser(
+        "queue", help="创建或恢复争议全审加随机抽查的人工队列"
+    )
+    review_queue.add_argument(
+        "--seed", type=int, default=None, help="随机抽查种子"
+    )
+    review_queue.add_argument(
+        "--fraction", type=float, default=0.1, help="其余题块对抽查比例"
+    )
+    review_queue.add_argument(
+        "--expand-fraction",
+        type=float,
+        default=None,
+        help="触发系统性分歧后，对未入队项的扩大复核比例",
+    )
+    review_queue.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+
+    review_view = review_actions.add_parser(
+        "view", help="输出隐藏方法、分数、名次与 AI 意见的审核视图"
+    )
+    review_view.add_argument("--question", default=None, help="单题题号")
+    review_view.add_argument(
+        "--queue", action="store_true", help="只显示当前人工审核队列"
+    )
+    review_view.add_argument(
+        "--include-ai",
+        action="store_true",
+        help="仅在补审或揭盲审计时显式显示 AI 初审意见",
+    )
+    review_view.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+    review_view.add_argument("--output", type=Path, default=None)
+
+    review_record = review_actions.add_parser(
+        "record", help="记录人工抽查或争议裁决"
+    )
+    review_record.add_argument("--input", type=Path, required=True)
+    review_record.add_argument(
+        "--agreement-threshold", type=float, default=0.8
+    )
+    review_record.add_argument(
+        "--min-sample-reviews", type=int, default=5
+    )
+    review_record.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+
+    review_add = review_actions.add_parser(
+        "add-equivalent", help="补入新等价证据并生成新标注版本"
+    )
+    review_add.add_argument("--question", required=True, help="题号")
+    review_add.add_argument("--chunk-id", required=True, help="稳定块 ID")
+    review_add.add_argument(
+        "--facets", required=True, help="逗号分隔的要点 ID，如 F1,F2"
+    )
+    review_add.add_argument("--reviewer-id", required=True)
+    review_add.add_argument("--rationale", required=True)
+    review_add.add_argument(
+        "--chunks",
+        type=Path,
+        default=None,
+        help="可选块文件 JSONL；默认读取当前项目块库",
+    )
+    review_add.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+
+    review_export = review_actions.add_parser(
+        "export", help="导出全方法共用的已审池、待审项和争议项"
+    )
+    review_export.add_argument(
+        "--version", type=int, default=None, help="标注版本号，默认当前版本"
+    )
+    review_export.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+    review_export.add_argument("--output", type=Path, default=None)
+
+    review_versions = review_actions.add_parser(
+        "versions", help="列出已保存的不可变标注版本"
+    )
+    review_versions.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
     )
     return parser
 
@@ -525,11 +803,79 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_chunk_compare(args, parser)
     if args.command == "chunks":
         return _run_chunks(args, parser)
+    if args.command == "questions":
+        return _run_questions(args, parser)
     if args.command == "retrieve-batch":
         return _run_retrieve_batch(args, parser)
+    if args.command == "rewrite-batch":
+        return _run_rewrite_batch(args, parser)
+    if args.command == "compare-rewrites":
+        return _run_compare_rewrites(args, parser)
     if args.command == "bge-smoke":
         return _run_bge_smoke(args, parser)
+    if args.command == "review-pool":
+        return _run_review_pool(args, parser)
     parser.error(f"未知命令：{args.command}")
+    return 2
+
+
+def _run_questions(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.question_bank import (
+        QuestionBankError,
+        freeze_split,
+        load_split_questions,
+        validate_split,
+    )
+    from myagent.corpus import write_json
+
+    try:
+        if args.questions_action == "list":
+            questions = load_split_questions(
+                args.split, question_root=args.question_root
+            )
+            print(f"{args.split} 共 {len(questions)} 题")
+            for question in questions[: args.limit]:
+                print(
+                    f"{question['id']} [{question['type']}] "
+                    f"{question['question']}"
+                )
+            return 0
+        if args.questions_action == "validate":
+            report = validate_split(
+                args.split, question_root=args.question_root
+            )
+            if args.report_out is not None:
+                write_json(args.report_out, report)
+            print(
+                f"{args.split.upper()}：{report['question_count']} 题，"
+                f"六类各 10 题，隐含线索 {report['hint_counts']['implicit']} 题，"
+                "原文与块映射全部通过"
+            )
+            return 0
+        if args.questions_action == "freeze":
+            manifest = freeze_split(
+                args.split,
+                version=args.version,
+                question_root=args.question_root,
+                frozen_root=args.frozen_root,
+            )
+            if args.report_out is not None:
+                report = validate_split(
+                    args.split, question_root=args.question_root
+                )
+                write_json(
+                    args.report_out,
+                    {**report, "bank_version": args.version, "status": "frozen"},
+                )
+            print(
+                f"已冻结 {manifest['bank_version']}/{manifest['split']}："
+                f"{manifest['question_count']} 题，"
+                f"sha256={manifest['frozen_sha256']}"
+            )
+            return 0
+    except (QuestionBankError, OSError, ValueError) as error:
+        parser.error(str(error))
+    parser.error(f"未知题库操作：{args.questions_action}")
     return 2
 
 
@@ -962,6 +1308,12 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
         run_bm25_batch,
     )
 
+    if args.protocol == "P2" and args.rewrite_run_dir is None:
+        parser.error("P2 检索必须指定 --rewrite-run-dir")
+    if args.protocol == "P1" and args.rewrite_run_dir is not None:
+        parser.error("--rewrite-run-dir 只能与 --protocol P2 一起使用")
+    if args.method == "dense" and args.protocol == "P2":
+        parser.error("当前 Dense 批量入口只支持 P1；P2 Dense 尚未接入")
     try:
         common = {
             "questions_dir": args.questions_dir,
@@ -987,6 +1339,8 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
                 config_path=args.config,
                 index_path=args.index,
                 manifest_path=args.index_manifest,
+                protocol=args.protocol,
+                rewrite_run_dir=args.rewrite_run_dir,
             )
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
         parser.error(str(error))
@@ -995,6 +1349,57 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
     else:
         print(format_batch_summary(summary))
     return 0 if summary["failed"] == 0 and summary["pending"] == 0 else 1
+
+
+def _run_rewrite_batch(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.query_rewrite import (
+        ModelConfigurationError,
+        format_rewrite_summary,
+        load_rewriter_from_env,
+        run_rewrite_batch,
+    )
+
+    try:
+        rewriter = load_rewriter_from_env()
+        summary = run_rewrite_batch(
+            questions_dir=args.questions_dir,
+            split=args.split,
+            from_id=args.from_id,
+            to_id=args.to_id,
+            output_dir=args.output_dir,
+            rewriter=rewriter,
+        )
+    except (
+        ModelConfigurationError,
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+    ) as error:
+        parser.error(str(error))
+    print(format_rewrite_summary(summary))
+    return 0 if summary["failed"] == 0 and summary["pending"] == 0 else 1
+
+
+def _run_compare_rewrites(
+    args: Namespace, parser: ArgumentParser
+) -> int:
+    from myagent.query_rewrite import (
+        compare_rewrite_runs,
+        format_rewrite_comparison,
+    )
+
+    try:
+        report = compare_rewrite_runs(
+            args.p1_run,
+            args.p2_run,
+            output_path=args.output,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    print(format_rewrite_comparison(report))
+    print(f"对照报告：{display_path(args.output)}")
+    return 0 if report["retrieval_config_compatible"] else 1
 
 
 def _run_bge_smoke(args: Namespace, parser: ArgumentParser) -> int:
@@ -1020,3 +1425,197 @@ def _run_bge_smoke(args: Namespace, parser: ArgumentParser) -> int:
     print(format_smoke_report(report))
     print(f"完整 JSON：{display_path(args.output)}")
     return 0
+
+
+def _read_decision_file(path: Path) -> list[dict]:
+    try:
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"决策文件不是合法 JSON：{path}") from error
+    if isinstance(payload, dict):
+        payload = payload.get("decisions")
+    if not isinstance(payload, list) or any(
+        not isinstance(item, dict) for item in payload
+    ):
+        raise ValueError("决策文件必须是 JSON 数组或含 decisions 数组的对象")
+    return payload
+
+
+def _read_chunk_jsonl(path: Path) -> list[dict]:
+    records = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        payload = json.loads(line)
+        if not isinstance(payload, dict):
+            raise ValueError(f"块文件含非对象行：{path}")
+        records.append(payload)
+    if not records:
+        raise ValueError(f"块文件为空：{path}")
+    return records
+
+
+def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.review_pool import (
+        add_equivalent_evidence,
+        apply_ai_reviews,
+        apply_human_reviews,
+        build_blind_view,
+        build_candidate_pool,
+        build_review_queue_view,
+        create_human_review_queue,
+        export_reviewed_pool,
+        load_annotation_version,
+        screen_ai_reviews,
+    )
+
+    try:
+        if args.review_action == "build":
+            chunks = (
+                _read_chunk_jsonl(args.chunks)
+                if args.chunks is not None
+                else None
+            )
+            pool = build_candidate_pool(
+                run_dirs=args.run_dirs,
+                question_root=args.question_root,
+                output_root=args.output_root,
+                chunks=chunks,
+            )
+            print(
+                f"候选池 {pool['pool_version'][:12]}："
+                f"{len(pool['questions'])} 题；"
+                f"候选去重前 {sum(item['candidate_rows'] for item in pool['questions'].values())}，"
+                f"去重后 {sum(item['deduplicated_candidates'] for item in pool['questions'].values())}，"
+                f"池外初始正例 {sum(item['initial_positives_outside_pool'] for item in pool['questions'].values())}"
+            )
+            print(f"候选池文件：{display_path(args.output_root / 'pool' / 'pool.json')}")
+            return 0
+        if args.review_action == "ai-screen":
+            summary = screen_ai_reviews(args.output_root)
+            print(
+                f"AI 初筛处理 {summary['processed']}，新增 {summary['changed']}；"
+                f"状态 {summary.get('status_counts', {})}"
+            )
+            return 0
+        if args.review_action == "ai-import":
+            decisions = _read_decision_file(args.input)
+            summary = apply_ai_reviews(args.output_root, decisions)
+            print(
+                f"导入 AI 初审 {summary['processed']}，新增 {summary['changed']}；"
+                f"状态 {summary['status_counts']}"
+            )
+            return 0
+        if args.review_action == "queue":
+            result = create_human_review_queue(
+                args.output_root,
+                seed=args.seed,
+                fraction=args.fraction,
+                expand_fraction=args.expand_fraction,
+            )
+            sampling = result["sampling"]
+            print(
+                f"人工队列：争议 {sampling['dispute_count']}，"
+                f"随机抽查 {sampling['sample_count']}，"
+                f"合计 {result['stats']['queue_count']}；"
+                f"种子 {sampling['seed']}"
+            )
+            return 0
+        if args.review_action == "view":
+            if args.queue:
+                view = build_review_queue_view(
+                    args.output_root, hide_ai=not args.include_ai
+                )
+            else:
+                if not args.question:
+                    raise ValueError("单题视图必须指定 --question")
+                view = build_blind_view(
+                    args.output_root,
+                    args.question,
+                    include_ai=args.include_ai,
+                )
+            if args.output is not None:
+                write_json(args.output, view)
+                print(
+                    f"审核视图 {len(view['items'])} 项：{display_path(args.output)}"
+                )
+            else:
+                print(
+                    f"审核视图 {len(view['items'])} 项；"
+                    "使用 --output 保存完整盲审 JSON。"
+                )
+            return 0
+        if args.review_action == "record":
+            decisions = _read_decision_file(args.input)
+            summary = apply_human_reviews(
+                args.output_root,
+                decisions,
+                agreement_threshold=args.agreement_threshold,
+                min_sample_reviews=args.min_sample_reviews,
+            )
+            print(
+                f"人工记录 {summary['processed']}；"
+                f"实际人审 {summary['actual_human_reviewed_pairs']}，"
+                f"抽查完成 {summary['completed_sample_pairs']}，"
+                f"完全一致率 {summary['sample_agreement_rate']}；"
+                f"系统性扩大复核 {summary['systematic_expansion_added']}"
+            )
+            return 0
+        if args.review_action == "add-equivalent":
+            chunks = (
+                _read_chunk_jsonl(args.chunks)
+                if args.chunks is not None
+                else None
+            )
+            facets = [
+                item.strip()
+                for item in args.facets.split(",")
+                if item.strip()
+            ]
+            result = add_equivalent_evidence(
+                args.output_root,
+                question_id=args.question,
+                chunk_id=args.chunk_id,
+                facets=facets,
+                reviewer_id=args.reviewer_id,
+                rationale=args.rationale,
+                chunks=chunks,
+            )
+            print(
+                f"等价证据 {'已更新' if result['changed'] else '无变化'}；"
+                f"标注版本 v{result['annotation_version']}，"
+                f"候选池 {result['pool_version'][:12]}"
+            )
+            return 0
+        if args.review_action == "export":
+            payload = export_reviewed_pool(
+                args.output_root, version=args.version
+            )
+            if args.output is not None:
+                write_json(args.output, payload)
+                print(f"已审池：{display_path(args.output)}")
+            else:
+                print(
+                    f"标注版本 v{payload['annotation_version']}；"
+                    f"已审块 {sum(len(value) for value in payload['reviewed_pool'].values())}，"
+                    f"待审块 {sum(len(value) for value in payload['pending'].values())}，"
+                    f"争议块 {sum(len(value) for value in payload['disputed'].values())}"
+                )
+            return 0
+        if args.review_action == "versions":
+            directory = args.output_root / "annotations"
+            files = sorted(directory.glob("review-v*.json"))
+            if not files:
+                print("尚无标注版本")
+            for path in files:
+                version = int(path.stem.split("-v")[-1])
+                payload = load_annotation_version(args.output_root, version)
+                print(
+                    f"v{version}：{payload['reason']}；"
+                    f"pool={payload['pool_version'][:12]}"
+                )
+            return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    parser.error(f"未知 review-pool 操作：{args.review_action}")
+    return 2
