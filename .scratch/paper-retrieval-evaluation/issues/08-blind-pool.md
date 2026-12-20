@@ -17,3 +17,4 @@
 - 2026-12-21：AI 结构化初筛覆盖 243 项（初始映射高置信 31、空结果 127、规则不能裁决的数值争议 85）；抽样种子 `20261221`，对其余 158 项向上取整抽查 16 项，人工队列共 101 项。当前实际人工审核量为 0，已审池 v0 为空，待审 158、争议 85；测试夹具中的人工记录不计入真实量。
 - 2026-12-21：盲审视图不出方法、分数、名次和 AI 意见；支持争议裁决、抽查完全一致率、低一致率扩大复核、补入等价证据、不可变标注版本、旧版回查、按题块共用的已审池和断点恢复。说明见 [候选池与盲审](../../../docs/候选池盲审.md)，验收见 `tests/test_review_pool.py`。
 - 验证命令：`python -X utf8 -m myagent review-pool build --run runs/retrieval/p1-bm25-c023360b9470 --question-root data/retrieval --output-root data/retrieval/review`；随后依次运行 `review-pool ai-screen`、`queue --seed 20261221 --fraction 0.1`、`export --output data/retrieval/review/reviewed_pool.json`。
+- 2026-12-21：集成分支核验：12 题、220 个候选、23 个池外初始正例、243 个去重题块对；结构化初筛 243 项，其中 85 项争议，随机抽查 16 项，当前实际人工审核量 0；初筛不是外部模型实测，当前也不得视为已人工裁决。合并提交 `6aea062`，`tests/test_review_pool.py` 5 项通过，完整测试 83 项通过。
