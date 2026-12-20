@@ -37,6 +37,10 @@ from myagent.corpus import (
     verify_corpus,
     write_json,
 )
+from myagent.retrieval_batch import (
+    DEFAULT_OUTPUT_DIR as DEFAULT_BATCH_OUTPUT_DIR,
+    DEFAULT_QUESTIONS_DIR,
+)
 from myagent.search import DEFAULT_CORPUS_DIR, format_hits, search_papers
 from myagent.toy_bm25 import (
     DEFAULT_TOY_REPORT_PATH,
@@ -323,6 +327,92 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_STORE_MANIFEST_PATH,
         help="块库清单 manifest.json 路径",
     )
+
+    batch_command = commands.add_parser(
+        "retrieve-batch",
+        help="按题库划分和题号范围运行可续跑的固定查询检索批次",
+    )
+    batch_command.add_argument(
+        "--method",
+        choices=("bm25",),
+        required=True,
+        help="当前支持的检索方法",
+    )
+    batch_command.add_argument(
+        "--questions-dir",
+        type=Path,
+        default=DEFAULT_QUESTIONS_DIR,
+        help="题目 JSON 目录（默认 data/retrieval，按 --split 过滤）",
+    )
+    batch_command.add_argument(
+        "--split",
+        default="dev",
+        help="题库划分，如 dev 或 val",
+    )
+    batch_command.add_argument(
+        "--from-id",
+        default=None,
+        help="题号范围起点（含），如 DEV-001",
+    )
+    batch_command.add_argument(
+        "--to-id",
+        default=None,
+        help="题号范围终点（含），如 DEV-012",
+    )
+    batch_command.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_BATCH_OUTPUT_DIR,
+        help="批次运行产物根目录",
+    )
+    for option, default, help_text in (
+        (
+            "--config",
+            DEFAULT_BM25_CONFIG_PATH,
+            "BM25 配置文件路径",
+        ),
+        (
+            "--index",
+            DEFAULT_BM25_INDEX_PATH,
+            "BM25 SQLite 索引路径",
+        ),
+        (
+            "--index-manifest",
+            DEFAULT_BM25_MANIFEST_PATH,
+            "BM25 索引清单路径",
+        ),
+        (
+            "--chunks",
+            DEFAULT_CHUNKS_PATH,
+            "块文件 chunks.jsonl 路径",
+        ),
+        (
+            "--chunks-manifest",
+            DEFAULT_STORE_MANIFEST_PATH,
+            "块库清单 manifest.json 路径",
+        ),
+        (
+            "--chunk-config",
+            DEFAULT_CONFIG_PATH,
+            "分块配置路径",
+        ),
+        (
+            "--metadata",
+            DEFAULT_METADATA_PATH,
+            "论文元数据路径",
+        ),
+        (
+            "--text-dir",
+            DEFAULT_TEXT_DIR,
+            "论文 TXT 目录",
+        ),
+    ):
+        batch_command.add_argument(
+            option,
+            type=Path,
+            default=default,
+            help=help_text,
+        )
     return parser
 
 
@@ -382,6 +472,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_chunk_compare(args, parser)
     if args.command == "chunks":
         return _run_chunks(args, parser)
+    if args.command == "retrieve-batch":
+        return _run_retrieve_batch(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -746,3 +838,31 @@ def _run_chunks_get(args: Namespace, parser: ArgumentParser) -> int:
     for item in result["source_lines"]:
         print(f"  {item['line']} | {item['text']}")
     return 0
+
+
+def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.retrieval_batch import (
+        format_batch_summary,
+        run_bm25_batch,
+    )
+
+    try:
+        summary = run_bm25_batch(
+            questions_dir=args.questions_dir,
+            split=args.split,
+            from_id=args.from_id,
+            to_id=args.to_id,
+            output_dir=args.output_dir,
+            config_path=args.config,
+            index_path=args.index,
+            manifest_path=args.index_manifest,
+            chunks_path=args.chunks,
+            chunks_manifest_path=args.chunks_manifest,
+            chunk_config_path=args.chunk_config,
+            metadata_path=args.metadata,
+            text_dir=args.text_dir,
+        )
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
+        parser.error(str(error))
+    print(format_batch_summary(summary))
+    return 0 if summary["failed"] == 0 and summary["pending"] == 0 else 1
