@@ -1,0 +1,93 @@
+{
+  "id": "VAL-056",
+  "split": "val",
+  "type": "cross_paper",
+  "question": "AgentBench 和 LATS 在推理策略或规划搜索上分别采用什么做法？",
+  "standalone_query": "AgentBench 和 LATS 在推理策略或规划搜索上分别采用什么做法？",
+  "paper_ids": [
+    "agentbench",
+    "lats"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "AgentBench 使用最原始的思维链（CoT）来评估 LLM，不进行多次试验、重复生成或使用复杂策略。",
+    "F2": "LATS 把预训练语言模型同时用作智能体、状态评估器和反馈生成器，并以文本作为各组件之间的接口，从而无需额外训练即可把规划适配到环境条件。"
+  },
+  "evidence": [
+    {
+      "paper_id": "agentbench",
+      "start_line": 446,
+      "end_line": 448,
+      "quote": "we evaluate LLMs with the most\nprimitive CoT in AGENTBENCH. Without multiple trials, repeated generations, or complicated\nstrategies, CoT is the easiest, cheapest, and most common way",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "agentbench:2-llm-as-agent-definition-and-preliminary:l444-460:c12800-13800:e16093ae1f11"
+      ]
+    },
+    {
+      "paper_id": "lats",
+      "start_line": 496,
+      "end_line": 498,
+      "quote": "LATS repurposes pθ as an agent, state evalua-\ntor, and feedback generator, leveraging the useful language\nrepresentations of m",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "lats:4-2-lats:l489-507:c20000-21000:2b7e8c940aeb"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "DEV-057",
+  "split": "dev",
+  "type": "cross_paper",
+  "question": "Self-Refine 和 PromptBench 对模型输出改进与评估协议的设计有何不同？",
+  "standalone_query": "Self-Refine 和 PromptBench 对模型输出改进与评估协议的设计有何不同？",
+  "paper_ids": [
+    "selfrefine",
+    "promptbench"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "Self-Refine 的核心贡献是提出一种无需监督训练数据、额外训练或强化学习的方法：先用同一个大语言模型生成初始输出。；再由该模型对自己的输出提供反馈并据此迭代改进，从而提升初始输出质量。",
+    "F2": "PromptBench 默认支持标准协议，即直接推理；此外还通过动态生成测试数据支持动态评估协议和语义评估协议。"
+  },
+  "evidence": [
+    {
+      "paper_id": "selfrefine",
+      "start_line": 25,
+      "end_line": 27,
+      "quote": "SELF-REFINE does not require any supervised training\ndata, additional training, or reinforcement learning, and instead uses a single LLM\nas the generator, refiner, and feedback provider.",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "selfrefine:unknown:l23-39:c800-1800:99fe6fe285cb"
+      ]
+    },
+    {
+      "paper_id": "promptbench",
+      "start_line": 343,
+      "end_line": 347,
+      "quote": "By default, PromptBench supports the standard\nprotocol, i.e., the direct inference.\nPromptBench further supports dynamic (Zhu et al.,\n2023a) and semantic (Liu et al., 2023b) evaluation protocols by dynamically generating\ntesting data.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "promptbench:2-1-components:l337-356:c9600-10600:c4d0da9ab666"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

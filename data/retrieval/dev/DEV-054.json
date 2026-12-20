@@ -1,0 +1,93 @@
+{
+  "id": "DEV-054",
+  "split": "dev",
+  "type": "cross_paper",
+  "question": "RAP 和 Reflexion 分别怎样利用模型生成过程或语言反馈来改进决策？",
+  "standalone_query": "RAP 和 Reflexion 分别怎样利用模型生成过程或语言反馈来改进决策？",
+  "paper_ids": [
+    "rap",
+    "reflexion"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": true,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "RAP 把推理过程描述为马尔可夫决策过程：给定当前状态，LLM 作为推理智能体从生成分布中采样动作，再由世界模型预测下一状态。",
+    "F2": "Reflexion 提出了一种不通过更新模型权重、而是通过语言反馈来强化语言智能体的框架：智能体会对任务反馈信号进行口头反思。；并把反思文本保存在情节记忆缓冲区中，以在后续试验中引导更好的决策。"
+  },
+  "evidence": [
+    {
+      "paper_id": "rap",
+      "start_line": 392,
+      "end_line": 394,
+      "quote": "With the definition of state and action, the rea-\nsoning process can thus be described as a Markov\ndecision process (MDP)",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "rap:3-1-language-model-as-world-model:l382-407:c12000-13000:da2ad11b93ee"
+      ]
+    },
+    {
+      "paper_id": "reflexion",
+      "start_line": 33,
+      "end_line": 35,
+      "quote": "We propose Reflexion, a\nnovel framework to reinforce language agents not by updating weights, but in-\nstead through linguistic feedback.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "reflexion:unknown:l1-37:c0-1000:42acd115d940"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}
