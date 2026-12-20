@@ -412,9 +412,9 @@ def build_parser() -> ArgumentParser:
     )
     batch_command.add_argument(
         "--method",
-        choices=("bm25", "dense"),
+        choices=("bm25", "dense", "hybrid"),
         required=True,
-        help="当前支持的检索方法",
+        help="检索方法：BM25、Dense 或两路 RRF Hybrid",
     )
     batch_command.add_argument(
         "--dense-dir",
@@ -1009,16 +1009,64 @@ def _run_vector_search(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
     print(f"{args.mode} 检索：{args.query}")
     timings = result["timings"]
-    print(
-        "在线耗时："
-        f"查询分词 {timings['query_tokenize_ms']:.3f} ms，"
-        f"查询编码 {timings['query_encode_ms']:.3f} ms，"
-        f"FAISS 搜索 {timings['dense_search_ms']:.3f} ms，"
-        f"总计 {timings['total_query_ms']:.3f} ms"
+    timing_labels = (
+        ("query_tokenize_ms", "查询分词"),
+        ("query_encode_ms", "查询编码"),
+        ("dense_search_ms", "FAISS 搜索"),
+        ("bm25_search_ms", "BM25 搜索"),
+        ("fusion_ms", "RRF 融合"),
+        ("total_query_ms", "总计"),
     )
+    timing_parts = [
+        f"{label} {timings[key]:.3f} ms"
+        for key, label in timing_labels
+        if key in timings
+    ]
+    print("在线耗时：" + "，".join(timing_parts))
+    if args.mode == "hybrid":
+        print(f"执行状态：{result.get('status', 'unknown')}")
+        channel_status = result.get("channel_status", {})
+        for source in ("bm25", "dense"):
+            item = channel_status.get(source, {})
+            line = (
+                f"  通道 {source}：{item.get('status', 'unknown')}"
+            )
+            if item.get("candidate_count") is not None:
+                line += f"，候选 {item['candidate_count']}"
+            if item.get("error"):
+                line += f"，错误：{item['error']}"
+            print(line)
+        fusion = result.get("fusion", {})
+        print(
+            f"RRF：k={fusion.get('rrf_k', 60)}，"
+            f"完整并集 {len(fusion.get('union', []))} 块，"
+            f"保留前20 {len(fusion.get('top20', []))} 块，"
+            f"截断 {len(fusion.get('truncated', []))} 块；"
+            f"同分规则：{fusion.get('tie_breaking', '')}"
+        )
     for hit in hits[:limit]:
-        ranks = "，".join(f"{source} 第 {rank} 名" for source, rank in hit["ranks"].items())
-        print(f"{hit['rank']}. score={hit['score']:.6f}（{ranks}）")
+        if args.mode == "hybrid":
+            ranks = hit.get("channel_ranks", {})
+            contributions = hit.get("channel_contributions", {})
+            detail = "，".join(
+                (
+                    f"{source} 第 {ranks[source]} 名"
+                    f"（贡献 {contributions[source]:.9f}）"
+                    if ranks.get(source) is not None
+                    else f"{source} 缺席（贡献 0）"
+                )
+                for source in ("dense", "bm25")
+            )
+            print(
+                f"{hit['rank']}. RRF={hit['fusion_score']:.9f}"
+                f"（{detail}）"
+            )
+        else:
+            ranks = "，".join(
+                f"{source} 第 {rank} 名"
+                for source, rank in hit["ranks"].items()
+            )
+            print(f"{hit['rank']}. score={hit['score']:.6f}（{ranks}）")
         print(f"   chunk_id：{hit['chunk_id']}")
         print(f"   {hit['paper_id']} 第 {hit['line_start']}-{hit['line_end']} 行")
         print(f"   {hit['text'][:320]}")
@@ -1396,6 +1444,10 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
         format_dense_batch_summary,
         run_dense_batch,
     )
+    from myagent.hybrid_batch import (
+        format_hybrid_batch_summary,
+        run_hybrid_batch,
+    )
     from myagent.retrieval_batch import (
         format_batch_summary,
         run_bm25_batch,
@@ -1426,6 +1478,17 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
                 dense_dir=args.dense_dir,
                 model_dir=args.model_dir,
             )
+        elif args.method == "hybrid":
+            summary = run_hybrid_batch(
+                **common,
+                dense_dir=args.dense_dir,
+                model_dir=args.model_dir,
+                config_path=args.config,
+                index_path=args.index,
+                manifest_path=args.index_manifest,
+                protocol=args.protocol,
+                rewrite_run_dir=args.rewrite_run_dir,
+            )
         else:
             summary = run_bm25_batch(
                 **common,
@@ -1439,6 +1502,8 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
     if args.method == "dense":
         print(format_dense_batch_summary(summary))
+    elif args.method == "hybrid":
+        print(format_hybrid_batch_summary(summary))
     else:
         print(format_batch_summary(summary))
     return 0 if summary["failed"] == 0 and summary["pending"] == 0 else 1
