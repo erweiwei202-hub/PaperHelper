@@ -22,3 +22,5 @@
 2026-12-21 集成核验：分支 `codex/ticket-02-bm25-baseline` 已合入 `codex/paper-retrieval-evaluation`（合并提交 `84da4d5`）。合并后 `tests/test_retrieval_batch.py` 5 项与全套 60 项均通过；完整 60 道开发题的实跑继续等待 Ticket 01。
 
 2026-12-21 Ticket 01 合入后补跑完整开发集：用同一命令和 20 篇、2,858 块索引运行 `p1-bm25-77b69eb4a8cd`，计划 60，完成 50，成功空结果 10（DEV-006、013、016、017、018、021、025、027、028、036），失败 0，待补 0。运行版本为 `77b69eb4a8cd02ecdf4c4dc6fbe5c2f7efc1b05bb940d14e10536109df9f66f4`，摘要和 60 份逐题结果已入版本库。重复运行显示本次处理 0、复用 60，`attempts.jsonl` 仍只有每题的首次尝试；DEV-001 前 20 与同版本单题查询一致。合并后全套测试为 69 项通过、1 项跳过。所有验收项已完成，等待审查。
+
+2026-12-21 第二次集成核验：提交 `622a68f` 已通过非快进合并进入 `codex/paper-retrieval-evaluation`（合并提交 `8ba9591`）。合并后 `tests/test_retrieval_batch.py` 5 项通过，全套 `pytest` 70 项通过；60 题计划、成功空结果、失败、待补与续跑复用数量均与摘要一致。
