@@ -725,6 +725,61 @@ def build_parser() -> ArgumentParser:
     review_versions.add_argument(
         "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
     )
+
+    score_report_command = commands.add_parser(
+        "score-report",
+        help="按统一已审池重放留存排名，生成逐题明细、汇总与配对报告",
+    )
+    score_report_command.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="检索批次目录（含 summary.json），可重复指定多个配置",
+    )
+    score_report_command.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    score_report_command.add_argument(
+        "--annotations",
+        type=Path,
+        default=None,
+        help="已导出的已审池 JSON；省略时从 --review-root 读取",
+    )
+    score_report_command.add_argument(
+        "--review-root",
+        type=Path,
+        default=DEFAULT_REVIEW_ROOT,
+        help="候选池、审核状态与标注版本根目录",
+    )
+    score_report_command.add_argument(
+        "--annotation-version",
+        type=int,
+        default=None,
+        help="从 review root 读取指定标注快照，如 2",
+    )
+    score_report_command.add_argument(
+        "--stage",
+        choices=("pilot", "dev", "validation"),
+        required=True,
+        help="报告所属阶段：试验、开发或独立验证",
+    )
+    score_report_command.add_argument(
+        "--output-root",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "retrieval-reports",
+        help="不可变报告目录根路径",
+    )
+    score_report_command.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="可选：把完整报告写到指定文件，而不是不可变目录",
+    )
     return parser
 
 
@@ -796,6 +851,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_bge_smoke(args, parser)
     if args.command == "review-pool":
         return _run_review_pool(args, parser)
+    if args.command == "score-report":
+        return _run_score_report(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -1524,3 +1581,55 @@ def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
     parser.error(f"未知 review-pool 操作：{args.review_action}")
     return 2
+
+
+def _run_score_report(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.scoring_report import (
+        build_retrieval_report,
+        format_retrieval_report,
+        write_retrieval_report,
+    )
+
+    try:
+        annotations = args.annotations
+        if annotations is None:
+            if args.annotation_version is not None:
+                annotations = (
+                    args.review_root
+                    / "annotations"
+                    / f"review-v{args.annotation_version:04d}.json"
+                )
+                if not annotations.is_file():
+                    raise FileNotFoundError(
+                        f"标注版本不存在：v{args.annotation_version}"
+                    )
+            else:
+                candidates = (
+                    args.review_root / "current_annotations.json",
+                    args.review_root / "reviewed_pool.json",
+                )
+                annotations = next(
+                    (path for path in candidates if path.is_file()), None
+                )
+                if annotations is None:
+                    raise FileNotFoundError(
+                        f"未找到当前已审池：{args.review_root}"
+                    )
+        report = build_retrieval_report(
+            args.run_dirs,
+            question_root=args.question_root,
+            annotations=annotations,
+            stage=args.stage,
+        )
+        written = write_retrieval_report(
+            report,
+            output_root=args.output_root,
+            output=args.output,
+        )
+        print(format_retrieval_report(report))
+        print(f"完整报告：{display_path(written['report_path'])}")
+        print(f"报告清单：{display_path(written['manifest_path'])}")
+        return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+        return 2
