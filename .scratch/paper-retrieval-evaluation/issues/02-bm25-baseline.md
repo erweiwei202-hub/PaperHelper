@@ -18,3 +18,5 @@
 真实 12 题运行 ID 为 `p1-bm25-c023360b9470`：计划 12，完成 11，空结果 1（DEV-006），失败 0，待补 0；基线运行和再次执行分别处理 12 题、复用 12 题。DEV-001 前 20 与同版本单题查询的块 ID 和分数一致；第 1 名 `selfrag:appendix:l1951-1965:c74400-75400:542e753da885` 已用 `chunks get` 回查。全套 `pytest` 60 项通过。
 
 尚余一项需在 Ticket 01 合入后执行：用同一入口把范围扩到完整 60 道开发题并保存那次运行摘要。当前入口已支持 `--to-id DEV-060` 或省略 `--to-id`，阻塞仅是新版 48 道题尚未落盘，不是代码缺口。
+
+2026-12-21 集成核验：分支 `codex/ticket-02-bm25-baseline` 已合入 `codex/paper-retrieval-evaluation`（合并提交 `84da4d5`）。合并后 `tests/test_retrieval_batch.py` 5 项与全套 60 项均通过；完整 60 道开发题的实跑继续等待 Ticket 01。
