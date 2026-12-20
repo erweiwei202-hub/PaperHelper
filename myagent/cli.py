@@ -45,6 +45,7 @@ from myagent.retrieval_batch import (
 )
 from myagent.review_pool import DEFAULT_REVIEW_ROOT
 from myagent.query_rewrite import (
+    DEFAULT_LOCAL_MODEL_DIR,
     DEFAULT_OUTPUT_DIR as DEFAULT_REWRITE_OUTPUT_DIR,
 )
 from myagent.search import DEFAULT_CORPUS_DIR, format_hits, search_papers
@@ -547,6 +548,41 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_REWRITE_OUTPUT_DIR,
         help="P2 快照批次根目录",
     )
+    rewrite_command.add_argument(
+        "--backend",
+        choices=("api", "local-onnx"),
+        default="api",
+        help="改写后端：OpenAI 兼容 API 或固定本地 ONNX 翻译模型",
+    )
+    rewrite_command.add_argument(
+        "--model-dir",
+        type=Path,
+        default=DEFAULT_LOCAL_MODEL_DIR,
+        help="本地 ONNX 模型目录（仅 --backend local-onnx）",
+    )
+    rewrite_command.add_argument(
+        "--download-model",
+        action="store_true",
+        help="显式按固定修订和摘要下载缺失的本地模型文件",
+    )
+    rewrite_command.add_argument(
+        "--threads",
+        type=_positive_integer,
+        default=4,
+        help="本地 ONNX Runtime CPU 线程数",
+    )
+    rewrite_command.add_argument(
+        "--max-input-tokens",
+        type=_positive_integer,
+        default=256,
+        help="本地模型单个输入的 token 上限（含结束标记）",
+    )
+    rewrite_command.add_argument(
+        "--max-new-tokens",
+        type=_positive_integer,
+        default=64,
+        help="本地模型单题最多生成的 token 数",
+    )
 
     compare_command = commands.add_parser(
         "compare-rewrites",
@@ -744,6 +780,61 @@ def build_parser() -> ArgumentParser:
     review_versions.add_argument(
         "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
     )
+
+    score_report_command = commands.add_parser(
+        "score-report",
+        help="按统一已审池重放留存排名，生成逐题明细、汇总与配对报告",
+    )
+    score_report_command.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="检索批次目录（含 summary.json），可重复指定多个配置",
+    )
+    score_report_command.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    score_report_command.add_argument(
+        "--annotations",
+        type=Path,
+        default=None,
+        help="已导出的已审池 JSON；省略时从 --review-root 读取",
+    )
+    score_report_command.add_argument(
+        "--review-root",
+        type=Path,
+        default=DEFAULT_REVIEW_ROOT,
+        help="候选池、审核状态与标注版本根目录",
+    )
+    score_report_command.add_argument(
+        "--annotation-version",
+        type=int,
+        default=None,
+        help="从 review root 读取指定标注快照，如 2",
+    )
+    score_report_command.add_argument(
+        "--stage",
+        choices=("pilot", "dev", "validation"),
+        required=True,
+        help="报告所属阶段：试验、开发或独立验证",
+    )
+    score_report_command.add_argument(
+        "--output-root",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "retrieval-reports",
+        help="不可变报告目录根路径",
+    )
+    score_report_command.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="可选：把完整报告写到指定文件，而不是不可变目录",
+    )
     return parser
 
 
@@ -815,6 +906,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_bge_smoke(args, parser)
     if args.command == "review-pool":
         return _run_review_pool(args, parser)
+    if args.command == "score-report":
+        return _run_score_report(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -1420,12 +1513,26 @@ def _run_rewrite_batch(args: Namespace, parser: ArgumentParser) -> int:
     from myagent.query_rewrite import (
         ModelConfigurationError,
         format_rewrite_summary,
+        load_local_rewriter,
         load_rewriter_from_env,
         run_rewrite_batch,
     )
 
     try:
-        rewriter = load_rewriter_from_env()
+        if args.backend == "local-onnx":
+            rewriter = load_local_rewriter(
+                args.model_dir,
+                download_if_missing=args.download_model,
+                threads=args.threads,
+                max_input_tokens=args.max_input_tokens,
+                max_new_tokens=args.max_new_tokens,
+            )
+        else:
+            if args.download_model:
+                parser.error(
+                    "--download-model 只能与 --backend local-onnx 一起使用"
+                )
+            rewriter = load_rewriter_from_env()
         summary = run_rewrite_batch(
             questions_dir=args.questions_dir,
             split=args.split,
@@ -1684,3 +1791,55 @@ def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
     parser.error(f"未知 review-pool 操作：{args.review_action}")
     return 2
+
+
+def _run_score_report(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.scoring_report import (
+        build_retrieval_report,
+        format_retrieval_report,
+        write_retrieval_report,
+    )
+
+    try:
+        annotations = args.annotations
+        if annotations is None:
+            if args.annotation_version is not None:
+                annotations = (
+                    args.review_root
+                    / "annotations"
+                    / f"review-v{args.annotation_version:04d}.json"
+                )
+                if not annotations.is_file():
+                    raise FileNotFoundError(
+                        f"标注版本不存在：v{args.annotation_version}"
+                    )
+            else:
+                candidates = (
+                    args.review_root / "current_annotations.json",
+                    args.review_root / "reviewed_pool.json",
+                )
+                annotations = next(
+                    (path for path in candidates if path.is_file()), None
+                )
+                if annotations is None:
+                    raise FileNotFoundError(
+                        f"未找到当前已审池：{args.review_root}"
+                    )
+        report = build_retrieval_report(
+            args.run_dirs,
+            question_root=args.question_root,
+            annotations=annotations,
+            stage=args.stage,
+        )
+        written = write_retrieval_report(
+            report,
+            output_root=args.output_root,
+            output=args.output,
+        )
+        print(format_retrieval_report(report))
+        print(f"完整报告：{display_path(written['report_path'])}")
+        print(f"报告清单：{display_path(written['manifest_path'])}")
+        return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+        return 2
