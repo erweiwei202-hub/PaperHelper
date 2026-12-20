@@ -43,6 +43,9 @@ from myagent.retrieval_batch import (
     DEFAULT_QUESTIONS_DIR,
 )
 from myagent.review_pool import DEFAULT_REVIEW_ROOT
+from myagent.query_rewrite import (
+    DEFAULT_OUTPUT_DIR as DEFAULT_REWRITE_OUTPUT_DIR,
+)
 from myagent.search import DEFAULT_CORPUS_DIR, format_hits, search_papers
 from myagent.toy_bm25 import (
     DEFAULT_TOY_REPORT_PATH,
@@ -406,6 +409,19 @@ def build_parser() -> ArgumentParser:
         help="当前支持的检索方法",
     )
     batch_command.add_argument(
+        "--protocol",
+        type=str.upper,
+        choices=("P1", "P2"),
+        default="P1",
+        help="固定查询协议：P1 人工独立查询或 P2 自动英文改写",
+    )
+    batch_command.add_argument(
+        "--rewrite-run-dir",
+        type=Path,
+        default=None,
+        help="P2 使用的改写批次目录（含 summary.json）",
+    )
+    batch_command.add_argument(
         "--questions-dir",
         type=Path,
         default=DEFAULT_QUESTIONS_DIR,
@@ -480,6 +496,61 @@ def build_parser() -> ArgumentParser:
             default=default,
             help=help_text,
         )
+
+    rewrite_command = commands.add_parser(
+        "rewrite-batch",
+        help="生成或续跑可复用的 P2 英文查询快照",
+    )
+    rewrite_command.add_argument(
+        "--questions-dir",
+        type=Path,
+        default=DEFAULT_QUESTIONS_DIR,
+        help="题目 JSON 目录（默认 data/retrieval，按 --split 过滤）",
+    )
+    rewrite_command.add_argument(
+        "--split",
+        default="dev",
+        help="题库划分，如 dev 或 val",
+    )
+    rewrite_command.add_argument(
+        "--from-id",
+        default=None,
+        help="题号范围起点（含），如 DEV-001",
+    )
+    rewrite_command.add_argument(
+        "--to-id",
+        default=None,
+        help="题号范围终点（含），如 DEV-012",
+    )
+    rewrite_command.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_REWRITE_OUTPUT_DIR,
+        help="P2 快照批次根目录",
+    )
+
+    compare_command = commands.add_parser(
+        "compare-rewrites",
+        help="对照同题 P1 与 P2 的 BM25 留存排名和字面线索",
+    )
+    compare_command.add_argument(
+        "--p1-run",
+        type=Path,
+        required=True,
+        help="P1 BM25 批次目录（含 summary.json）",
+    )
+    compare_command.add_argument(
+        "--p2-run",
+        type=Path,
+        required=True,
+        help="P2 BM25 批次目录（含 summary.json）",
+    )
+    compare_command.add_argument(
+        "--output",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "rewrite-comparison.json",
+        help="对照报告 JSON 输出路径",
+    )
 
     smoke_command = commands.add_parser(
         "bge-smoke",
@@ -717,6 +788,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_questions(args, parser)
     if args.command == "retrieve-batch":
         return _run_retrieve_batch(args, parser)
+    if args.command == "rewrite-batch":
+        return _run_rewrite_batch(args, parser)
+    if args.command == "compare-rewrites":
+        return _run_compare_rewrites(args, parser)
     if args.command == "bge-smoke":
         return _run_bge_smoke(args, parser)
     if args.command == "review-pool":
@@ -1153,6 +1228,10 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
         run_bm25_batch,
     )
 
+    if args.protocol == "P2" and args.rewrite_run_dir is None:
+        parser.error("P2 检索必须指定 --rewrite-run-dir")
+    if args.protocol == "P1" and args.rewrite_run_dir is not None:
+        parser.error("--rewrite-run-dir 只能与 --protocol P2 一起使用")
     try:
         summary = run_bm25_batch(
             questions_dir=args.questions_dir,
@@ -1168,11 +1247,64 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
             chunk_config_path=args.chunk_config,
             metadata_path=args.metadata,
             text_dir=args.text_dir,
+            protocol=args.protocol,
+            rewrite_run_dir=args.rewrite_run_dir,
         )
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
         parser.error(str(error))
     print(format_batch_summary(summary))
     return 0 if summary["failed"] == 0 and summary["pending"] == 0 else 1
+
+
+def _run_rewrite_batch(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.query_rewrite import (
+        ModelConfigurationError,
+        format_rewrite_summary,
+        load_rewriter_from_env,
+        run_rewrite_batch,
+    )
+
+    try:
+        rewriter = load_rewriter_from_env()
+        summary = run_rewrite_batch(
+            questions_dir=args.questions_dir,
+            split=args.split,
+            from_id=args.from_id,
+            to_id=args.to_id,
+            output_dir=args.output_dir,
+            rewriter=rewriter,
+        )
+    except (
+        ModelConfigurationError,
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+    ) as error:
+        parser.error(str(error))
+    print(format_rewrite_summary(summary))
+    return 0 if summary["failed"] == 0 and summary["pending"] == 0 else 1
+
+
+def _run_compare_rewrites(
+    args: Namespace, parser: ArgumentParser
+) -> int:
+    from myagent.query_rewrite import (
+        compare_rewrite_runs,
+        format_rewrite_comparison,
+    )
+
+    try:
+        report = compare_rewrite_runs(
+            args.p1_run,
+            args.p2_run,
+            output_path=args.output,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    print(format_rewrite_comparison(report))
+    print(f"对照报告：{display_path(args.output)}")
+    return 0 if report["retrieval_config_compatible"] else 1
 
 
 def _run_bge_smoke(args: Namespace, parser: ArgumentParser) -> int:
