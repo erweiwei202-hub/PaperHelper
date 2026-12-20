@@ -19,3 +19,5 @@ P2 BM25 只使用当前题目版本、模型和提示词一致的成功快照；
 验证范围：`tests/test_query_rewrite.py` 与 `tests/test_retrieval_batch.py` 共 13 项通过。本机 HTTP 桩仅验证 OpenAI 兼容协议、费用、脱敏、隔离、复用、失败和补跑，不作为真实改写效果。2026-12-21 本机未设置 `PAPERHELPER_BASE_URL`、`PAPERHELPER_API_KEY`；真实执行命令明确报告缺失变量并退出 2，因此正式 12 题 P2 快照仍为 0/12，第二项“真实同题对照演示”待配置模型后运行，不能用离线桩替代。
 
 集成前核对：已把集成分支 `54e0d16`（含 Ticket 01 完整 120 题和 Ticket 02 的 60 题 BM25 实跑）merge 进本分支，合并提交 `4bbe0c1`；合并后全套 `pytest` 为 77 passed、1 skipped。真实 P2 仍为 0/12，阻塞仅在本机缺少模型服务配置，不是接口缺口。
+
+集成后核对：以非快进合并提交 `ddb7b27` 合入集成分支，冲突为 0。专项 `tests/test_query_rewrite.py` 与 `tests/test_retrieval_batch.py` 共 13 项通过，完整 `pytest` 为 78 passed。真实模型凭据仍未配置，正式 12 题 P2 快照保持 `0/12`；第二项验收仍未勾选，未用离线 HTTP 桩或模拟结果替代真实改写。
