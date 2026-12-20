@@ -1,0 +1,93 @@
+{
+  "id": "DEV-060",
+  "split": "dev",
+  "type": "cross_paper",
+  "question": "WebArena 和 OSWorld 如何分别处理环境复现与智能体成功率的评估？",
+  "standalone_query": "WebArena 和 OSWorld 如何分别处理环境复现与智能体成功率的评估？",
+  "paper_ids": [
+    "webarena",
+    "osworld"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": true,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "WebArena 通过让环境独立运行、不依赖真实在线网站来实现可复现性。",
+    "F2": "在基于无障碍树输入的设置中，GPT-4 的整体成功率为 12.24%，GPT-4o 为 11.36%。；而 Mixtral-8x7B 仅为 2.98%，Llama-3-70B 为 1.61%，说明现有智能体在 OSWorld 上整体成功率较低。"
+  },
+  "evidence": [
+    {
+      "paper_id": "webarena",
+      "start_line": 162,
+      "end_line": 163,
+      "quote": "Our goal is to create a realistic and reproducible web environment. We achieve reproducibility by\nmaking the environment standalone, without relying on live websites.",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "webarena:unknown:l151-170:c7200-8200:aa326b96dab6"
+      ]
+    },
+    {
+      "paper_id": "osworld",
+      "start_line": 913,
+      "end_line": 978,
+      "quote": "Inputs\nModel\nSuccess Rate (↑)\nOS\nOffice\nDaily\nProfess.\nWorkflow Overall\n\nA11y tree\nMixtral-8x7B\n12.50%\n1.01%\n4.79%\n6.12%\n0.09%\n2.98%\nLlama-3-70B\n4.17%\n1.87%\n2.71%\n0.00%\n0.93%\n1.61%\nGPT-3.5\n4.17%\n4.43%\n2.71%\n0.00%\n1.62%\n2.69%\nGPT-4\n20.83%\n3.58%\n25.64%\n26.53%\n2.97%\n12.24%\nGemini-Pro\n4.17%\n1.71%\n3.99%\n4.08%\n0.63%\n2.37%\nGemini-Pro-1.5\n12.50%\n2.56%\n7.83%\n4.08%\n3.60%\n4.81%\nQwen-Max\n29.17%\n3.58%\n8.36%\n10.20%\n2.61%\n6.87%\nGPT-4o\n20.83%\n6.99%\n16.81%\n16.33%\n7.56%\n11.36%",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "osworld:4-1-llm-and-vlm-agent-baselines:l910-1043:c28000-29000:a6eef4c01a80"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}
