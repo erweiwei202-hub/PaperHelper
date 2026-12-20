@@ -16,3 +16,4 @@
 - 真实 BGE-M3 全库构建为 2,858 × 1,024、715 批、最长 782 tokens、截断 0，发布包 11,896,583 字节；恢复进程复用 408 块并编码 2,450 块，后续全量复用 2,858 块且连续发布包哈希一致。命令、分段耗时、内存和限制见 [P1 Dense 全库索引与批量查询](../../../docs/检索实验流程.md#p1-dense-全库索引与批量查询)。
 - 12 道 P1 运行 `p1-dense-4b9ddb67c843` 完成 12、空结果 0、失败 0、待补 0，逐题保存 20 个不同候选与直接前 5；重跑复用 12。单题检索器与批次前 20 的块 ID、分数一致；种子 `20261221` 的首、中、末及随机块原文回查通过。
 - 验证命令：`python -X utf8 -m myagent index --method dense --dense-dir .cache/dense`、`python -X utf8 -m myagent retrieve-batch --method dense --questions-dir data/retrieval --split dev --from-id DEV-001 --to-id DEV-012 --dense-dir .cache/dense --output-dir runs/retrieval`、`python -X utf8 -m pytest -q`。完整测试 `72 passed`。
+- 2026-12-21：合并提交 `536e811` 后将 Ticket 04 工作树的忽略索引与检查点同步到主工作区 `.cache/dense`，`index.zip` SHA-256 为 `e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2`。主工作区重建复用 2,858 块、发布包摘要不变；DEV-001 单题实测前 20 块与留存批次逐项一致且最大分数差为 0。专项测试 `7 passed`，完整测试 `90 passed`。大索引、权重和检查点保持忽略，不纳入版本库。
