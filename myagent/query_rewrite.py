@@ -26,6 +26,7 @@ PROMPT_VERSION = "p2-zh-en-v1"
 PROTOCOL = "P2"
 DEFAULT_QUESTIONS_DIR = PROJECT_ROOT / "data" / "retrieval"
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "runs" / "retrieval" / "rewrites"
+DEFAULT_LOCAL_MODEL_DIR = PROJECT_ROOT / "models" / "opus-mt-zh-en"
 BASE_URL_ENV = "PAPERHELPER_BASE_URL"
 API_KEY_ENV = "PAPERHELPER_API_KEY"
 MODEL_ENV = "PAPERHELPER_MODEL"
@@ -35,6 +36,61 @@ INPUT_PRICE_ENV = "PAPERHELPER_INPUT_USD_PER_MILLION"
 OUTPUT_PRICE_ENV = "PAPERHELPER_OUTPUT_USD_PER_MILLION"
 DEFAULT_MODEL = "deepseek-v4.1-flash-1214"
 DEFAULT_TIMEOUT_SECONDS = 30.0
+OPUS_MODEL_ID = "Xenova/opus-mt-zh-en"
+OPUS_MODEL_REVISION = "39d480d52a9ea3065a1f117adfe4dbc55de10e6f"
+OPUS_MODEL_URL = (
+    f"https://huggingface.co/{OPUS_MODEL_ID}/resolve/"
+    f"{OPUS_MODEL_REVISION}/"
+)
+OPUS_MODEL_FILES = {
+    "config.json": (
+        1389,
+        "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+    ),
+    "generation_config.json": (
+        293,
+        "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+    ),
+    "quantize_config.json": (
+        3124,
+        "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+    ),
+    "special_tokens_map.json": (
+        74,
+        "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+    ),
+    "tokenizer.json": (
+        6381339,
+        "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+    ),
+    "tokenizer_config.json": (
+        282,
+        "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+    ),
+    "vocab.json": (
+        1747906,
+        "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+    ),
+    "source.spm": (
+        804677,
+        "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+    ),
+    "target.spm": (
+        806530,
+        "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+    ),
+    "onnx/encoder_model_quantized.onnx": (
+        52899742,
+        "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+    ),
+    "onnx/decoder_model_merged_quantized.onnx": (
+        60212804,
+        "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+    ),
+}
+LOCAL_PROMPT_VERSION = "p2-local-visible-v1"
+LOCAL_INPUT_RENDERING = "history-then-question-newline-v1"
+LOCAL_OUTPUT_ADAPTER = "json-envelope-v1"
 SYSTEM_PROMPT = (
     "你是论文检索查询改写器。将用户的中文问题改写成一条英文检索查询。"
     "只使用用户问题和明确给出的必要历史。"
@@ -129,6 +185,8 @@ class RewriteModelResult:
     status_code: int | None = None
     error_kind: str | None = None
     error: str | None = None
+    native_output: str | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 class ModelConfigurationError(ValueError):
@@ -598,6 +656,608 @@ def load_rewriter_from_env(
     )
 
 
+class LocalModelConfigurationError(ValueError):
+    """本地 ONNX 改写权重缺失、损坏或运行环境不满足要求。"""
+
+    def __init__(
+        self,
+        model_dir: Path,
+        detail: str,
+        *,
+        retry_download: bool = True,
+    ) -> None:
+        self.model_dir = Path(model_dir)
+        self.detail = detail
+        message = (
+            f"本地 P2 改写模型未就绪：{self.model_dir}。"
+            f"固定模型 {OPUS_MODEL_ID}@{OPUS_MODEL_REVISION}；{detail}。"
+        )
+        if retry_download:
+            message += (
+                " 可在项目根目录重试："
+                "python -X utf8 -m myagent rewrite-batch "
+                "--backend local-onnx --download-model "
+                f"--model-dir \"{self.model_dir}\""
+            )
+        super().__init__(message)
+
+
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        while True:
+            block = handle.read(1024 * 1024)
+            if not block:
+                break
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _opus_file_issues(model_dir: Path) -> list[str]:
+    issues: list[str] = []
+    for relative_path, (expected_size, expected_sha256) in (
+        OPUS_MODEL_FILES.items()
+    ):
+        path = Path(model_dir) / relative_path
+        if not path.is_file():
+            issues.append(f"{relative_path} 缺失")
+            continue
+        if path.stat().st_size != expected_size:
+            issues.append(
+                f"{relative_path} 大小不符"
+                f"（应为 {expected_size}，实际 {path.stat().st_size}）"
+            )
+            continue
+        actual_sha256 = _file_sha256(path)
+        if actual_sha256 != expected_sha256:
+            issues.append(
+                f"{relative_path} SHA-256 不符"
+                f"（应为 {expected_sha256}，实际 {actual_sha256}）"
+            )
+    return issues
+
+
+def ensure_opus_model_files(
+    model_dir: Path = DEFAULT_LOCAL_MODEL_DIR,
+    *,
+    download_if_missing: bool = False,
+    timeout_seconds: float = 120.0,
+) -> dict[str, dict[str, Any]]:
+    """校验固定修订权重；允许显式按清单下载并原子替换。"""
+    model_dir = Path(model_dir)
+    issues = _opus_file_issues(model_dir)
+    if issues and not download_if_missing:
+        raise LocalModelConfigurationError(
+            model_dir,
+            "；".join(issues),
+        )
+    if timeout_seconds <= 0:
+        raise ValueError("下载超时秒数必须大于 0")
+    if issues:
+        model_dir.mkdir(parents=True, exist_ok=True)
+        for relative_path, (expected_size, expected_sha256) in (
+            OPUS_MODEL_FILES.items()
+        ):
+            destination = model_dir / relative_path
+            if (
+                destination.is_file()
+                and destination.stat().st_size == expected_size
+                and _file_sha256(destination) == expected_sha256
+            ):
+                continue
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            temporary = destination.with_name(
+                f".{destination.name}.part"
+            )
+            url = OPUS_MODEL_URL + urllib.parse.quote(
+                relative_path, safe="/"
+            )
+            request = urllib.request.Request(
+                url,
+                headers={"User-Agent": "paper-agent-local-rewrite/1"},
+            )
+            try:
+                with urllib.request.urlopen(
+                    request, timeout=timeout_seconds
+                ) as response, temporary.open("wb") as handle:
+                    while True:
+                        block = response.read(1024 * 1024)
+                        if not block:
+                            break
+                        handle.write(block)
+                if temporary.stat().st_size != expected_size:
+                    raise ValueError(
+                        f"{relative_path} 下载大小不符"
+                        f"（应为 {expected_size}，"
+                        f"实际 {temporary.stat().st_size}）"
+                    )
+                actual_sha256 = _file_sha256(temporary)
+                if actual_sha256 != expected_sha256:
+                    raise ValueError(
+                        f"{relative_path} 下载 SHA-256 不符"
+                        f"（应为 {expected_sha256}，"
+                        f"实际 {actual_sha256}）"
+                    )
+                os.replace(temporary, destination)
+            except (
+                OSError,
+                urllib.error.URLError,
+                TimeoutError,
+                ValueError,
+            ) as error:
+                if temporary.exists():
+                    temporary.unlink()
+                raise LocalModelConfigurationError(
+                    model_dir,
+                    f"下载或校验 {relative_path} 失败：{error}",
+                ) from error
+        remaining_issues = _opus_file_issues(model_dir)
+        if remaining_issues:
+            raise LocalModelConfigurationError(
+                model_dir, "；".join(remaining_issues)
+            )
+    return {
+        relative_path: {
+            "size": expected_size,
+            "sha256": expected_sha256,
+        }
+        for relative_path, (expected_size, expected_sha256) in (
+            OPUS_MODEL_FILES.items()
+        )
+    }
+
+
+def render_local_translation_source(
+    visible_input: Mapping[str, Any],
+) -> str:
+    """把白名单可见输入排成翻译器输入；不接触题目私有字段。"""
+    question = visible_input.get("question")
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("本地改写输入缺少 question")
+    history = visible_input.get("history", [])
+    if not isinstance(history, list):
+        raise ValueError("本地改写输入 history 必须是列表")
+    parts: list[str] = []
+    for item in history[-8:]:
+        if not isinstance(item, Mapping):
+            raise ValueError("本地改写 history 项必须是对象")
+        role = item.get("role")
+        content = item.get("content")
+        if role not in {"user", "assistant"}:
+            raise ValueError("本地改写 history.role 只能是 user 或 assistant")
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("本地改写 history.content 不能为空")
+        parts.append(content.strip())
+    parts.append(question.strip())
+    return "\n".join(parts)
+
+
+def _visible_input_from_messages(
+    messages: Sequence[Mapping[str, str]],
+) -> dict[str, Any]:
+    user_contents = [
+        message.get("content")
+        for message in messages
+        if message.get("role") == "user"
+    ]
+    if not user_contents or not isinstance(user_contents[-1], str):
+        raise ValueError("本地改写消息缺少 user JSON 输入")
+    try:
+        payload = json.loads(user_contents[-1])
+    except json.JSONDecodeError as error:
+        raise ValueError("本地改写 user 消息不是合法 JSON") from error
+    if not isinstance(payload, dict):
+        raise ValueError("本地改写 user 消息必须是 JSON 对象")
+    if set(payload) - {"question", "history"}:
+        raise ValueError("本地改写 user 消息包含白名单外字段")
+    visible_input = build_visible_input(payload)
+    render_local_translation_source(visible_input)
+    return visible_input
+
+
+class LocalONNXRewriter:
+    """固定修订的 Opus-MT 中文→英文 ONNX 贪心翻译改写器。"""
+
+    def __init__(
+        self,
+        model_dir: Path = DEFAULT_LOCAL_MODEL_DIR,
+        *,
+        download_if_missing: bool = False,
+        threads: int = 4,
+        max_input_tokens: int = 256,
+        max_new_tokens: int = 64,
+    ) -> None:
+        if threads < 1:
+            raise ValueError("本地模型线程数必须大于 0")
+        if max_input_tokens < 2:
+            raise ValueError("本地模型输入 token 上限至少为 2")
+        if max_new_tokens < 1:
+            raise ValueError("本地模型输出 token 上限必须大于 0")
+        self.model_dir = Path(model_dir).resolve()
+        files = ensure_opus_model_files(
+            self.model_dir,
+            download_if_missing=download_if_missing,
+        )
+        try:
+            import onnxruntime as ort
+            import sentencepiece as spm
+        except ImportError as error:
+            raise LocalModelConfigurationError(
+                self.model_dir,
+                f"缺少本地推理依赖：{error}",
+                retry_download=False,
+            ) from error
+
+        config_path = self.model_dir / "config.json"
+        generation_path = self.model_dir / "generation_config.json"
+        tokenizer_path = self.model_dir / "tokenizer.json"
+        try:
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            generation = json.loads(
+                generation_path.read_text(encoding="utf-8")
+            )
+            tokenizer_payload = json.loads(
+                tokenizer_path.read_text(encoding="utf-8")
+            )
+            vocab_rows = tokenizer_payload["model"]["vocab"]
+            self._vocab = {
+                str(piece): index
+                for index, (piece, _score) in enumerate(vocab_rows)
+            }
+            self._inverse_vocab = {
+                index: piece for piece, index in self._vocab.items()
+            }
+            self._source_sp = spm.SentencePieceProcessor(
+                model_file=str(self.model_dir / "source.spm")
+            )
+            self._target_sp = spm.SentencePieceProcessor(
+                model_file=str(self.model_dir / "target.spm")
+            )
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            raise LocalModelConfigurationError(
+                self.model_dir,
+                f"模型清单或分词器不合法：{error}",
+                retry_download=False,
+            ) from error
+
+        self.threads = int(threads)
+        self.max_input_tokens = int(max_input_tokens)
+        self.max_new_tokens = int(max_new_tokens)
+        self._decoder_layers = int(config["decoder_layers"])
+        self._attention_heads = int(config["decoder_attention_heads"])
+        self._hidden_size = int(config["d_model"])
+        if self._hidden_size % self._attention_heads != 0:
+            raise LocalModelConfigurationError(
+                self.model_dir,
+                "模型隐藏维度不能整除注意力头数",
+                retry_download=False,
+            )
+        self._head_dim = self._hidden_size // self._attention_heads
+        self._decoder_start_id = int(
+            generation.get("decoder_start_token_id", 65000)
+        )
+        self._eos_token_id = int(generation.get("eos_token_id", 0))
+        self._pad_token_id = int(generation.get("pad_token_id", 65000))
+
+        session_options = ort.SessionOptions()
+        session_options.intra_op_num_threads = self.threads
+        session_options.inter_op_num_threads = 1
+        try:
+            self._encoder = ort.InferenceSession(
+                str(
+                    self.model_dir
+                    / "onnx"
+                    / "encoder_model_quantized.onnx"
+                ),
+                sess_options=session_options,
+                providers=["CPUExecutionProvider"],
+            )
+            self._decoder = ort.InferenceSession(
+                str(
+                    self.model_dir
+                    / "onnx"
+                    / "decoder_model_merged_quantized.onnx"
+                ),
+                sess_options=session_options,
+                providers=["CPUExecutionProvider"],
+            )
+        except Exception as error:
+            raise LocalModelConfigurationError(
+                self.model_dir,
+                f"ONNX Runtime 加载失败：{error}",
+                retry_download=False,
+            ) from error
+        self._decoder_output_names = [
+            output.name for output in self._decoder.get_outputs()
+        ]
+        self.identity = {
+            "provider": "local_onnx_seq2seq",
+            "model": OPUS_MODEL_ID,
+            "revision": OPUS_MODEL_REVISION,
+            "onnxruntime_version": ort.__version__,
+            "provider_name": "CPUExecutionProvider",
+            "intra_op_num_threads": self.threads,
+            "inter_op_num_threads": 1,
+            "precision": "QInt8 quantized ONNX weights",
+            "decoder_strategy": "greedy",
+            "max_input_tokens": self.max_input_tokens,
+            "max_new_tokens": self.max_new_tokens,
+            "truncation": "right-drop-source-pieces",
+            "input_format": "sentencepiece-source-shared-vocab-v1",
+            "output_format": "sentencepiece-target-metaspace-v1",
+            "output_adapter": LOCAL_OUTPUT_ADAPTER,
+            "prompt_version": LOCAL_PROMPT_VERSION,
+            "prompt_sha256": _text_sha256(
+                f"{LOCAL_PROMPT_VERSION}\n{LOCAL_INPUT_RENDERING}"
+            ),
+            "input_rendering": LOCAL_INPUT_RENDERING,
+            "cost_model": "local_offline_no_api_price",
+            "files": files,
+        }
+
+    def _failure(
+        self,
+        *,
+        started: float,
+        error_kind: str,
+        error: str,
+        metadata: Mapping[str, Any] | None = None,
+    ) -> RewriteModelResult:
+        return RewriteModelResult(
+            ok=False,
+            raw_output=None,
+            model=OPUS_MODEL_ID,
+            usage={
+                "available": False,
+                "input_tokens": None,
+                "output_tokens": None,
+                "total_tokens": None,
+            },
+            elapsed_ms=max(0.0, (time.perf_counter() - started) * 1000),
+            cost={
+                "available": False,
+                "amount": None,
+                "currency": "USD",
+                "reason": "本地离线推理无 API 单价",
+            },
+            error_kind=error_kind,
+            error=error,
+            metadata=dict(metadata or {}),
+        )
+
+    def _decode_target(self, token_ids: Sequence[int]) -> str:
+        pieces = [
+            self._inverse_vocab[token_id]
+            for token_id in token_ids
+            if token_id not in {self._eos_token_id, self._pad_token_id}
+            and token_id in self._inverse_vocab
+        ]
+        target_ids = [
+            self._target_sp.piece_to_id(piece) for piece in pieces
+        ]
+        return self._target_sp.decode(target_ids).strip()
+
+    def complete(
+        self, messages: Sequence[Mapping[str, str]]
+    ) -> RewriteModelResult:
+        started = time.perf_counter()
+        metadata: dict[str, Any] = {
+            "output_adapter": LOCAL_OUTPUT_ADAPTER,
+            "input_rendering": LOCAL_INPUT_RENDERING,
+        }
+        try:
+            visible_input = _visible_input_from_messages(messages)
+            translation_source = render_local_translation_source(
+                visible_input
+            )
+        except ValueError as error:
+            return self._failure(
+                started=started,
+                error_kind="visible_input",
+                error=str(error),
+                metadata=metadata,
+            )
+        metadata["translation_source"] = translation_source
+        try:
+            import numpy as np
+        except ImportError as error:
+            return self._failure(
+                started=started,
+                error_kind="local_dependency",
+                error=f"缺少 numpy：{error}",
+                metadata=metadata,
+            )
+
+        source_pieces = self._source_sp.encode(
+            translation_source, out_type=str
+        )
+        source_token_count_before_truncation = len(source_pieces)
+        allowed_pieces = self.max_input_tokens - 1
+        input_truncated = (
+            len(source_pieces) > allowed_pieces
+        )
+        source_pieces = source_pieces[:allowed_pieces]
+        input_ids = [
+            self._vocab.get(piece, 2) for piece in source_pieces
+        ]
+        input_ids.append(self._eos_token_id)
+        encoder_ids = np.asarray([input_ids], dtype=np.int64)
+        encoder_mask = np.ones_like(encoder_ids, dtype=np.int64)
+        metadata.update(
+            {
+                "source_piece_count": len(source_pieces),
+                "source_piece_count_before_truncation": (
+                    source_token_count_before_truncation
+                ),
+                "input_truncated": input_truncated,
+            }
+        )
+
+        try:
+            encoder_hidden_states = self._encoder.run(
+                None,
+                {
+                    "input_ids": encoder_ids,
+                    "attention_mask": encoder_mask,
+                },
+            )[0]
+            past: dict[str, Any] = {}
+            for layer in range(self._decoder_layers):
+                for cache_kind in ("decoder", "encoder"):
+                    for key_or_value in ("key", "value"):
+                        past[
+                            f"past_key_values.{layer}."
+                            f"{cache_kind}.{key_or_value}"
+                        ] = np.empty(
+                            (
+                                1,
+                                self._attention_heads,
+                                0,
+                                self._head_dim,
+                            ),
+                            dtype=np.float32,
+                        )
+            generated_ids: list[int] = []
+            next_token_id = self._decoder_start_id
+            terminated_by_eos = False
+            for step in range(self.max_new_tokens):
+                input_feed = {
+                    "input_ids": np.asarray(
+                        [[next_token_id]], dtype=np.int64
+                    ),
+                    "encoder_hidden_states": encoder_hidden_states,
+                    "encoder_attention_mask": encoder_mask,
+                    "use_cache_branch": np.asarray(
+                        [step > 0], dtype=np.bool_
+                    ),
+                }
+                input_feed.update(past)
+                outputs = self._decoder.run(None, input_feed)
+                logits = outputs[0][0, -1].copy()
+                logits[self._pad_token_id] = -np.inf
+                next_token_id = int(np.argmax(logits))
+                generated_ids.append(next_token_id)
+                if step == 0:
+                    for name, value in zip(
+                        self._decoder_output_names[1:], outputs[1:]
+                    ):
+                        past[
+                            name.replace(
+                                "present.", "past_key_values."
+                            )
+                        ] = value
+                else:
+                    for name, value in zip(
+                        self._decoder_output_names[1:], outputs[1:]
+                    ):
+                        if ".decoder." in name:
+                            past[
+                                name.replace(
+                                    "present.", "past_key_values."
+                                )
+                            ] = value
+                if next_token_id == self._eos_token_id:
+                    terminated_by_eos = True
+                    break
+        except Exception as error:
+            return self._failure(
+                started=started,
+                error_kind="local_inference",
+                error=f"{type(error).__name__}: {error}",
+                metadata=metadata,
+            )
+
+        native_output = self._decode_target(generated_ids)
+        metadata.update(
+            {
+                "generated_token_ids": generated_ids,
+                "terminated_by_eos": terminated_by_eos,
+                "generated_token_count": len(generated_ids),
+                "decoded_text_token_count": len(
+                    [
+                        token_id
+                        for token_id in generated_ids
+                        if token_id
+                        not in {
+                            self._eos_token_id,
+                            self._pad_token_id,
+                        }
+                    ]
+                ),
+            }
+        )
+        if not native_output:
+            return RewriteModelResult(
+                ok=False,
+                raw_output=None,
+                native_output=native_output,
+                model=OPUS_MODEL_ID,
+                usage={
+                    "available": True,
+                    "input_tokens": len(input_ids),
+                    "output_tokens": len(generated_ids),
+                    "total_tokens": len(input_ids)
+                    + len(generated_ids),
+                },
+                elapsed_ms=max(
+                    0.0, (time.perf_counter() - started) * 1000
+                ),
+                cost={
+                    "available": False,
+                    "amount": None,
+                    "currency": "USD",
+                    "reason": "本地离线推理无 API 单价",
+                },
+                error_kind="empty_output",
+                error="本地模型未生成可解码的英文 token",
+                metadata=metadata,
+            )
+        raw_output = json.dumps(
+            {"query": native_output},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        return RewriteModelResult(
+            ok=True,
+            raw_output=raw_output,
+            native_output=native_output,
+            model=OPUS_MODEL_ID,
+            usage={
+                "available": True,
+                "input_tokens": len(input_ids),
+                "output_tokens": len(generated_ids),
+                "total_tokens": len(input_ids) + len(generated_ids),
+            },
+            elapsed_ms=max(
+                0.0, (time.perf_counter() - started) * 1000
+            ),
+            cost={
+                "available": False,
+                "amount": None,
+                "currency": "USD",
+                "reason": "本地离线推理无 API 单价",
+            },
+            metadata=metadata,
+        )
+
+
+def load_local_rewriter(
+    model_dir: Path = DEFAULT_LOCAL_MODEL_DIR,
+    *,
+    download_if_missing: bool = False,
+    threads: int = 4,
+    max_input_tokens: int = 256,
+    max_new_tokens: int = 64,
+) -> LocalONNXRewriter:
+    return LocalONNXRewriter(
+        model_dir,
+        download_if_missing=download_if_missing,
+        threads=threads,
+        max_input_tokens=max_input_tokens,
+        max_new_tokens=max_new_tokens,
+    )
+
+
 def _normalize_history(value: Any) -> list[dict[str, str]]:
     if value is None:
         return []
@@ -716,6 +1376,22 @@ def _model_identity(rewriter: Any) -> dict[str, Any]:
     return json.loads(
         json.dumps(dict(identity), ensure_ascii=False, sort_keys=True)
     )
+
+
+def _prompt_contract(
+    model_identity: Mapping[str, Any],
+) -> tuple[str, str]:
+    version = model_identity.get("prompt_version")
+    digest = model_identity.get("prompt_sha256")
+    if isinstance(version, str) and version.strip():
+        prompt_version = version.strip()
+    else:
+        prompt_version = PROMPT_VERSION
+    if isinstance(digest, str) and digest.strip():
+        prompt_sha256 = digest.strip()
+    else:
+        prompt_sha256 = _text_sha256(SYSTEM_PROMPT)
+    return prompt_version, prompt_sha256
 
 
 def _question_selection(
@@ -876,14 +1552,15 @@ def _summary_payload(
         )
     failed = statuses["failed"] + statuses.get("corrupt_snapshot", 0)
     pending = statuses["pending"]
+    prompt_version, prompt_sha256 = _prompt_contract(model_identity)
     return {
         "schema_version": SCHEMA_VERSION,
         "runner_version": RUNNER_VERSION,
         "run_id": run_id,
         "run_version": run_version,
         "protocol": PROTOCOL,
-        "prompt_version": PROMPT_VERSION,
-        "prompt_sha256": _text_sha256(SYSTEM_PROMPT),
+        "prompt_version": prompt_version,
+        "prompt_sha256": prompt_sha256,
         "model": dict(model_identity),
         "question_set_sha256": question_set_sha256,
         "selection": dict(selection),
@@ -917,6 +1594,7 @@ def run_rewrite_batch(
         to_id=to_id,
     )
     model_identity = _model_identity(rewriter)
+    prompt_version, prompt_sha256 = _prompt_contract(model_identity)
     prepared: list[dict[str, Any]] = []
     for question in questions:
         source_payload = _read_json_object(question["source_path"], "题目文件")
@@ -939,12 +1617,11 @@ def run_rewrite_batch(
         }
         for question in prepared
     ]
-    prompt_sha256 = _text_sha256(SYSTEM_PROMPT)
     identity_payload = {
         "schema_version": SCHEMA_VERSION,
         "runner_version": RUNNER_VERSION,
         "protocol": PROTOCOL,
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": prompt_version,
         "prompt_sha256": prompt_sha256,
         "model": model_identity,
         "question_snapshot": question_set_snapshot,
@@ -1054,7 +1731,7 @@ def run_rewrite_batch(
                     "ranking",
                 ],
             },
-            "prompt_version": PROMPT_VERSION,
+            "prompt_version": prompt_version,
             "prompt_sha256": prompt_sha256,
             "model": str(model_identity["model"]),
             "model_identity": dict(model_identity),
@@ -1062,6 +1739,12 @@ def run_rewrite_batch(
             "status": status,
             "query": query,
             "raw_output": result.raw_output,
+            "native_output": result.native_output,
+            "output_adapter": result.metadata.get("output_adapter"),
+            "translation_source": result.metadata.get(
+                "translation_source"
+            ),
+            "model_output_details": dict(result.metadata),
             "usage": dict(result.usage),
             "cost": dict(result.cost),
             "elapsed_ms": result.elapsed_ms,
@@ -1077,6 +1760,10 @@ def run_rewrite_batch(
                 "status": status,
                 "error_kind": error_kind,
                 "error": error_message,
+                "native_output": result.native_output,
+                "output_adapter": result.metadata.get(
+                    "output_adapter"
+                ),
                 "elapsed_ms": result.elapsed_ms,
                 "usage": dict(result.usage),
                 "cost": dict(result.cost),
