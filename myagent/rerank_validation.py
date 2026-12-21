@@ -9,11 +9,8 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from myagent.chunk_store import DEFAULT_CHUNKS_PATH, load_chunk_records
-from myagent.rerank import (
-    CrossEncoderReranker,
-    hardware_payload,
-    peak_working_set_bytes,
-)
+from myagent.rerank import CrossEncoderReranker
+from myagent.runtime import hardware_payload, peak_working_set_bytes
 
 
 def _read_json(path: Path) -> dict[str, Any]:

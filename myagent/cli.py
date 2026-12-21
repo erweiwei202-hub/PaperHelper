@@ -834,10 +834,16 @@ def build_parser() -> ArgumentParser:
     )
 
     review_screen = review_actions.add_parser(
-        "ai-screen", help="为尚未初审的候选生成保守 AI 初筛记录"
+        "ai-screen", help="使用固定 BGE-M3 语义模型初筛尚未处理的候选"
     )
     review_screen.add_argument(
         "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+    review_screen.add_argument(
+        "--dense-dir",
+        type=Path,
+        default=None,
+        help="已发布 Dense 索引目录；默认使用项目 .cache/dense",
     )
 
     review_import = review_actions.add_parser(
@@ -895,6 +901,18 @@ def build_parser() -> ArgumentParser:
         "--min-sample-reviews", type=int, default=5
     )
     review_record.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+
+    review_accept = review_actions.add_parser(
+        "accept-ai",
+        help="人工队列完成后显式接受未入队非争议 AI 初筛项",
+    )
+    review_accept.add_argument(
+        "--reason",
+        default="人工完成争议与抽查后显式接受未入队 AI 初筛项",
+    )
+    review_accept.add_argument(
         "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
     )
 
@@ -1018,10 +1036,96 @@ def build_parser() -> ArgumentParser:
     pilot_matrix_command.add_argument(
         "--review-root",
         type=Path,
-        default=Path("data/retrieval/review-pilot-v3"),
+        default=Path("data/retrieval/review-pilot-v4"),
         help="候选池与标注版本根目录",
     )
     pilot_matrix_command.add_argument(
+        "--snapshot-root",
+        type=Path,
+        default=None,
+        help="可选：解析相对改写快照路径的根目录（证据包根目录）",
+    )
+    pilot_matrix_command.add_argument(
+        "--output-root",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "pilot-matrix-reports",
+        help="不可变试验矩阵报告输出根目录",
+    )
+
+    pilot_evidence_command = commands.add_parser(
+        "pilot-evidence",
+        help="构建、校验与重放紧凑的 12 题试验矩阵证据包",
+    )
+    evidence_actions = pilot_evidence_command.add_subparsers(
+        dest="evidence_action", required=True
+    )
+    evidence_build = evidence_actions.add_parser(
+        "build", help="打包 12 配置运行、题目、改写快照与盲审材料"
+    )
+    evidence_build.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="试验配置运行目录，可重复指定 12 个",
+    )
+    evidence_build.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    evidence_build.add_argument(
+        "--annotations",
+        type=Path,
+        default=None,
+        help="已导出的标注快照；省略时读取 review-root 当前标注",
+    )
+    evidence_build.add_argument(
+        "--review-root",
+        type=Path,
+        default=Path("data/retrieval/review-pilot-v4"),
+        help="候选池与标注版本根目录",
+    )
+    evidence_build.add_argument(
+        "--rewrite-root",
+        type=Path,
+        default=None,
+        help="可选：包含改写运行目录的根目录（如 runs/retrieval/rewrites）",
+    )
+    evidence_build.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/retrieval/pilot-evidence"),
+        help="证据包输出目录",
+    )
+    evidence_build.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="覆盖已存在的非空证据包目录",
+    )
+    evidence_verify = evidence_actions.add_parser(
+        "verify", help="校验证据包文件哈希并重算报告 ID"
+    )
+    evidence_verify.add_argument(
+        "package",
+        nargs="?",
+        type=Path,
+        default=Path("data/retrieval/pilot-evidence"),
+        help="证据包目录",
+    )
+    evidence_replay = evidence_actions.add_parser(
+        "replay", help="仅凭证据包重放并写出试验矩阵报告"
+    )
+    evidence_replay.add_argument(
+        "package",
+        nargs="?",
+        type=Path,
+        default=Path("data/retrieval/pilot-evidence"),
+        help="证据包目录",
+    )
+    evidence_replay.add_argument(
         "--output-root",
         type=Path,
         default=PROJECT_ROOT / "runs" / "pilot-matrix-reports",
@@ -1106,6 +1210,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_score_report(args, parser)
     if args.command == "pilot-matrix":
         return _run_pilot_matrix(args, parser)
+    if args.command == "pilot-evidence":
+        return _run_pilot_evidence(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -2021,6 +2127,7 @@ def _read_chunk_jsonl(path: Path) -> list[dict]:
 
 def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
     from myagent.review_pool import (
+        accept_ai_reviews,
         add_equivalent_evidence,
         apply_ai_reviews,
         apply_human_reviews,
@@ -2056,9 +2163,14 @@ def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
             print(f"候选池文件：{display_path(args.output_root / 'pool' / 'pool.json')}")
             return 0
         if args.review_action == "ai-screen":
-            summary = screen_ai_reviews(args.output_root)
+            summary = screen_ai_reviews(
+                args.output_root,
+                dense_dir=args.dense_dir,
+            )
             print(
                 f"AI 初筛处理 {summary['processed']}，新增 {summary['changed']}；"
+                f"模型 {summary.get('semantic_model', {}).get('model')}；"
+                f"阈值 {summary.get('thresholds', {})}；"
                 f"状态 {summary.get('status_counts', {})}"
             )
             return 0
@@ -2068,6 +2180,19 @@ def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
             print(
                 f"导入 AI 初审 {summary['processed']}，新增 {summary['changed']}；"
                 f"状态 {summary['status_counts']}"
+            )
+            return 0
+        if args.review_action == "accept-ai":
+            summary = accept_ai_reviews(
+                args.output_root,
+                reason=args.reason,
+            )
+            print(
+                f"显式接受 AI 初筛 {summary['accepted_pairs']} 项"
+                f"（正例 {summary['accepted_positive_pairs']}，"
+                f"空集 {summary['accepted_empty_pairs']}）；"
+                f"实际人审 {summary['actual_human_reviewed_pairs']}，"
+                f"标注版本 v{summary['annotation_version']}"
             )
             return 0
         if args.review_action == "queue":
@@ -2237,6 +2362,23 @@ def _run_score_report(args: Namespace, parser: ArgumentParser) -> int:
         return 2
 
 
+def _resolve_review_annotations(
+    review_root: Path, annotations: Path | None
+) -> Path:
+    if annotations is not None:
+        return annotations
+    candidates = (
+        review_root / "current_annotations.json",
+        review_root / "reviewed_pool.json",
+    )
+    resolved = next(
+        (path for path in candidates if path.is_file()), None
+    )
+    if resolved is None:
+        raise FileNotFoundError(f"未找到当前已审池：{review_root}")
+    return resolved
+
+
 def _run_pilot_matrix(args: Namespace, parser: ArgumentParser) -> int:
     from myagent.pilot_matrix import (
         build_pilot_matrix_report,
@@ -2245,24 +2387,15 @@ def _run_pilot_matrix(args: Namespace, parser: ArgumentParser) -> int:
     )
 
     try:
-        annotations = args.annotations
-        if annotations is None:
-            candidates = (
-                args.review_root / "current_annotations.json",
-                args.review_root / "reviewed_pool.json",
-            )
-            annotations = next(
-                (path for path in candidates if path.is_file()), None
-            )
-            if annotations is None:
-                raise FileNotFoundError(
-                    f"未找到当前已审池：{args.review_root}"
-                )
+        annotations = _resolve_review_annotations(
+            args.review_root, args.annotations
+        )
         report = build_pilot_matrix_report(
             args.run_dirs,
             question_root=args.question_root,
             annotations=annotations,
             review_root=args.review_root,
+            snapshot_root=args.snapshot_root,
         )
         written = write_pilot_matrix_report(
             report,
@@ -2275,3 +2408,63 @@ def _run_pilot_matrix(args: Namespace, parser: ArgumentParser) -> int:
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))
         return 2
+
+
+def _run_pilot_evidence(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.pilot_evidence import (
+        build_pilot_evidence_package,
+        format_pilot_evidence_verification,
+        replay_pilot_evidence,
+        verify_pilot_evidence,
+    )
+    from myagent.pilot_matrix import (
+        format_pilot_matrix_report,
+        write_pilot_matrix_report,
+    )
+
+    try:
+        if args.evidence_action == "build":
+            annotations = _resolve_review_annotations(
+                args.review_root, args.annotations
+            )
+            built = build_pilot_evidence_package(
+                args.output,
+                run_dirs=args.run_dirs,
+                question_root=args.question_root,
+                annotations=annotations,
+                review_root=args.review_root,
+                rewrite_root=args.rewrite_root,
+                overwrite=args.overwrite,
+            )
+            print(f"证据包：{display_path(built['package_dir'])}")
+            print(
+                f"文件 {built['file_count']} 个，共 "
+                f"{built['total_bytes']} 字节"
+            )
+            print(
+                f"配置 {built['run_count']} 个，题目 "
+                f"{built['question_count']} 道，改写运行 "
+                f"{len(built['rewrite_run_ids'])} 个"
+            )
+            print(f"期望报告 ID：{built['expected_report_id']}")
+            print("证据包自检：通过")
+            return 0
+        if args.evidence_action == "verify":
+            verification = verify_pilot_evidence(args.package)
+            print(format_pilot_evidence_verification(verification))
+            return 0 if verification["ok"] else 1
+        if args.evidence_action == "replay":
+            report = replay_pilot_evidence(args.package)
+            written = write_pilot_matrix_report(
+                report,
+                output_root=args.output_root,
+            )
+            print(format_pilot_matrix_report(report))
+            print(f"完整报告：{display_path(written['report_path'])}")
+            print(f"报告清单：{display_path(written['manifest_path'])}")
+            return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+        return 2
+    parser.error(f"未知 pilot-evidence 操作：{args.evidence_action}")
+    return 2

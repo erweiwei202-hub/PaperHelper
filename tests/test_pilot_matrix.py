@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 
 
 QUESTION_IDS = [f"DEV-{number:03d}" for number in range(1, 13)]
@@ -489,3 +490,73 @@ def test_pilot_matrix_cli_reports_plan_and_pending_gate(
     assert "P2-HR：" in result.stdout
     reports = list(output_root.glob("pilot-matrix-*/pilot-matrix.json"))
     assert len(reports) == 1
+
+
+def test_pilot_matrix_report_id_is_stable_across_directories(
+    tmp_path: Path,
+) -> None:
+    from myagent.pilot_matrix import build_pilot_matrix_report
+
+    source_root = tmp_path / "a"
+    question_root, annotation_path, run_dirs = build_pilot_fixture(
+        source_root
+    )
+    first = build_pilot_matrix_report(
+        run_dirs,
+        question_root=question_root,
+        annotations=annotation_path,
+    )
+
+    target_root = tmp_path / "b"
+    shutil.copytree(source_root, target_root)
+    second = build_pilot_matrix_report(
+        [
+            target_root / "runs" / run_dir.name
+            for run_dir in run_dirs
+        ],
+        question_root=target_root / "questions",
+        annotations=target_root / "annotations.json",
+    )
+
+    assert first["report_id"] == second["report_id"]
+    assert first["inputs"] != second["inputs"]
+
+
+def test_pilot_matrix_resolves_relative_snapshot_against_snapshot_root(
+    tmp_path: Path,
+) -> None:
+    from myagent.pilot_matrix import build_pilot_matrix_report
+
+    question_root, annotation_path, run_dirs = build_pilot_fixture(tmp_path)
+    for run_dir in run_dirs:
+        if not run_dir.name.startswith("p2-"):
+            continue
+        for result_path in (run_dir / "questions").glob("*.json"):
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+            snapshot = result.get("rewrite_snapshot")
+            if not isinstance(snapshot, dict):
+                continue
+            snapshot["path"] = (
+                f"rewrites/{result['question_id']}.json"
+            )
+            write_json(result_path, result)
+
+    report = build_pilot_matrix_report(
+        run_dirs,
+        question_root=question_root,
+        annotations=annotation_path,
+        snapshot_root=tmp_path,
+    )
+
+    assert (
+        report["protocol_invariants"]["P2"][
+            "rewrite_snapshot_content_consistent"
+        ]
+        is True
+    )
+    assert (
+        report["protocol_invariants"]["P2"][
+            "rewrite_snapshot_file_missing_question_ids"
+        ]
+        == []
+    )

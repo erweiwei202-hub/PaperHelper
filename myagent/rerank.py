@@ -6,7 +6,6 @@ import hashlib
 import json
 import math
 import os
-import platform
 import sqlite3
 import time
 import urllib.error
@@ -21,6 +20,7 @@ import onnxruntime as ort
 import tokenizers
 
 from myagent.corpus import PROJECT_ROOT
+from myagent.runtime import hardware_payload, peak_working_set_bytes
 
 
 CACHE_SCHEMA_VERSION = 1
@@ -85,82 +85,6 @@ def canonical_sha256(payload: Any) -> str:
         separators=(",", ":"),
     ).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
-
-
-def peak_working_set_bytes() -> int:
-    """返回进程峰值常驻内存；Windows 用 psapi，其他系统用 resource。"""
-    if os.name == "nt":
-        import ctypes
-        from ctypes import wintypes
-
-        class ProcessMemoryCounters(ctypes.Structure):
-            _fields_ = [
-                ("cb", wintypes.DWORD),
-                ("PageFaultCount", wintypes.DWORD),
-                ("PeakWorkingSetSize", ctypes.c_size_t),
-                ("WorkingSetSize", ctypes.c_size_t),
-                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
-                ("PagefileUsage", ctypes.c_size_t),
-                ("PeakPagefileUsage", ctypes.c_size_t),
-            ]
-
-        counters = ProcessMemoryCounters()
-        counters.cb = ctypes.sizeof(counters)
-        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-        psapi = ctypes.WinDLL("psapi", use_last_error=True)
-        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
-        psapi.GetProcessMemoryInfo.argtypes = [
-            wintypes.HANDLE,
-            ctypes.POINTER(ProcessMemoryCounters),
-            wintypes.DWORD,
-        ]
-        psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
-        if not psapi.GetProcessMemoryInfo(
-            kernel32.GetCurrentProcess(),
-            ctypes.byref(counters),
-            counters.cb,
-        ):
-            raise ctypes.WinError(ctypes.get_last_error())
-        return int(counters.PeakWorkingSetSize)
-
-    import resource
-
-    return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) * 1024
-
-
-def hardware_payload() -> dict[str, Any]:
-    total_memory_bytes: int | None = None
-    if os.name == "nt":
-        import ctypes
-        from ctypes import wintypes
-
-        class MemoryStatus(ctypes.Structure):
-            _fields_ = [
-                ("dwLength", wintypes.DWORD),
-                ("dwMemoryLoad", wintypes.DWORD),
-                ("ullTotalPhys", ctypes.c_ulonglong),
-                ("ullAvailPhys", ctypes.c_ulonglong),
-                ("ullTotalPageFile", ctypes.c_ulonglong),
-                ("ullAvailPageFile", ctypes.c_ulonglong),
-                ("ullTotalVirtual", ctypes.c_ulonglong),
-                ("ullAvailVirtual", ctypes.c_ulonglong),
-                ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
-            ]
-
-        status = MemoryStatus()
-        status.dwLength = ctypes.sizeof(status)
-        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
-            total_memory_bytes = int(status.ullTotalPhys)
-    return {
-        "platform": platform.platform(),
-        "machine": platform.machine(),
-        "processor": platform.processor(),
-        "logical_cpus": os.cpu_count(),
-        "total_memory_bytes": total_memory_bytes,
-    }
 
 
 def _file_sha256(path: Path) -> str:

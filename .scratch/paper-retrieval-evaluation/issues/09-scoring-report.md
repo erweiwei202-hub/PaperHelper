@@ -14,9 +14,13 @@
 
 ## Comments
 
+> 下方按时间追加；最新状态以最后一条为准，早期 P1 BM25 报告 `f3022cb1f5fb2024` 为阶段记录。
+
 2026-12-21 实现 `myagent/scoring_report.py` 与 `score-report` CLI，按统一已审池重放留存排名，并生成不可变报告目录；说明见 [检索评分报告](../../../docs/检索评分报告.md)。
 
 - 有效状态、测试与真实产物：`tests/test_scoring_report.py` 11 项通过；相关回归 33 项通过、1 项跳过。用当前 12 题 P1 BM25 与 v0 已审池生成报告 `f3022cb1f5fb2024`：DEV-006 成功空结果计零，其余 11 题标为 `pending_review`，执行失败 0。
 - 当前限制：实际人工审核仍为 0，因此尚未得到可比较的正式得分；补齐人工队列后按新标注版本重算即可保留旧报告。重排缓存、配对计时和成本统计已由夹具验证，真实重排运行待 Ticket 06 合入后接入。
 
 2026-12-21 集成分支合并提交 `d6e2456`。主工作区评分专项 `11 passed`、完整回归 `101 passed`（1 分 22 秒）。已保留不可变真实报告 `runs/retrieval-reports/report-f3022cb1f5fb2024/` 并核对 `report_sha256`、v0 标注版本、留存排名重放、成功空结果记零和 11 题 `pending_review`；未把未审结果计为有效分数。重排真实产物仍待 Ticket 06，人工审核真实数量仍为 0。
+
+- 2026-12-21：审查修复后用 12 个最终配置和 v4 v0 已审池生成两份逻辑一致的真实报告：原始运行目录 `report-0d4b302faf752492`、证据包重放 `report-008fde688647b790`；均含 12 个配置、144 条配置×题目记录、66 个配对比较，其中 142 条 `pending_review`、2 条 `scored_empty`（P1-B/P1-BR 的 DEV-006 成功空结果），执行失败 0，实际人工审核 0。资源字段已兼容真实运行摘要的 `runtime.hardware`、峰值工作集、索引字节数、`timings_ms` 和检索/重排/改写模型身份，并输出 `field_evidence`、`missing_fields`；12 配置均缺 `build_elapsed_ms`，P1-B 缺 `model`，重排运行 `model.retrieval=null`，`cost` 缺失并注明原因，不填零。全量 `pytest -q` 为 152 passed，`pilot-evidence verify` 通过；人工门禁未完成，仍不得输出正式质量结论。

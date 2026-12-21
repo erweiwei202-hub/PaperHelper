@@ -32,6 +32,7 @@ from myagent.corpus import (
 )
 from myagent.query_rewrite import PROTOCOL as P2_PROTOCOL
 from myagent.query_rewrite import build_visible_input
+from myagent.runtime import runtime_payload
 
 
 SCHEMA_VERSION = 1
@@ -65,6 +66,13 @@ def _file_sha256(path: Path) -> str | None:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def _file_size(path: Path) -> int | None:
+    try:
+        return Path(path).stat().st_size
+    except OSError:
+        return None
 
 
 def _text_tree_sha256(text_dir: Path) -> str | None:
@@ -262,6 +270,8 @@ def _resource_identity(
         "bm25_manifest_path": str(manifest_path),
         "bm25_manifest_sha256": _file_sha256(manifest_path),
         "index_path": str(index_path),
+        "index_size_bytes": index.get("index_size_bytes")
+        or _file_size(index_path),
         "index_file_sha256": _file_sha256(index_path),
         "index_fingerprint_sha256": index.get("fingerprint_sha256"),
         "config_path": str(config_path),
@@ -535,6 +545,7 @@ def _summary_payload(
 ) -> dict[str, Any]:
     statuses: dict[str, str] = {}
     entries: list[dict[str, Any]] = []
+    elapsed_values: list[float] = []
     for question in questions:
         question_id = question["id"]
         result_path = run_dir / "questions" / f"{question_id}.json"
@@ -564,6 +575,9 @@ def _summary_payload(
             continue
         status = str(payload.get("status", "failed"))
         statuses[question_id] = status
+        elapsed = payload.get("elapsed_ms")
+        if isinstance(elapsed, (int, float)) and not isinstance(elapsed, bool):
+            elapsed_values.append(float(elapsed))
         entries.append(
             {
                 "question_id": question_id,
@@ -629,6 +643,8 @@ def _summary_payload(
         },
         "code_version": resources.get("code_version"),
         "implementation_sha256": resources.get("implementation_sha256"),
+        "index_size_bytes": resources.get("index_size_bytes"),
+        "runtime": runtime_payload(elapsed_values),
         "questions": entries,
     }
     if protocol == "P2":

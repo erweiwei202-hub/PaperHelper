@@ -281,6 +281,36 @@ def _load_annotations(
             for question_id, ids in raw.items()
         }
 
+    raw_provenance = payload.get("reviewed_provenance", {})
+    if isinstance(payload.get("questions"), Mapping):
+        raw_provenance = {
+            question_id: item.get("reviewed_provenance", {})
+            for question_id, item in payload["questions"].items()
+        }
+    reviewed_provenance: dict[str, dict[str, dict[str, Any]]] = {}
+    if isinstance(raw_provenance, Mapping):
+        for question_id, pairs in raw_provenance.items():
+            if not isinstance(pairs, Mapping):
+                continue
+            reviewed_provenance[str(question_id)] = {
+                str(chunk_id): dict(metadata)
+                for chunk_id, metadata in pairs.items()
+                if isinstance(metadata, Mapping)
+            }
+    actual_human_reviewed = 0
+    ai_accepted_pairs = 0
+    for pairs in reviewed_provenance.values():
+        for metadata in pairs.values():
+            final = metadata.get("final")
+            source = metadata.get("final_source")
+            if source is None and isinstance(final, Mapping):
+                source = final.get("source")
+            source_text = str(source or "")
+            if source_text.startswith("human_"):
+                actual_human_reviewed += 1
+            elif source_text == "ai_initial":
+                ai_accepted_pairs += 1
+
     return {
         "version": version,
         "pool_version": payload.get("pool_version"),
@@ -294,6 +324,9 @@ def _load_annotations(
         },
         "pending": normalize_groups("pending"),
         "disputed": normalize_groups("disputed"),
+        "reviewed_provenance": reviewed_provenance,
+        "actual_human_reviewed_pairs": actual_human_reviewed,
+        "ai_accepted_pairs": ai_accepted_pairs,
     }
 
 
@@ -526,20 +559,230 @@ def _candidate_locations(result: Mapping[str, Any]) -> dict[str, dict[str, Any]]
 def _summary_resources(
     summary: Mapping[str, Any],
 ) -> dict[str, Any]:
-    return {
-        "hardware": summary.get("hardware"),
-        "peak_memory_mb": _first_number(
-            summary, ("peak_memory_mb", "peak_rss_mb")
+    def lookup(paths: Sequence[str]) -> tuple[Any, str | None]:
+        for path in paths:
+            current: Any = summary
+            present = True
+            for key in path.split("."):
+                if not isinstance(current, Mapping) or key not in current:
+                    present = False
+                    break
+                current = current[key]
+            if present and current is not None:
+                return current, path
+        return None, None
+
+    def evidence(
+        source: str | None,
+        *,
+        missing_reason: str,
+        status: str | None = None,
+    ) -> dict[str, Any]:
+        if source is None:
+            return {
+                "status": "missing",
+                "source": None,
+                "reason": missing_reason,
+            }
+        return {
+            "status": status or "available",
+            "source": source,
+            "reason": None,
+        }
+
+    hardware, hardware_source = lookup(
+        ("hardware", "runtime.hardware", "resources.hardware")
+    )
+    if not isinstance(hardware, Mapping) or not hardware:
+        hardware = None
+        hardware_source = None
+    peak_bytes_raw, peak_bytes_source = lookup(
+        (
+            "peak_working_set_bytes",
+            "runtime.peak_working_set_bytes",
+            "resources.peak_working_set_bytes",
+            "peak_memory_bytes",
+            "runtime.peak_memory_bytes",
+        )
+    )
+    peak_mb_raw, peak_mb_source = lookup(
+        (
+            "peak_memory_mb",
+            "peak_rss_mb",
+            "runtime.peak_memory_mb",
+            "runtime.peak_rss_mb",
+        )
+    )
+    peak_bytes = _number(peak_bytes_raw)
+    peak_mb = _number(peak_mb_raw)
+    if peak_mb is None and peak_bytes is not None:
+        peak_mb = peak_bytes / (1024 * 1024)
+    if peak_bytes is None and peak_mb is not None:
+        peak_bytes = peak_mb * 1024 * 1024
+    peak_source = peak_mb_source or peak_bytes_source
+    if peak_source is not None and peak_mb_source is None:
+        peak_source = peak_bytes_source
+    peak_mb_evidence = evidence(
+        peak_source,
+        missing_reason="运行摘要未记录峰值内存",
+    )
+    if (
+        peak_mb_evidence["status"] == "available"
+        and peak_mb_source is None
+        and peak_bytes_source is not None
+    ):
+        peak_mb_evidence["conversion"] = (
+            f"{peak_bytes_source} / 1048576"
+        )
+    peak_bytes_evidence = evidence(
+        peak_bytes_source
+        or (
+            peak_mb_source
+            if peak_mb_source is not None
+            else None
         ),
-        "index_size_bytes": _first_number(
-            summary, ("index_size_bytes", "index_bytes")
-        ),
-        "build_elapsed_ms": _first_number(
-            summary, ("build_elapsed_ms", "build_ms")
-        ),
-        "model": summary.get("model") or summary.get("rewriter"),
-        "cost": summary.get("costs"),
+        missing_reason="运行摘要未记录峰值内存字节数",
+    )
+    if (
+        peak_bytes_evidence["status"] == "available"
+        and peak_bytes_source is None
+        and peak_mb_source is not None
+    ):
+        peak_bytes_evidence["conversion"] = (
+            f"{peak_mb_source} * 1048576"
+        )
+
+    index_size_raw, index_size_source = lookup(
+        (
+            "index_size_bytes",
+            "index_bytes",
+            "index.file_bytes",
+            "index_metadata.file_bytes",
+            "resources.index_file_bytes",
+            "index_version.index_file_bytes",
+            "resource_evidence.index_size_bytes",
+        )
+    )
+    index_size_bytes = _number(index_size_raw)
+    build_elapsed_raw, build_elapsed_source = lookup(
+        (
+            "build_elapsed_ms",
+            "build_ms",
+            "timings_ms.build_elapsed_ms",
+            "timings_ms.build_ms",
+            "timings.build_elapsed_ms",
+            "timings.build_ms",
+            "resources.build_elapsed_ms",
+        )
+    )
+    build_elapsed_ms = _number(build_elapsed_raw)
+    if build_elapsed_ms is None:
+        build_seconds_raw, build_seconds_source = lookup(
+            (
+                "timings.build_seconds",
+                "timings.index_build_seconds",
+                "timings_ms.build_seconds",
+            )
+        )
+        build_seconds = _number(build_seconds_raw)
+        if build_seconds is not None:
+            build_elapsed_ms = build_seconds * 1000.0
+            build_elapsed_source = build_seconds_source
+
+    retrieval_model = summary.get("model")
+    reranker_model = summary.get("reranker")
+    if reranker_model is None:
+        reranker_model = summary.get("rerank")
+    rewriter_model = summary.get("rewrite")
+    if rewriter_model is None:
+        rewriter_model = summary.get("rewriter")
+    if isinstance(rewriter_model, Mapping) and rewriter_model.get("model"):
+        rewriter_value: Any = rewriter_model.get("model")
+    else:
+        rewriter_value = rewriter_model
+    models = {
+        "retrieval": retrieval_model,
+        "reranker": reranker_model,
+        "rewriter": rewriter_value,
     }
+    model_value = models if any(value is not None for value in models.values()) else None
+    model_sources = [
+        name
+        for name, value in models.items()
+        if value is not None
+    ]
+    cost, cost_source = lookup(("costs", "cost"))
+    online_elapsed, online_source = lookup(
+        ("online_elapsed_ms", "runtime.online_elapsed_ms")
+    )
+
+    field_evidence = {
+        "hardware": evidence(
+            hardware_source,
+            missing_reason="运行摘要未记录 hardware 或 runtime.hardware",
+        ),
+        "peak_memory_mb": peak_mb_evidence,
+        "peak_memory_bytes": peak_bytes_evidence,
+        "index_size_bytes": evidence(
+            index_size_source,
+            missing_reason="运行摘要未记录索引文件字节数",
+        ),
+        "build_elapsed_ms": evidence(
+            build_elapsed_source,
+            missing_reason="运行摘要未记录建库/建索引耗时",
+        ),
+        "model": evidence(
+            ",".join(model_sources) if model_sources else None,
+            missing_reason="运行摘要未记录检索、重排或改写模型身份",
+        ),
+        "cost": evidence(
+            cost_source,
+            missing_reason="运行摘要未记录成本字段",
+        ),
+        "online_elapsed_ms": evidence(
+            online_source,
+            missing_reason=(
+                "运行摘要未内嵌在线耗时；评分报告按逐题 elapsed_ms 聚合"
+            ),
+        ),
+    }
+    missing_fields = sorted(
+        field
+        for field in (
+            "hardware",
+            "peak_memory_mb",
+            "peak_memory_bytes",
+            "index_size_bytes",
+            "build_elapsed_ms",
+            "model",
+        )
+        if field_evidence[field]["status"] == "missing"
+    )
+    return {
+        "hardware": dict(hardware) if hardware is not None else None,
+        "peak_memory_mb": peak_mb,
+        "peak_memory_bytes": peak_bytes,
+        "index_size_bytes": index_size_bytes,
+        "build_elapsed_ms": build_elapsed_ms,
+        "model": model_value,
+        "cost": cost,
+        "online_elapsed_ms": online_elapsed,
+        "runtime": summary.get("runtime"),
+        "field_evidence": field_evidence,
+        "missing_fields": missing_fields,
+    }
+
+
+def _input_identity(inputs: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        {
+            "run_id": item.get("run_id"),
+            "run_version": item.get("run_version"),
+            "summary_sha256": item.get("summary_sha256"),
+            "result_sha256": item.get("result_sha256"),
+        }
+        for item in inputs
+    ]
 
 
 def _aggregate_timing(
@@ -945,12 +1188,17 @@ def build_retrieval_report(
         raise ValueError("至少需要一个运行目录")
     catalog = load_question_catalog(Path(question_root))
     annotation = _load_annotations(annotations)
-    annotation_content_sha256 = annotation["source_sha256"] or _canonical_sha256(
-        {
-            "reviewed_pool": annotation["reviewed_pool"],
-            "pending": annotation["pending"],
-            "disputed": annotation["disputed"],
-        }
+    annotation_content_payload: dict[str, Any] = {
+        "reviewed_pool": annotation["reviewed_pool"],
+        "pending": annotation["pending"],
+        "disputed": annotation["disputed"],
+    }
+    if annotation.get("reviewed_provenance"):
+        annotation_content_payload["reviewed_provenance"] = annotation[
+            "reviewed_provenance"
+        ]
+    annotation_content_sha256 = _canonical_sha256(
+        annotation_content_payload
     )
     configs: list[dict[str, Any]] = []
     flat_results: list[dict[str, Any]] = []
@@ -1098,6 +1346,10 @@ def build_retrieval_report(
             "pool_version": annotation["pool_version"],
             "source_sha256": annotation["source_sha256"],
             "content_sha256": annotation_content_sha256,
+            "actual_human_reviewed_pairs": annotation[
+                "actual_human_reviewed_pairs"
+            ],
+            "ai_accepted_pairs": annotation["ai_accepted_pairs"],
         },
         "inputs": [
             {
@@ -1132,7 +1384,7 @@ def build_retrieval_report(
             "annotation_version": annotation["version"],
             "pool_version": annotation["pool_version"],
             "annotation_sha256": annotation_content_sha256,
-            "inputs": report["inputs"],
+            "inputs": _input_identity(report["inputs"]),
         }
     )
     return report

@@ -6,7 +6,6 @@ import hashlib
 import json
 import math
 import os
-import re
 import tempfile
 from copy import deepcopy
 from collections import defaultdict
@@ -15,6 +14,11 @@ from typing import Any, Iterable, Mapping, Sequence
 
 from myagent.chunk_store import load_chunk_records
 from myagent.corpus import PROJECT_ROOT
+from myagent.review_semantic import (
+    BgeDenseSemanticScorer,
+    THRESHOLDS,
+    semantic_review_decision,
+)
 
 
 SCHEMA_VERSION = 1
@@ -23,11 +27,35 @@ SUCCESS_STATES = {"completed", "completed_empty"}
 STATE_FILENAME = "review_state.json"
 ANNOTATIONS_DIR = "annotations"
 CURRENT_ANNOTATIONS = "current_annotations.json"
-_TOPIC_STOPWORDS = {
-    "about", "after", "before", "between", "does", "from", "have",
-    "into", "paper", "that", "their", "there", "these", "this", "using",
-    "what", "when", "where", "which", "with", "would",
+STATUS_PENDING_AI = "pending_ai"
+STATUS_AI_REVIEWED = "ai_reviewed"
+STATUS_AI_REVIEWED_EMPTY = "ai_reviewed_empty"
+STATUS_DISPUTED = "disputed"
+STATUS_DISPUTED_AFTER_REVIEW = "disputed_after_review"
+STATUS_ADJUDICATED = "adjudicated"
+STATUS_ADJUDICATED_EMPTY = "adjudicated_empty"
+STATUS_HUMAN_CONFIRMED = "human_confirmed"
+STATUS_HUMAN_CONFIRMED_EMPTY = "human_confirmed_empty"
+STATUS_AI_ACCEPTED = "ai_accepted"
+STATUS_AI_ACCEPTED_EMPTY = "ai_accepted_empty"
+DISPUTED_STATUSES = {
+    STATUS_DISPUTED,
+    STATUS_DISPUTED_AFTER_REVIEW,
 }
+AI_EVIDENCE_FIELDS = (
+    "model_identity",
+    "input_format",
+    "score_type",
+    "thresholds",
+    "facet_scores",
+    "max_facet_score",
+    "uncertain_facets",
+    "uncertain_interval",
+    "score_margin_to_support",
+    "score_margin_to_empty",
+    "decision_kind",
+    "calibration",
+)
 
 
 def _canonical_sha256(payload: Any) -> str:
@@ -129,15 +157,47 @@ def _source_record(
     run_dir: Path,
     result: dict[str, Any],
     candidate: dict[str, Any],
+    rank_source: str = "candidates",
+    original_rank: int | None = None,
+    direct_score: Any = None,
 ) -> dict[str, Any]:
+    rank = int(
+        candidate.get(
+            "reranked_rank"
+            if rank_source == "reranked_candidates"
+            else "rank",
+            0,
+        )
+    )
+    score = (
+        candidate.get("rerank_score")
+        if rank_source == "reranked_candidates"
+        else candidate.get("score")
+    )
     return {
         "run_dir": str(run_dir),
         "run_id": str(result.get("run_id", run_dir.name)),
         "run_version": str(result.get("run_version", "")),
         "protocol": str(result.get("protocol", "")),
         "method": str(result.get("method", "")),
-        "rank": int(candidate.get("rank", 0)),
-        "score": candidate.get("score"),
+        "rank": rank,
+        "score": score,
+        "rank_source": rank_source,
+        "original_rank": (
+            int(original_rank)
+            if original_rank is not None
+            else rank
+        ),
+        "direct_score": (
+            direct_score
+            if direct_score is not None
+            else candidate.get("score")
+        ),
+        "rerank_score": (
+            candidate.get("rerank_score")
+            if rank_source == "reranked_candidates"
+            else None
+        ),
     }
 
 
@@ -222,15 +282,55 @@ def build_candidate_pool(
             if not isinstance(candidates, list):
                 raise ValueError(f"{question_id} 的候选不是列表")
             candidate_rows[question_id] += len(candidates)
-            for candidate in candidates:
+            method = str(result.get("method", ""))
+            rerank_enabled = bool(
+                result.get("rerank_enabled") is True
+                or method.endswith("_rerank")
+            )
+            direct_by_chunk_id = {
+                str(candidate.get("chunk_id", "")).strip(): candidate
+                for candidate in candidates
+                if isinstance(candidate, dict)
+            }
+            if rerank_enabled:
+                reranked_candidates = result.get("reranked_candidates")
+                if not isinstance(reranked_candidates, list):
+                    raise ValueError(
+                        f"{question_id} 是重排运行但缺少 reranked_candidates"
+                    )
+                pool_candidates = reranked_candidates
+                rank_source = "reranked_candidates"
+            else:
+                pool_candidates = candidates
+                rank_source = "candidates"
+            for candidate in pool_candidates:
+                if not isinstance(candidate, dict):
+                    raise ValueError(f"{question_id} 的候选不是对象")
                 chunk_id = str(candidate.get("chunk_id", "")).strip()
                 if chunk_id not in chunk_map:
                     raise ValueError(
                         f"{question_id} 的候选块不在当前块库：{chunk_id}"
                     )
                 pair_key = (question_id, chunk_id)
+                direct_candidate = direct_by_chunk_id.get(chunk_id, {})
+                if rank_source == "reranked_candidates":
+                    original_rank = candidate.get(
+                        "original_rank",
+                        direct_candidate.get("rank", candidate.get("rank")),
+                    )
+                    direct_score = direct_candidate.get(
+                        "score", candidate.get("score")
+                    )
+                else:
+                    original_rank = candidate.get("rank")
+                    direct_score = candidate.get("score")
                 source = _source_record(
-                    run_dir=run_dir, result=result, candidate=candidate
+                    run_dir=run_dir,
+                    result=result,
+                    candidate=candidate,
+                    rank_source=rank_source,
+                    original_rank=original_rank,
+                    direct_score=direct_score,
                 )
                 source_key = "|".join(
                     str(source.get(field, ""))
@@ -239,6 +339,7 @@ def build_candidate_pool(
                         "run_version",
                         "protocol",
                         "method",
+                        "rank_source",
                         "rank",
                         "score",
                     )
@@ -421,6 +522,42 @@ def _new_state(pool: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def find_pair_state(
+    state: Mapping[str, Any], question_id: str, chunk_id: str
+) -> dict[str, Any] | None:
+    """集中查找题块对状态；不存在时返回 None。"""
+    question = state.get("questions", {}).get(question_id)
+    if not isinstance(question, Mapping):
+        return None
+    pairs = question.get("pairs")
+    if not isinstance(pairs, Mapping):
+        return None
+    pair = pairs.get(chunk_id)
+    return pair if isinstance(pair, dict) else None
+
+
+def pair_state(
+    state: Mapping[str, Any], question_id: str, chunk_id: str
+) -> dict[str, Any]:
+    """集中读取题块对状态，避免各入口重复穿透嵌套字典。"""
+    pair = find_pair_state(state, question_id, chunk_id)
+    if pair is None:
+        raise ValueError(
+            f"审核状态中不存在题块对：{question_id}/{chunk_id}"
+        )
+    return pair
+
+
+def iter_pair_ids(
+    pool: Mapping[str, Any],
+) -> list[tuple[str, str]]:
+    return [
+        (question_id, chunk_id)
+        for question_id, question in pool["questions"].items()
+        for chunk_id in question["pairs"]
+    ]
+
+
 def _merge_state_with_pool(
     state: dict[str, Any], pool: Mapping[str, Any]
 ) -> dict[str, Any]:
@@ -498,7 +635,7 @@ def apply_ai_reviews(
             )
         question = pool["questions"][question_id]
         chunk_id = item_index[key]
-        pair = state["questions"][question_id]["pairs"][chunk_id]
+        pair = pair_state(state, question_id, chunk_id)
         facets = _normalize_facets(decision.get("facets", []), question)
         ai_payload = {
             "facets": facets,
@@ -509,14 +646,21 @@ def apply_ai_reviews(
             "model": str(decision.get("model", "")),
             "prompt_version": str(decision.get("prompt_version", "")),
         }
+        for field in AI_EVIDENCE_FIELDS:
+            if field in decision:
+                ai_payload[field] = deepcopy(decision[field])
         if pair.get("ai") == ai_payload:
             continue
         state["sequence"] = int(state.get("sequence", 0)) + 1
         pair["ai"] = ai_payload
         pair["review_status"] = (
-            "disputed"
+            STATUS_DISPUTED
             if ai_payload["uncertain"]
-            else ("ai_reviewed_empty" if not facets else "ai_reviewed")
+            else (
+                STATUS_AI_REVIEWED_EMPTY
+                if not facets
+                else STATUS_AI_REVIEWED
+            )
         )
         pair.setdefault("history", []).append(
             {
@@ -529,10 +673,7 @@ def apply_ai_reviews(
         )
         changed += 1
     _save_state(output_root, state)
-    counts: dict[str, int] = defaultdict(int)
-    for question in state["questions"].values():
-        for pair in question["pairs"].values():
-            counts[pair["review_status"]] += 1
+    counts = _status_counts(state, pool)
     return {
         "processed": len(decisions),
         "changed": changed,
@@ -542,115 +683,93 @@ def apply_ai_reviews(
     }
 
 
-def _topic_tokens(question: Mapping[str, Any]) -> set[str]:
-    snapshot = question["question_snapshot"]
-    text = " ".join(
-        [
-            str(snapshot.get("question", "")),
-            *[str(value) for value in snapshot.get("facets", {}).values()],
-        ]
-    )
-    return {
-        token
-        for token in re.findall(r"[A-Za-z][A-Za-z0-9_-]{3,}", text.casefold())
-        if token not in _TOPIC_STOPWORDS
-    }
+def _status_counts(
+    state: Mapping[str, Any], pool: Mapping[str, Any]
+) -> dict[str, int]:
+    counts: dict[str, int] = defaultdict(int)
+    for question_id, chunk_id in iter_pair_ids(pool):
+        counts[pair_state(state, question_id, chunk_id)["review_status"]] += 1
+    return dict(sorted(counts.items()))
 
 
-def _numeric_tokens(question: Mapping[str, Any]) -> set[str]:
-    snapshot = question["question_snapshot"]
-    text = " ".join(
-        [
-            str(snapshot.get("question", "")),
-            *[str(value) for value in snapshot.get("facets", {}).values()],
-        ]
-    )
-    return set(re.findall(r"\d+(?:[.,]\d+)*(?:%|％)?", text))
+def screen_ai_reviews(
+    output_root: Path,
+    *,
+    scorer: Any | None = None,
+    dense_dir: Path | None = None,
+    store_options: Mapping[str, Path] | None = None,
+) -> dict[str, Any]:
+    """用固定 BGE-M3 语义模型初筛尚未处理的题块对。
 
-
-def screen_ai_reviews(output_root: Path) -> dict[str, Any]:
-    """给尚未初审的题块对生成保守的 AI 初筛记录。
-
-    该入口不调用外部模型。它把题目初始证据映射视为高置信线索，其余只做
-    实体词筛查；主题词重叠但无法判定要点时明确标为争议，避免把规则猜测
-    伪装成语义结论。真实模型输出可通过 ``apply_ai_reviews`` 导入替换。
+    推理只使用题目 facet 文本与候选块正文/块向量。初始证据映射不会进入
+    推理输入；命中支持阈值记正例，低于空集阈值记空，灰区记争议交人工裁决。
     """
     output_root = Path(output_root)
     pool = _load_pool(output_root)
     state = _load_state(output_root, pool)
+    if scorer is None:
+        scorer = BgeDenseSemanticScorer(
+            dense_dir=dense_dir,
+            store_options=store_options,
+        )
+    identity = dict(scorer.identity)
     decisions: list[dict[str, Any]] = []
     for question_id, question in pool["questions"].items():
-        tokens = _topic_tokens(question)
-        numbers = _numeric_tokens(question)
+        facet_texts = {
+            str(facet_id): str(facet_text)
+            for facet_id, facet_text in question["question_snapshot"][
+                "facets"
+            ].items()
+        }
         for chunk_id, metadata in question["pairs"].items():
-            pairs = state["questions"][question_id]["pairs"]
-            if pairs[chunk_id].get("ai") is not None:
+            pair = pair_state(state, question_id, chunk_id)
+            if pair.get("ai") is not None:
                 continue
             item_id = review_item_id(
                 pool["pool_version"], question_id, chunk_id
             )
-            initial_facets = sorted(metadata.get("initial_facets", []))
-            if initial_facets:
-                decisions.append(
-                    {
-                        "question_id": question_id,
-                        "review_item_id": item_id,
-                        "facets": initial_facets,
-                        "confidence": "high",
-                        "uncertain": False,
-                        "rationale": "与题目初始原文摘录的块映射一致",
-                        "reviewer_id": "ai_assistant",
-                        "model": "assistant-structured-screen-v1",
-                        "prompt_version": "ticket-08-screen-v1",
-                    }
-                )
-                continue
-            text = str(metadata.get("text", "")).casefold()
-            overlaps = sorted(token for token in tokens if token in text)
-            numeric_overlaps = sorted(
-                token for token in numbers if token in text
-            )
             decisions.append(
-                {
-                    "question_id": question_id,
-                    "review_item_id": item_id,
-                    "facets": [],
-                    "confidence": (
-                        "low" if overlaps or numeric_overlaps else "medium"
-                    ),
-                    "uncertain": bool(numeric_overlaps),
-                    "rationale": (
-                        "命中题目数值但规则无法确认条件与要点，交人工裁决"
-                        if numeric_overlaps
-                        else (
-                            "命中题目实体词但初筛未确认要点，纳入独立抽查"
-                            if overlaps
-                            else "未命中题目英文实体词，初筛为无支持"
-                        )
-                    ),
-                    "reviewer_id": "ai_assistant",
-                    "model": "assistant-structured-screen-v1",
-                    "prompt_version": "ticket-08-screen-v1",
-                }
+                semantic_review_decision(
+                    question_id=question_id,
+                    review_item_id=item_id,
+                    facet_texts=facet_texts,
+                    chunk_id=chunk_id,
+                    text=str(metadata.get("text", "")),
+                    scorer=scorer,
+                )
             )
     if not decisions:
         return {
             "processed": 0,
             "changed": 0,
-            "status_counts": {},
+            "ai_reviewed": 0,
+            "status_counts": _status_counts(state, pool),
             "pool_version": pool["pool_version"],
+            "semantic_model": identity,
+            "thresholds": dict(THRESHOLDS),
         }
-    return apply_ai_reviews(output_root, decisions)
+    result = apply_ai_reviews(output_root, decisions)
+    result.update(
+        {
+            "semantic_model": identity,
+            "thresholds": dict(THRESHOLDS),
+        }
+    )
+    return result
 
 
 def _human_status(pair: Mapping[str, Any]) -> str:
     if pair.get("final") is not None:
         facets = pair["final"].get("facets", [])
         return "reviewed_empty" if not facets else "reviewed"
-    status = pair.get("review_status", "pending_ai")
-    if status in {"disputed", "disputed_after_review"}:
+    status = pair.get("review_status", STATUS_PENDING_AI)
+    if status in DISPUTED_STATUSES:
         return "disputed"
-    if status in {"pending_ai", "ai_reviewed", "ai_reviewed_empty"}:
+    if status in {
+        STATUS_PENDING_AI,
+        STATUS_AI_REVIEWED,
+        STATUS_AI_REVIEWED_EMPTY,
+    }:
         return "pending_human"
     return "pending_human"
 
@@ -669,11 +788,11 @@ def build_blind_view(
         raise ValueError(f"候选池中没有题目：{question_id}")
     question = pool["questions"][question_id]
     pairs = question["pairs"]
-    pair_states = state["questions"][question_id]["pairs"]
 
     final_members: dict[tuple[str, ...], list[str]] = defaultdict(list)
-    for chunk_id, pair_state in pair_states.items():
-        final = pair_state.get("final")
+    for chunk_id in pairs:
+        entry = pair_state(state, question_id, chunk_id)
+        final = entry.get("final")
         if final is not None and final.get("facets"):
             final_members[tuple(sorted(final["facets"]))].append(chunk_id)
 
@@ -686,8 +805,8 @@ def build_blind_view(
     items: list[dict[str, Any]] = []
     for chunk_id in order:
         metadata = pairs[chunk_id]
-        pair_state = pair_states[chunk_id]
-        final = pair_state.get("final")
+        entry = pair_state(state, question_id, chunk_id)
+        final = entry.get("final")
         final_facets = sorted(final["facets"]) if final is not None else None
         equivalent = bool(
             final_facets
@@ -706,7 +825,7 @@ def build_blind_view(
                 "line_end": metadata["line_end"],
                 "source_path": metadata["source_path"],
             },
-            "review_status": _human_status(pair_state),
+            "review_status": _human_status(entry),
             "final_facets": final_facets,
             "supports_multiple_facets": bool(
                 final_facets and len(final_facets) > 1
@@ -714,7 +833,7 @@ def build_blind_view(
             "equivalent_evidence": equivalent,
         }
         if include_ai:
-            item["ai_review"] = pair_state.get("ai")
+            item["ai_review"] = entry.get("ai")
             item["chunk_id"] = chunk_id
         items.append(item)
     return {
@@ -727,11 +846,7 @@ def build_blind_view(
 
 
 def _all_chunk_ids(pool: Mapping[str, Any]) -> list[tuple[str, str]]:
-    return [
-        (question_id, chunk_id)
-        for question_id, question in pool["questions"].items()
-        for chunk_id in question["pairs"]
-    ]
+    return iter_pair_ids(pool)
 
 
 def _queue_item_id(pool: Mapping[str, Any], question_id: str, chunk_id: str) -> str:
@@ -785,7 +900,7 @@ def _mark_queue_items(
 ) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
     for question_id, chunk_id in pairs:
-        pair = state["questions"][question_id]["pairs"][chunk_id]
+        pair = pair_state(state, question_id, chunk_id)
         pair["sampling"] = {
             "reason": reason,
             "round": round_number,
@@ -811,10 +926,8 @@ def _require_complete_ai_review(
     missing = [
         (question_id, chunk_id)
         for question_id, chunk_id in _all_chunk_ids(pool)
-        if state["questions"][question_id]["pairs"][chunk_id].get("ai")
-        is None
-        and state["questions"][question_id]["pairs"][chunk_id].get("final")
-        is None
+        if pair_state(state, question_id, chunk_id).get("ai") is None
+        and pair_state(state, question_id, chunk_id).get("final") is None
     ]
     if missing:
         raise ValueError(
@@ -830,7 +943,7 @@ def _sampling_stats(
     sample_reviewed = 0
     sample_agreed = 0
     for question_id, chunk_id in _all_chunk_ids(pool):
-        pair = state["questions"][question_id]["pairs"][chunk_id]
+        pair = pair_state(state, question_id, chunk_id)
         meta = pair.get("sampling") or {}
         if meta.get("reason") not in {"sample", "expansion"}:
             continue
@@ -844,8 +957,7 @@ def _sampling_stats(
     actual_human = sum(
         1
         for question_id, chunk_id in _all_chunk_ids(pool)
-        if state["questions"][question_id]["pairs"][chunk_id].get("human")
-        is not None
+        if pair_state(state, question_id, chunk_id).get("human") is not None
     )
     return {
         "queue_count": len(queue_ids),
@@ -853,8 +965,7 @@ def _sampling_stats(
             1
             for question_id, chunk_id in _all_chunk_ids(pool)
             if _queue_item_id(pool, question_id, chunk_id) in queue_ids
-            and state["questions"][question_id]["pairs"][chunk_id].get("human")
-            is None
+            and pair_state(state, question_id, chunk_id).get("human") is None
         ),
         "actual_human_reviewed_pairs": actual_human,
         "completed_sample_pairs": sample_reviewed,
@@ -913,7 +1024,7 @@ def create_human_review_queue(
     dispute_pairs: list[tuple[str, str]] = []
     remaining_pairs: list[tuple[str, str]] = []
     for question_id, chunk_id in _all_chunk_ids(pool):
-        pair = state["questions"][question_id]["pairs"][chunk_id]
+        pair = pair_state(state, question_id, chunk_id)
         if pair["ai"].get("uncertain"):
             dispute_pairs.append((question_id, chunk_id))
         else:
@@ -1014,7 +1125,7 @@ def apply_human_reviews(
             raise ValueError(f"审核项不在当前人工队列：{question_id}/{item_id}")
         question = pool["questions"][question_id]
         chunk_id = item_index[key]
-        pair = state["questions"][question_id]["pairs"][chunk_id]
+        pair = pair_state(state, question_id, chunk_id)
         human = _human_decision(decision, question)
         if not human["reviewer_id"]:
             raise ValueError("人工审核必须填写 reviewer_id")
@@ -1025,7 +1136,7 @@ def apply_human_reviews(
         sampling_meta = pair.get("sampling") or {}
         reason = sampling_meta.get("reason")
 
-        if pair["review_status"] in {"disputed", "disputed_after_review"}:
+        if pair["review_status"] in DISPUTED_STATUSES:
             pair["final"] = {
                 "facets": human_facets,
                 "source": "human_adjudication",
@@ -1033,11 +1144,13 @@ def apply_human_reviews(
                 "rationale": human["rationale"],
             }
             pair["review_status"] = (
-                "adjudicated_empty" if not human_facets else "adjudicated"
+                STATUS_ADJUDICATED_EMPTY
+                if not human_facets
+                else STATUS_ADJUDICATED
             )
         elif reason in {"sample", "expansion"} and human_facets != ai_facets:
             pair["final"] = None
-            pair["review_status"] = "disputed_after_review"
+            pair["review_status"] = STATUS_DISPUTED_AFTER_REVIEW
         else:
             pair["final"] = {
                 "facets": human_facets,
@@ -1046,9 +1159,9 @@ def apply_human_reviews(
                 "rationale": human["rationale"],
             }
             pair["review_status"] = (
-                "human_confirmed_empty"
+                STATUS_HUMAN_CONFIRMED_EMPTY
                 if not human_facets
-                else "human_confirmed"
+                else STATUS_HUMAN_CONFIRMED
             )
         pair.setdefault("history", []).append(
             {
@@ -1064,7 +1177,9 @@ def apply_human_reviews(
     expanded = False
     added = 0
     if (
-        stats["completed_sample_pairs"] >= min_sample_reviews
+        decisions
+        and stats["pending_queue_count"] == 0
+        and stats["completed_sample_pairs"] >= min_sample_reviews
         and stats["sample_agreement_rate"] is not None
         and stats["sample_agreement_rate"] < agreement_threshold
     ):
@@ -1129,6 +1244,152 @@ def apply_human_reviews(
     }
 
 
+def accept_ai_reviews(
+    output_root: Path,
+    *,
+    reason: str = "人工完成争议与抽查后显式接受未入队 AI 初筛项",
+) -> dict[str, Any]:
+    """显式收口：仅把未入队且非争议的 AI 初筛项记为最终标注。
+
+    该步骤要求已存在实际人工审核记录、人工队列没有待审项、且所有争议均已
+    裁决。系统性分歧触发扩大复核后，新入队项未完成时同样拒绝收口。
+    """
+    output_root = Path(output_root)
+    pool = _load_pool(output_root)
+    state = _load_state(output_root, pool)
+    _require_complete_ai_review(state, pool)
+    sampling = _state_sampling(state)
+    if not sampling:
+        raise ValueError("尚未创建人工审核队列，不能接受 AI 初筛结果")
+    stats = _sampling_stats(state, pool)
+    if stats["actual_human_reviewed_pairs"] <= 0:
+        raise ValueError("尚无实际人工审核记录，不能接受 AI 初筛结果")
+    if stats["pending_queue_count"] > 0:
+        raise ValueError(
+            f"人工队列仍有 {stats['pending_queue_count']} 项未完成，"
+            "不能接受 AI 初筛结果"
+        )
+    queued_pairs = _queue_item_pairs(pool, sampling)
+    unresolved_disputes: list[tuple[str, str]] = []
+    for question_id, chunk_id in _all_chunk_ids(pool):
+        pair = pair_state(state, question_id, chunk_id)
+        if pair.get("final") is not None:
+            continue
+        if (
+            pair.get("review_status") in DISPUTED_STATUSES
+            or (pair.get("ai") or {}).get("uncertain")
+        ):
+            unresolved_disputes.append((question_id, chunk_id))
+    if unresolved_disputes:
+        raise ValueError(
+            f"仍有 {len(unresolved_disputes)} 个争议项未裁决，"
+            "不能接受 AI 初筛结果"
+        )
+    accepted = 0
+    accepted_positive = 0
+    accepted_empty = 0
+    for question_id, chunk_id in _all_chunk_ids(pool):
+        pair = pair_state(state, question_id, chunk_id)
+        if pair.get("final") is not None:
+            continue
+        if (question_id, chunk_id) in queued_pairs:
+            raise ValueError(
+                f"人工队列项尚未形成最终结论：{question_id}/{chunk_id}"
+            )
+        ai = pair.get("ai") or {}
+        facets = sorted(ai.get("facets", []))
+        final: dict[str, Any] = {
+            "facets": facets,
+            "source": "ai_initial",
+            "reviewer_id": ai.get("reviewer_id", "ai"),
+            "rationale": ai.get("rationale", ""),
+            "model": ai.get("model", ""),
+            "prompt_version": ai.get("prompt_version", ""),
+            "sampling": {
+                "reason": "not_sampled",
+                "status": "outside_dispute_and_random_sample",
+                "seed": sampling.get("seed"),
+                "fraction": sampling.get("fraction"),
+                "expand_fraction": sampling.get("expand_fraction"),
+                "round": sampling.get("round"),
+                "pool_version": pool["pool_version"],
+                "note": "非争议且未被随机抽查；人工队列完成后显式接受 AI 初筛",
+            },
+        }
+        for field in (
+            "model_identity",
+            "input_format",
+            "score_type",
+            "thresholds",
+            "facet_scores",
+            "max_facet_score",
+            "uncertain_facets",
+            "uncertain_interval",
+            "score_margin_to_support",
+            "score_margin_to_empty",
+            "decision_kind",
+            "calibration",
+        ):
+            if field in ai:
+                final[field] = deepcopy(ai[field])
+        pair["final"] = final
+        pair["review_status"] = (
+            STATUS_AI_ACCEPTED_EMPTY if not facets else STATUS_AI_ACCEPTED
+        )
+        state["sequence"] = int(state.get("sequence", 0)) + 1
+        pair.setdefault("history", []).append(
+            {
+                "sequence": state["sequence"],
+                "event": "accept_ai_initial",
+                "facets": facets,
+                "sampling_reason": "not_sampled",
+                "reviewer_id": ai.get("reviewer_id", "ai"),
+            }
+        )
+        accepted += 1
+        if facets:
+            accepted_positive += 1
+        else:
+            accepted_empty += 1
+    if accepted == 0:
+        return {
+            "accepted_pairs": 0,
+            "accepted_positive_pairs": 0,
+            "accepted_empty_pairs": 0,
+            "annotation_version": state["annotation_version"],
+            "pool_version": pool["pool_version"],
+            **stats,
+        }
+    state["ai_acceptance"] = {
+        "pool_version": pool["pool_version"],
+        "sampling_seed": sampling.get("seed"),
+        "sampling_fraction": sampling.get("fraction"),
+        "expand_fraction": sampling.get("expand_fraction"),
+        "expansion_round_count": len(sampling.get("expansion_rounds", [])),
+        "actual_human_reviewed_pairs": stats["actual_human_reviewed_pairs"],
+        "sample_agreement_rate": stats["sample_agreement_rate"],
+        "accepted_ai_pairs": accepted,
+        "accepted_ai_positive_pairs": accepted_positive,
+        "accepted_ai_empty_pairs": accepted_empty,
+        "rule": (
+            "人工完成全部争议与抽查且无未决争议/待审队列后，显式接受"
+            "未入队非争议项的 AI 初筛结果"
+        ),
+    }
+    snapshot = _snapshot_annotation_version(
+        output_root, state, pool, reason=reason
+    )
+    _save_state(output_root, state)
+    return {
+        "accepted_pairs": accepted,
+        "accepted_positive_pairs": accepted_positive,
+        "accepted_empty_pairs": accepted_empty,
+        "annotation_version": snapshot["annotation_version"],
+        "pool_version": pool["pool_version"],
+        **_sampling_stats(state, pool),
+    }
+
+
 def build_review_queue_view(
     output_root: Path,
     *,
@@ -1183,27 +1444,40 @@ def _annotation_payload(
     questions: dict[str, Any] = {}
     for question_id, question in pool["questions"].items():
         reviewed: dict[str, list[str]] = {}
+        reviewed_provenance: dict[str, dict[str, Any]] = {}
         pending: list[str] = []
         disputed: list[str] = []
-        pairs = state["questions"][question_id]["pairs"]
         for chunk_id in question["pairs"]:
-            pair = pairs[chunk_id]
+            pair = pair_state(state, question_id, chunk_id)
             final = pair.get("final")
             if final is not None:
                 reviewed[chunk_id] = sorted(final.get("facets", []))
+                ai = pair.get("ai") or {}
+                reviewed_provenance[chunk_id] = {
+                    "final": deepcopy(final),
+                    "final_source": final.get("source"),
+                    "reviewer_id": final.get("reviewer_id"),
+                    "sampling": deepcopy(
+                        pair.get("sampling") or final.get("sampling")
+                    ),
+                    "ai_model": ai.get("model"),
+                    "ai_uncertain": ai.get("uncertain"),
+                    "ai_thresholds": deepcopy(ai.get("thresholds")),
+                }
             elif pair.get("review_status") in {
-                "disputed",
-                "disputed_after_review",
+                STATUS_DISPUTED,
+                STATUS_DISPUTED_AFTER_REVIEW,
             }:
                 disputed.append(chunk_id)
             else:
                 pending.append(chunk_id)
         questions[question_id] = {
             "reviewed_pool": reviewed,
+            "reviewed_provenance": reviewed_provenance,
             "pending": sorted(pending),
             "disputed": sorted(disputed),
         }
-    return {
+    payload = {
         "schema_version": SCHEMA_VERSION,
         "annotation_version": state["annotation_version"],
         "pool_version": pool["pool_version"],
@@ -1211,6 +1485,9 @@ def _annotation_payload(
         "reason": reason,
         "questions": questions,
     }
+    if isinstance(state.get("ai_acceptance"), Mapping):
+        payload["ai_acceptance"] = deepcopy(state["ai_acceptance"])
+    return payload
 
 
 def _snapshot_annotation_version(
@@ -1273,7 +1550,7 @@ def add_equivalent_evidence(
         raise ValueError(f"块 ID 不在当前块库：{chunk_id}")
     state = _load_state(output_root, pool)
     existing_pair = question["pairs"].get(chunk_id)
-    existing_state = state["questions"][question_id]["pairs"].get(chunk_id)
+    existing_state = find_pair_state(state, question_id, chunk_id)
     if (
         existing_pair is not None
         and existing_state is not None
@@ -1334,7 +1611,7 @@ def add_equivalent_evidence(
         pool = updated_pool
         state = _merge_state_with_pool(state, pool)
 
-    pair = state["questions"][question_id]["pairs"][chunk_id]
+    pair = pair_state(state, question_id, chunk_id)
     state["sequence"] = int(state.get("sequence", 0)) + 1
     human = {
         "facets": normalized,
@@ -1384,40 +1661,38 @@ def export_reviewed_pool(
     output_root = Path(output_root)
     if version is not None:
         payload = load_annotation_version(output_root, version)
-        return {
-            "annotation_version": payload["annotation_version"],
-            "pool_version": payload["pool_version"],
-            "reviewed_pool": {
-                question_id: item["reviewed_pool"]
-                for question_id, item in payload["questions"].items()
-            },
-            "pending": {
-                question_id: item["pending"]
-                for question_id, item in payload["questions"].items()
-            },
-            "disputed": {
-                question_id: item["disputed"]
-                for question_id, item in payload["questions"].items()
-            },
-        }
-    pool = _load_pool(output_root)
-    state = _load_state(output_root, pool)
-    payload = _annotation_payload(
-        state, pool, reason="当前审核状态"
-    )
-    return {
-        "annotation_version": state["annotation_version"],
-        "pool_version": pool["pool_version"],
+        annotation_version = payload["annotation_version"]
+        pool_version = payload["pool_version"]
+        questions = payload["questions"]
+    else:
+        pool = _load_pool(output_root)
+        state = _load_state(output_root, pool)
+        payload = _annotation_payload(
+            state, pool, reason="当前审核状态"
+        )
+        annotation_version = state["annotation_version"]
+        pool_version = pool["pool_version"]
+        questions = payload["questions"]
+    exported = {
+        "annotation_version": annotation_version,
+        "pool_version": pool_version,
         "reviewed_pool": {
             question_id: item["reviewed_pool"]
-            for question_id, item in payload["questions"].items()
+            for question_id, item in questions.items()
+        },
+        "reviewed_provenance": {
+            question_id: item.get("reviewed_provenance", {})
+            for question_id, item in questions.items()
         },
         "pending": {
             question_id: item["pending"]
-            for question_id, item in payload["questions"].items()
+            for question_id, item in questions.items()
         },
         "disputed": {
             question_id: item["disputed"]
-            for question_id, item in payload["questions"].items()
+            for question_id, item in questions.items()
         },
     }
+    if isinstance(payload.get("ai_acceptance"), Mapping):
+        exported["ai_acceptance"] = deepcopy(payload["ai_acceptance"])
+    return exported

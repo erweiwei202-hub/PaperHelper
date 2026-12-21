@@ -14,11 +14,8 @@ from typing import Any, Mapping, Sequence
 
 from myagent.chunk_store import DEFAULT_CHUNKS_PATH, load_chunk_records
 from myagent.corpus import PROJECT_ROOT
-from myagent.rerank import (
-    PairScoreCache,
-    hardware_payload,
-    peak_working_set_bytes,
-)
+from myagent.rerank import PairScoreCache
+from myagent.runtime import runtime_payload
 
 
 SCHEMA_VERSION = 1
@@ -554,6 +551,7 @@ def _summary_payload(
     question_ids: Sequence[str],
 ) -> dict[str, Any]:
     entries: list[dict[str, Any]] = []
+    elapsed_values: list[float] = []
     counts = {"completed": 0, "empty": 0, "failed": 0, "pending": 0}
     for question_id in question_ids:
         result_path = run_dir / "questions" / f"{question_id}.json"
@@ -569,6 +567,11 @@ def _summary_payload(
             else:
                 status = str(payload.get("status") or "failed")
                 error_type = payload.get("error_type")
+                elapsed = payload.get("elapsed_ms")
+                if isinstance(elapsed, (int, float)) and not isinstance(
+                    elapsed, bool
+                ):
+                    elapsed_values.append(float(elapsed))
         if status == "completed":
             counts["completed"] += 1
         elif status == "completed_empty":
@@ -606,10 +609,10 @@ def _summary_payload(
             "identity": getattr(reranker, "cache_identity", None),
         },
         "warmup": getattr(reranker, "warmup_report", None),
-        "runtime": {
-            "hardware": hardware_payload(),
-            "peak_working_set_bytes": peak_working_set_bytes(),
-        },
+        "runtime": runtime_payload(elapsed_values),
+        "index_size_bytes": source["summary"].get("index_size_bytes"),
+        "build_elapsed_ms": source["summary"].get("build_elapsed_ms"),
+        "rewrite": source["summary"].get("rewrite"),
         "planned": len(question_ids),
         "planned_question_ids": list(question_ids),
         "completed": counts["completed"],
@@ -926,6 +929,27 @@ def run_rerank_batches(
     matrix_path = (
         Path(output_dir) / f"rerank-matrix-{matrix_sha256[:12]}.json"
     )
+    matrix_runtime = runtime_payload([])
+    online_summaries = [
+        (run.get("runtime") or {}).get("online_elapsed_ms") or {}
+        for run in runs
+    ]
+    online_sample_size = sum(
+        int(summary.get("sample_size") or 0)
+        for summary in online_summaries
+    )
+    online_totals = [
+        float(summary["total_ms"])
+        for summary in online_summaries
+        if isinstance(summary.get("total_ms"), (int, float))
+    ]
+    matrix_runtime["online_elapsed_ms"] = {
+        "sample_size": online_sample_size,
+        "total_ms": sum(online_totals) if online_totals else None,
+        "p50_ms": None,
+        "p95_ms": None,
+        "note": "跨批次仅汇总样本数与总耗时；分位数见各批次 summary",
+    }
     matrix = {
         "schema_version": SCHEMA_VERSION,
         "runner_version": RUNNER_VERSION,
@@ -934,10 +958,7 @@ def run_rerank_batches(
         "reranker": getattr(reranker, "identity", None),
         "cache_mode": cache_mode,
         "warmup": getattr(reranker, "warmup_report", None),
-        "runtime": {
-            "hardware": hardware_payload(),
-            "peak_working_set_bytes": peak_working_set_bytes(),
-        },
+        "runtime": matrix_runtime,
         "planned": sum(int(run["planned"]) for run in runs),
         "completed": sum(int(run["completed"]) for run in runs),
         "empty": sum(int(run["empty"]) for run in runs),

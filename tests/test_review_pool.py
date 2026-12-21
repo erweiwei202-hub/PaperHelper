@@ -4,6 +4,26 @@ import sys
 from pathlib import Path
 
 
+def test_find_pair_state_returns_none_for_unknown_pair() -> None:
+    from myagent.review_pool import find_pair_state
+
+    state = {
+        "questions": {
+            "DEV-001": {
+                "pairs": {
+                    "A": {"review_status": "pending_ai"},
+                }
+            }
+        }
+    }
+
+    assert find_pair_state(state, "DEV-001", "A") == {
+        "review_status": "pending_ai"
+    }
+    assert find_pair_state(state, "DEV-001", "missing") is None
+    assert find_pair_state(state, "missing", "A") is None
+
+
 def write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -419,6 +439,8 @@ def test_equivalent_evidence_creates_new_version_and_preserves_old_pool(
 def test_review_pool_cli_runs_from_blind_queue_to_shared_pool(
     tmp_path: Path,
 ) -> None:
+    from myagent.review_pool import review_item_id
+
     runs, questions, chunks = build_fixture(tmp_path)
     all_chunks = [*chunks, chunk("E", "epsilon equivalent", "e")]
     chunks_path = tmp_path / "chunks.jsonl"
@@ -455,9 +477,32 @@ def test_review_pool_cli_runs_from_blind_queue_to_shared_pool(
         str(chunks_path),
     )
     assert built.returncode == 0, built.stderr
+    pool_payload = json.loads(
+        (output / "pool" / "pool.json").read_text(encoding="utf-8")
+    )
+    pool_version = pool_payload["pool_version"]
+    ai_decisions = []
+    for question_id, question in pool_payload["questions"].items():
+        for chunk_id, metadata in question["pairs"].items():
+            ai_decisions.append(
+                {
+                    "question_id": question_id,
+                    "review_item_id": review_item_id(
+                        pool_version, question_id, chunk_id
+                    ),
+                    "facets": metadata["initial_facets"],
+                    "confidence": "high",
+                    "uncertain": False,
+                    "rationale": "CLI 测试用固定决策",
+                }
+            )
+    ai_path = tmp_path / "ai.json"
+    write_json(ai_path, {"decisions": ai_decisions})
     screened = run_cli(
         "review-pool",
-        "ai-screen",
+        "ai-import",
+        "--input",
+        str(ai_path),
         "--output-root",
         str(output),
     )
@@ -544,3 +589,349 @@ def test_review_pool_cli_runs_from_blind_queue_to_shared_pool(
     shared = json.loads(export_path.read_text(encoding="utf-8"))
     assert shared["reviewed_pool"]["DEV-001"]["E"] == ["F2"]
     assert "E" not in shared["pending"]["DEV-001"]
+
+
+def test_rerank_pool_sources_use_reranked_rank_and_score(
+    tmp_path: Path,
+) -> None:
+    from myagent.review_pool import build_candidate_pool
+
+    _, questions, chunks = build_fixture(tmp_path)
+    run = tmp_path / "runs" / "run-rerank"
+    write_json(
+        run / "questions" / "DEV-001.json",
+        {
+            "question_id": "DEV-001",
+            "run_id": "run-rerank",
+            "run_version": "version-rerank",
+            "protocol": "P1",
+            "method": "bm25_rerank",
+            "rerank_enabled": True,
+            "status": "completed",
+            "candidates": [
+                {"rank": 1, "chunk_id": "A", "score": 12.5},
+                {"rank": 2, "chunk_id": "B", "score": 9.25},
+            ],
+            "reranked_candidates": [
+                {
+                    "chunk_id": "B",
+                    "reranked_rank": 1,
+                    "rerank_score": 3.5,
+                },
+                {
+                    "chunk_id": "A",
+                    "reranked_rank": 2,
+                    "rerank_score": -1.25,
+                },
+            ],
+            "reranked_top5": [],
+        },
+    )
+
+    pool = build_candidate_pool(
+        run_dirs=[run],
+        question_root=questions,
+        output_root=tmp_path / "review-rerank",
+        chunks=chunks,
+    )
+    pairs = pool["questions"]["DEV-001"]["pairs"]
+
+    assert len(pairs["B"]["sources"]) == 1
+    source_b = pairs["B"]["sources"][0]
+    assert source_b["rank"] == 1
+    assert source_b["score"] == 3.5
+    assert source_b["original_rank"] == 2
+    assert source_b["direct_score"] == 9.25
+    assert source_b["rank_source"] == "reranked_candidates"
+    source_a = pairs["A"]["sources"][0]
+    assert source_a["rank"] == 2
+    assert source_a["score"] == -1.25
+    assert source_a["original_rank"] == 1
+    assert source_a["direct_score"] == 12.5
+
+
+def test_review_pool_acceptance_requires_completed_human_queue(
+    tmp_path: Path,
+) -> None:
+    from myagent.pilot_matrix import _review_gate
+    from myagent.review_pool import (
+        accept_ai_reviews,
+        apply_ai_reviews,
+        apply_human_reviews,
+        build_blind_view,
+        build_candidate_pool,
+        create_human_review_queue,
+        export_reviewed_pool,
+        review_item_id,
+    )
+    from myagent.scoring_report import _load_annotations
+
+    runs, questions, chunks = build_fixture(tmp_path)
+    output = tmp_path / "review"
+    pool = build_candidate_pool(
+        run_dirs=runs,
+        question_root=questions,
+        output_root=output,
+        chunks=chunks,
+    )
+    item = lambda chunk_id: review_item_id(
+        pool["pool_version"], "DEV-001", chunk_id
+    )
+    apply_ai_reviews(
+        output,
+        [
+            {
+                "question_id": "DEV-001",
+                "review_item_id": item(chunk_id),
+                "facets": facets,
+                "uncertain": chunk_id == "D",
+                "rationale": chunk_id,
+                "model": "Xenova/bge-m3",
+                "model_identity": {"model": "Xenova/bge-m3", "revision": "r1"},
+                "thresholds": {"support": 0.64, "empty": 0.55},
+                "facet_scores": {"F1": 0.71, "F2": 0.52},
+                "uncertain_interval": [0.55, 0.64],
+            }
+            for chunk_id, facets in (
+                ("A", ["F1"]),
+                ("B", []),
+                ("C", ["F1", "F2"]),
+                ("D", ["F2"]),
+            )
+        ],
+    )
+    queue = create_human_review_queue(
+        output, seed=17, fraction=0.25, expand_fraction=1.0
+    )
+    sampling = queue["sampling"]
+    sample_id = sampling["sample_item_ids"][0]
+
+    try:
+        accept_ai_reviews(output)
+    except ValueError as error:
+        assert "人工" in str(error) or "队列" in str(error)
+    else:
+        raise AssertionError("实际人工为 0 时不得接受 AI 初筛为最终标注")
+
+    apply_human_reviews(
+        output,
+        [
+            {
+                "question_id": "DEV-001",
+                "review_item_id": sample_id,
+                "facets": next(
+                    entry["ai_review"]["facets"]
+                    for entry in build_blind_view(
+                        output, "DEV-001", include_ai=True
+                    )["items"]
+                    if entry["review_item_id"] == sample_id
+                ),
+                "reviewer_id": "human-1",
+                "rationale": "确认抽查",
+            },
+            {
+                "question_id": "DEV-001",
+                "review_item_id": item("D"),
+                "facets": ["F2"],
+                "reviewer_id": "human-1",
+                "rationale": "裁决争议",
+            },
+        ],
+        agreement_threshold=0.8,
+        min_sample_reviews=1,
+    )
+    accepted = accept_ai_reviews(output)
+    assert accepted["accepted_pairs"] == 2
+    exported = export_reviewed_pool(output)
+    assert sum(len(v) for v in exported["pending"].values()) == 0
+    assert sum(len(v) for v in exported["disputed"].values()) == 0
+    assert sum(len(v) for v in exported["reviewed_pool"].values()) == 4
+    ai_only = [
+        metadata
+        for chunk_id, metadata in exported["reviewed_provenance"][
+            "DEV-001"
+        ].items()
+        if metadata["final_source"] == "ai_initial"
+    ]
+    assert len(ai_only) == 2
+    assert all(
+        metadata["sampling"]["reason"] == "not_sampled"
+        and metadata["sampling"]["seed"] == 17
+        and metadata["sampling"]["fraction"] == 0.25
+        and metadata["ai_model"] == "Xenova/bge-m3"
+        and metadata["ai_thresholds"] == {"support": 0.64, "empty": 0.55}
+        for metadata in ai_only
+    )
+    gate = _review_gate(_load_annotations(exported))
+    assert gate["actual_human_reviewed_pairs"] == 2
+    assert gate["human_reviewed_pairs"] == 4
+    assert gate["formal_selection_ready"] is True
+
+
+def test_accept_ai_reviews_rejects_unfinished_systematic_expansion(
+    tmp_path: Path,
+) -> None:
+    from myagent.review_pool import (
+        accept_ai_reviews,
+        apply_ai_reviews,
+        apply_human_reviews,
+        build_blind_view,
+        build_candidate_pool,
+        create_human_review_queue,
+        review_item_id,
+    )
+
+    runs, questions, chunks = build_fixture(tmp_path)
+    output = tmp_path / "review"
+    pool = build_candidate_pool(
+        run_dirs=runs,
+        question_root=questions,
+        output_root=output,
+        chunks=chunks,
+    )
+    item = lambda chunk_id: review_item_id(
+        pool["pool_version"], "DEV-001", chunk_id
+    )
+    apply_ai_reviews(
+        output,
+        [
+            {
+                "question_id": "DEV-001",
+                "review_item_id": item(chunk_id),
+                "facets": facets,
+                "uncertain": chunk_id == "D",
+                "rationale": chunk_id,
+            }
+            for chunk_id, facets in (
+                ("A", ["F1"]),
+                ("B", []),
+                ("C", ["F1", "F2"]),
+                ("D", ["F2"]),
+            )
+        ],
+    )
+    queue = create_human_review_queue(
+        output, seed=17, fraction=0.1, expand_fraction=1.0
+    )
+    sampling = queue["sampling"]
+    sample_id = sampling["sample_item_ids"][0]
+    sample_facets = next(
+        entry["ai_review"]["facets"]
+        for entry in build_blind_view(
+            output, "DEV-001", include_ai=True
+        )["items"]
+        if entry["review_item_id"] == sample_id
+    )
+    opposite = [] if sample_facets else ["F1"]
+    human = apply_human_reviews(
+        output,
+        [
+            {
+                "question_id": "DEV-001",
+                "review_item_id": sample_id,
+                "facets": opposite,
+                "reviewer_id": "human-1",
+                "rationale": "抽查不一致",
+            },
+            {
+                "question_id": "DEV-001",
+                "review_item_id": item("D"),
+                "facets": ["F2"],
+                "reviewer_id": "human-1",
+                "rationale": "裁决争议",
+            },
+        ],
+        agreement_threshold=0.8,
+        min_sample_reviews=1,
+    )
+    assert human["systematic_expansion_triggered"] is True
+    assert human["pending_queue_count"] == 2
+
+    try:
+        accept_ai_reviews(output)
+    except ValueError as error:
+        assert "未完成" in str(error)
+    else:
+        raise AssertionError("扩大复核队列未完成时不得接受 AI 初筛为最终标注")
+
+
+def test_review_gate_does_not_treat_unprovenanced_annotation_as_human(
+    tmp_path: Path,
+) -> None:
+    from myagent.pilot_matrix import _review_gate
+    from myagent.scoring_report import _load_annotations
+
+    annotations = {
+        "annotation_version": 3,
+        "pool_version": "pool-v3",
+        "reviewed_pool": {"DEV-001": {"A": ["F1"]}},
+        "pending": {"DEV-001": []},
+        "disputed": {"DEV-001": []},
+    }
+    gate = _review_gate(_load_annotations(annotations))
+    assert gate["human_reviewed_pairs"] == 1
+    assert gate["actual_human_reviewed_pairs"] == 0
+    assert gate["formal_selection_ready"] is False
+
+
+def test_semantic_screen_ignores_initial_evidence_mapping(
+    tmp_path: Path,
+) -> None:
+    from myagent.review_pool import (
+        build_candidate_pool,
+        build_blind_view,
+        screen_ai_reviews,
+    )
+
+    runs, questions, chunks = build_fixture(tmp_path)
+    output = tmp_path / "review-semantic"
+    pool = build_candidate_pool(
+        run_dirs=runs,
+        question_root=questions,
+        output_root=output,
+        chunks=chunks,
+    )
+
+    class FakeScorer:
+        identity = {
+            "model": "fake-semantic-model",
+            "revision": "fixed-v1",
+            "input_format": "facet-vs-chunk-v1",
+        }
+
+        def score_pair(
+            self,
+            *,
+            facet_texts: dict[str, str],
+            chunk_id: str,
+            text: str,
+        ) -> dict[str, float]:
+            del facet_texts, text
+            return {
+                "A": {"F1": 0.81, "F2": 0.31},
+                "B": {"F1": 0.42, "F2": 0.35},
+                "C": {"F1": 0.59, "F2": 0.50},
+                "D": {"F1": 0.44, "F2": 0.22},
+            }[chunk_id]
+
+    summary = screen_ai_reviews(output, scorer=FakeScorer())
+    assert summary["semantic_model"]["model"] == "fake-semantic-model"
+    view = build_blind_view(output, "DEV-001", include_ai=True)
+    by_text = {entry["text"]: entry for entry in view["items"]}
+    # 初始证据把 C/D 标为正例，但语义分数只由模型分数决定：
+    # A 高于支持阈值，B 低于空阈值，C 落在灰区，D 低于空阈值。
+    assert by_text["alpha text"]["ai_review"]["facets"] == ["F1"]
+    assert by_text["beta text"]["ai_review"]["facets"] == []
+    assert by_text["beta text"]["ai_review"]["uncertain"] is False
+    assert by_text["gamma text"]["ai_review"]["uncertain"] is True
+    assert by_text["gamma text"]["ai_review"]["facets"] == []
+    assert by_text["delta text"]["ai_review"]["facets"] == []
+    assert by_text["delta text"]["ai_review"]["uncertain"] is False
+    first = by_text["gamma text"]["ai_review"]
+    assert first["facet_scores"] == {"F1": 0.59, "F2": 0.5}
+    assert first["thresholds"] == {
+        "support": 0.64,
+        "empty": 0.55,
+    }
+    assert first["uncertain_interval"] == [0.55, 0.64]
+    assert first["model_identity"] == FakeScorer.identity
