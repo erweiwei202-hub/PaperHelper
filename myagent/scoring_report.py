@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 import os
@@ -11,6 +10,13 @@ from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
+
+from myagent.review_common import (
+    canonical_sha256 as _canonical_sha256,
+    normalized_file_sha256,
+    read_json_object,
+    validate_question_text_fields,
+)
 
 
 MAX_CANDIDATES = 20
@@ -167,34 +173,14 @@ def score_question_ranking(
 
 
 def _read_json_object(path: Path, description: str) -> dict[str, Any]:
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
-        raise ValueError(f"{description}不是合法 JSON：{path}") from error
-    if not isinstance(payload, dict):
-        raise ValueError(f"{description}必须是 JSON 对象：{path}")
-    return payload
-
-
-def _canonical_sha256(payload: Any) -> str:
-    encoded = json.dumps(
-        payload,
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest()
+    return read_json_object(Path(path), description)
 
 
 def _file_sha256(path: Path) -> str | None:
     path = Path(path)
     if not path.is_file():
         return None
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+    return normalized_file_sha256(path)
 
 
 def _atomic_write_json(path: Path, payload: Any) -> None:
@@ -234,6 +220,7 @@ def load_question_catalog(question_root: Path) -> dict[str, dict[str, Any]]:
         question_id = str(payload.get("id", "")).strip()
         if not question_id:
             raise ValueError(f"题目文件缺少 id：{path}")
+        validate_question_text_fields(payload, f"题目 {question_id}")
         if question_id in catalog:
             raise ValueError(f"题号重复：{question_id}")
         catalog[question_id] = payload
@@ -302,6 +289,8 @@ def _load_annotations(
     user_waived_ai_pairs = 0
     ai_agent_adjudicated_pairs = 0
     ai_agent_screen_accepted_pairs = 0
+    ai_evidence_review_pairs = 0
+    user_confirmed_case_pairs = 0
     for pairs in reviewed_provenance.values():
         for metadata in pairs.values():
             final = metadata.get("final")
@@ -319,6 +308,10 @@ def _load_annotations(
                 ai_agent_adjudicated_pairs += 1
             elif source_text == "ai_agent_screen_accepted":
                 ai_agent_screen_accepted_pairs += 1
+            elif source_text == "ai_evidence_review":
+                ai_evidence_review_pairs += 1
+            elif source_text == "user_confirmed_case":
+                user_confirmed_case_pairs += 1
 
     return {
         "version": version,
@@ -344,8 +337,13 @@ def _load_annotations(
         ),
         "ai_agent_adjudicated_pairs": ai_agent_adjudicated_pairs,
         "ai_agent_screen_accepted_pairs": ai_agent_screen_accepted_pairs,
+        "ai_evidence_review_pairs": ai_evidence_review_pairs,
+        "user_confirmed_case_pairs": user_confirmed_case_pairs,
         "ai_agent_labeled_pairs": (
-            ai_agent_adjudicated_pairs + ai_agent_screen_accepted_pairs
+            ai_agent_adjudicated_pairs
+            + ai_agent_screen_accepted_pairs
+            + ai_evidence_review_pairs
+            + user_confirmed_case_pairs
         ),
         "ai_agent_labeling": (
             dict(payload["ai_agent_labeling"])
@@ -1384,6 +1382,12 @@ def build_retrieval_report(
             ],
             "ai_agent_screen_accepted_pairs": annotation[
                 "ai_agent_screen_accepted_pairs"
+            ],
+            "ai_evidence_review_pairs": annotation[
+                "ai_evidence_review_pairs"
+            ],
+            "user_confirmed_case_pairs": annotation[
+                "user_confirmed_case_pairs"
             ],
             "ai_agent_labeled_pairs": annotation[
                 "ai_agent_labeled_pairs"

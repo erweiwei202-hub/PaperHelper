@@ -1,13 +1,18 @@
 from __future__ import annotations
 
 import copy
-import hashlib
 import json
 import os
 import tempfile
 from pathlib import Path
 from typing import Any, Mapping
 
+from myagent.review_common import (
+    canonical_sha256 as _canonical_sha256,
+    normalized_file_sha256 as _file_sha256,
+    read_json_object as _shared_read_json_object,
+    read_jsonl_objects,
+)
 from myagent.scoring_report import (
     build_retrieval_report,
     load_question_catalog,
@@ -44,36 +49,11 @@ COMPARED_RECORD_FIELDS = (
 
 
 def _read_json_object(path: Path, description: str) -> dict[str, Any]:
-    path = Path(path)
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
-        raise ValueError(f"{description}不是合法 JSON：{path}") from error
-    if not isinstance(payload, dict):
-        raise ValueError(f"{description}必须是 JSON 对象：{path}")
-    return payload
+    return _shared_read_json_object(Path(path), description)
 
 
 def load_json_object(path: Path, description: str) -> dict[str, Any]:
     return _read_json_object(Path(path), description)
-
-
-def _canonical_sha256(payload: Any) -> str:
-    encoded = json.dumps(
-        payload,
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest()
-
-
-def _file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def _atomic_write_json(path: Path, payload: Any) -> None:
@@ -128,28 +108,13 @@ def _sorted_facets(value: Any) -> list[str]:
 def load_chunks(path: Path) -> dict[str, dict[str, Any]]:
     """读取块库 JSONL，按块 ID 建立索引。"""
     chunks: dict[str, dict[str, Any]] = {}
-    with Path(path).open("r", encoding="utf-8") as handle:
-        for line_number, line in enumerate(handle, start=1):
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError as error:
-                raise ValueError(
-                    f"块库第 {line_number} 行不是合法 JSON：{path}"
-                ) from error
-            if not isinstance(row, dict):
-                raise ValueError(
-                    f"块库第 {line_number} 行必须是 JSON 对象：{path}"
-                )
-            chunk_id = str(row.get("chunk_id", "")).strip()
-            if not chunk_id:
-                raise ValueError(
-                    f"块库第 {line_number} 行缺少 chunk_id：{path}"
-                )
-            if chunk_id in chunks:
-                raise ValueError(f"块库块 ID 重复：{chunk_id}")
-            chunks[chunk_id] = row
+    for row in read_jsonl_objects(Path(path), "块库"):
+        chunk_id = str(row.get("chunk_id", "")).strip()
+        if not chunk_id:
+            raise ValueError(f"块库缺少 chunk_id：{path}")
+        if chunk_id in chunks:
+            raise ValueError(f"块库块 ID 重复：{chunk_id}")
+        chunks[chunk_id] = row
     return chunks
 
 

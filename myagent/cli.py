@@ -52,6 +52,10 @@ from myagent.rerank import (
 )
 from myagent.review_pool import DEFAULT_REVIEW_ROOT
 from myagent.evidence_review import DEFAULT_EVIDENCE_REVIEW_ROOT
+from myagent.review_common import (
+    read_jsonl_objects,
+    strict_json_load,
+)
 from myagent.query_rewrite import (
     DEFAULT_LOCAL_MODEL_DIR,
     DEFAULT_OUTPUT_DIR as DEFAULT_REWRITE_OUTPUT_DIR,
@@ -1300,7 +1304,7 @@ def build_parser() -> ArgumentParser:
     )
 
     freeze_root_default = (
-        Path("data") / "retrieval" / "label-freeze-pilot-v1"
+        Path("data") / "retrieval" / "label-freeze-pilot-v2"
     )
     freeze_pool_root_default = (
         Path("data") / "retrieval" / "review-pilot-v4"
@@ -2653,9 +2657,9 @@ def _run_bge_smoke(args: Namespace, parser: ArgumentParser) -> int:
 
 def _read_decision_file(path: Path) -> list[dict]:
     try:
-        payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
-        raise ValueError(f"决策文件不是合法 JSON：{path}") from error
+        payload = strict_json_load(Path(path), "决策文件")
+    except ValueError as error:
+        raise ValueError(f"决策文件格式无效：{error}") from error
     if isinstance(payload, dict):
         payload = payload.get("decisions")
     if not isinstance(payload, list) or any(
@@ -2666,14 +2670,7 @@ def _read_decision_file(path: Path) -> list[dict]:
 
 
 def _read_chunk_jsonl(path: Path) -> list[dict]:
-    records = []
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        payload = json.loads(line)
-        if not isinstance(payload, dict):
-            raise ValueError(f"块文件含非对象行：{path}")
-        records.append(payload)
+    records = read_jsonl_objects(Path(path), "块文件")
     if not records:
         raise ValueError(f"块文件为空：{path}")
     return records
@@ -2916,9 +2913,9 @@ def _read_evidence_list(
     path: Path, *, plural_key: str, singular_key: str
 ) -> list[dict]:
     try:
-        payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
-        raise ValueError(f"JSON 文件格式无效：{path}") from error
+        payload = strict_json_load(Path(path), "证据列表")
+    except ValueError as error:
+        raise ValueError(f"JSON 文件格式无效：{path}（{error}）") from error
     if isinstance(payload, dict):
         for key in (plural_key, singular_key, "items"):
             if key in payload:

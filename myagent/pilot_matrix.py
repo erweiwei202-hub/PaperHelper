@@ -12,6 +12,10 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+from myagent.review_common import (
+    canonical_sha256 as _canonical_sha256,
+    read_json_object,
+)
 from myagent.scoring_report import (
     SUCCESS_EXECUTION_STATUSES,
     _load_annotations,
@@ -33,16 +37,6 @@ FINAL_DEPTH = 5
 RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
 MAX_SEARCH_PAIRS_PER_QUESTION = 80
 MAX_RETRIEVAL_SOURCE_PAIRS = 960
-
-
-def _canonical_sha256(payload: Any) -> str:
-    encoded = json.dumps(
-        payload,
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest()
 
 
 def _input_identity(
@@ -80,6 +74,12 @@ def _annotation_identity(
         "ai_agent_screen_accepted_pairs": annotation.get(
             "ai_agent_screen_accepted_pairs"
         ),
+        "ai_evidence_review_pairs": annotation.get(
+            "ai_evidence_review_pairs"
+        ),
+        "user_confirmed_case_pairs": annotation.get(
+            "user_confirmed_case_pairs"
+        ),
         "ai_agent_labeled_pairs": annotation.get(
             "ai_agent_labeled_pairs"
         ),
@@ -100,13 +100,7 @@ def _candidate_pool_identity(
 
 
 def _read_json(path: Path, description: str) -> dict[str, Any]:
-    try:
-        payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
-        raise ValueError(f"{description}不是合法 JSON：{path}") from error
-    if not isinstance(payload, dict):
-        raise ValueError(f"{description}必须是 JSON 对象：{path}")
-    return payload
+    return read_json_object(Path(path), description)
 
 
 def _atomic_write_text(path: Path, content: str) -> None:
@@ -411,10 +405,10 @@ def _protocol_invariants(
                     snapshot_file_missing.add(question_id)
                     continue
                 try:
-                    snapshot_payload = json.loads(
-                        snapshot_path.read_text(encoding="utf-8")
+                    snapshot_payload = _read_json(
+                        snapshot_path, "改写快照"
                     )
-                except (OSError, json.JSONDecodeError):
+                except (OSError, ValueError):
                     snapshot_content_mismatches.add(question_id)
                     continue
                 actual_sha256 = hashlib.sha256(
@@ -758,6 +752,12 @@ def _review_gate(
     ai_agent_labeled_pairs = int(
         annotations.get("ai_agent_labeled_pairs", 0)
     )
+    ai_evidence_review_pairs = int(
+        annotations.get("ai_evidence_review_pairs", 0)
+    )
+    user_confirmed_case_pairs = int(
+        annotations.get("user_confirmed_case_pairs", 0)
+    )
     raw_agent_labeling = annotations.get("ai_agent_labeling")
     ai_agent_labeling = (
         dict(raw_agent_labeling)
@@ -799,6 +799,8 @@ def _review_gate(
         "ai_agent_screen_accepted_pairs": annotations.get(
             "ai_agent_screen_accepted_pairs", 0
         ),
+        "ai_evidence_review_pairs": ai_evidence_review_pairs,
+        "user_confirmed_case_pairs": user_confirmed_case_pairs,
         "ai_agent_labeled_pairs": ai_agent_labeled_pairs,
         "ai_agent_labeling": ai_agent_labeling,
         "pending_review_pairs": pending_pairs,
@@ -1179,7 +1181,9 @@ def write_pilot_matrix_report(
     if review["ai_agent_labeled_pairs"]:
         review_summary.append(
             f"AI 逐项复核 {review['ai_agent_adjudicated_pairs']} 项，"
-            f"沿用初筛 {review['ai_agent_screen_accepted_pairs']} 项"
+            f"沿用初筛 {review['ai_agent_screen_accepted_pairs']} 项，"
+            f"证据复核 {review['ai_evidence_review_pairs']} 项，"
+            f"用户确认判例 {review['user_confirmed_case_pairs']} 项"
         )
     if review["user_waived_ai_pairs"]:
         review_summary.append(f"整批接受 AI 标注 {review['user_waived_ai_pairs']} 项")
@@ -1250,7 +1254,9 @@ def format_pilot_matrix_report(report: Mapping[str, Any]) -> str:
             f"AI 标注 {review['ai_agent_labeled_pairs']} 项"
             f"（逐项复核 {review.get('ai_agent_adjudicated_pairs', 0)}，"
             f"接受高置信初筛 "
-            f"{review.get('ai_agent_screen_accepted_pairs', 0)}），"
+            f"{review.get('ai_agent_screen_accepted_pairs', 0)}，"
+            f"证据复核 {review.get('ai_evidence_review_pairs', 0)}，"
+            f"用户确认判例 {review.get('user_confirmed_case_pairs', 0)}），"
             f"审查依据 {review.get('review_basis')}，"
             f"正式人工选型门槛 {review.get('formal_selection_ready')}"
         )

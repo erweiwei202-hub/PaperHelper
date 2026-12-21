@@ -18,6 +18,10 @@ from myagent.chunk_store import (
 )
 from myagent.corpus import DEFAULT_SPLIT_PATH, DEFAULT_TEXT_DIR, PROJECT_ROOT, display_path
 from myagent.facet_eval import map_evidence
+from myagent.review_common import (
+    read_json_object as _shared_read_json_object,
+    strict_json_loads,
+)
 
 
 RETRIEVAL_ROOT = PROJECT_ROOT / "data" / "retrieval"
@@ -101,14 +105,11 @@ def _read_json_object(path: Path, label: str) -> dict[str, Any]:
     if not path.is_file():
         raise QuestionBankError(f"{label}不存在：{display_path(path)}")
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
+        return _shared_read_json_object(path, label)
+    except ValueError as error:
         raise QuestionBankError(
-            f"{label}不是合法 JSON：{display_path(path)} 第 {error.lineno} 行"
+            f"{label}读取失败：{display_path(path)}（{error}）"
         ) from error
-    if not isinstance(payload, dict):
-        raise QuestionBankError(f"{label}必须是 JSON 对象：{display_path(path)}")
-    return payload
 
 
 def load_split_questions(
@@ -733,12 +734,21 @@ def load_frozen_split(
         raise QuestionBankError(f"冻结快照校验失败：{display_path(snapshot_path)}")
     try:
         records = [
-            json.loads(line)
-            for line in payload.decode("utf-8").splitlines()
+            strict_json_loads(
+                line,
+                description="冻结快照",
+                path=snapshot_path,
+                line_number=line_number,
+            )
+            for line_number, line in enumerate(
+                payload.decode("utf-8").splitlines(), start=1
+            )
             if line.strip()
         ]
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+    except (UnicodeDecodeError, ValueError) as error:
         raise QuestionBankError("冻结快照不是合法 UTF-8 JSONL") from error
+    if any(not isinstance(record, dict) for record in records):
+        raise QuestionBankError("冻结快照必须是 JSON 对象行")
     if (
         len(records) != manifest.get("question_count")
         or [record.get("id") for record in records] != manifest.get("question_ids")

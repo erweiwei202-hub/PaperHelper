@@ -15,6 +15,10 @@ from typing import Any, Iterable, Mapping, Sequence
 
 from myagent.chunk_store import load_chunk_records
 from myagent.corpus import PROJECT_ROOT
+from myagent.review_common import (
+    canonical_sha256 as _canonical_sha256,
+    read_json_object,
+)
 from myagent.review_semantic import (
     BgeDenseSemanticScorer,
     THRESHOLDS,
@@ -66,21 +70,8 @@ AI_EVIDENCE_FIELDS = (
 )
 
 
-def _canonical_sha256(payload: Any) -> str:
-    encoded = json.dumps(
-        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-    ).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest()
-
-
 def _read_json(path: Path, label: str) -> dict[str, Any]:
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
-        raise ValueError(f"{label}不是合法 JSON：{path}") from error
-    if not isinstance(payload, dict):
-        raise ValueError(f"{label}必须是 JSON 对象：{path}")
-    return payload
+    return read_json_object(Path(path), label)
 
 
 def _atomic_write_json(path: Path, payload: Any) -> None:

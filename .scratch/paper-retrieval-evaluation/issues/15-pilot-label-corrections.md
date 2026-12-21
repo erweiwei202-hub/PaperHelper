@@ -18,3 +18,4 @@
 - 2026-12-22 测试：`tests/test_pilot_label_corrections.py` 共 10 项通过；关联 5 个测试文件 47 项通过；全套 `pytest -q` 为 162 passed, 2 skipped（缺少本地模型权重的既有跳过）。本轮未新增依赖。
 - 2026-12-22 交付：`docs/标注修正重算.md` 记录结果、复现命令、文件位置、检测命令与共同修正过程；本地重算报告 ID `af9babe8da4937b44d8d8d59f8574ef55b93e57f44dda6a4287e76414753bc18`（目录 `runs/label-corrections-reports/label-corrections-af9babe8da4937b4/`，`runs/` 为本地忽略目录）。
 - 2026-12-22 限制：两项来自用户共同校准确认，独立人工盲审量仍为 0；v3 不是人工真值，也不用于冻结正式选型或替代 T16、T18。
+- 2026-12-22 代码审查修复：`pilot_label_corrections.py` 接入共用 `review_common.py`，统一拒绝重复 JSON 键、canonical SHA-256 与规范 LF 文件摘要；v2/v3 标注内容未改写，`tests/test_pilot_label_corrections.py` 维持 **10 passed**，全套回归 **193 passed, 2 skipped**。T15 历史重算报告与旧 ID 保留作对照；当前 T18 重算使用修复后的 `scoring_report` 来源识别，见 T18 v2 记录。

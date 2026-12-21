@@ -82,9 +82,12 @@ def _question(
     paper_hint: str,
     facets: list[str],
 ) -> dict:
+    question_text = f"{question_id} 的测试问题是什么？"
     return {
         "id": question_id,
         "type": question_type,
+        "question": question_text,
+        "standalone_query": question_text,
         "paper_hint": paper_hint,
         "paper_ids": ["paper"],
         "facets": {facet: f"要点 {facet}" for facet in facets},
