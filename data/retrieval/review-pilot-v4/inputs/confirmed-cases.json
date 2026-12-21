@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "correction_set_id": "pilot-label-corrections-v1",
+  "base_annotation_version": 2,
+  "revision_annotation_version": 3,
+  "pool_version": "4c9930593a845bdefccb2ac839a0fb82fec411e53f5bd1f936a2e047100d518e",
+  "confirmation_source": "用户已确认的两处 DEV-001 漏标判例：docs/检索试验题复核.md#dev-001--判断动作与示例、docs/候选池盲审.md#共同校准第一题；README.md 记录用户已同意补充两段原文要点，T15 工单确认发布修订。",
+  "confirmed_at": "2026-12-22",
+  "independent_human_blind_review_count": 0,
+  "human_review_note": "两项来自用户共同校准确认，不计入独立人工盲审；本次独立人工盲审量按实际出发仍计 0。",
+  "revision_reason": "应用用户已确认的 DEV-001 两处漏标修正：第 52～68 行补 F1，第 149～166 行补 F2；未改动其余题块对。",
+  "questions": {
+    "DEV-001": {
+      "question_id": "DEV-001",
+      "version": 1,
+      "question": "Self-RAG 取回一段材料后，怎样判断它对问题有没有帮助？又怎样判断生成的回答有没有依据？",
+      "standalone_query": "Self-RAG 取回一段材料后，怎样判断它对问题有没有帮助？又怎样判断生成的回答有没有依据？",
+      "facets": {
+        "F1": "判断检索材料能否帮助解决问题",
+        "F2": "判断生成回答中的可核实陈述是否得到材料支持"
+      },
+      "paper_ids": [
+        "selfrag"
+      ],
+      "fingerprint": "987c47bc2ad9ba91ad62993723bd6b036a8c126bcc098196ba9438ab2d2262e1"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "DEV-001-A",
+      "question_id": "DEV-001",
+      "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+      "paper_id": "selfrag",
+      "chunk_line_start": 52,
+      "chunk_line_end": 68,
+      "chunk_text_sha256": "aa054999da78e136ede4a91b5aad9241e702dca89d9aa4243e7b684fab43bdbe",
+      "base_facets": [],
+      "target_facets": [
+        "F1"
+      ],
+      "rule_ref": "Q31 / DEV-001 判例：块内明确说明模型评估检索段落的相关性，单独支持 F1。",
+      "rationale": "原文写明 SELF-RAG 同时处理多个取回段落，先评估它们的相关性（evaluating their relevance）再生成任务输出，直接回答“怎样判断材料对问题有没有帮助”；同段没有说明生成回答是否得到材料支持。",
+      "source_text": "reference/corpus/papers/text/selfrag.txt",
+      "source_line_start": 56,
+      "source_line_end": 58,
+      "source_quote": "Subsequently, SELF-RAG concurrently processes multiple retrieved passages, evaluating their relevance and then generating corresponding task outputs (Step 2).",
+      "doc_refs": [
+        "docs/检索试验题复核.md#dev-001--判断动作与示例",
+        "docs/候选池盲审.md#a材料和问题的关系"
+      ]
+    },
+    {
+      "case_id": "DEV-001-B",
+      "question_id": "DEV-001",
+      "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+      "paper_id": "selfrag",
+      "chunk_line_start": 149,
+      "chunk_line_end": 166,
+      "chunk_text_sha256": "3adc3a63897dff58e9bcd1a6317cf8b04406f0c43a238fe7cf6f8bde78261b45",
+      "base_facets": [],
+      "target_facets": [
+        "F2"
+      ],
+      "rule_ref": "Q31 / DEV-001 判例：块内明确说明模型检查输出是否得到段落支持，单独支持 F2。",
+      "rationale": "原文写明 SELF-RAG 为每个生成片段提供引用，并自评输出是否得到段落支持（whether the output is supported by the passage），直接回答“怎样判断生成的回答有没有依据”；同段没有说明检索材料是否有助解决问题。",
+      "source_text": "reference/corpus/papers/text/selfrag.txt",
+      "source_line_start": 160,
+      "source_line_end": 161,
+      "source_quote": "Moreover, SELF-RAG provides citations for each segment with its self-assessment of whether the output is supported by the passage, leading to easier fact verification.",
+      "doc_refs": [
+        "docs/检索试验题复核.md#dev-001--判断动作与示例",
+        "docs/候选池盲审.md#b回答和材料的关系"
+      ]
+    }
+  ],
+  "expected_rescore": {
+    "expected_record_count": 144,
+    "expected_config_count": 12,
+    "affected_question_ids": [
+      "DEV-001"
+    ],
+    "complete_hit_changes": [
+      {
+        "protocol": "P1",
+        "method": "bm25_rerank",
+        "valid_count": 12,
+        "before": 4,
+        "after": 5
+      },
+      {
+        "protocol": "P2",
+        "method": "bm25",
+        "valid_count": 12,
+        "before": 5,
+        "after": 6
+      }
+    ],
+    "unchanged_complete_hit_configs": 10,
+    "other_questions_identical": true
+  }
+}

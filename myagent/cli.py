@@ -1128,6 +1128,176 @@ def build_parser() -> ArgumentParser:
         default=DEFAULT_EVIDENCE_REVIEW_ROOT,
     )
     evidence_versions.add_argument("--split", default="dev")
+    correction_root = (
+        PROJECT_ROOT / "data" / "retrieval" / "review-pilot-v4"
+    )
+    correction_input_default = (
+        correction_root / "inputs" / "confirmed-cases.json"
+    )
+    correction_base_default = (
+        correction_root / "annotations" / "review-v0002.json"
+    )
+    correction_revised_default = (
+        correction_root / "annotations" / "review-v0003.json"
+    )
+    correction_pool_default = correction_root / "pool" / "pool.json"
+
+    label_corrections_command = commands.add_parser(
+        "label-corrections",
+        help="核对、应用已确认漏标判例，并用固定排名重算修订前后成绩",
+    )
+    correction_actions = label_corrections_command.add_subparsers(
+        dest="correction_action", required=True
+    )
+    correction_verify = correction_actions.add_parser(
+        "verify", help="核对判例原题、块正文、原文引句与基础标注"
+    )
+    correction_verify.add_argument(
+        "--input",
+        type=Path,
+        default=correction_input_default,
+        help="确认判例输入 JSON",
+    )
+    correction_verify.add_argument(
+        "--base-annotation",
+        type=Path,
+        default=correction_base_default,
+        help="原 v2 标注快照",
+    )
+    correction_verify.add_argument(
+        "--revised-annotation",
+        type=Path,
+        default=None,
+        help="可选：核对已生成的 v3 修订快照",
+    )
+    correction_verify.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    correction_verify.add_argument(
+        "--chunks",
+        type=Path,
+        default=PROJECT_ROOT / "corpus" / "chunks.jsonl",
+        help="当前块库 JSONL",
+    )
+    correction_verify.add_argument(
+        "--pool",
+        type=Path,
+        default=correction_pool_default,
+        help="候选池 JSON",
+    )
+    correction_verify.add_argument(
+        "--paper-text-root",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "reference"
+            / "corpus"
+            / "papers"
+            / "text"
+        ),
+        help="论文原文 TXT 目录",
+    )
+    correction_verify.add_argument(
+        "--require-paper-text",
+        action="store_true",
+        help="要求原文 TXT 文件存在且引句匹配",
+    )
+
+    correction_apply = correction_actions.add_parser(
+        "apply", help="从 v2 生成独立修订快照；重复执行保持幂等"
+    )
+    correction_apply.add_argument(
+        "--input",
+        type=Path,
+        default=correction_input_default,
+        help="确认判例输入 JSON",
+    )
+    correction_apply.add_argument(
+        "--base-annotation",
+        type=Path,
+        default=correction_base_default,
+        help="原 v2 标注快照",
+    )
+    correction_apply.add_argument(
+        "--output",
+        type=Path,
+        default=correction_revised_default,
+        help="修订快照输出路径",
+    )
+    correction_apply.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    correction_apply.add_argument(
+        "--chunks",
+        type=Path,
+        default=PROJECT_ROOT / "corpus" / "chunks.jsonl",
+        help="当前块库 JSONL",
+    )
+    correction_apply.add_argument(
+        "--pool",
+        type=Path,
+        default=correction_pool_default,
+        help="候选池 JSON",
+    )
+    correction_apply.add_argument(
+        "--paper-text-root",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "reference"
+            / "corpus"
+            / "papers"
+            / "text"
+        ),
+        help="论文原文 TXT 目录",
+    )
+    correction_apply.add_argument(
+        "--require-paper-text",
+        action="store_true",
+        help="要求原文 TXT 文件存在且引句匹配",
+    )
+
+    correction_rescore = correction_actions.add_parser(
+        "rescore", help="固定 12 组排名重算 144 条并核对预期变化"
+    )
+    correction_rescore.add_argument(
+        "--input",
+        type=Path,
+        default=correction_input_default,
+        help="确认判例输入 JSON（含 expected_rescore）",
+    )
+    correction_rescore.add_argument(
+        "--base-annotation",
+        type=Path,
+        default=correction_base_default,
+        help="原 v2 标注快照",
+    )
+    correction_rescore.add_argument(
+        "--revised-annotation",
+        type=Path,
+        default=correction_revised_default,
+        help="修订后的 v3 标注快照",
+    )
+    correction_rescore.add_argument(
+        "--evidence-package",
+        type=Path,
+        default=(
+            Path("data") / "retrieval" / "pilot-evidence-agent-v2"
+        ),
+        help="含固定 12 组排名的 v2 证据包",
+    )
+    correction_rescore.add_argument(
+        "--output-root",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "label-corrections-reports",
+        help="重算报告输出根目录",
+    )
 
     score_report_command = commands.add_parser(
         "score-report",
@@ -1383,6 +1553,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_review_pool(args, parser)
     if args.command == "evidence-review":
         return _run_evidence_review(args, parser)
+    if args.command == "label-corrections":
+        return _run_label_corrections(args, parser)
     if args.command == "score-report":
         return _run_score_report(args, parser)
     if args.command == "pilot-matrix":
@@ -2744,6 +2916,96 @@ def _run_evidence_review(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
     parser.error(
         f"未知 evidence-review 操作：{args.evidence_review_action}"
+    )
+    return 2
+
+
+def _run_label_corrections(
+    args: Namespace, parser: ArgumentParser
+) -> int:
+    from myagent.pilot_label_corrections import (
+        apply_confirmed_cases,
+        compare_fixed_ranking_rescores,
+        format_apply_result,
+        format_confirmed_validation,
+        format_rescore_result,
+        load_json_object,
+        validate_confirmed_cases,
+        verify_confirmed_revision,
+        write_rescore_results,
+    )
+
+    try:
+        if args.correction_action == "verify":
+            cases = load_json_object(args.input, "判例输入")
+            base = load_json_object(
+                args.base_annotation, "原标注"
+            )
+            if args.revised_annotation is not None:
+                result = verify_confirmed_revision(
+                    cases,
+                    base_annotation=base,
+                    revised_annotation=args.revised_annotation,
+                    question_root=args.question_root,
+                    chunks_path=args.chunks,
+                    pool_path=args.pool,
+                    paper_text_root=args.paper_text_root,
+                    require_paper_text=args.require_paper_text,
+                )
+            else:
+                result = validate_confirmed_cases(
+                    cases,
+                    base_annotation=base,
+                    question_root=args.question_root,
+                    chunks_path=args.chunks,
+                    pool_path=args.pool,
+                    paper_text_root=args.paper_text_root,
+                    require_paper_text=args.require_paper_text,
+                )
+            print(format_confirmed_validation(result))
+            return 0 if result.get("ok") else 2
+
+        if args.correction_action == "apply":
+            result = apply_confirmed_cases(
+                args.input,
+                base_annotation=args.base_annotation,
+                question_root=args.question_root,
+                chunks_path=args.chunks,
+                pool_path=args.pool,
+                paper_text_root=args.paper_text_root,
+                require_paper_text=args.require_paper_text,
+                output_path=args.output,
+            )
+            print(format_apply_result(result))
+            return 0 if result.get("ok") else 2
+
+        if args.correction_action == "rescore":
+            cases = load_json_object(args.input, "判例输入")
+            result = compare_fixed_ranking_rescores(
+                args.evidence_package,
+                base_annotation=args.base_annotation,
+                revised_annotation=args.revised_annotation,
+                cases_payload=cases,
+            )
+            written = write_rescore_results(
+                result, output_root=args.output_root
+            )
+            print(format_rescore_result(result))
+            print(
+                f"重算报告：{display_path(written['comparison_path'])}"
+            )
+            print(
+                f"结果说明：{display_path(written['results_path'])}"
+            )
+            print(
+                f"文件清单：{display_path(written['manifest_path'])}"
+            )
+            return 0 if result["comparison"].get("all_ok") else 2
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+        return 2
+    parser.error(
+        f"未知 label-corrections 操作：{args.correction_action}"
     )
     return 2
 
