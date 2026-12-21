@@ -990,6 +990,43 @@ def build_parser() -> ArgumentParser:
         default=None,
         help="可选：把完整报告写到指定文件，而不是不可变目录",
     )
+
+    pilot_matrix_command = commands.add_parser(
+        "pilot-matrix",
+        help="核对 12 题×12 配置的 144 组合、候选池、盲审门禁与统一评分",
+    )
+    pilot_matrix_command.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="试验配置运行目录，可重复指定 12 个",
+    )
+    pilot_matrix_command.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval"),
+        help="题库根目录",
+    )
+    pilot_matrix_command.add_argument(
+        "--annotations",
+        type=Path,
+        default=None,
+        help="已导出的标注快照；省略时读取 review-root/current_annotations.json",
+    )
+    pilot_matrix_command.add_argument(
+        "--review-root",
+        type=Path,
+        default=Path("data/retrieval/review-pilot-v3"),
+        help="候选池与标注版本根目录",
+    )
+    pilot_matrix_command.add_argument(
+        "--output-root",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "pilot-matrix-reports",
+        help="不可变试验矩阵报告输出根目录",
+    )
     return parser
 
 
@@ -1067,6 +1104,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_review_pool(args, parser)
     if args.command == "score-report":
         return _run_score_report(args, parser)
+    if args.command == "pilot-matrix":
+        return _run_pilot_matrix(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -1616,8 +1655,6 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
         parser.error("P2 检索必须指定 --rewrite-run-dir")
     if args.protocol == "P1" and args.rewrite_run_dir is not None:
         parser.error("--rewrite-run-dir 只能与 --protocol P2 一起使用")
-    if args.method == "dense" and args.protocol == "P2":
-        parser.error("当前 Dense 批量入口只支持 P1；P2 Dense 尚未接入")
     try:
         common = {
             "questions_dir": args.questions_dir,
@@ -1636,6 +1673,8 @@ def _run_retrieve_batch(args: Namespace, parser: ArgumentParser) -> int:
                 **common,
                 dense_dir=args.dense_dir,
                 model_dir=args.model_dir,
+                protocol=args.protocol,
+                rewrite_run_dir=args.rewrite_run_dir,
             )
         elif args.method == "hybrid":
             summary = run_hybrid_batch(
@@ -2190,6 +2229,46 @@ def _run_score_report(args: Namespace, parser: ArgumentParser) -> int:
             output=args.output,
         )
         print(format_retrieval_report(report))
+        print(f"完整报告：{display_path(written['report_path'])}")
+        print(f"报告清单：{display_path(written['manifest_path'])}")
+        return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+        return 2
+
+
+def _run_pilot_matrix(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.pilot_matrix import (
+        build_pilot_matrix_report,
+        format_pilot_matrix_report,
+        write_pilot_matrix_report,
+    )
+
+    try:
+        annotations = args.annotations
+        if annotations is None:
+            candidates = (
+                args.review_root / "current_annotations.json",
+                args.review_root / "reviewed_pool.json",
+            )
+            annotations = next(
+                (path for path in candidates if path.is_file()), None
+            )
+            if annotations is None:
+                raise FileNotFoundError(
+                    f"未找到当前已审池：{args.review_root}"
+                )
+        report = build_pilot_matrix_report(
+            args.run_dirs,
+            question_root=args.question_root,
+            annotations=annotations,
+            review_root=args.review_root,
+        )
+        written = write_pilot_matrix_report(
+            report,
+            output_root=args.output_root,
+        )
+        print(format_pilot_matrix_report(report))
         print(f"完整报告：{display_path(written['report_path'])}")
         print(f"报告清单：{display_path(written['manifest_path'])}")
         return 0

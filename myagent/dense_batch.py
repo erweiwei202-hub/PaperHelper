@@ -31,6 +31,7 @@ from myagent.retrieval_batch import (
     _classify_error,
     _code_version,
     _file_sha256,
+    _load_p2_snapshots,
     _read_attempt_counts,
     _read_json_object,
     _result_matches_question,
@@ -97,30 +98,85 @@ def _dense_resource_identity(
     }
 
 
+def _question_plans(
+    questions: Sequence[dict[str, Any]],
+    *,
+    protocol: str,
+    rewrite_run_dir: Path | None,
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any] | None]:
+    snapshots: dict[str, dict[str, Any]] = {}
+    rewrite_identity: dict[str, Any] | None = None
+    if protocol == "P2":
+        if rewrite_run_dir is None:
+            raise ValueError("P2 检索必须指定 rewrite_run_dir")
+        snapshots, rewrite_identity = _load_p2_snapshots(
+            Path(rewrite_run_dir), questions
+        )
+    plans: dict[str, dict[str, Any]] = {}
+    for question in questions:
+        if protocol == "P1":
+            plans[question["id"]] = {
+                "available": True,
+                "query": question["standalone_query"],
+                "query_source": "standalone_query",
+                "rewrite_snapshot": None,
+                "rewrite_error_type": None,
+                "rewrite_error": None,
+            }
+        else:
+            snapshot_payload = snapshots[question["id"]]
+            plans[question["id"]] = {
+                "available": snapshot_payload["available"],
+                "query": snapshot_payload["query"],
+                "query_source": "auto_rewrite",
+                "rewrite_snapshot": snapshot_payload["snapshot"],
+                "rewrite_error_type": snapshot_payload["error_type"],
+                "rewrite_error": snapshot_payload["error"],
+            }
+    return plans, rewrite_identity
+
+
 def _run_identity(
     questions: Sequence[dict[str, Any]],
     resources: dict[str, Any],
+    *,
+    protocol: str = "P1",
+    rewrite_identity: dict[str, Any] | None = None,
 ) -> tuple[str, str, str]:
-    question_snapshot = [
-        {
-            "id": question["id"],
-            "split": question["split"],
-            "standalone_query": question["standalone_query"],
-            "question_version": question["question_version"],
-        }
-        for question in questions
-    ]
+    if protocol == "P1":
+        question_snapshot = [
+            {
+                "id": question["id"],
+                "split": question["split"],
+                "standalone_query": question["standalone_query"],
+                "question_version": question["question_version"],
+            }
+            for question in questions
+        ]
+    else:
+        question_snapshot = [
+            {
+                "id": question["id"],
+                "split": question["split"],
+                "question_version": question["question_version"],
+            }
+            for question in questions
+        ]
     payload = {
         "schema_version": SCHEMA_VERSION,
         "runner_version": RUNNER_VERSION,
-        "protocol": "P1",
+        "protocol": protocol,
         "method": "dense",
         "question_snapshot": question_snapshot,
         "resources": resources,
     }
+    if protocol == "P2":
+        payload["rewrite"] = rewrite_identity
     digest = _canonical_sha256(payload)
-    return f"p1-dense-{digest[:12]}", digest, _canonical_sha256(
-        question_snapshot
+    return (
+        f"{protocol.lower()}-dense-{digest[:12]}",
+        digest,
+        _canonical_sha256(question_snapshot),
     )
 
 
@@ -174,6 +230,8 @@ def _summary_payload(
     run_dir: Path,
     processed_this_run: int,
     reused_this_run: int,
+    protocol: str = "P1",
+    rewrite_identity: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     statuses: dict[str, str] = {}
     entries: list[dict[str, Any]] = []
@@ -219,14 +277,16 @@ def _summary_payload(
     empty = counts["completed_empty"]
     failed = counts["failed"] + counts.get("corrupt_result", 0)
     pending = counts["pending"]
-    return {
+    summary = {
         "schema_version": SCHEMA_VERSION,
         "runner_version": RUNNER_VERSION,
         "run_id": run_id,
         "run_version": run_version,
-        "protocol": "P1",
+        "protocol": protocol,
         "method": "dense",
-        "query_source": "standalone_query",
+        "query_source": (
+            "standalone_query" if protocol == "P1" else "auto_rewrite"
+        ),
         "candidate_depth": CANDIDATE_DEPTH,
         "final_depth": FINAL_DEPTH,
         "question_set_sha256": question_set_sha256,
@@ -257,6 +317,9 @@ def _summary_payload(
         "implementation_sha256": resources.get("implementation_sha256"),
         "questions": entries,
     }
+    if protocol == "P2":
+        summary["rewrite"] = rewrite_identity
+    return summary
 
 
 def run_dense_batch(
@@ -273,12 +336,22 @@ def run_dense_batch(
     chunk_config_path: Path = DEFAULT_CHUNK_CONFIG_PATH,
     metadata_path: Path = DEFAULT_METADATA_PATH,
     text_dir: Path = DEFAULT_TEXT_DIR,
+    protocol: str = "P1",
+    rewrite_run_dir: Path | None = None,
 ) -> dict[str, Any]:
+    normalized_protocol = protocol.strip().upper()
+    if normalized_protocol not in {"P1", "P2"}:
+        raise ValueError("检索协议只能是 P1 或 P2")
     questions = load_batch_questions(
         Path(questions_dir),
         split=split,
         from_id=from_id,
         to_id=to_id,
+    )
+    plans, rewrite_identity = _question_plans(
+        questions,
+        protocol=normalized_protocol,
+        rewrite_run_dir=rewrite_run_dir,
     )
     resources = _dense_resource_identity(
         dense_dir=Path(dense_dir),
@@ -294,13 +367,20 @@ def run_dense_batch(
         [_file_sha256(path) for path in _IMPLEMENTATION_PATHS]
     )
     run_id, run_version, question_set_sha256 = _run_identity(
-        questions, resources
+        questions,
+        resources,
+        protocol=normalized_protocol,
+        rewrite_identity=rewrite_identity,
     )
     selection = {
         "questions_dir": str(Path(questions_dir)),
         "split": split.strip().lower(),
         "from_id": from_id,
         "to_id": to_id,
+        "protocol": normalized_protocol,
+        "rewrite_run_dir": (
+            str(Path(rewrite_run_dir)) if rewrite_run_dir is not None else None
+        ),
     }
     run_dir = Path(output_dir) / run_id
     questions_output_dir = run_dir / "questions"
@@ -319,6 +399,13 @@ def run_dense_batch(
     processed = 0
     reused = 0
     for question in questions:
+        plan = plans[question["id"]]
+        rewrite_snapshot = plan["rewrite_snapshot"]
+        rewrite_snapshot_sha256 = (
+            rewrite_snapshot.get("sha256")
+            if isinstance(rewrite_snapshot, dict)
+            else None
+        )
         result_path = questions_output_dir / f"{question['id']}.json"
         if result_path.is_file():
             try:
@@ -329,6 +416,10 @@ def run_dense_batch(
                 existing,
                 run_version=run_version,
                 question=question,
+                protocol=normalized_protocol,
+                query=plan["query"],
+                query_source=plan["query_source"],
+                rewrite_snapshot_sha256=rewrite_snapshot_sha256,
             ):
                 reused += 1
                 continue
@@ -341,14 +432,14 @@ def run_dense_batch(
             "runner_version": RUNNER_VERSION,
             "run_id": run_id,
             "run_version": run_version,
-            "protocol": "P1",
+            "protocol": normalized_protocol,
             "method": "dense",
             "question_id": question["id"],
             "split": question["split"],
             "question_version": question["question_version"],
             "question_source_path": str(question["source_path"]),
-            "query": question["standalone_query"],
-            "query_source": "standalone_query",
+            "query": plan["query"],
+            "query_source": plan["query_source"],
             "candidate_depth": CANDIDATE_DEPTH,
             "final_depth": FINAL_DEPTH,
             "attempt": attempt_number,
@@ -369,7 +460,11 @@ def run_dense_batch(
                 "chunk_count": resources.get("chunk_count"),
             },
         }
+        if normalized_protocol == "P2":
+            base_payload["rewrite_snapshot"] = rewrite_snapshot
         try:
+            if not plan["available"]:
+                raise ValueError(plan["rewrite_error"] or "P2 改写快照不可用")
             if retriever is None and retriever_error is None:
                 try:
                     retriever = PaperRetriever(
@@ -383,7 +478,7 @@ def run_dense_batch(
                 raise retriever_error
             assert retriever is not None
             search_result = retriever.search_timed(
-                question["standalone_query"]
+                plan["query"]
             )
             hits = search_result["hits"]
             chunk_ids = [hit["chunk_id"] for hit in hits]
@@ -430,6 +525,8 @@ def run_dense_batch(
                     "elapsed_ms": elapsed_ms,
                 }
             )
+            if not plan["available"]:
+                base_payload["error_type"] = "rewrite_unavailable"
         _append_attempt(
             attempts_path,
             {
@@ -455,6 +552,8 @@ def run_dense_batch(
                 run_dir=run_dir,
                 processed_this_run=processed,
                 reused_this_run=reused,
+                protocol=normalized_protocol,
+                rewrite_identity=rewrite_identity,
             ),
         )
     summary = _summary_payload(
@@ -467,6 +566,8 @@ def run_dense_batch(
         run_dir=run_dir,
         processed_this_run=processed,
         reused_this_run=reused,
+        protocol=normalized_protocol,
+        rewrite_identity=rewrite_identity,
     )
     _atomic_write_json(run_dir / "summary.json", summary)
     return {**summary, "run_dir": str(run_dir)}

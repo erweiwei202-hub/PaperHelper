@@ -452,7 +452,6 @@ def _run_identity(
         "runner_version": RUNNER_VERSION,
         "source_run_id": source["summary"].get("run_id"),
         "source_run_version": source["summary"].get("run_version"),
-        "source_summary_sha256": source["summary_sha256"],
         "protocol": source["protocol"],
         "base_method": source["method"],
         "reranker": getattr(reranker, "identity", None),
