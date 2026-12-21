@@ -51,6 +51,7 @@ from myagent.rerank import (
     MODEL_DIR as DEFAULT_RERANK_MODEL_DIR,
 )
 from myagent.review_pool import DEFAULT_REVIEW_ROOT
+from myagent.evidence_review import DEFAULT_EVIDENCE_REVIEW_ROOT
 from myagent.query_rewrite import (
     DEFAULT_LOCAL_MODEL_DIR,
     DEFAULT_OUTPUT_DIR as DEFAULT_REWRITE_OUTPUT_DIR,
@@ -999,6 +1000,134 @@ def build_parser() -> ArgumentParser:
         "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
     )
 
+    evidence_review_command = commands.add_parser(
+        "evidence-review",
+        help="全量 AI 证据复核：盲审导出、合规审计、幂等导入、等价提案与报告",
+    )
+    evidence_review_actions = evidence_review_command.add_subparsers(
+        dest="evidence_review_action", required=True
+    )
+
+    evidence_init = evidence_review_actions.add_parser(
+        "init", help="初始化或同步某一划分的独立复核状态"
+    )
+    evidence_init.add_argument(
+        "--pool-root",
+        type=Path,
+        default=Path("data/retrieval/review"),
+        help="候选池根目录（含 pool/pool.json）",
+    )
+    evidence_init.add_argument(
+        "--question-root",
+        type=Path,
+        default=None,
+        help="可选题库根目录；提供时校验题目快照与版本",
+    )
+    evidence_init.add_argument(
+        "--chunks",
+        type=Path,
+        default=None,
+        help="可选块文件 JSONL；提供时校验块正文与摘要",
+    )
+    evidence_init.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_init.add_argument("--split", default="dev")
+    evidence_init.add_argument("--reviewer-id", default="codex-ai-reviewer")
+    evidence_init.add_argument("--model", default="codex")
+
+    evidence_view = evidence_review_actions.add_parser(
+        "view", help="导出隐藏检索方式、排名、分数与先前结论的盲审视图"
+    )
+    evidence_view.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_view.add_argument("--split", default="dev")
+    evidence_view.add_argument("--question", default=None)
+    evidence_view.add_argument("--pending-only", action="store_true")
+    evidence_view.add_argument("--output", type=Path, default=None)
+
+    evidence_audit = evidence_review_actions.add_parser(
+        "audit-legacy", help="逐项审计旧初筛与旧逐项记录，仅复用合规记录"
+    )
+    evidence_audit.add_argument(
+        "--pool-root",
+        type=Path,
+        default=Path("data/retrieval/review"),
+    )
+    evidence_audit.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_audit.add_argument("--split", default="dev")
+    evidence_audit.add_argument(
+        "--apply-reusable",
+        action="store_true",
+        help="将通过合规审计的旧逐项记录纳入当前复核状态",
+    )
+
+    evidence_import = evidence_review_actions.add_parser(
+        "import", help="导入逐项 AI 复核决策（JSON 数组或 decisions 对象）"
+    )
+    evidence_import.add_argument("--input", type=Path, required=True)
+    evidence_import.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_import.add_argument("--split", default="dev")
+    evidence_import.add_argument("--reviewer-id", default="codex-ai-reviewer")
+    evidence_import.add_argument("--model", default="codex")
+
+    evidence_propose = evidence_review_actions.add_parser(
+        "propose", help="写入等价证据提案 sidecar 并对照已确认判例"
+    )
+    evidence_propose.add_argument("--input", type=Path, required=True)
+    evidence_propose.add_argument(
+        "--confirmed-cases", type=Path, default=None
+    )
+    evidence_propose.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_propose.add_argument("--split", default="dev")
+    evidence_propose.add_argument("--reviewer-id", default="codex-ai-reviewer")
+
+    evidence_report = evidence_review_actions.add_parser(
+        "report", help="生成当前划分的复核 JSON 与 Markdown 报告"
+    )
+    evidence_report.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_report.add_argument("--split", default="dev")
+
+    evidence_resume = evidence_review_actions.add_parser(
+        "resume", help="查看断点恢复所需的待审、过期与待判定项"
+    )
+    evidence_resume.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_resume.add_argument("--split", default="dev")
+
+    evidence_versions = evidence_review_actions.add_parser(
+        "versions", help="列出不可变复核版本"
+    )
+    evidence_versions.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_versions.add_argument("--split", default="dev")
     correction_root = (
         PROJECT_ROOT / "data" / "retrieval" / "review-pilot-v4"
     )
@@ -1422,6 +1551,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_bge_smoke(args, parser)
     if args.command == "review-pool":
         return _run_review_pool(args, parser)
+    if args.command == "evidence-review":
+        return _run_evidence_review(args, parser)
     if args.command == "label-corrections":
         return _run_label_corrections(args, parser)
     if args.command == "score-report":
@@ -2573,6 +2704,219 @@ def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))
     parser.error(f"未知 review-pool 操作：{args.review_action}")
+    return 2
+
+
+def _read_evidence_list(
+    path: Path, *, plural_key: str, singular_key: str
+) -> list[dict]:
+    try:
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"JSON 文件格式无效：{path}") from error
+    if isinstance(payload, dict):
+        for key in (plural_key, singular_key, "items"):
+            if key in payload:
+                payload = payload[key]
+                break
+    if not isinstance(payload, list) or any(
+        not isinstance(item, dict) for item in payload
+    ):
+        raise ValueError(
+            f"文件必须是 JSON 数组或含 {plural_key} 数组的对象：{path}"
+        )
+    return payload
+
+
+def _run_evidence_review(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.evidence_review import (
+        add_equivalent_evidence_proposals,
+        apply_reusable_legacy_reviews,
+        audit_legacy_annotations,
+        export_blind_view,
+        import_review_decisions,
+        initialize_review,
+        list_review_versions,
+        resume_review,
+        write_review_report,
+    )
+
+    try:
+        if args.evidence_review_action == "init":
+            summary = initialize_review(
+                args.pool_root,
+                args.output_root,
+                split=args.split,
+                question_root=args.question_root,
+                chunks=args.chunks,
+                reviewer_id=args.reviewer_id,
+                model=args.model,
+            )
+            print(
+                f"证据复核 {summary['split']}："
+                f"分母 {summary['total_pairs']}，"
+                f"支持 {summary['supported_pairs']}，"
+                f"无支持 {summary['reviewed_no_support_pairs']}，"
+                f"待判 {summary['unresolved_pairs']}，"
+                f"待审 {summary['pending_pairs']}，"
+                f"过期 {summary['stale_pairs']}；"
+                f"复核版本 v{summary['review_version']}，"
+                f"同步变化 {'是' if summary['state_changed'] else '否'}"
+            )
+            print(
+                f"状态文件：{display_path(args.output_root / 'splits' / args.split / 'review_state.json')}"
+            )
+            return 0
+        if args.evidence_review_action == "view":
+            view = export_blind_view(
+                args.output_root,
+                args.split,
+                question_id=args.question,
+                pending_only=args.pending_only,
+                output=args.output,
+            )
+            item_count = len(view["items"])
+            if args.output is not None:
+                print(
+                    f"盲审视图 {item_count} 项：{display_path(args.output)}"
+                )
+            else:
+                print(
+                    f"盲审视图 {item_count} 项；使用 --output 保存完整盲审 JSON"
+                )
+            return 0
+        if args.evidence_review_action == "audit-legacy":
+            audit = audit_legacy_annotations(
+                args.pool_root,
+                output_root=args.output_root,
+                split=args.split,
+            )
+            summary = audit["summary"]
+            print(
+                f"旧记录审计：共 {summary['total_pairs']} 项，"
+                f"沿用初筛 {summary['legacy_screen_accepted']}，"
+                f"旧逐项 {summary['legacy_adjudicated']}，"
+                f"可复用 {summary['reusable']}，"
+                f"需重审 {summary['new_review_required']}"
+            )
+            if args.apply_reusable:
+                reused = apply_reusable_legacy_reviews(
+                    args.output_root,
+                    args.split,
+                    pool_root=args.pool_root,
+                    audit=audit,
+                )
+                print(
+                    f"已复用合规旧记录 {reused['reused']} 项；"
+                    f"复核版本 v{reused['review_version']}"
+                )
+            return 0
+        if args.evidence_review_action == "import":
+            decisions = _read_evidence_list(
+                args.input, plural_key="decisions", singular_key="decision"
+            )
+            summary = import_review_decisions(
+                args.output_root,
+                args.split,
+                decisions,
+                reviewer_id=args.reviewer_id,
+                model=args.model,
+            )
+            counts = summary["counts"]
+            print(
+                f"导入逐项复核 {summary['processed']} 项："
+                f"新增/更新 {summary['changed']}，"
+                f"无变化 {summary['unchanged']}，"
+                f"批内重复 {summary['duplicate_ignored']}；"
+                f"支持 {counts['supported_pairs']}，"
+                f"无支持 {counts['reviewed_no_support_pairs']}，"
+                f"待判 {counts['unresolved_pairs']}，"
+                f"待审 {counts['pending_pairs']}，"
+                f"过期 {counts['stale_pairs']}；"
+                f"完成率 {counts['completed_review_coverage']:.2%}，"
+                f"复核版本 v{summary['review_version']}"
+            )
+            return 0
+        if args.evidence_review_action == "propose":
+            proposals = _read_evidence_list(
+                args.input,
+                plural_key="proposals",
+                singular_key="proposal",
+            )
+            confirmed = (
+                _read_evidence_list(
+                    args.confirmed_cases,
+                    plural_key="confirmed_cases",
+                    singular_key="confirmed_case",
+                )
+                if args.confirmed_cases is not None
+                else None
+            )
+            summary = add_equivalent_evidence_proposals(
+                args.output_root,
+                args.split,
+                proposals,
+                reviewer_id=args.reviewer_id,
+                confirmed_cases=confirmed,
+            )
+            line = (
+                f"等价证据提案：共 {summary['total_proposals']} 项，"
+                f"本次变化 {summary['changed']}，"
+                f"提案版本 v{summary['version']}"
+            )
+            if summary["confirmed_case_summary"] is not None:
+                confirmed_summary = summary["confirmed_case_summary"]
+                line += (
+                    f"；确认判例 {confirmed_summary['confirmed_cases']}，"
+                    f"一致 {confirmed_summary['matches']}，"
+                    f"差异 {confirmed_summary['differences']}"
+                )
+            print(line)
+            return 0
+        if args.evidence_review_action == "report":
+            report = write_review_report(args.output_root, args.split)
+            summary = report["summary"]
+            print(
+                f"复核报告：{summary['total_pairs']} 项，"
+                f"完成 {summary['completed_review_pairs']}，"
+                f"待判 {summary['unresolved_pairs']}，"
+                f"待审 {summary['pending_pairs']}，"
+                f"过期 {summary['stale_pairs']}，"
+                f"改判 {summary['changed_from_v2_pairs']}，"
+                f"等价提案 {summary['equivalent_evidence_proposals']}，"
+                f"实际人工 0"
+            )
+            print(
+                f"结果文档：{display_path(args.output_root / 'splits' / args.split / 'report.md')}；"
+                f"JSON：{display_path(args.output_root / 'splits' / args.split / 'report.json')}"
+            )
+            return 0
+        if args.evidence_review_action == "resume":
+            summary = resume_review(args.output_root, args.split)
+            print(
+                f"断点恢复：待审 {len(summary['pending'])}，"
+                f"过期 {len(summary['stale'])}，"
+                f"待判 {len(summary['unresolved'])}，"
+                f"复核版本 v{summary['review_version']}"
+            )
+            return 0
+        if args.evidence_review_action == "versions":
+            versions = list_review_versions(args.output_root, args.split)
+            if not versions:
+                print("尚无复核版本")
+            for item in versions:
+                counts = item.get("counts", {})
+                print(
+                    f"v{item['version']}：池 {str(item['pool_version'])[:12]}，"
+                    f"完成 {counts.get('completed_review_pairs', 0)}/"
+                    f"{counts.get('total_pairs', 0)}，{item.get('updated_at', '')}"
+                )
+            return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    parser.error(
+        f"未知 evidence-review 操作：{args.evidence_review_action}"
+    )
     return 2
 
 
