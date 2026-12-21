@@ -39,6 +39,10 @@ STATUS_HUMAN_CONFIRMED = "human_confirmed"
 STATUS_HUMAN_CONFIRMED_EMPTY = "human_confirmed_empty"
 STATUS_AI_ACCEPTED = "ai_accepted"
 STATUS_AI_ACCEPTED_EMPTY = "ai_accepted_empty"
+STATUS_AI_AGENT_ADJUDICATED = "ai_agent_adjudicated"
+STATUS_AI_AGENT_ADJUDICATED_EMPTY = "ai_agent_adjudicated_empty"
+STATUS_AI_AGENT_SCREEN_ACCEPTED = "ai_agent_screen_accepted"
+STATUS_AI_AGENT_SCREEN_ACCEPTED_EMPTY = "ai_agent_screen_accepted_empty"
 USER_WAIVED_AI_SOURCE = "user_waived_ai"
 STATUS_USER_WAIVED_AI = "user_waived_ai"
 STATUS_USER_WAIVED_AI_EMPTY = "user_waived_ai_empty"
@@ -1540,6 +1544,191 @@ def accept_ai_without_human_review(
     }
 
 
+def label_with_ai_agent(
+    output_root: Path,
+    decisions: Sequence[Mapping[str, Any]],
+    *,
+    reviewer_id: str,
+    policy: str,
+    labeled_at: str | None = None,
+) -> dict[str, Any]:
+    """由 AI 标注者完成统一标注，不记作人工复核。
+
+    决策文件中的题块对表示 AI 标注者逐项复核后的最终 facets。未列入决策
+    文件的题块保留高置信初筛结果，但来源单独记为初筛接受，便于后续追溯
+    逐项复核量和仍需补查的范围。
+    """
+    reviewer = str(reviewer_id).strip()
+    labeling_policy = str(policy).strip()
+    if not reviewer:
+        raise ValueError("AI 标注必须填写 reviewer_id")
+    if not labeling_policy:
+        raise ValueError("AI 标注必须填写 policy")
+
+    output_root = Path(output_root)
+    pool = _load_pool(output_root)
+    state = _load_state(output_root, pool)
+    _require_complete_ai_review(state, pool)
+    timestamp = (
+        str(labeled_at).strip()
+        if labeled_at is not None and str(labeled_at).strip()
+        else datetime.now(timezone.utc).isoformat()
+    )
+
+    reviewed: dict[tuple[str, str], dict[str, Any]] = {}
+    for decision in decisions:
+        question_id = str(decision.get("question_id", "")).strip()
+        chunk_id = str(decision.get("chunk_id", "")).strip()
+        key = (question_id, chunk_id)
+        if key in reviewed:
+            raise ValueError(
+                f"同一 AI 标注项重复出现：{question_id}/{chunk_id}"
+            )
+        question = pool["questions"].get(question_id)
+        if question is None or chunk_id not in question["pairs"]:
+            raise ValueError(
+                f"AI 标注项不在当前候选池：{question_id}/{chunk_id}"
+            )
+        reviewed[key] = {
+            "facets": _normalize_facets(
+                decision.get("facets", []), question
+            ),
+            "rationale": str(decision.get("rationale", "")).strip(),
+        }
+
+    changed = 0
+    adjudicated = 0
+    screen_accepted = 0
+    positive_pairs = 0
+    empty_pairs = 0
+    for question_id, chunk_id in _all_chunk_ids(pool):
+        pair = pair_state(state, question_id, chunk_id)
+        ai = pair.get("ai") or {}
+        decision = reviewed.get((question_id, chunk_id))
+        is_reviewed = decision is not None
+        facets = (
+            decision["facets"]
+            if decision is not None
+            else sorted(ai.get("facets", []))
+        )
+        source = (
+            STATUS_AI_AGENT_ADJUDICATED
+            if is_reviewed
+            else STATUS_AI_AGENT_SCREEN_ACCEPTED
+        )
+        rationale = (
+            decision["rationale"]
+            if decision is not None
+            else "保留高置信 AI 初筛，未纳入本次逐项复核范围"
+        )
+        if not rationale:
+            rationale = "逐项复核后维持当前 AI 初筛结论"
+        final: dict[str, Any] = {
+            "facets": facets,
+            "source": source,
+            "reviewer_id": reviewer,
+            "rationale": rationale,
+            "model": ai.get("model", ""),
+            "prompt_version": ai.get("prompt_version", ""),
+            "labeling": {
+                "decision": "ai_label_without_human_review",
+                "policy": labeling_policy,
+                "reviewer_id": reviewer,
+                "reviewed_by_agent": is_reviewed,
+                "human_review_claim": False,
+                "labeled_at": timestamp,
+            },
+        }
+        for field in AI_EVIDENCE_FIELDS:
+            if field in ai:
+                final[field] = deepcopy(ai[field])
+        if pair.get("final") != final:
+            state["sequence"] = int(state.get("sequence", 0)) + 1
+            pair["final"] = final
+            pair["review_status"] = (
+                (
+                    STATUS_AI_AGENT_ADJUDICATED_EMPTY
+                    if not facets
+                    else STATUS_AI_AGENT_ADJUDICATED
+                )
+                if is_reviewed
+                else (
+                    STATUS_AI_AGENT_SCREEN_ACCEPTED_EMPTY
+                    if not facets
+                    else STATUS_AI_AGENT_SCREEN_ACCEPTED
+                )
+            )
+            pair.setdefault("history", []).append(
+                {
+                    "sequence": state["sequence"],
+                    "event": "ai_agent_label",
+                    "facets": facets,
+                    "reviewer_id": reviewer,
+                    "reviewed_by_agent": is_reviewed,
+                    "policy": labeling_policy,
+                    "labeled_at": timestamp,
+                }
+            )
+            changed += 1
+        adjudicated += int(is_reviewed)
+        screen_accepted += int(not is_reviewed)
+        positive_pairs += int(bool(facets))
+        empty_pairs += int(not facets)
+
+    if (
+        changed == 0
+        and isinstance(state.get("ai_agent_labeling"), Mapping)
+        and state["ai_agent_labeling"].get("reviewed_pairs")
+        == len(reviewed)
+    ):
+        return {
+            "changed": 0,
+            "total_pairs": adjudicated + screen_accepted,
+            "reviewed_pairs": adjudicated,
+            "screen_accepted_pairs": screen_accepted,
+            "positive_pairs": positive_pairs,
+            "empty_pairs": empty_pairs,
+            "annotation_version": state["annotation_version"],
+            "pool_version": pool["pool_version"],
+            "reviewer_id": reviewer,
+        }
+
+    state["ai_agent_labeling"] = {
+        "pool_version": pool["pool_version"],
+        "reviewer_id": reviewer,
+        "policy": labeling_policy,
+        "labeled_at": timestamp,
+        "decision": "ai_label_without_human_review",
+        "scope": "all_pairs_in_pool",
+        "total_pairs": adjudicated + screen_accepted,
+        "reviewed_pairs": adjudicated,
+        "screen_accepted_pairs": screen_accepted,
+        "positive_pairs": positive_pairs,
+        "empty_pairs": empty_pairs,
+        "human_review_claim": False,
+        "note": "AI 标注取代先前整批弃核口径；逐项复核和初筛接受分开记录",
+    }
+    state.pop("user_ai_waiver", None)
+    snapshot = _snapshot_annotation_version(
+        output_root,
+        state,
+        pool,
+        reason=f"AI 标注者完成统一标注：{labeling_policy}",
+    )
+    _save_state(output_root, state)
+    return {
+        "changed": changed,
+        "total_pairs": adjudicated + screen_accepted,
+        "reviewed_pairs": adjudicated,
+        "screen_accepted_pairs": screen_accepted,
+        "positive_pairs": positive_pairs,
+        "empty_pairs": empty_pairs,
+        "annotation_version": snapshot["annotation_version"],
+        "pool_version": pool["pool_version"],
+        "reviewer_id": reviewer,
+    }
+
+
 def build_review_queue_view(
     output_root: Path,
     *,
@@ -1639,6 +1828,10 @@ def _annotation_payload(
         payload["ai_acceptance"] = deepcopy(state["ai_acceptance"])
     if isinstance(state.get("user_ai_waiver"), Mapping):
         payload["user_ai_waiver"] = deepcopy(state["user_ai_waiver"])
+    if isinstance(state.get("ai_agent_labeling"), Mapping):
+        payload["ai_agent_labeling"] = deepcopy(
+            state["ai_agent_labeling"]
+        )
     return payload
 
 
@@ -1850,5 +2043,9 @@ def export_reviewed_pool(
     if isinstance(payload.get("user_ai_waiver"), Mapping):
         exported["user_ai_waiver"] = deepcopy(
             payload["user_ai_waiver"]
+        )
+    if isinstance(payload.get("ai_agent_labeling"), Mapping):
+        exported["ai_agent_labeling"] = deepcopy(
+            payload["ai_agent_labeling"]
         )
     return exported

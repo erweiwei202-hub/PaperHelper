@@ -74,6 +74,16 @@ def _annotation_identity(
             "user_waived_ai_pairs"
         ),
         "user_ai_waiver": annotation.get("user_ai_waiver"),
+        "ai_agent_adjudicated_pairs": annotation.get(
+            "ai_agent_adjudicated_pairs"
+        ),
+        "ai_agent_screen_accepted_pairs": annotation.get(
+            "ai_agent_screen_accepted_pairs"
+        ),
+        "ai_agent_labeled_pairs": annotation.get(
+            "ai_agent_labeled_pairs"
+        ),
+        "ai_agent_labeling": annotation.get("ai_agent_labeling"),
     }
 
 
@@ -746,11 +756,35 @@ def _review_gate(
         and user_ai_waiver.get("reason")
         and user_ai_waiver.get("person_review_claim") is False
     )
+    ai_agent_labeled_pairs = int(
+        annotations.get("ai_agent_labeled_pairs", 0)
+    )
+    raw_agent_labeling = annotations.get("ai_agent_labeling")
+    ai_agent_labeling = (
+        dict(raw_agent_labeling)
+        if isinstance(raw_agent_labeling, Mapping)
+        else None
+    )
+    ai_agent_label_valid = bool(
+        ai_agent_labeling
+        and ai_agent_labeling.get("decision")
+        == "ai_label_without_human_review"
+        and ai_agent_labeling.get("reviewer_id")
+        and ai_agent_labeling.get("policy")
+        and ai_agent_labeling.get("human_review_claim") is False
+    )
     calculation_ready = (
         reviewed_pairs > 0
         and pending_pairs == 0
         and disputed_pairs == 0
-        and (actual_human_pairs > 0 or (waiver_valid and user_waived_ai_pairs > 0))
+        and (
+            actual_human_pairs > 0
+            or (waiver_valid and user_waived_ai_pairs > 0)
+            or (
+                ai_agent_label_valid
+                and ai_agent_labeled_pairs > 0
+            )
+        )
     )
     return {
         "annotation_version": annotations.get("version"),
@@ -760,6 +794,14 @@ def _review_gate(
         "ai_accepted_pairs": ai_accepted_pairs,
         "user_waived_ai_pairs": user_waived_ai_pairs,
         "user_ai_waiver": user_ai_waiver,
+        "ai_agent_adjudicated_pairs": annotations.get(
+            "ai_agent_adjudicated_pairs", 0
+        ),
+        "ai_agent_screen_accepted_pairs": annotations.get(
+            "ai_agent_screen_accepted_pairs", 0
+        ),
+        "ai_agent_labeled_pairs": ai_agent_labeled_pairs,
+        "ai_agent_labeling": ai_agent_labeling,
         "pending_review_pairs": pending_pairs,
         "disputed_pairs": disputed_pairs,
         "calculation_ready": calculation_ready,
@@ -772,9 +814,14 @@ def _review_gate(
         "selection_ready_under_user_waiver": (
             calculation_ready and waiver_valid
         ),
+        "selection_ready_under_ai_agent_labels": (
+            calculation_ready and ai_agent_label_valid
+        ),
         "review_basis": (
             "human_reviewed"
             if actual_human_pairs > 0 and pending_pairs == 0 and disputed_pairs == 0
+            else "ai_agent_labeled"
+            if calculation_ready and ai_agent_label_valid
             else "user_waived_ai_only"
             if calculation_ready and waiver_valid
             else "incomplete"
@@ -1139,12 +1186,22 @@ def format_pilot_matrix_report(report: Mapping[str, Any]) -> str:
             f"{review['pending_review_pairs']}，争议 "
             f"{review['disputed_pairs']}"
         ),
-        (
+    ]
+    if review.get("ai_agent_labeled_pairs"):
+        lines.append(
+            f"AI 标注 {review['ai_agent_labeled_pairs']} 项"
+            f"（逐项复核 {review.get('ai_agent_adjudicated_pairs', 0)}，"
+            f"接受高置信初筛 "
+            f"{review.get('ai_agent_screen_accepted_pairs', 0)}），"
+            f"审查依据 {review.get('review_basis')}，"
+            f"正式人工选型门槛 {review.get('formal_selection_ready')}"
+        )
+    if review.get("user_waived_ai_pairs"):
+        lines.append(
             f"用户整批弃核接受 AI {review.get('user_waived_ai_pairs', 0)}，"
             f"审查依据 {review.get('review_basis')}，"
             f"正式人工选型门槛 {review.get('formal_selection_ready')}"
-        ),
-    ]
+        )
     pool = report.get("candidate_pool")
     if pool:
         lines.append(

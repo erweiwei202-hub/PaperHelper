@@ -940,6 +940,27 @@ def build_parser() -> ArgumentParser:
         "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
     )
 
+    review_agent = review_actions.add_parser(
+        "ai-agent-label",
+        help="由 AI 标注者逐项复核并完成统一标注；不计作人工审核",
+    )
+    review_agent.add_argument(
+        "--input", type=Path, required=True, help="AI 逐项标注 JSON 决策文件"
+    )
+    review_agent.add_argument("--reviewer-id", required=True)
+    review_agent.add_argument("--policy", required=True)
+    review_agent.add_argument(
+        "--labeled-at", default=None, help="可选 ISO-8601 标注时间"
+    )
+    review_agent.add_argument(
+        "--confirm",
+        action="store_true",
+        help="确认 AI 标注结果，且不把它计作人工逐项复核",
+    )
+    review_agent.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+
     review_add = review_actions.add_parser(
         "add-equivalent", help="补入新等价证据并生成新标注版本"
     )
@@ -2161,6 +2182,7 @@ def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
         build_review_queue_view,
         create_human_review_queue,
         export_reviewed_pool,
+        label_with_ai_agent,
         load_annotation_version,
         screen_ai_reviews,
     )
@@ -2240,6 +2262,29 @@ def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
                 f"{summary['uncertain_accepted_as_empty_pairs']}）；"
                 f"实际人工审核仍为 "
                 f"{summary['actual_human_reviewed_pairs']}，"
+                f"标注版本 v{summary['annotation_version']}"
+            )
+            return 0
+        if args.review_action == "ai-agent-label":
+            if not args.confirm:
+                raise ValueError(
+                    "ai-agent-label 必须显式传入 --confirm；"
+                    "该操作把 AI 标注与人工复核分开记录"
+                )
+            summary = label_with_ai_agent(
+                args.output_root,
+                _read_decision_file(args.input),
+                reviewer_id=args.reviewer_id,
+                policy=args.policy,
+                labeled_at=args.labeled_at,
+            )
+            print(
+                f"AI 标注 {summary['total_pairs']} 项"
+                f"（逐项复核 {summary['reviewed_pairs']}，"
+                f"接受高置信初筛 {summary['screen_accepted_pairs']}；"
+                f"正例 {summary['positive_pairs']}，"
+                f"空集 {summary['empty_pairs']}）；"
+                f"实际人工审核仍为 0，"
                 f"标注版本 v{summary['annotation_version']}"
             )
             return 0

@@ -866,6 +866,108 @@ def test_accept_ai_waiver_records_bulk_user_decision_without_claiming_review(
     assert repeated["annotation_version"] == result["annotation_version"]
 
 
+def test_ai_agent_label_records_item_review_without_claiming_human_review(
+    tmp_path: Path,
+) -> None:
+    from myagent.pilot_matrix import _review_gate
+    from myagent.review_pool import (
+        apply_ai_reviews,
+        build_candidate_pool,
+        export_reviewed_pool,
+        label_with_ai_agent,
+        review_item_id,
+    )
+    from myagent.scoring_report import _load_annotations
+
+    runs, questions, chunks = build_fixture(tmp_path)
+    output = tmp_path / "review"
+    pool = build_candidate_pool(
+        run_dirs=runs,
+        question_root=questions,
+        output_root=output,
+        chunks=chunks,
+    )
+    item = lambda chunk_id: review_item_id(
+        pool["pool_version"], "DEV-001", chunk_id
+    )
+    apply_ai_reviews(
+        output,
+        [
+            {
+                "question_id": "DEV-001",
+                "review_item_id": item(chunk_id),
+                "facets": facets,
+                "rationale": chunk_id,
+                "model": "Xenova/bge-m3",
+            }
+            for chunk_id, facets in (
+                ("A", ["F1"]),
+                ("B", []),
+                ("C", ["F1", "F2"]),
+                ("D", []),
+            )
+        ],
+    )
+
+    result = label_with_ai_agent(
+        output,
+        [
+            {
+                "question_id": "DEV-001",
+                "chunk_id": "D",
+                "facets": [],
+                "rationale": "逐项复核后没有直接支持",
+            }
+        ],
+        reviewer_id="codex-agent",
+        policy="AI 复核初始映射、灰区和边界候选，其余保留高置信初筛",
+        labeled_at="2026-12-22T00:00:00+00:00",
+    )
+
+    assert result["total_pairs"] == 4
+    assert result["reviewed_pairs"] == 1
+    assert result["screen_accepted_pairs"] == 3
+    assert result["positive_pairs"] == 2
+    assert result["empty_pairs"] == 2
+
+    exported = export_reviewed_pool(output)
+    assert exported["ai_agent_labeling"]["reviewed_pairs"] == 1
+    assert exported["ai_agent_labeling"]["human_review_claim"] is False
+    assert "user_ai_waiver" not in exported
+    provenance = exported["reviewed_provenance"]["DEV-001"]
+    assert provenance["D"]["final_source"] == "ai_agent_adjudicated"
+    assert provenance["A"]["final_source"] == "ai_agent_screen_accepted"
+    assert provenance["D"]["final"]["reviewer_id"] == "codex-agent"
+
+    loaded = _load_annotations(exported)
+    assert loaded["actual_human_reviewed_pairs"] == 0
+    assert loaded["ai_agent_adjudicated_pairs"] == 1
+    assert loaded["ai_agent_screen_accepted_pairs"] == 3
+    assert loaded["ai_agent_labeled_pairs"] == 4
+    gate = _review_gate(loaded)
+    assert gate["formal_selection_ready"] is False
+    assert gate["calculation_ready"] is True
+    assert gate["selection_ready_under_ai_agent_labels"] is True
+    assert gate["review_basis"] == "ai_agent_labeled"
+
+    repeated = label_with_ai_agent(
+        output,
+        [
+            {
+                "question_id": "DEV-001",
+                "chunk_id": "D",
+                "facets": [],
+                "rationale": "逐项复核后没有直接支持",
+            }
+        ],
+        reviewer_id="codex-agent",
+        policy="AI 复核初始映射、灰区和边界候选，其余保留高置信初筛",
+        labeled_at="2026-12-22T00:00:00+00:00",
+    )
+    assert repeated["changed"] == 0
+    assert repeated["annotation_version"] == result["annotation_version"]
+
+
 def test_accept_ai_reviews_rejects_unfinished_systematic_expansion(
     tmp_path: Path,
 ) -> None:

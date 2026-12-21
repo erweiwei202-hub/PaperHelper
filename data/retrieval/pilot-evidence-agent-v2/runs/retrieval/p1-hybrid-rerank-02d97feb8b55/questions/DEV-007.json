@@ -1,0 +1,4160 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p1-hybrid-rerank-02d97feb8b55",
+  "run_version": "02d97feb8b559fc48845015abb66f3b69d5c42838c6d6b732a13a565084d04d7",
+  "protocol": "P1",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-007",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-007.json",
+  "query": "在 OSWorld 论文的人工评测中，OSWorld 和 WebArena 任务各自的完成时间中位数是多少？用作对照的 WebArena 样本有多少个？",
+  "query_source": "standalone_query",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "chunk_id": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 873,
+      "line_end": 901,
+      "char_start": 26400,
+      "char_end": 27400,
+      "text_sha256": "2f7090e54697a2d937961df3ea8a9cf9bf60f9f4fd7cfd2684dbc712194f9092",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.03177805800756621
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 668,
+      "line_end": 828,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "319edbebf2f1476a9ed0cba9c2a3e6b04f56788dd64e1d3d4b813109ae047d9b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.031754032258064516
+    },
+    {
+      "rank": 3,
+      "chunk_id": "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.3 Data Statistics",
+      "section_heading_line": 579,
+      "line_start": 610,
+      "line_end": 635,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "83e646829bfe681a0d8ba1be425040c1df43961448a0d193f0df69c85587a63c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.030090497737556562
+    },
+    {
+      "rank": 4,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.02928692699490662
+    },
+    {
+      "rank": 5,
+      "chunk_id": "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 21,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "b55e8a707c4e6fce409670553afc6890c288235f4cc5e50be3ba379de7ff3e09",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.027479766610201392
+    },
+    {
+      "rank": 6,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.027205882352941177
+    },
+    {
+      "rank": 7,
+      "chunk_id": "osworld:unknown:l427-450:c16800-17800:3020d8db3917",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 427,
+      "line_end": 450,
+      "char_start": 16800,
+      "char_end": 17800,
+      "text_sha256": "3020d8db391723bef4f2fb6915a1850dea535fb4e9907771c29f2fa831d8279b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.02666666666666667
+    },
+    {
+      "rank": 8,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.01639344262295082
+    },
+    {
+      "rank": 9,
+      "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2945,
+      "line_end": 2957,
+      "char_start": 87200,
+      "char_end": 88200,
+      "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015873015873015872
+    },
+    {
+      "rank": 10,
+      "chunk_id": "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 1689,
+      "line_end": 1717,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "6271727d6a6d6ce35d7ecd0748b9d8aa0cf5b2829ee2236a6ee37b0df0c737db",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.015873015873015872
+    },
+    {
+      "rank": 11,
+      "chunk_id": "workarena:references:l1593-1623:c55200-56200:e5ecf0c3ced2",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "References",
+      "section_heading_line": 1327,
+      "line_start": 1593,
+      "line_end": 1623,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "e5ecf0c3ced2c777e6b4d7805ae271e994eea440b70a10be9b89690bc2f4dd07",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015625
+    },
+    {
+      "rank": 12,
+      "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2932,
+      "line_end": 2947,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015151515151515152
+    },
+    {
+      "rank": 13,
+      "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 123,
+      "line_end": 135,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015151515151515152
+    },
+    {
+      "rank": 14,
+      "chunk_id": "osworld:1-introduction:l103-116:c4000-5000:6360cbd5463d",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "1 Introduction",
+      "section_heading_line": 37,
+      "line_start": 103,
+      "line_end": 116,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "6360cbd5463dce1ac814214515c4ea6756713a665dff266c02dd1aa4398c3ac9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.014925373134328358
+    },
+    {
+      "rank": 15,
+      "chunk_id": "workarena:5-2-experimental-protocol:l833-914:c32000-33000:aa3f230878fb",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "5.2 Experimental Protocol",
+      "section_heading_line": 816,
+      "line_start": 833,
+      "line_end": 914,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "aa3f230878fb66e27db3f9b88d678ae6cae6dce7405c1ec0012f0fd4657d4700",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014925373134328358
+    },
+    {
+      "rank": 16,
+      "chunk_id": "workarena:unknown:l899-937:c32800-33800:b04324a3e8bd",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 899,
+      "line_end": 937,
+      "char_start": 32800,
+      "char_end": 33800,
+      "text_sha256": "b04324a3e8bdd3373313eac97c93262659f7062a8aee66036d803d192543919a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014492753623188406
+    },
+    {
+      "rank": 17,
+      "chunk_id": "webarena:2-we-bar-e-n-a-websites-as-an-environment-for-autonomous-agents:l163-200:c8000-9000:46311a7587bf",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "2 WE BAR E N A: WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS",
+      "section_heading_line": 160,
+      "line_start": 163,
+      "line_end": 200,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "46311a7587bfcf81c1ff83720a7b81cff5503c1854988978d35fd764237b51b7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014285714285714285
+    },
+    {
+      "rank": 18,
+      "chunk_id": "webarena:5-1-analysis:l779-874:c33600-34600:b008f863d7b1",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "5.1 ANALYSIS",
+      "section_heading_line": 742,
+      "line_start": 779,
+      "line_end": 874,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "b008f863d7b1103d61c0f027aa5e3b6c8328aa501ca258bf8dfe8e471609fddf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014285714285714285
+    },
+    {
+      "rank": 19,
+      "chunk_id": "osworld:references:l4780-4803:c141600-142600:053e1388db6d",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 4780,
+      "line_end": 4803,
+      "char_start": 141600,
+      "char_end": 142600,
+      "text_sha256": "053e1388db6dbcf6500907857b5bc966558ee1cf30e9bcb68a3ea34aab389a45",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.014084507042253521
+    },
+    {
+      "rank": 20,
+      "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "2 Related Works",
+      "section_heading_line": 172,
+      "line_start": 187,
+      "line_end": 205,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014084507042253521
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "chunk_id": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 873,
+      "line_end": 901,
+      "char_start": 26400,
+      "char_end": 27400,
+      "text_sha256": "2f7090e54697a2d937961df3ea8a9cf9bf60f9f4fd7cfd2684dbc712194f9092",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.03177805800756621
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 668,
+      "line_end": 828,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "319edbebf2f1476a9ed0cba9c2a3e6b04f56788dd64e1d3d4b813109ae047d9b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.031754032258064516
+    },
+    {
+      "rank": 3,
+      "chunk_id": "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.3 Data Statistics",
+      "section_heading_line": 579,
+      "line_start": 610,
+      "line_end": 635,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "83e646829bfe681a0d8ba1be425040c1df43961448a0d193f0df69c85587a63c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.030090497737556562
+    },
+    {
+      "rank": 4,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.02928692699490662
+    },
+    {
+      "rank": 5,
+      "chunk_id": "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 21,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "b55e8a707c4e6fce409670553afc6890c288235f4cc5e50be3ba379de7ff3e09",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.027479766610201392
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 873,
+        "line_end": 901,
+        "char_start": 26400,
+        "char_end": 27400,
+        "text_sha256": "2f7090e54697a2d937961df3ea8a9cf9bf60f9f4fd7cfd2684dbc712194f9092",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.03177805800756621,
+        "fusion_score": 0.03177805800756621,
+        "ranks": {
+          "dense": 5,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6234497427940369,
+          "bm25": 10.61379108790863
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.61379108790863,
+            "raw_bm25": -10.61379108790863
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 668,
+        "line_end": 828,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "319edbebf2f1476a9ed0cba9c2a3e6b04f56788dd64e1d3d4b813109ae047d9b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.031754032258064516,
+        "fusion_score": 0.031754032258064516,
+        "ranks": {
+          "dense": 4,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.62591552734375,
+          "bm25": 7.4684153247910015
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.4684153247910015,
+            "raw_bm25": -7.4684153247910015
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.3 Data Statistics",
+        "section_heading_line": 579,
+        "line_start": 610,
+        "line_end": 635,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "83e646829bfe681a0d8ba1be425040c1df43961448a0d193f0df69c85587a63c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.030090497737556562,
+        "fusion_score": 0.030090497737556562,
+        "ranks": {
+          "dense": 8,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.6110537052154541,
+          "bm25": 6.544310253321341
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.544310253321341,
+            "raw_bm25": -6.544310253321341
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 913,
+        "line_end": 934,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.02928692699490662,
+        "fusion_score": 0.02928692699490662,
+        "ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.6308231353759766,
+          "bm25": 5.803063398536909
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.803063398536909,
+            "raw_bm25": -5.803063398536909
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Abstract",
+        "section_heading_line": 15,
+        "line_start": 21,
+        "line_end": 33,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "b55e8a707c4e6fce409670553afc6890c288235f4cc5e50be3ba379de7ff3e09",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.027479766610201392,
+        "fusion_score": 0.027479766610201392,
+        "ranks": {
+          "dense": 17,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 17,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.5936374664306641,
+          "bm25": 6.208821683055128
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.208821683055128,
+            "raw_bm25": -6.208821683055128
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 64,
+        "line_end": 116,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.027205882352941177,
+        "fusion_score": 0.027205882352941177,
+        "ranks": {
+          "dense": 20,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 20,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.5915651321411133,
+          "bm25": 6.24580709474866
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.24580709474866,
+            "raw_bm25": -6.24580709474866
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:unknown:l427-450:c16800-17800:3020d8db3917",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 427,
+        "line_end": 450,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "3020d8db391723bef4f2fb6915a1850dea535fb4e9907771c29f2fa831d8279b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.02666666666666667,
+        "fusion_score": 0.02666666666666667,
+        "ranks": {
+          "dense": 15,
+          "bm25": 15
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": 0.6004005074501038,
+          "bm25": 5.819925152117813
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.819925152117813,
+            "raw_bm25": -5.819925152117813
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.4 Human Performance",
+        "section_heading_line": 818,
+        "line_start": 823,
+        "line_end": 875,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6684844493865967,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2945,
+        "line_end": 2957,
+        "char_start": 87200,
+        "char_end": 88200,
+        "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6271467208862305,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 1689,
+        "line_end": 1717,
+        "char_start": 55200,
+        "char_end": 56200,
+        "text_sha256": "6271727d6a6d6ce35d7ecd0748b9d8aa0cf5b2829ee2236a6ee37b0df0c737db",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.392150580113968
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.392150580113968,
+            "raw_bm25": -7.392150580113968
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:references:l1593-1623:c55200-56200:e5ecf0c3ced2",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "References",
+        "section_heading_line": 1327,
+        "line_start": 1593,
+        "line_end": 1623,
+        "char_start": 55200,
+        "char_end": 56200,
+        "text_sha256": "e5ecf0c3ced2c777e6b4d7805ae271e994eea440b70a10be9b89690bc2f4dd07",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.154701633300393
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.154701633300393,
+            "raw_bm25": -7.154701633300393
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2932,
+        "line_end": 2947,
+        "char_start": 86400,
+        "char_end": 87400,
+        "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6150704026222229,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 123,
+        "line_end": 135,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 6.306909788033137
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.306909788033137,
+            "raw_bm25": -6.306909788033137
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:1-introduction:l103-116:c4000-5000:6360cbd5463d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "1 Introduction",
+        "section_heading_line": 37,
+        "line_start": 103,
+        "line_end": 116,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "6360cbd5463dce1ac814214515c4ea6756713a665dff266c02dd1aa4398c3ac9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 6.249096698629293
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.249096698629293,
+            "raw_bm25": -6.249096698629293
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:5-2-experimental-protocol:l833-914:c32000-33000:aa3f230878fb",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "5.2 Experimental Protocol",
+        "section_heading_line": 816,
+        "line_start": 833,
+        "line_end": 914,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "aa3f230878fb66e27db3f9b88d678ae6cae6dce7405c1ec0012f0fd4657d4700",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6139817237854004,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l899-937:c32800-33800:b04324a3e8bd",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 899,
+        "line_end": 937,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "b04324a3e8bdd3373313eac97c93262659f7062a8aee66036d803d192543919a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6105170249938965,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:2-we-bar-e-n-a-websites-as-an-environment-for-autonomous-agents:l163-200:c8000-9000:46311a7587bf",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2 WE BAR E N A: WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS",
+        "section_heading_line": 160,
+        "line_start": 163,
+        "line_end": 200,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "46311a7587bfcf81c1ff83720a7b81cff5503c1854988978d35fd764237b51b7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 6.192479038159444
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.192479038159444,
+            "raw_bm25": -6.192479038159444
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:5-1-analysis:l779-874:c33600-34600:b008f863d7b1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "5.1 ANALYSIS",
+        "section_heading_line": 742,
+        "line_start": 779,
+        "line_end": 874,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "b008f863d7b1103d61c0f027aa5e3b6c8328aa501ca258bf8dfe8e471609fddf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6097894906997681,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l4780-4803:c141600-142600:053e1388db6d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 4780,
+        "line_end": 4803,
+        "char_start": 141600,
+        "char_end": 142600,
+        "text_sha256": "053e1388db6dbcf6500907857b5bc966558ee1cf30e9bcb68a3ea34aab389a45",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 6.123315560097309
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.123315560097309,
+            "raw_bm25": -6.123315560097309
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 187,
+        "line_end": 205,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6077123880386353,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 873,
+        "line_end": 901,
+        "char_start": 26400,
+        "char_end": 27400,
+        "text_sha256": "2f7090e54697a2d937961df3ea8a9cf9bf60f9f4fd7cfd2684dbc712194f9092",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.03177805800756621,
+        "fusion_score": 0.03177805800756621,
+        "ranks": {
+          "dense": 5,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6234497427940369,
+          "bm25": 10.61379108790863
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.61379108790863,
+            "raw_bm25": -10.61379108790863
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 668,
+        "line_end": 828,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "319edbebf2f1476a9ed0cba9c2a3e6b04f56788dd64e1d3d4b813109ae047d9b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.031754032258064516,
+        "fusion_score": 0.031754032258064516,
+        "ranks": {
+          "dense": 4,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.62591552734375,
+          "bm25": 7.4684153247910015
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.4684153247910015,
+            "raw_bm25": -7.4684153247910015
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.3 Data Statistics",
+        "section_heading_line": 579,
+        "line_start": 610,
+        "line_end": 635,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "83e646829bfe681a0d8ba1be425040c1df43961448a0d193f0df69c85587a63c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.030090497737556562,
+        "fusion_score": 0.030090497737556562,
+        "ranks": {
+          "dense": 8,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.6110537052154541,
+          "bm25": 6.544310253321341
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.544310253321341,
+            "raw_bm25": -6.544310253321341
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 913,
+        "line_end": 934,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.02928692699490662,
+        "fusion_score": 0.02928692699490662,
+        "ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.6308231353759766,
+          "bm25": 5.803063398536909
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.803063398536909,
+            "raw_bm25": -5.803063398536909
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Abstract",
+        "section_heading_line": 15,
+        "line_start": 21,
+        "line_end": 33,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "b55e8a707c4e6fce409670553afc6890c288235f4cc5e50be3ba379de7ff3e09",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.027479766610201392,
+        "fusion_score": 0.027479766610201392,
+        "ranks": {
+          "dense": 17,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 17,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.5936374664306641,
+          "bm25": 6.208821683055128
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.208821683055128,
+            "raw_bm25": -6.208821683055128
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 64,
+        "line_end": 116,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.027205882352941177,
+        "fusion_score": 0.027205882352941177,
+        "ranks": {
+          "dense": 20,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 20,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.5915651321411133,
+          "bm25": 6.24580709474866
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.24580709474866,
+            "raw_bm25": -6.24580709474866
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:unknown:l427-450:c16800-17800:3020d8db3917",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 427,
+        "line_end": 450,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "3020d8db391723bef4f2fb6915a1850dea535fb4e9907771c29f2fa831d8279b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.02666666666666667,
+        "fusion_score": 0.02666666666666667,
+        "ranks": {
+          "dense": 15,
+          "bm25": 15
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": 0.6004005074501038,
+          "bm25": 5.819925152117813
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.819925152117813,
+            "raw_bm25": -5.819925152117813
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.4 Human Performance",
+        "section_heading_line": 818,
+        "line_start": 823,
+        "line_end": 875,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6684844493865967,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2945,
+        "line_end": 2957,
+        "char_start": 87200,
+        "char_end": 88200,
+        "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6271467208862305,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 1689,
+        "line_end": 1717,
+        "char_start": 55200,
+        "char_end": 56200,
+        "text_sha256": "6271727d6a6d6ce35d7ecd0748b9d8aa0cf5b2829ee2236a6ee37b0df0c737db",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.392150580113968
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.392150580113968,
+            "raw_bm25": -7.392150580113968
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:references:l1593-1623:c55200-56200:e5ecf0c3ced2",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "References",
+        "section_heading_line": 1327,
+        "line_start": 1593,
+        "line_end": 1623,
+        "char_start": 55200,
+        "char_end": 56200,
+        "text_sha256": "e5ecf0c3ced2c777e6b4d7805ae271e994eea440b70a10be9b89690bc2f4dd07",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.154701633300393
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.154701633300393,
+            "raw_bm25": -7.154701633300393
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2932,
+        "line_end": 2947,
+        "char_start": 86400,
+        "char_end": 87400,
+        "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6150704026222229,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 123,
+        "line_end": 135,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 6.306909788033137
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.306909788033137,
+            "raw_bm25": -6.306909788033137
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:1-introduction:l103-116:c4000-5000:6360cbd5463d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "1 Introduction",
+        "section_heading_line": 37,
+        "line_start": 103,
+        "line_end": 116,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "6360cbd5463dce1ac814214515c4ea6756713a665dff266c02dd1aa4398c3ac9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 6.249096698629293
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.249096698629293,
+            "raw_bm25": -6.249096698629293
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:5-2-experimental-protocol:l833-914:c32000-33000:aa3f230878fb",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "5.2 Experimental Protocol",
+        "section_heading_line": 816,
+        "line_start": 833,
+        "line_end": 914,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "aa3f230878fb66e27db3f9b88d678ae6cae6dce7405c1ec0012f0fd4657d4700",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6139817237854004,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l899-937:c32800-33800:b04324a3e8bd",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 899,
+        "line_end": 937,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "b04324a3e8bdd3373313eac97c93262659f7062a8aee66036d803d192543919a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6105170249938965,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:2-we-bar-e-n-a-websites-as-an-environment-for-autonomous-agents:l163-200:c8000-9000:46311a7587bf",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2 WE BAR E N A: WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS",
+        "section_heading_line": 160,
+        "line_start": 163,
+        "line_end": 200,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "46311a7587bfcf81c1ff83720a7b81cff5503c1854988978d35fd764237b51b7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 6.192479038159444
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.192479038159444,
+            "raw_bm25": -6.192479038159444
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:5-1-analysis:l779-874:c33600-34600:b008f863d7b1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "5.1 ANALYSIS",
+        "section_heading_line": 742,
+        "line_start": 779,
+        "line_end": 874,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "b008f863d7b1103d61c0f027aa5e3b6c8328aa501ca258bf8dfe8e471609fddf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6097894906997681,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l4780-4803:c141600-142600:053e1388db6d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 4780,
+        "line_end": 4803,
+        "char_start": 141600,
+        "char_end": 142600,
+        "text_sha256": "053e1388db6dbcf6500907857b5bc966558ee1cf30e9bcb68a3ea34aab389a45",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 6.123315560097309
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 6.123315560097309,
+            "raw_bm25": -6.123315560097309
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 187,
+        "line_end": 205,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6077123880386353,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:3-3-data-statistics:l632-724:c24000-25000:d60932d0cdd1",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.3 Data Statistics",
+        "section_heading_line": 579,
+        "line_start": 632,
+        "line_end": 724,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "d60932d0cdd1f0600c7fcc0d67c0551d8e6571a45f9e8e0c084a54952391a4b7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.891104400741988
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.891104400741988,
+            "raw_bm25": -5.891104400741988
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 139,
+        "line_end": 156,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6068181991577148,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 114,
+        "line_end": 126,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.873557444976717
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.873557444976717,
+            "raw_bm25": -5.873557444976717
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l152-172:c5600-6600:963a95f1578a",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 152,
+        "line_end": 172,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "963a95f1578a9c238fcc087d097c0f96d2599be365c19d238a7b003668edc34f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6050457954406738,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:unknown:l1306-1321:c38400-39400:e5d6f70bc0cd",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1306,
+        "line_end": 1321,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "e5d6f70bc0cd3dd91f0af1c7443d8767a56b894e9b35a154c753de34692f3e60",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.827748902788751
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.827748902788751,
+            "raw_bm25": -5.827748902788751
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 167,
+        "line_end": 190,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "4bd894da1d8f4130947bcbc1a77368ec9e0128a23bf93ee15c5491fb47516144",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6039996147155762,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 41,
+        "line_end": 58,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5972005724906921,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:1-introduction:l114-125:c4800-5800:b6ee9d867317",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "1 Introduction",
+        "section_heading_line": 37,
+        "line_start": 114,
+        "line_end": 125,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b6ee9d8673176af6f5bcdd8256e6a72b356ae1a213d969e5325db1a97b180f50",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.796579435100316
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.796579435100316,
+            "raw_bm25": -5.796579435100316
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:3-3-data-statistics:l591-626:c22400-23400:5eaf9060a2fd",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.3 Data Statistics",
+        "section_heading_line": 579,
+        "line_start": 591,
+        "line_end": 626,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "5eaf9060a2fdc8c816d44427a6dccf6bd701a939ff8abcc77344e3985b5019f0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.593291699886322,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:2-2-website-selection:l242-263:c11200-12200:453a27fdb100",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2.2 WEBSITE SELECTION",
+        "section_heading_line": 232,
+        "line_start": 242,
+        "line_end": 263,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "453a27fdb100df9cbd15a80e88e5960697bfb823d37db376ed846e94fe775250",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.787627239022717
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.787627239022717,
+            "raw_bm25": -5.787627239022717
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:unknown:l573-595:c21600-22600:068cdd32d273",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 573,
+        "line_end": 595,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "068cdd32d27375a5642b4444aecbdca80641e870aa1bf4729f61c27146a45150",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.773420265143622
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.773420265143622,
+            "raw_bm25": -5.773420265143622
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "References",
+        "section_heading_line": 1327,
+        "line_start": 1617,
+        "line_end": 1640,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5928442478179932,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:2-2-website-selection:l253-296:c12000-13000:617692a87255",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2.2 WEBSITE SELECTION",
+        "section_heading_line": 232,
+        "line_start": 253,
+        "line_end": 296,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "617692a87255986944d108eb9506945d9e2afed195223e4157f83b337e77881a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.7722729820740115
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.7722729820740115,
+            "raw_bm25": -5.7722729820740115
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:3-3-data-statistics:l632-724:c24000-25000:d60932d0cdd1",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.3 Data Statistics",
+        "section_heading_line": 579,
+        "line_start": 632,
+        "line_end": 724,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "d60932d0cdd1f0600c7fcc0d67c0551d8e6571a45f9e8e0c084a54952391a4b7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.891104400741988
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.891104400741988,
+            "raw_bm25": -5.891104400741988
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 139,
+        "line_end": 156,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6068181991577148,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 114,
+        "line_end": 126,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.873557444976717
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.873557444976717,
+            "raw_bm25": -5.873557444976717
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l152-172:c5600-6600:963a95f1578a",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 152,
+        "line_end": 172,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "963a95f1578a9c238fcc087d097c0f96d2599be365c19d238a7b003668edc34f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6050457954406738,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:unknown:l1306-1321:c38400-39400:e5d6f70bc0cd",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1306,
+        "line_end": 1321,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "e5d6f70bc0cd3dd91f0af1c7443d8767a56b894e9b35a154c753de34692f3e60",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.827748902788751
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.827748902788751,
+            "raw_bm25": -5.827748902788751
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 167,
+        "line_end": 190,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "4bd894da1d8f4130947bcbc1a77368ec9e0128a23bf93ee15c5491fb47516144",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6039996147155762,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 41,
+        "line_end": 58,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5972005724906921,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:1-introduction:l114-125:c4800-5800:b6ee9d867317",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "1 Introduction",
+        "section_heading_line": 37,
+        "line_start": 114,
+        "line_end": 125,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b6ee9d8673176af6f5bcdd8256e6a72b356ae1a213d969e5325db1a97b180f50",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.796579435100316
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.796579435100316,
+            "raw_bm25": -5.796579435100316
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:3-3-data-statistics:l591-626:c22400-23400:5eaf9060a2fd",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.3 Data Statistics",
+        "section_heading_line": 579,
+        "line_start": 591,
+        "line_end": 626,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "5eaf9060a2fdc8c816d44427a6dccf6bd701a939ff8abcc77344e3985b5019f0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.593291699886322,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:2-2-website-selection:l242-263:c11200-12200:453a27fdb100",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2.2 WEBSITE SELECTION",
+        "section_heading_line": 232,
+        "line_start": 242,
+        "line_end": 263,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "453a27fdb100df9cbd15a80e88e5960697bfb823d37db376ed846e94fe775250",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.787627239022717
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.787627239022717,
+            "raw_bm25": -5.787627239022717
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:unknown:l573-595:c21600-22600:068cdd32d273",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 573,
+        "line_end": 595,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "068cdd32d27375a5642b4444aecbdca80641e870aa1bf4729f61c27146a45150",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.773420265143622
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.773420265143622,
+            "raw_bm25": -5.773420265143622
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "References",
+        "section_heading_line": 1327,
+        "line_start": 1617,
+        "line_end": 1640,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5928442478179932,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:2-2-website-selection:l253-296:c12000-13000:617692a87255",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2.2 WEBSITE SELECTION",
+        "section_heading_line": 232,
+        "line_start": 253,
+        "line_end": 296,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "617692a87255986944d108eb9506945d9e2afed195223e4157f83b337e77881a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 5.7722729820740115
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 5.7722729820740115,
+            "raw_bm25": -5.7722729820740115
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 54.7129
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 163.4764
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "在",
+      "osworld",
+      "论文的人工评测中",
+      "和",
+      "webarena",
+      "任务各自的完成时间中位数是多少",
+      "用作对照的",
+      "样本有多少个"
+    ],
+    "fts_query": "\"在\" OR \"osworld\" OR \"论文的人工评测中\" OR \"和\" OR \"webarena\" OR \"任务各自的完成时间中位数是多少\" OR \"用作对照的\" OR \"样本有多少个\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.21969999943394214,
+    "query_encode_ms": 53.530700000010256,
+    "dense_search_ms": 0.8702000004632282,
+    "total_query_ms": 218.2235,
+    "bm25_search_ms": 163.4764,
+    "fusion_ms": 0.1056,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 2.1152
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1308.074999999917,
+    "index_load_ms": 52.304300000287185,
+    "model_load_ms": 2655.4430000005596,
+    "total_load_ms": 4018.59179999974
+  },
+  "elapsed_ms": 220.6205,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p1-hybrid-3818bd9ed396",
+  "source_run_version": "3818bd9ed396273bb96255e42f354cbab77336058d209ecdb37b2ef43452047b",
+  "source_result_sha256": "582b68913c60ca1a8da3cc05ff3d787bee93bdf42dea466c21d0c2172633d0ae",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 8,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.01639344262295082,
+      "original_rank": 8,
+      "reranked_rank": 1,
+      "rerank_score": 5.112635135650635
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 668,
+      "line_end": 828,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "319edbebf2f1476a9ed0cba9c2a3e6b04f56788dd64e1d3d4b813109ae047d9b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.031754032258064516,
+      "original_rank": 2,
+      "reranked_rank": 2,
+      "rerank_score": 3.259007453918457
+    },
+    {
+      "rank": 15,
+      "chunk_id": "workarena:5-2-experimental-protocol:l833-914:c32000-33000:aa3f230878fb",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "5.2 Experimental Protocol",
+      "section_heading_line": 816,
+      "line_start": 833,
+      "line_end": 914,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "aa3f230878fb66e27db3f9b88d678ae6cae6dce7405c1ec0012f0fd4657d4700",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014925373134328358,
+      "original_rank": 15,
+      "reranked_rank": 3,
+      "rerank_score": 2.246938943862915
+    },
+    {
+      "rank": 3,
+      "chunk_id": "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.3 Data Statistics",
+      "section_heading_line": 579,
+      "line_start": 610,
+      "line_end": 635,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "83e646829bfe681a0d8ba1be425040c1df43961448a0d193f0df69c85587a63c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.030090497737556562,
+      "original_rank": 3,
+      "reranked_rank": 4,
+      "rerank_score": 1.718886137008667
+    },
+    {
+      "rank": 5,
+      "chunk_id": "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 21,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "b55e8a707c4e6fce409670553afc6890c288235f4cc5e50be3ba379de7ff3e09",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.027479766610201392,
+      "original_rank": 5,
+      "reranked_rank": 5,
+      "rerank_score": 1.3616958856582642
+    },
+    {
+      "rank": 1,
+      "chunk_id": "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 873,
+      "line_end": 901,
+      "char_start": 26400,
+      "char_end": 27400,
+      "text_sha256": "2f7090e54697a2d937961df3ea8a9cf9bf60f9f4fd7cfd2684dbc712194f9092",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.03177805800756621,
+      "original_rank": 1,
+      "reranked_rank": 6,
+      "rerank_score": 1.2996972799301147
+    },
+    {
+      "rank": 4,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.02928692699490662,
+      "original_rank": 4,
+      "reranked_rank": 7,
+      "rerank_score": 0.9854187369346619
+    },
+    {
+      "rank": 7,
+      "chunk_id": "osworld:unknown:l427-450:c16800-17800:3020d8db3917",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 427,
+      "line_end": 450,
+      "char_start": 16800,
+      "char_end": 17800,
+      "text_sha256": "3020d8db391723bef4f2fb6915a1850dea535fb4e9907771c29f2fa831d8279b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.02666666666666667,
+      "original_rank": 7,
+      "reranked_rank": 8,
+      "rerank_score": 0.8729914426803589
+    },
+    {
+      "rank": 12,
+      "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2932,
+      "line_end": 2947,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015151515151515152,
+      "original_rank": 12,
+      "reranked_rank": 9,
+      "rerank_score": 0.7880784869194031
+    },
+    {
+      "rank": 18,
+      "chunk_id": "webarena:5-1-analysis:l779-874:c33600-34600:b008f863d7b1",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "5.1 ANALYSIS",
+      "section_heading_line": 742,
+      "line_start": 779,
+      "line_end": 874,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "b008f863d7b1103d61c0f027aa5e3b6c8328aa501ca258bf8dfe8e471609fddf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014285714285714285,
+      "original_rank": 18,
+      "reranked_rank": 10,
+      "rerank_score": 0.5664531588554382
+    },
+    {
+      "rank": 16,
+      "chunk_id": "workarena:unknown:l899-937:c32800-33800:b04324a3e8bd",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 899,
+      "line_end": 937,
+      "char_start": 32800,
+      "char_end": 33800,
+      "text_sha256": "b04324a3e8bdd3373313eac97c93262659f7062a8aee66036d803d192543919a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014492753623188406,
+      "original_rank": 16,
+      "reranked_rank": 11,
+      "rerank_score": 0.12856437265872955
+    },
+    {
+      "rank": 14,
+      "chunk_id": "osworld:1-introduction:l103-116:c4000-5000:6360cbd5463d",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "1 Introduction",
+      "section_heading_line": 37,
+      "line_start": 103,
+      "line_end": 116,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "6360cbd5463dce1ac814214515c4ea6756713a665dff266c02dd1aa4398c3ac9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.014925373134328358,
+      "original_rank": 14,
+      "reranked_rank": 12,
+      "rerank_score": -0.03323204070329666
+    },
+    {
+      "rank": 9,
+      "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2945,
+      "line_end": 2957,
+      "char_start": 87200,
+      "char_end": 88200,
+      "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015873015873015872,
+      "original_rank": 9,
+      "reranked_rank": 13,
+      "rerank_score": -0.3832862079143524
+    },
+    {
+      "rank": 11,
+      "chunk_id": "workarena:references:l1593-1623:c55200-56200:e5ecf0c3ced2",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "References",
+      "section_heading_line": 1327,
+      "line_start": 1593,
+      "line_end": 1623,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "e5ecf0c3ced2c777e6b4d7805ae271e994eea440b70a10be9b89690bc2f4dd07",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015625,
+      "original_rank": 11,
+      "reranked_rank": 14,
+      "rerank_score": -0.8737314343452454
+    },
+    {
+      "rank": 6,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.027205882352941177,
+      "original_rank": 6,
+      "reranked_rank": 15,
+      "rerank_score": -0.9567206501960754
+    },
+    {
+      "rank": 20,
+      "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "2 Related Works",
+      "section_heading_line": 172,
+      "line_start": 187,
+      "line_end": 205,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014084507042253521,
+      "original_rank": 20,
+      "reranked_rank": 16,
+      "rerank_score": -1.134263515472412
+    },
+    {
+      "rank": 10,
+      "chunk_id": "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 1689,
+      "line_end": 1717,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "6271727d6a6d6ce35d7ecd0748b9d8aa0cf5b2829ee2236a6ee37b0df0c737db",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.015873015873015872,
+      "original_rank": 10,
+      "reranked_rank": 17,
+      "rerank_score": -1.425272822380066
+    },
+    {
+      "rank": 13,
+      "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 123,
+      "line_end": 135,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015151515151515152,
+      "original_rank": 13,
+      "reranked_rank": 18,
+      "rerank_score": -1.8869633674621582
+    },
+    {
+      "rank": 19,
+      "chunk_id": "osworld:references:l4780-4803:c141600-142600:053e1388db6d",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 4780,
+      "line_end": 4803,
+      "char_start": 141600,
+      "char_end": 142600,
+      "text_sha256": "053e1388db6dbcf6500907857b5bc966558ee1cf30e9bcb68a3ea34aab389a45",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.014084507042253521,
+      "original_rank": 19,
+      "reranked_rank": 19,
+      "rerank_score": -2.0277748107910156
+    },
+    {
+      "rank": 17,
+      "chunk_id": "webarena:2-we-bar-e-n-a-websites-as-an-environment-for-autonomous-agents:l163-200:c8000-9000:46311a7587bf",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "2 WE BAR E N A: WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS",
+      "section_heading_line": 160,
+      "line_start": 163,
+      "line_end": 200,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "46311a7587bfcf81c1ff83720a7b81cff5503c1854988978d35fd764237b51b7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014285714285714285,
+      "original_rank": 17,
+      "reranked_rank": 20,
+      "rerank_score": -2.265996217727661
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 8,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.01639344262295082,
+      "original_rank": 8,
+      "reranked_rank": 1,
+      "rerank_score": 5.112635135650635
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 668,
+      "line_end": 828,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "319edbebf2f1476a9ed0cba9c2a3e6b04f56788dd64e1d3d4b813109ae047d9b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.031754032258064516,
+      "original_rank": 2,
+      "reranked_rank": 2,
+      "rerank_score": 3.259007453918457
+    },
+    {
+      "rank": 15,
+      "chunk_id": "workarena:5-2-experimental-protocol:l833-914:c32000-33000:aa3f230878fb",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "5.2 Experimental Protocol",
+      "section_heading_line": 816,
+      "line_start": 833,
+      "line_end": 914,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "aa3f230878fb66e27db3f9b88d678ae6cae6dce7405c1ec0012f0fd4657d4700",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014925373134328358,
+      "original_rank": 15,
+      "reranked_rank": 3,
+      "rerank_score": 2.246938943862915
+    },
+    {
+      "rank": 3,
+      "chunk_id": "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.3 Data Statistics",
+      "section_heading_line": 579,
+      "line_start": 610,
+      "line_end": 635,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "83e646829bfe681a0d8ba1be425040c1df43961448a0d193f0df69c85587a63c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.030090497737556562,
+      "original_rank": 3,
+      "reranked_rank": 4,
+      "rerank_score": 1.718886137008667
+    },
+    {
+      "rank": 5,
+      "chunk_id": "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 21,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "b55e8a707c4e6fce409670553afc6890c288235f4cc5e50be3ba379de7ff3e09",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.027479766610201392,
+      "original_rank": 5,
+      "reranked_rank": 5,
+      "rerank_score": 1.3616958856582642
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 8,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.01639344262295082,
+      "original_rank": 8,
+      "reranked_rank": 1,
+      "rerank_score": 5.112635135650635
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 668,
+      "line_end": 828,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "319edbebf2f1476a9ed0cba9c2a3e6b04f56788dd64e1d3d4b813109ae047d9b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.031754032258064516,
+      "original_rank": 2,
+      "reranked_rank": 2,
+      "rerank_score": 3.259007453918457
+    },
+    {
+      "rank": 15,
+      "chunk_id": "workarena:5-2-experimental-protocol:l833-914:c32000-33000:aa3f230878fb",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "5.2 Experimental Protocol",
+      "section_heading_line": 816,
+      "line_start": 833,
+      "line_end": 914,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "aa3f230878fb66e27db3f9b88d678ae6cae6dce7405c1ec0012f0fd4657d4700",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014925373134328358,
+      "original_rank": 15,
+      "reranked_rank": 3,
+      "rerank_score": 2.246938943862915
+    },
+    {
+      "rank": 3,
+      "chunk_id": "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.3 Data Statistics",
+      "section_heading_line": 579,
+      "line_start": 610,
+      "line_end": 635,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "83e646829bfe681a0d8ba1be425040c1df43961448a0d193f0df69c85587a63c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.030090497737556562,
+      "original_rank": 3,
+      "reranked_rank": 4,
+      "rerank_score": 1.718886137008667
+    },
+    {
+      "rank": 5,
+      "chunk_id": "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 21,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "b55e8a707c4e6fce409670553afc6890c288235f4cc5e50be3ba379de7ff3e09",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.027479766610201392,
+      "original_rank": 5,
+      "reranked_rank": 5,
+      "rerank_score": 1.3616958856582642
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 2.1152,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+      "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+      "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+      "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+      "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "osworld:unknown:l427-450:c16800-17800:3020d8db3917",
+      "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+      "workarena:references:l1593-1623:c55200-56200:e5ecf0c3ced2",
+      "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+      "osworld:1-introduction:l103-116:c4000-5000:6360cbd5463d",
+      "workarena:5-2-experimental-protocol:l833-914:c32000-33000:aa3f230878fb",
+      "workarena:unknown:l899-937:c32800-33800:b04324a3e8bd",
+      "webarena:2-we-bar-e-n-a-websites-as-an-environment-for-autonomous-agents:l163-200:c8000-9000:46311a7587bf",
+      "webarena:5-1-analysis:l779-874:c33600-34600:b008f863d7b1",
+      "osworld:references:l4780-4803:c141600-142600:053e1388db6d",
+      "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c"
+    ],
+    "reranked_candidate_ids": [
+      "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "osworld:unknown:l668-828:c24800-25800:319edbebf2f1",
+      "workarena:5-2-experimental-protocol:l833-914:c32000-33000:aa3f230878fb",
+      "osworld:3-3-data-statistics:l610-635:c23200-24200:83e646829bfe",
+      "osworld:abstract:l21-33:c800-1800:b55e8a707c4e",
+      "osworld:unknown:l873-901:c26400-27400:2f7090e54697",
+      "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "osworld:unknown:l427-450:c16800-17800:3020d8db3917",
+      "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "webarena:5-1-analysis:l779-874:c33600-34600:b008f863d7b1",
+      "workarena:unknown:l899-937:c32800-33800:b04324a3e8bd",
+      "osworld:1-introduction:l103-116:c4000-5000:6360cbd5463d",
+      "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "workarena:references:l1593-1623:c55200-56200:e5ecf0c3ced2",
+      "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+      "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+      "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+      "osworld:references:l4780-4803:c141600-142600:053e1388db6d",
+      "webarena:2-we-bar-e-n-a-websites-as-an-environment-for-autonomous-agents:l163-200:c8000-9000:46311a7587bf"
+    ],
+    "candidate_snapshot_sha256": "fc3fc8be07c09d0cc5072739b5bd638c0783f5e4319103330c31ac688d983be1"
+  }
+}

@@ -300,6 +300,8 @@ def _load_annotations(
     actual_human_reviewed = 0
     ai_accepted_pairs = 0
     user_waived_ai_pairs = 0
+    ai_agent_adjudicated_pairs = 0
+    ai_agent_screen_accepted_pairs = 0
     for pairs in reviewed_provenance.values():
         for metadata in pairs.values():
             final = metadata.get("final")
@@ -313,6 +315,10 @@ def _load_annotations(
                 ai_accepted_pairs += 1
             elif source_text == "user_waived_ai":
                 user_waived_ai_pairs += 1
+            elif source_text == "ai_agent_adjudicated":
+                ai_agent_adjudicated_pairs += 1
+            elif source_text == "ai_agent_screen_accepted":
+                ai_agent_screen_accepted_pairs += 1
 
     return {
         "version": version,
@@ -334,6 +340,16 @@ def _load_annotations(
         "user_ai_waiver": (
             dict(payload["user_ai_waiver"])
             if isinstance(payload.get("user_ai_waiver"), Mapping)
+            else None
+        ),
+        "ai_agent_adjudicated_pairs": ai_agent_adjudicated_pairs,
+        "ai_agent_screen_accepted_pairs": ai_agent_screen_accepted_pairs,
+        "ai_agent_labeled_pairs": (
+            ai_agent_adjudicated_pairs + ai_agent_screen_accepted_pairs
+        ),
+        "ai_agent_labeling": (
+            dict(payload["ai_agent_labeling"])
+            if isinstance(payload.get("ai_agent_labeling"), Mapping)
             else None
         ),
     }
@@ -1363,6 +1379,16 @@ def build_retrieval_report(
                 "user_waived_ai_pairs"
             ],
             "user_ai_waiver": annotation["user_ai_waiver"],
+            "ai_agent_adjudicated_pairs": annotation[
+                "ai_agent_adjudicated_pairs"
+            ],
+            "ai_agent_screen_accepted_pairs": annotation[
+                "ai_agent_screen_accepted_pairs"
+            ],
+            "ai_agent_labeled_pairs": annotation[
+                "ai_agent_labeled_pairs"
+            ],
+            "ai_agent_labeling": annotation["ai_agent_labeling"],
         },
         "inputs": [
             {
