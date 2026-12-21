@@ -13,5 +13,5 @@
 ## Comments
 
 - 2026-12-21：新增 `bge-smoke` CLI、模型文件/分片摘要校验、缺失与损坏诊断、FAISS 与直接余弦复核及真机成本记录。真实权重由 136 个分片重组，摘要符合固定 revision；DEV-001 两个支持块在本机 5 块冒烟集合中排前二，FAISS 与直接余弦排名一致，最大分数差 `5.960e-08`。完整记录见 [BGE-M3 CPU INT8 跨语言冒烟验证](../../../docs/bge-m3-smoke.md)。
-- 验证命令：`python -X utf8 -m myagent bge-smoke --assemble-parts --output runs/ticket-03-bge-m3-smoke.json`、`python -X utf8 -m myagent bge-smoke --output runs/ticket-03-bge-m3-smoke.json`、`python -X utf8 -m pytest -q tests/test_bge_m3.py`。真实模型 5 项测试通过。
+- 在项目根目录的 cmd.exe 中验证：`.\.venv\Scripts\python.exe -X utf8 -m myagent bge-smoke --assemble-parts --output runs/ticket-03-bge-m3-smoke.json`、`.\.venv\Scripts\python.exe -X utf8 -m myagent bge-smoke --output runs/ticket-03-bge-m3-smoke.json`、`.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_bge_m3.py`。真实模型 5 项测试通过。
 - 2026-12-21：已合入集成分支 `codex/paper-retrieval-evaluation`；合并时保留 Ticket 02 的 `retrieve-batch` 与本工单的 `bge-smoke` 两个 CLI 入口。真实权重重组与冒烟复跑通过，真实模型测试 `5 passed`，集成后全套测试 `65 passed`。

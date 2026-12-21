@@ -1832,6 +1832,10 @@ def _annotation_payload(
         payload["ai_agent_labeling"] = deepcopy(
             state["ai_agent_labeling"]
         )
+    if isinstance(state.get("label_governance"), Mapping):
+        payload["label_governance"] = deepcopy(
+            state["label_governance"]
+        )
     return payload
 
 

@@ -109,7 +109,7 @@ def _read_json(path: Path, description: str) -> dict[str, Any]:
     return payload
 
 
-def _atomic_write_json(path: Path, payload: Any) -> None:
+def _atomic_write_text(path: Path, content: str) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, temporary_name = tempfile.mkstemp(
@@ -119,12 +119,7 @@ def _atomic_write_json(path: Path, payload: Any) -> None:
     )
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
-            json.dump(
-                payload,
-                handle,
-                ensure_ascii=False,
-                indent=2,
-            )
+            handle.write(content)
             handle.write("\n")
         os.replace(temporary_name, path)
     except Exception:
@@ -133,6 +128,10 @@ def _atomic_write_json(path: Path, payload: Any) -> None:
         except OSError:
             pass
         raise
+
+
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    _atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2))
 
 
 def _config_code(protocol: str, method: str) -> str:
@@ -1136,6 +1135,33 @@ def build_pilot_matrix_report(
     return report
 
 
+def _percentage(value: float | None) -> str:
+    return "待计分" if value is None else f"{value:.2%}"
+
+
+def _pilot_score_table(report: Mapping[str, Any]) -> list[str]:
+    methods = {"bm25": "BM25", "dense": "Dense", "hybrid": "Hybrid"}
+    lines = [
+        "| 查询 | 方法 | 重排 | 有效题/计划 | 前20要点召回率 | 前5要点召回率 | 前5完整命中率 | 找齐题数 |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for row in report["config_summaries"]:
+        query = "中文" if row["protocol"] == "P1" else "英文改写"
+        method = methods[row["base_method"]]
+        rerank = "是" if row["rerank_enabled"] else "否"
+        valid = row["scoreable"]
+        metrics = row["metrics"] or {}
+        hit = metrics.get("complete_evidence_hit_at_5")
+        count = f"{round(hit * valid)}/{valid}" if valid and hit is not None else "待计分"
+        lines.append(
+            f"| {query} | {method} | {rerank} | {valid}/{row['planned']} | "
+            f"{_percentage(metrics.get('facet_recall_at_20'))} | "
+            f"{_percentage(metrics.get('facet_recall_at_5'))} | "
+            f"{_percentage(hit)} | {count} |"
+        )
+    return lines
+
+
 def write_pilot_matrix_report(
     report: Mapping[str, Any],
     *,
@@ -1146,8 +1172,36 @@ def write_pilot_matrix_report(
         raise ValueError("报告缺少 report_id")
     report_dir = Path(output_root) / f"pilot-matrix-{report_id}"
     report_path = report_dir / "pilot-matrix.json"
+    summary_path = report_dir / "results.md"
     manifest_path = report_dir / "manifest.json"
+    review = report["review_gate"]
+    review_summary = [f"标注版本 {review['annotation_version']}"]
+    if review["ai_agent_labeled_pairs"]:
+        review_summary.append(
+            f"AI 逐项复核 {review['ai_agent_adjudicated_pairs']} 项，"
+            f"沿用初筛 {review['ai_agent_screen_accepted_pairs']} 项"
+        )
+    if review["user_waived_ai_pairs"]:
+        review_summary.append(f"整批接受 AI 标注 {review['user_waived_ai_pairs']} 项")
+    review_summary.append(f"人工逐项审核 {review['actual_human_reviewed_pairs']} 项")
+    if review["pending_review_pairs"]:
+        review_summary.append(f"待审 {review['pending_review_pairs']} 项")
+    summary = [
+        "# 论文检索成绩 · 前五段能找齐几道题的证据？",
+        "",
+        "，".join(review_summary) + "。",
+        "",
+        "每题最多选出 20 段，直接取前 5 段或重排后取前 5 段。"
+        "要点召回率按题平均，完整命中率只计找齐全部要点的题。分母为各行有效题数。",
+        "",
+        *_pilot_score_table(report),
+        "",
+        "BM25 按关键词匹配，Dense 按语义检索，Hybrid 合并两路排名。",
+        "",
+        "打开[逐题记录](pilot-matrix.json)，搜索题号，查看 final_ids 和 missing_facets_at_5。",
+    ]
     _atomic_write_json(report_path, report)
+    _atomic_write_text(summary_path, "\n".join(summary))
     digest = hashlib.sha256(report_path.read_bytes()).hexdigest()
     _atomic_write_json(
         manifest_path,
@@ -1162,6 +1216,7 @@ def write_pilot_matrix_report(
     return {
         "report_id": report_id,
         "report_path": str(report_path),
+        "summary_path": str(summary_path),
         "manifest_path": str(manifest_path),
     }
 
@@ -1170,6 +1225,9 @@ def format_pilot_matrix_report(report: Mapping[str, Any]) -> str:
     reconciliation = report["reconciliation"]
     review = report["review_gate"]
     lines = [
+        "各方案检索成绩（按有效题计算）",
+        *_pilot_score_table(report),
+        "",
         f"试验矩阵报告：{report['report_id']}",
         (
             f"计划 {reconciliation['planned']}，执行 {reconciliation['executed']}，"
@@ -1252,7 +1310,7 @@ def format_pilot_matrix_report(report: Mapping[str, Any]) -> str:
     if changes:
         lines.append(
             f"直接/重排前五名次变化：{changes.get('order_changed', 0)}/"
-            f"{changes.get('comparisons', 0)}；质量方向待人工盲审"
+            f"{changes.get('comparisons', 0)}"
         )
     for row in report["config_summaries"]:
         lines.append(

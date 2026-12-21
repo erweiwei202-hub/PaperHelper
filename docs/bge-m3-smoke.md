@@ -1,6 +1,12 @@
-# BGE-M3 CPU INT8 跨语言冒烟验证
+# T03 跨语言检索｜中文提问能找到英文证据吗？
 
-本记录对应 Ticket 03，验证日期为 2026-12-21。目标是先用一条中文问题和一组英文支持块、干扰块核对真实模型的输入输出、稠密向量和排序，不把它当作全库检索成绩。全库索引与 12 题运行由后续工单完成。
+> **用途：5 段固定候选的模型小实验。** [返回项目总入口](../README.md) · [全库语义检索的实际结果](试验矩阵验收.md#12-种方案的成绩)
+
+**在这道 Self-RAG 题的 5 段候选中，两段标准证据分别排第 1、第 2。** 同一论文的标题摘要排第 3。两个支持段落的相似度为 0.6434 和 0.6217，摘要为 0.6174，第二名与第三名只差约 0.0043。
+
+这次小实验给定了 5 段材料。T04 将搜索范围扩大到全库 2,858 段。用中文直接做语义检索，在 12 题中找齐了 7 题的证据。
+
+[5 段排名和耗时](#本机实测结果) · [复现命令和文件位置](#复现命令) · [全库建索引](检索实验流程.md#p1-dense-全库索引与批量查询) · [总成绩](试验矩阵验收.md)
 
 ## 固定模型与输入输出
 
@@ -41,10 +47,11 @@
 
 若权重尚未从分片恢复，先执行第一条；第二条运行真实模型并保存完整 JSON：
 
-```powershell
-& './.venv/Scripts/python.exe' -X utf8 -m myagent bge-smoke --assemble-parts --output runs/ticket-03-bge-m3-smoke.json
-& './.venv/Scripts/python.exe' -X utf8 -m myagent bge-smoke --output runs/ticket-03-bge-m3-smoke.json
-& './.venv/Scripts/python.exe' -X utf8 -m pytest -q tests/test_bge_m3.py
+```bat
+cd /d E:\Myagent
+.\.venv\Scripts\python.exe -X utf8 -m myagent bge-smoke --assemble-parts --output runs/ticket-03-bge-m3-smoke.json
+.\.venv\Scripts\python.exe -X utf8 -m myagent bge-smoke --output runs/ticket-03-bge-m3-smoke.json
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_bge_m3.py
 ```
 
 JSON 报告位于本机 `runs/ticket-03-bge-m3-smoke.json`；`runs/` 被版本控制忽略，上表列出的块 ID、模型版本、查询指纹和耗时均在报告中保留。

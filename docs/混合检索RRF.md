@@ -1,6 +1,12 @@
-# 混合检索与 RRF
+# T05 混合检索｜合并两份排名，前五能多找齐几题？
 
-混合检索把同一查询分别送入 BM25 和 BGE-M3 Dense 两路，每路先保留前 20 个不同块，再用等权倒数排名融合（RRF）生成最多 20 个候选。最终交给生成或重排环节的数量仍由直接截取前 5 或后续重排决定。
+> **用途：12 题混合检索实现与探索记录。** [返回项目总入口](../README.md) · [T11 召回方法实验卡](T11正式实验方案.md#卡-2召回方法与融合)
+
+**中文直接取前五时，Hybrid 找齐 5/12 题，BM25 找齐 3/12 题，Dense 找齐 7/12 题。** 在同一批问题上，混合检索比关键词检索多找齐 2 题，比单用语义检索少找齐 2 题。给混合结果加上重排后，找齐的题数升到 7 题。
+
+Hybrid 先从关键词和语义搜索各取最多 20 段，再根据两份排名合成一份新榜单。第 7 题含三个答案的段落在语义检索排第 1，合并后排第 8，重排又把它提到第 1。只给回答模型看前五段时，这个差别就会影响它能用到哪些证据。
+
+[查看第 7 题原始两路排名](../data/retrieval/pilot-evidence-agent-v2/runs/retrieval/p1-hybrid-3818bd9ed396/questions/DEV-007.json) · [运行命令](#批量入口) · [总成绩表](试验矩阵验收.md) · [复制命令复算](试验矩阵验收.md#复制命令复现这张表) · [检测与逐题明细](检索评分报告.md)
 
 ## 手算与同分规则
 
@@ -29,8 +35,9 @@ RRF(chunk) = sum(1 / (60 + rank_channel))
 
 ## 批量入口
 
-```powershell
-& './.venv/Scripts/python.exe' -X utf8 -m myagent retrieve-batch --method hybrid --split dev --from-id DEV-001 --to-id DEV-012 --output-dir runs/retrieval --dense-dir .cache/dense --model-dir models/bge-m3
+```bat
+cd /d E:\Myagent
+.\.venv\Scripts\python.exe -X utf8 -m myagent retrieve-batch --method hybrid --split dev --from-id DEV-001 --to-id DEV-012 --output-dir runs/retrieval --dense-dir .cache/dense --model-dir models/bge-m3
 ```
 
 运行目录为 `runs/retrieval/<运行 ID>/`，`questions/<题号>.json` 保存：
@@ -43,8 +50,9 @@ RRF(chunk) = sum(1 / (60 + rank_channel))
 
 单通道失败时保留另一路结果供诊断，并把该题标为 `completed_degraded`。降级题计入待补，不当作两条通道均成功的正式组合；重试成功后会追加 `attempts.jsonl`，汇总仍按题号去重。两路均失败才记为 `failed`。单题查看入口为：
 
-```powershell
-& './.venv/Scripts/python.exe' -X utf8 -m myagent search 'Self-RAG 怎样判断检索材料有没有帮助？' --mode hybrid --limit 5
+```bat
+cd /d E:\Myagent
+.\.venv\Scripts\python.exe -X utf8 -m myagent search "Self-RAG 怎样判断检索材料有没有帮助？" --mode hybrid --limit 5
 ```
 
 ## 12 道 P1 实测
@@ -66,7 +74,7 @@ RRF(chunk) = sum(1 / (60 + rank_channel))
 | DEV-011 | completed | 38 | 18 | selfrefine | 0.027212144 | 14 | 13 |
 | DEV-012 | completed | 36 | 16 | swebench | 0.032002048 | 3 | 2 |
 
-DEV-001 的首块在 Dense 排第 10、BM25 排第 1，融合后升到第 1，说明同一块可以靠另一路名次进入前列；DEV-006 的 BM25 成功返回空列表，Hybrid 沿用 Dense 顺序。这些是排名观察，检索质量仍需统一盲审后按要点计分。
+DEV-001 的首块在 Dense 排第 10、BM25 排第 1，融合后升到第 1，说明同一块可以靠另一路名次进入前列；DEV-006 的 BM25 成功返回空列表，Hybrid 沿用 Dense 顺序。
 
 12 题在线热查询（首题加载模型后）的阶段耗时中位数 / P95 为：查询编码 62.46 / 84.26 ms，FAISS 搜索 1.44 / 1.84 ms，BM25 搜索 272.32 / 298.43 ms，RRF 融合 0.20 / 0.28 ms，端到端 324.68 / 379.71 ms。首题模型与索引加载合计 7,368.09 ms。12 题 P95 只作小样本诊断。
 

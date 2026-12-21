@@ -399,6 +399,16 @@ def test_pilot_evidence_cli_build_verify_replay(tmp_path: Path) -> None:
     )
     assert replay_result.returncode == 0, replay_result.stderr
     assert "试验矩阵报告：" in replay_result.stdout
+    summary = next(output_root.glob("pilot-matrix-*/results.md"))
+    table = summary.read_text(encoding="utf-8")
+    assert "前5完整命中率" in table
+    rows = [
+        line for line in table.splitlines()
+        if line.startswith(("| 中文", "| 英文改写"))
+    ]
+    assert len(rows) == 12
+    assert all(row in replay_result.stdout for row in rows)
+    assert "| 中文 | BM25 | 否 | 12/12 | 100.00% | 100.00% | 100.00% | 12/12 |" in rows
     assert len(
         list(output_root.glob("pilot-matrix-*/pilot-matrix.json"))
     ) == 1
