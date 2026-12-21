@@ -341,6 +341,43 @@ def test_rerank_cache_reuses_pairs_across_recall_paths(tmp_path):
     assert len(reranker.calls) == 1
 
 
+def test_rerank_run_identity_ignores_source_summary_run_counters(
+    tmp_path: Path,
+):
+    source = _write_source_run(tmp_path)
+    reranker = FakeReranker(
+        {
+            "c1": 0.7,
+            "c2": 1.0,
+            "c3": 0.7,
+            "c4": 0.2,
+            "c5": 0.6,
+            "c6": 0.1,
+        }
+    )
+    options = {
+        "source_run_dir": source,
+        "output_dir": tmp_path / "rerank-runs",
+        "cache_dir": tmp_path / "cache",
+        "cache_mode": "fill",
+        "reranker": reranker,
+        "from_id": "DEV-001",
+        "to_id": "DEV-001",
+    }
+    first = run_rerank_batch(**options)
+
+    summary_path = source / "summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary["processed_this_run"] = 0
+    summary["reused_this_run"] = 3
+    _write_json(summary_path, summary)
+    rerun = run_rerank_batch(**options)
+
+    assert rerun["run_id"] == first["run_id"]
+    assert rerun["reused_this_run"] == 1
+    assert rerun["processed_this_run"] == 0
+
+
 class _FlakyReranker(FakeReranker):
     def __init__(self):
         super().__init__({"c1": 0.1})

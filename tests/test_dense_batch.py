@@ -260,6 +260,168 @@ def test_dense_batch_keeps_failure_per_question(
     assert result["candidates"] == []
 
 
+def test_dense_batch_p2_uses_rewrite_snapshot_and_recovers_failed_question(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import myagent.dense_batch as batch
+    from myagent.query_rewrite import RewriteModelResult, run_rewrite_batch
+
+    resources, _ = build_dense_batch_resources(tmp_path)
+    questions_dir = tmp_path / "questions"
+    write_question(
+        questions_dir / "dev" / "DEV-001.json",
+        {
+            "id": "DEV-001",
+            "split": "dev",
+            "question": "原问一",
+            "standalone_query": "episodic memory",
+        },
+    )
+    write_question(
+        questions_dir / "dev" / "DEV-002.json",
+        {
+            "id": "DEV-002",
+            "split": "dev",
+            "question": "原问二",
+            "standalone_query": "retrieval token",
+        },
+    )
+
+    class MappingDenseRewriter:
+        identity = {
+            "provider": "openai_compatible",
+            "model": "dense-p2-test",
+            "revision": "test-v1",
+            "temperature": 0.0,
+            "max_tokens": 128,
+        }
+
+        def __init__(self) -> None:
+            self.failing_questions = {"原问二"}
+
+        def complete(self, messages):
+            visible = json.loads(messages[-1]["content"])
+            question = visible["question"]
+            if question in self.failing_questions:
+                return RewriteModelResult(
+                    ok=False,
+                    raw_output=None,
+                    model="dense-p2-test",
+                    usage={
+                        "available": False,
+                        "input_tokens": None,
+                        "output_tokens": None,
+                        "total_tokens": None,
+                    },
+                    elapsed_ms=1.0,
+                    cost={
+                        "available": False,
+                        "amount": None,
+                        "currency": "USD",
+                        "reason": "测试失败未产生用量",
+                    },
+                    error_kind="model_error",
+                    error="注入失败",
+                )
+            query = {
+                "原问一": "episodic memory reflection",
+                "原问二": "retrieval token critique",
+            }[question]
+            return RewriteModelResult(
+                ok=True,
+                raw_output=json.dumps({"query": query}, ensure_ascii=False),
+                model="dense-p2-test",
+                usage={
+                    "available": True,
+                    "input_tokens": 10,
+                    "output_tokens": 5,
+                    "total_tokens": 15,
+                },
+                elapsed_ms=2.0,
+                cost={
+                    "available": False,
+                    "amount": None,
+                    "currency": "USD",
+                    "reason": "未配置单价",
+                },
+            )
+
+    rewriter = MappingDenseRewriter()
+    rewrites = run_rewrite_batch(
+        questions_dir=questions_dir,
+        split="dev",
+        output_dir=tmp_path / "rewrites",
+        rewriter=rewriter,
+    )
+    assert rewrites["completed"] == 1
+    assert rewrites["failed"] == 1
+
+    options = {
+        "questions_dir": questions_dir,
+        "split": "dev",
+        "output_dir": tmp_path / "runs",
+        **resources,
+    }
+    FakePaperRetriever.created.clear()
+    monkeypatch.setattr(batch, "PaperRetriever", FakePaperRetriever)
+    p1 = batch.run_dense_batch(**options)
+    p2 = batch.run_dense_batch(
+        **options,
+        protocol="P2",
+        rewrite_run_dir=Path(rewrites["run_dir"]),
+    )
+
+    assert p1["run_id"].startswith("p1-dense-")
+    assert p1["completed"] == 2
+    assert p2["run_id"].startswith("p2-dense-")
+    assert p2["protocol"] == "P2"
+    assert p2["query_source"] == "auto_rewrite"
+    assert p2["completed"] == 1
+    assert p2["failed"] == 1
+    p2_run_dir = Path(p2["run_dir"])
+    first = json.loads(
+        (p2_run_dir / "questions" / "DEV-001.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    second = json.loads(
+        (p2_run_dir / "questions" / "DEV-002.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert first["query"] == "episodic memory reflection"
+    assert first["query_source"] == "auto_rewrite"
+    assert first["rewrite_snapshot"]["question_id"] == "DEV-001"
+    assert second["status"] == "failed"
+    assert second["error_type"] == "rewrite_unavailable"
+    p1_first = json.loads(
+        (
+            Path(p1["run_dir"]) / "questions" / "DEV-001.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert p1_first["query"] == "episodic memory"
+    assert p1_first["query_source"] == "standalone_query"
+
+    rewriter.failing_questions.clear()
+    recovered_rewrites = run_rewrite_batch(
+        questions_dir=questions_dir,
+        split="dev",
+        output_dir=tmp_path / "rewrites",
+        rewriter=rewriter,
+    )
+    assert recovered_rewrites["completed"] == 2
+    recovered_p2 = batch.run_dense_batch(
+        **options,
+        protocol="P2",
+        rewrite_run_dir=Path(recovered_rewrites["run_dir"]),
+    )
+    assert recovered_p2["run_id"] == p2["run_id"]
+    assert recovered_p2["completed"] == 2
+    assert recovered_p2["failed"] == 0
+    assert recovered_p2["processed_this_run"] == 1
+    assert recovered_p2["reused_this_run"] == 1
+
+
 def test_cli_exposes_dense_index_and_batch_paths() -> None:
     from myagent.cli import build_parser
 
