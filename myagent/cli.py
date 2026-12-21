@@ -1299,6 +1299,209 @@ def build_parser() -> ArgumentParser:
         help="重算报告输出根目录",
     )
 
+    freeze_root_default = (
+        Path("data") / "retrieval" / "label-freeze-pilot-v1"
+    )
+    freeze_pool_root_default = (
+        Path("data") / "retrieval" / "review-pilot-v4"
+    )
+    freeze_evidence_default = (
+        Path("data") / "retrieval" / "pilot-evidence-agent-v2"
+    )
+    label_freeze_command = commands.add_parser(
+        "label-freeze",
+        help="合并 T15 确认判例与 T16 全量 AI 复核，冻结标注并统一重算三版本",
+    )
+    label_freeze_actions = label_freeze_command.add_subparsers(
+        dest="label_freeze_action", required=True
+    )
+
+    def add_freeze_input_arguments(
+        command: ArgumentParser, *, include_frozen_at: bool
+    ) -> None:
+        command.add_argument(
+            "--pool-root",
+            type=Path,
+            default=freeze_pool_root_default,
+            help="候选池根目录（含 pool/pool.json）",
+        )
+        command.add_argument(
+            "--question-root",
+            type=Path,
+            default=Path("data/retrieval"),
+            help="题库根目录",
+        )
+        command.add_argument(
+            "--chunks",
+            type=Path,
+            default=PROJECT_ROOT / "corpus" / "chunks.jsonl",
+            help="当前块库 JSONL",
+        )
+        command.add_argument(
+            "--base-annotation",
+            type=Path,
+            default=freeze_pool_root_default
+            / "annotations"
+            / "review-v0002.json",
+            help="v2 基础标注快照",
+        )
+        command.add_argument(
+            "--confirmed-cases",
+            type=Path,
+            default=freeze_pool_root_default / "inputs" / "confirmed-cases.json",
+            help="T15 用户已确认判例",
+        )
+        command.add_argument(
+            "--confirmed-annotation",
+            type=Path,
+            default=freeze_pool_root_default
+            / "annotations"
+            / "review-v0003.json",
+            help="T15 独立修订标注快照",
+        )
+        command.add_argument(
+            "--review-root",
+            type=Path,
+            default=(
+                Path("data")
+                / "retrieval"
+                / "evidence-review-pilot-v1"
+            ),
+            help="T16 逐项复核根目录（含 splits/<split>/review_state.json）",
+        )
+        command.add_argument(
+            "--split",
+            default="dev",
+            help="划分名称",
+        )
+        command.add_argument(
+            "--output-root",
+            type=Path,
+            default=freeze_root_default,
+            help="不可变冻结产物输出根目录",
+        )
+        command.add_argument(
+            "--evidence-package",
+            type=Path,
+            default=freeze_evidence_default,
+            help="固定排名证据包，用于缺审时定位受影响配置",
+        )
+        if include_frozen_at:
+            command.add_argument(
+                "--frozen-at",
+                default=None,
+                help="可选：显式指定冻结时间；默认沿用复核状态更新时间",
+            )
+
+    label_freeze_freeze = label_freeze_actions.add_parser(
+        "freeze",
+        help="核验输入、合并判例与 AI 复核并写出不可变冻结标注",
+    )
+    add_freeze_input_arguments(
+        label_freeze_freeze, include_frozen_at=True
+    )
+    label_freeze_freeze.add_argument(
+        "--annotation-version",
+        type=int,
+        default=4,
+        help="冻结标注版本号",
+    )
+
+    label_freeze_resume = label_freeze_actions.add_parser(
+        "resume",
+        help="补审后重新读取状态续跑；仍缺项时列出受影响题、块和配置",
+    )
+    add_freeze_input_arguments(
+        label_freeze_resume, include_frozen_at=True
+    )
+    label_freeze_resume.add_argument(
+        "--annotation-version",
+        type=int,
+        default=4,
+        help="冻结标注版本号",
+    )
+
+    label_freeze_verify = label_freeze_actions.add_parser(
+        "verify",
+        help="按原冻结时间重建并核对不可变产物、摘要和来源版本",
+    )
+    add_freeze_input_arguments(
+        label_freeze_verify, include_frozen_at=False
+    )
+    label_freeze_verify.add_argument(
+        "--annotation-version",
+        type=int,
+        default=4,
+        help="冻结标注版本号",
+    )
+
+    label_freeze_rescore = label_freeze_actions.add_parser(
+        "rescore",
+        help="固定排名对照 v2、T15 修订版和合并冻结版，重算 12 组 × 12 题及 66 对方案",
+    )
+    label_freeze_rescore.add_argument(
+        "--evidence-package",
+        type=Path,
+        default=freeze_evidence_default,
+        help="含固定 12 组排名的证据包",
+    )
+    label_freeze_rescore.add_argument(
+        "--v2-annotation",
+        type=Path,
+        default=freeze_pool_root_default
+        / "annotations"
+        / "review-v0002.json",
+        help="v2 原始标注",
+    )
+    label_freeze_rescore.add_argument(
+        "--v3-annotation",
+        type=Path,
+        default=freeze_pool_root_default
+        / "annotations"
+        / "review-v0003.json",
+        help="T15 仅修两项的 v3 标注",
+    )
+    label_freeze_rescore.add_argument(
+        "--merged-annotation",
+        type=Path,
+        default=freeze_root_default
+        / "annotations"
+        / "review-v0004.json",
+        help="T18 合并冻结标注",
+    )
+    label_freeze_rescore.add_argument(
+        "--output-root",
+        type=Path,
+        default=PROJECT_ROOT / "runs" / "label-freeze-reports",
+        help="重算报告输出根目录",
+    )
+    label_freeze_rescore.add_argument(
+        "--summary-output",
+        type=Path,
+        default=None,
+        help="可选：另写紧凑摘要 JSON 的路径",
+    )
+    label_freeze_rescore.add_argument(
+        "--stage",
+        default="pilot",
+        help="评分阶段（pilot/dev/validation）",
+    )
+    label_freeze_rescore.add_argument(
+        "--skip-repeat-check",
+        action="store_true",
+        help="跳过重复重算一致性检查",
+    )
+
+    label_freeze_versions = label_freeze_actions.add_parser(
+        "versions", help="列出输出目录中已冻结的标注版本"
+    )
+    label_freeze_versions.add_argument(
+        "--output-root",
+        type=Path,
+        default=freeze_root_default,
+        help="不可变冻结产物根目录",
+    )
+
     score_report_command = commands.add_parser(
         "score-report",
         help="按统一已审池重放留存排名，生成逐题明细、汇总与配对报告",
@@ -1555,6 +1758,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_evidence_review(args, parser)
     if args.command == "label-corrections":
         return _run_label_corrections(args, parser)
+    if args.command == "label-freeze":
+        return _run_label_freeze(args, parser)
     if args.command == "score-report":
         return _run_score_report(args, parser)
     if args.command == "pilot-matrix":
@@ -3006,6 +3211,100 @@ def _run_label_corrections(
         return 2
     parser.error(
         f"未知 label-corrections 操作：{args.correction_action}"
+    )
+    return 2
+
+
+def _run_label_freeze(
+    args: Namespace, parser: ArgumentParser
+) -> int:
+    from myagent.label_freeze import (
+        build_frozen_annotation,
+        format_freeze_result,
+        format_verify_result,
+        list_frozen_versions,
+        read_frozen_timestamp,
+        verify_frozen_artifacts,
+        write_frozen_artifacts,
+    )
+
+    try:
+        if args.label_freeze_action in {"freeze", "resume", "verify"}:
+            frozen_at = (
+                getattr(args, "frozen_at", None)
+                if args.label_freeze_action != "verify"
+                else read_frozen_timestamp(args.output_root)
+            )
+            if args.label_freeze_action == "verify" and frozen_at is None:
+                parser.error(
+                    f"找不到已冻结产物或冻结时间：{args.output_root}"
+                )
+                return 2
+            result = build_frozen_annotation(
+                pool_root=args.pool_root,
+                question_root=args.question_root,
+                chunks_path=args.chunks,
+                base_annotation=args.base_annotation,
+                confirmed_cases=args.confirmed_cases,
+                confirmed_annotation=args.confirmed_annotation,
+                review_root=args.review_root,
+                split=args.split,
+                annotation_version=args.annotation_version,
+                frozen_at=frozen_at,
+                evidence_package=args.evidence_package,
+            )
+            if args.label_freeze_action == "verify":
+                verified = verify_frozen_artifacts(
+                    result, output_root=args.output_root
+                )
+                print(format_freeze_result(result))
+                print(format_verify_result(verified))
+                return 0 if verified["ok"] else 2
+            written = write_frozen_artifacts(
+                result, output_root=args.output_root
+            )
+            print(format_freeze_result(result, written))
+            return 0 if result["ok"] and written["ok"] else 2
+
+        if args.label_freeze_action == "rescore":
+            from myagent.label_rescore import (
+                build_label_freeze_rescore,
+                format_rescore_result,
+                write_label_rescore_results,
+            )
+
+            result = build_label_freeze_rescore(
+                evidence_package=args.evidence_package,
+                v2_annotation=args.v2_annotation,
+                v3_annotation=args.v3_annotation,
+                merged_annotation=args.merged_annotation,
+                stage=args.stage,
+                verify_repeatability=not args.skip_repeat_check,
+            )
+            written = write_label_rescore_results(
+                result,
+                output_root=args.output_root,
+                summary_path=args.summary_output,
+            )
+            print(format_rescore_result(result))
+            print(f"重算报告：{display_path(written['report_path'])}")
+            print(f"结果说明：{display_path(written['markdown_path'])}")
+            print(f"文件清单：{display_path(written['manifest_path'])}")
+            if written.get("summary_path"):
+                print(
+                    f"紧凑摘要：{display_path(written['summary_path'])}"
+                )
+            return 0 if result["ok"] else 2
+
+        if args.label_freeze_action == "versions":
+            info = list_frozen_versions(args.output_root)
+            print(json.dumps(info, ensure_ascii=False, indent=2))
+            return 0 if info.get("versions") else 2
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+        return 2
+    parser.error(
+        f"未知 label-freeze 操作：{args.label_freeze_action}"
     )
     return 2
 
