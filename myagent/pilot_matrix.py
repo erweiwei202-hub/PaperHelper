@@ -45,6 +45,46 @@ def _canonical_sha256(payload: Any) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def _input_identity(
+    inputs: Sequence[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "run_id": item.get("run_id"),
+            "run_version": item.get("run_version"),
+            "summary_sha256": item.get("summary_sha256"),
+            "result_sha256": item.get("result_sha256"),
+        }
+        for item in inputs
+    ]
+
+
+def _annotation_identity(
+    annotation: Mapping[str, Any],
+) -> dict[str, Any]:
+    return {
+        "version": annotation.get("version"),
+        "pool_version": annotation.get("pool_version"),
+        "content_sha256": annotation.get("content_sha256"),
+        "actual_human_reviewed_pairs": annotation.get(
+            "actual_human_reviewed_pairs"
+        ),
+        "ai_accepted_pairs": annotation.get("ai_accepted_pairs"),
+    }
+
+
+def _candidate_pool_identity(
+    candidate_pool: Mapping[str, Any] | None,
+) -> dict[str, Any] | None:
+    if candidate_pool is None:
+        return None
+    return {
+        key: value
+        for key, value in candidate_pool.items()
+        if key not in {"pool_path", "manifest_path"}
+    }
+
+
 def _read_json(path: Path, description: str) -> dict[str, Any]:
     try:
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -278,6 +318,8 @@ def _protocol_invariants(
     plan_rows: Sequence[Mapping[str, Any]],
     raw_results: Mapping[tuple[str, str], Mapping[str, Any]],
     catalog: Mapping[str, Mapping[str, Any]],
+    *,
+    snapshot_root: Path | None = None,
 ) -> dict[str, dict[str, Any]]:
     invariants: dict[str, dict[str, Any]] = {}
     for protocol in PROTOCOLS:
@@ -347,6 +389,11 @@ def _protocol_invariants(
                     snapshot_file_missing.add(question_id)
                     continue
                 snapshot_path = Path(str(snapshot_path_value))
+                if (
+                    not snapshot_path.is_absolute()
+                    and snapshot_root is not None
+                ):
+                    snapshot_path = Path(snapshot_root) / snapshot_path
                 if not snapshot_path.is_file():
                     snapshot_file_missing.add(question_id)
                     continue
@@ -676,14 +723,21 @@ def _review_gate(
     disputed_pairs = sum(
         len(items) for items in annotations["disputed"].values()
     )
+    actual_human_pairs = int(
+        annotations.get("actual_human_reviewed_pairs", 0)
+    )
+    ai_accepted_pairs = int(annotations.get("ai_accepted_pairs", 0))
     return {
         "annotation_version": annotations.get("version"),
         "pool_version": annotations.get("pool_version"),
         "human_reviewed_pairs": reviewed_pairs,
+        "actual_human_reviewed_pairs": actual_human_pairs,
+        "ai_accepted_pairs": ai_accepted_pairs,
         "pending_review_pairs": pending_pairs,
         "disputed_pairs": disputed_pairs,
         "formal_selection_ready": (
             reviewed_pairs > 0
+            and actual_human_pairs > 0
             and pending_pairs == 0
             and disputed_pairs == 0
         ),
@@ -696,6 +750,7 @@ def build_pilot_matrix_report(
     question_root: Path,
     annotations: Path | Mapping[str, Any],
     review_root: Path | None = None,
+    snapshot_root: Path | None = None,
 ) -> dict[str, Any]:
     """核对 144 组合、协议隔离、候选一致性、盲审门禁与统一评分。"""
     run_paths = [Path(path) for path in run_dirs]
@@ -901,7 +956,10 @@ def build_pilot_matrix_report(
     ]
     ranking_changes = _ranking_changes(plan_rows)
     protocol_invariants = _protocol_invariants(
-        plan_rows, raw_results, catalog
+        plan_rows,
+        raw_results,
+        catalog,
+        snapshot_root=snapshot_root,
     )
     retrieval_invariants = _retrieval_invariants(
         plan_rows, raw_results
@@ -973,8 +1031,8 @@ def build_pilot_matrix_report(
         {
             "report_version": REPORT_VERSION,
             "stage": "pilot",
-            "annotation": report["annotation"],
-            "inputs": report["inputs"],
+            "annotation": _annotation_identity(report["annotation"]),
+            "inputs": _input_identity(report["inputs"]),
             "reconciliation": report["reconciliation"],
             "config_summaries": report["config_summaries"],
             "candidate_consistency": report["candidate_consistency"],
@@ -984,7 +1042,9 @@ def build_pilot_matrix_report(
             "protocol_query_separation": report[
                 "protocol_query_separation"
             ],
-            "candidate_pool": report["candidate_pool"],
+            "candidate_pool": _candidate_pool_identity(
+                report["candidate_pool"]
+            ),
             "review_gate": report["review_gate"],
         }
     )

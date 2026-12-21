@@ -23,13 +23,13 @@ from myagent.bge import (
     MODEL_DIR,
     BgeEncoder,
 )
-from myagent.bge_smoke import peak_working_set_bytes
 from myagent.chunk_store import (
     _write_files_atomically,
     check_chunk_store,
     load_chunk_records,
 )
 from myagent.dense import DenseIndex
+from myagent.runtime import peak_working_set_bytes
 
 
 SCHEMA_VERSION = 2

@@ -23,6 +23,7 @@ from myagent.chunk_store import DEFAULT_CHUNKS_PATH, load_chunk_records
 from myagent.corpus import PROJECT_ROOT
 from myagent.dense import DenseIndex, normalize_vectors
 from myagent.facet_eval import map_evidence
+from myagent.runtime import peak_working_set_bytes
 
 
 DEFAULT_QUESTION_PATH = PROJECT_ROOT / "data" / "retrieval" / "dev" / "DEV-001.json"
@@ -160,50 +161,6 @@ def compare_faiss_and_cosine(
             "tolerance": tolerance,
         },
     }
-
-
-def peak_working_set_bytes() -> int:
-    """返回进程峰值常驻内存；Windows 用 psapi，其他系统用 resource。"""
-    if os.name == "nt":
-        import ctypes
-        from ctypes import wintypes
-
-        class ProcessMemoryCounters(ctypes.Structure):
-            _fields_ = [
-                ("cb", wintypes.DWORD),
-                ("PageFaultCount", wintypes.DWORD),
-                ("PeakWorkingSetSize", ctypes.c_size_t),
-                ("WorkingSetSize", ctypes.c_size_t),
-                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
-                ("PagefileUsage", ctypes.c_size_t),
-                ("PeakPagefileUsage", ctypes.c_size_t),
-            ]
-
-        counters = ProcessMemoryCounters()
-        counters.cb = ctypes.sizeof(counters)
-        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-        psapi = ctypes.WinDLL("psapi", use_last_error=True)
-        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
-        psapi.GetProcessMemoryInfo.argtypes = [
-            wintypes.HANDLE,
-            ctypes.POINTER(ProcessMemoryCounters),
-            wintypes.DWORD,
-        ]
-        psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
-        if not psapi.GetProcessMemoryInfo(
-            kernel32.GetCurrentProcess(),
-            ctypes.byref(counters),
-            counters.cb,
-        ):
-            raise ctypes.WinError(ctypes.get_last_error())
-        return int(counters.PeakWorkingSetSize)
-
-    import resource
-
-    return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
 
 
 def _vector_sha256(vector: np.ndarray) -> str:

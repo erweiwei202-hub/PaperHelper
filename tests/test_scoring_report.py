@@ -933,3 +933,84 @@ def test_corrupt_question_result_is_reported_as_run_failure(
 
     assert record["scoring_status"] == "run_failed"
     assert record["error_type"] == "invalid_result_json"
+
+
+def test_summary_resources_reads_nested_runtime_and_marks_missing() -> None:
+    from myagent.scoring_report import _summary_resources
+
+    rich_summary = {
+        "runtime": {
+            "hardware": {
+                "platform": "Windows-10",
+                "logical_cpus": 8,
+            },
+            "peak_working_set_bytes": 104857600,
+        },
+        "reranker": {
+            "model": "BAAI/bge-reranker-v2-m3",
+            "revision": "fixed-revision",
+            "precision": "int8",
+        },
+        "rewrite": {
+            "model": {
+                "model": "Xenova/opus-mt-zh-en",
+                "revision": "rewrite-revision",
+            }
+        },
+        "index_size_bytes": 1234567,
+        "timings_ms": {"build_elapsed_ms": 250.0},
+    }
+    resources = _summary_resources(rich_summary)
+
+    assert resources["hardware"] == {
+        "platform": "Windows-10",
+        "logical_cpus": 8,
+    }
+    assert resources["peak_memory_bytes"] == 104857600
+    assert resources["peak_memory_mb"] == pytest.approx(100.0)
+    assert resources["index_size_bytes"] == 1234567
+    assert resources["build_elapsed_ms"] == pytest.approx(250.0)
+    assert (
+        resources["model"]["reranker"]["model"]
+        == "BAAI/bge-reranker-v2-m3"
+    )
+    assert (
+        resources["model"]["rewriter"]["model"]
+        == "Xenova/opus-mt-zh-en"
+    )
+    assert resources["field_evidence"]["hardware"]["status"] == "available"
+    assert (
+        resources["field_evidence"]["hardware"]["source"]
+        == "runtime.hardware"
+    )
+    assert (
+        resources["field_evidence"]["peak_memory_mb"]["source"]
+        == "runtime.peak_working_set_bytes"
+    )
+    assert (
+        resources["field_evidence"]["index_size_bytes"]["status"]
+        == "available"
+    )
+    assert (
+        resources["field_evidence"]["build_elapsed_ms"]["source"]
+        == "timings_ms.build_elapsed_ms"
+    )
+    assert resources["missing_fields"] == []
+
+    empty = _summary_resources({})
+    assert empty["hardware"] is None
+    assert empty["peak_memory_mb"] is None
+    assert empty["index_size_bytes"] is None
+    assert empty["build_elapsed_ms"] is None
+    assert {
+        "hardware",
+        "peak_memory_mb",
+        "index_size_bytes",
+        "build_elapsed_ms",
+        "model",
+    }.issubset(set(empty["missing_fields"]))
+    assert empty["field_evidence"]["hardware"]["status"] == "missing"
+    assert "未记录" in empty["field_evidence"]["hardware"]["reason"]
+    assert (
+        empty["field_evidence"]["build_elapsed_ms"]["status"] == "missing"
+    )

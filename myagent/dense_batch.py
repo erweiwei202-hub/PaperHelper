@@ -38,6 +38,7 @@ from myagent.retrieval_batch import (
     _text_tree_sha256,
     load_batch_questions,
 )
+from myagent.runtime import runtime_payload
 from myagent.vector_store import read_index_manifest, snapshot
 
 
@@ -72,6 +73,8 @@ def _dense_resource_identity(
     return {
         "dense_dir": str(dense_dir),
         "dense_index_path": str(Path(dense_dir) / "index.zip"),
+        "index_size_bytes": manifest.get("file_bytes"),
+        "dense_index_file_bytes": manifest.get("file_bytes"),
         "index_file_sha256": manifest["file_sha256"],
         "dense_index_file_sha256": manifest["file_sha256"],
         "dense_index_manifest_sha256": manifest["manifest_sha256"],
@@ -235,6 +238,7 @@ def _summary_payload(
 ) -> dict[str, Any]:
     statuses: dict[str, str] = {}
     entries: list[dict[str, Any]] = []
+    elapsed_values: list[float] = []
     for question in questions:
         question_id = question["id"]
         result_path = run_dir / "questions" / f"{question_id}.json"
@@ -264,6 +268,9 @@ def _summary_payload(
             continue
         status = str(payload.get("status", "failed"))
         statuses[question_id] = status
+        elapsed = payload.get("elapsed_ms")
+        if isinstance(elapsed, (int, float)) and not isinstance(elapsed, bool):
+            elapsed_values.append(float(elapsed))
         entries.append(
             {
                 "question_id": question_id,
@@ -315,6 +322,8 @@ def _summary_payload(
         "model": resources.get("model"),
         "code_version": resources.get("code_version"),
         "implementation_sha256": resources.get("implementation_sha256"),
+        "index_size_bytes": resources.get("index_size_bytes"),
+        "runtime": runtime_payload(elapsed_values),
         "questions": entries,
     }
     if protocol == "P2":

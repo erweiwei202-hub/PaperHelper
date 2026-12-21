@@ -80,6 +80,33 @@ def test_validation_rejects_cross_split_paper_and_bad_quote():
         )
 
 
+def test_validate_questions_validates_each_question_once(monkeypatch):
+    import myagent.question_bank as question_bank
+
+    source = PROJECT_ROOT / "data/retrieval/dev/DEV-001.json"
+    question = _question(source)
+    calls = 0
+    original = question_bank._validate_question
+
+    def counting_validate(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(question_bank, "_validate_question", counting_validate)
+
+    result = validate_questions(
+        "dev",
+        [question],
+        expected_count=None,
+        expected_per_type=None,
+    )
+
+    assert calls == 1
+    assert result["all_evidence_mapped"] is True
+    assert result["all_coverage_cases_verified"] is True
+
+
 def test_freeze_is_immutable_and_round_trips(tmp_path):
     frozen_root = tmp_path / "frozen"
     first = freeze_split("dev", version="test-v1", frozen_root=frozen_root)

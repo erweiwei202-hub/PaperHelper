@@ -452,12 +452,13 @@ def validate_questions(
 
     errors: list[str] = []
     source_lines: dict[str, list[str]] = {}
+    details_by_question: list[dict[str, Any]] = []
     id_counts = Counter(str(question.get("id", "")) for question in questions)
     for question_id, count in sorted(id_counts.items()):
         if count > 1:
             errors.append(f"重复题号：{question_id}（{count} 次）")
     for question in questions:
-        question_errors, _ = _validate_question(
+        question_errors, details = _validate_question(
             question,
             split=split,
             paper_to_split=paper_to_split,
@@ -466,6 +467,7 @@ def validate_questions(
             source_lines=source_lines,
         )
         errors.extend(question_errors)
+        details_by_question.append(details)
 
     type_counts = Counter(str(question.get("type")) for question in questions)
     paper_counts = Counter(
@@ -534,15 +536,7 @@ def validate_questions(
     coverage_flags: list[bool] = []
     equivalent_questions = 0
     numeric_facets = 0
-    for question in questions:
-        _, details = _validate_question(
-            question,
-            split=split,
-            paper_to_split=paper_to_split,
-            chunks=chunks,
-            corpus_fingerprint=corpus_fingerprint,
-            source_lines=source_lines,
-        )
+    for details in details_by_question:
         mapped_flags.append(bool(details["mapped"]))
         coverage_flags.append(bool(details["coverage_cases_verified"]))
         equivalent_questions += int(details["equivalent_facet_count"] > 0)

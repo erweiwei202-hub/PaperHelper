@@ -46,6 +46,7 @@ from myagent.retrieval_batch import (
     _result_matches_question,
     load_batch_questions,
 )
+from myagent.runtime import runtime_payload
 from myagent.vector_store import snapshot
 
 
@@ -311,6 +312,7 @@ def _summary_payload(
 ) -> dict[str, Any]:
     statuses: dict[str, str] = {}
     entries: list[dict[str, Any]] = []
+    elapsed_values: list[float] = []
     for question in questions:
         question_id = question["id"]
         result_path = run_dir / "questions" / f"{question_id}.json"
@@ -340,6 +342,9 @@ def _summary_payload(
             continue
         status = str(payload.get("status", "failed"))
         statuses[question_id] = status
+        elapsed = payload.get("elapsed_ms")
+        if isinstance(elapsed, (int, float)) and not isinstance(elapsed, bool):
+            elapsed_values.append(float(elapsed))
         entries.append(
             {
                 "question_id": question_id,
@@ -416,6 +421,16 @@ def _summary_payload(
         "model": resources.get("dense", {}).get("model"),
         "code_version": resources.get("code_version"),
         "implementation_sha256": resources.get("implementation_sha256"),
+        "index_size_bytes": sum(
+            int(value)
+            for value in (
+                resources.get("bm25", {}).get("index_size_bytes"),
+                resources.get("dense", {}).get("index_size_bytes"),
+            )
+            if isinstance(value, (int, float))
+        )
+        or None,
+        "runtime": runtime_payload(elapsed_values),
         "questions": entries,
     }
     if protocol == "P2":
