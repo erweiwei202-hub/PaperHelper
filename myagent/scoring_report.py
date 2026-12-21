@@ -299,6 +299,7 @@ def _load_annotations(
             }
     actual_human_reviewed = 0
     ai_accepted_pairs = 0
+    user_waived_ai_pairs = 0
     for pairs in reviewed_provenance.values():
         for metadata in pairs.values():
             final = metadata.get("final")
@@ -310,6 +311,8 @@ def _load_annotations(
                 actual_human_reviewed += 1
             elif source_text == "ai_initial":
                 ai_accepted_pairs += 1
+            elif source_text == "user_waived_ai":
+                user_waived_ai_pairs += 1
 
     return {
         "version": version,
@@ -327,6 +330,12 @@ def _load_annotations(
         "reviewed_provenance": reviewed_provenance,
         "actual_human_reviewed_pairs": actual_human_reviewed,
         "ai_accepted_pairs": ai_accepted_pairs,
+        "user_waived_ai_pairs": user_waived_ai_pairs,
+        "user_ai_waiver": (
+            dict(payload["user_ai_waiver"])
+            if isinstance(payload.get("user_ai_waiver"), Mapping)
+            else None
+        ),
     }
 
 
@@ -1350,6 +1359,10 @@ def build_retrieval_report(
                 "actual_human_reviewed_pairs"
             ],
             "ai_accepted_pairs": annotation["ai_accepted_pairs"],
+            "user_waived_ai_pairs": annotation[
+                "user_waived_ai_pairs"
+            ],
+            "user_ai_waiver": annotation["user_ai_waiver"],
         },
         "inputs": [
             {

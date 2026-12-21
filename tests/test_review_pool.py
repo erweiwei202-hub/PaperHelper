@@ -768,6 +768,104 @@ def test_review_pool_acceptance_requires_completed_human_queue(
     assert gate["formal_selection_ready"] is True
 
 
+def test_accept_ai_waiver_records_bulk_user_decision_without_claiming_review(
+    tmp_path: Path,
+) -> None:
+    from myagent.pilot_matrix import _review_gate
+    from myagent.review_pool import (
+        accept_ai_without_human_review,
+        apply_ai_reviews,
+        build_candidate_pool,
+        create_human_review_queue,
+        export_reviewed_pool,
+        review_item_id,
+    )
+    from myagent.scoring_report import _load_annotations
+
+    runs, questions, chunks = build_fixture(tmp_path)
+    output = tmp_path / "review"
+    pool = build_candidate_pool(
+        run_dirs=runs,
+        question_root=questions,
+        output_root=output,
+        chunks=chunks,
+    )
+    item = lambda chunk_id: review_item_id(
+        pool["pool_version"], "DEV-001", chunk_id
+    )
+    apply_ai_reviews(
+        output,
+        [
+            {
+                "question_id": "DEV-001",
+                "review_item_id": item(chunk_id),
+                "facets": facets,
+                "uncertain": chunk_id == "D",
+                "rationale": chunk_id,
+                "model": "Xenova/bge-m3",
+                "model_identity": {"model": "Xenova/bge-m3", "revision": "r1"},
+                "thresholds": {"support": 0.64, "empty": 0.55},
+                "facet_scores": {"F1": 0.56, "F2": 0.54},
+                "uncertain_interval": [0.55, 0.64],
+            }
+            for chunk_id, facets in (
+                ("A", ["F1"]),
+                ("B", []),
+                ("C", ["F1", "F2"]),
+                ("D", []),
+            )
+        ],
+    )
+    create_human_review_queue(output, seed=17, fraction=0.25)
+
+    result = accept_ai_without_human_review(
+        output,
+        reviewer_id="user-1",
+        reason="用户明确表示不逐项复查，默认接受 AI 初筛",
+        accepted_at="2026-12-22T00:00:00+00:00",
+    )
+
+    assert result["accepted_pairs"] == 4
+    assert result["accepted_positive_pairs"] == 2
+    assert result["accepted_empty_pairs"] == 2
+    assert result["uncertain_accepted_as_empty_pairs"] == 1
+    assert result["actual_human_reviewed_pairs"] == 0
+
+    exported = export_reviewed_pool(output)
+    assert sum(len(ids) for ids in exported["pending"].values()) == 0
+    assert sum(len(ids) for ids in exported["disputed"].values()) == 0
+    assert sum(len(pairs) for pairs in exported["reviewed_pool"].values()) == 4
+    assert exported["user_ai_waiver"]["reviewer_id"] == "user-1"
+    assert exported["user_ai_waiver"]["person_review_claim"] is False
+    assert exported["user_ai_waiver"]["accepted_at"] == (
+        "2026-12-22T00:00:00+00:00"
+    )
+    provenance = exported["reviewed_provenance"]["DEV-001"]
+    assert all(
+        metadata["final_source"] == "user_waived_ai"
+        and metadata["final"]["waiver"]["decision"]
+        == "accept_ai_without_item_review"
+        for metadata in provenance.values()
+    )
+
+    loaded = _load_annotations(exported)
+    assert loaded["actual_human_reviewed_pairs"] == 0
+    assert loaded["user_waived_ai_pairs"] == 4
+    gate = _review_gate(loaded)
+    assert gate["formal_selection_ready"] is False
+    assert gate["calculation_ready"] is True
+    assert gate["selection_ready_under_user_waiver"] is True
+    assert gate["review_basis"] == "user_waived_ai_only"
+
+    repeated = accept_ai_without_human_review(
+        output,
+        reviewer_id="user-1",
+        reason="用户明确表示不逐项复查，默认接受 AI 初筛",
+    )
+    assert repeated["accepted_pairs"] == 0
+    assert repeated["annotation_version"] == result["annotation_version"]
+
+
 def test_accept_ai_reviews_rejects_unfinished_systematic_expansion(
     tmp_path: Path,
 ) -> None:

@@ -9,6 +9,7 @@ import os
 import tempfile
 from copy import deepcopy
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -38,6 +39,9 @@ STATUS_HUMAN_CONFIRMED = "human_confirmed"
 STATUS_HUMAN_CONFIRMED_EMPTY = "human_confirmed_empty"
 STATUS_AI_ACCEPTED = "ai_accepted"
 STATUS_AI_ACCEPTED_EMPTY = "ai_accepted_empty"
+USER_WAIVED_AI_SOURCE = "user_waived_ai"
+STATUS_USER_WAIVED_AI = "user_waived_ai"
+STATUS_USER_WAIVED_AI_EMPTY = "user_waived_ai_empty"
 DISPUTED_STATUSES = {
     STATUS_DISPUTED,
     STATUS_DISPUTED_AFTER_REVIEW,
@@ -1390,6 +1394,152 @@ def accept_ai_reviews(
     }
 
 
+def accept_ai_without_human_review(
+    output_root: Path,
+    *,
+    reviewer_id: str,
+    reason: str,
+    accepted_at: str | None = None,
+) -> dict[str, Any]:
+    """记录人工整批弃核决定，并原样接受尚未裁决的 AI 初筛结果。
+
+    该操作不增加人工审核计数，也不改变 ``formal_selection_ready`` 的人工
+    门槛。它只把真实用户的明确授权记录为独立来源，使后续报告可以在
+    “用户整批接受 AI、未经逐项人工复核”的条件下重放和计分。
+    """
+    reviewer = str(reviewer_id).strip()
+    waiver_reason = str(reason).strip()
+    if not reviewer:
+        raise ValueError("整批弃核接受必须填写 reviewer_id")
+    if not waiver_reason:
+        raise ValueError("整批弃核接受必须填写理由")
+
+    output_root = Path(output_root)
+    pool = _load_pool(output_root)
+    state = _load_state(output_root, pool)
+    _require_complete_ai_review(state, pool)
+    timestamp = (
+        str(accepted_at).strip()
+        if accepted_at is not None and str(accepted_at).strip()
+        else datetime.now(timezone.utc).isoformat()
+    )
+
+    accepted = 0
+    accepted_positive = 0
+    accepted_empty = 0
+    uncertain_as_empty = 0
+    for question_id, chunk_id in _all_chunk_ids(pool):
+        pair = pair_state(state, question_id, chunk_id)
+        if pair.get("final") is not None:
+            continue
+        ai = pair.get("ai") or {}
+        facets = sorted(ai.get("facets", []))
+        uncertain = bool(ai.get("uncertain"))
+        if uncertain and not facets:
+            uncertain_as_empty += 1
+        final: dict[str, Any] = {
+            "facets": facets,
+            "source": USER_WAIVED_AI_SOURCE,
+            "reviewer_id": reviewer,
+            "rationale": waiver_reason,
+            "model": ai.get("model", ""),
+            "prompt_version": ai.get("prompt_version", ""),
+            "sampling": {
+                "reason": "user_waived_without_item_review",
+                "status": "user_authorized_bulk_acceptance",
+                "pool_version": pool["pool_version"],
+                "note": "用户明确放弃逐项复核，原样接受当前 AI 初筛 facets",
+            },
+            "waiver": {
+                "decision": "accept_ai_without_item_review",
+                "reviewer_id": reviewer,
+                "reason": waiver_reason,
+                "accepted_at": timestamp,
+                "ai_decision_policy": "accept_current_ai_facets_as_is",
+                "uncertain_with_empty_ai_facets": uncertain,
+            },
+        }
+        for field in AI_EVIDENCE_FIELDS:
+            if field in ai:
+                final[field] = deepcopy(ai[field])
+        pair["final"] = final
+        pair["review_status"] = (
+            STATUS_USER_WAIVED_AI_EMPTY
+            if not facets
+            else STATUS_USER_WAIVED_AI
+        )
+        state["sequence"] = int(state.get("sequence", 0)) + 1
+        pair.setdefault("history", []).append(
+            {
+                "sequence": state["sequence"],
+                "event": "user_waived_human_review",
+                "facets": facets,
+                "reviewer_id": reviewer,
+                "reason": waiver_reason,
+                "accepted_at": timestamp,
+                "ai_decision_policy": "accept_current_ai_facets_as_is",
+                "uncertain_with_empty_ai_facets": uncertain,
+            }
+        )
+        accepted += 1
+        if facets:
+            accepted_positive += 1
+        else:
+            accepted_empty += 1
+
+    if accepted == 0 and isinstance(state.get("user_ai_waiver"), Mapping):
+        return {
+            "accepted_pairs": 0,
+            "accepted_positive_pairs": 0,
+            "accepted_empty_pairs": 0,
+            "uncertain_accepted_as_empty_pairs": 0,
+            "annotation_version": state["annotation_version"],
+            "pool_version": pool["pool_version"],
+            "reviewer_id": state["user_ai_waiver"].get("reviewer_id"),
+            **_sampling_stats(state, pool),
+        }
+
+    stats = _sampling_stats(state, pool)
+    state["user_ai_waiver"] = {
+        "pool_version": pool["pool_version"],
+        "reviewer_id": reviewer,
+        "reason": waiver_reason,
+        "accepted_at": timestamp,
+        "decision": "accept_ai_without_item_review",
+        "scope": "all_pairs_without_final_annotation",
+        "ai_decision_policy": "accept_current_ai_facets_as_is",
+        "uncertain_with_empty_ai_facets": uncertain_as_empty,
+        "accepted_ai_pairs": accepted,
+        "accepted_ai_positive_pairs": accepted_positive,
+        "accepted_ai_empty_pairs": accepted_empty,
+        "actual_human_reviewed_pairs": stats["actual_human_reviewed_pairs"],
+        "person_review_claim": False,
+        "note": (
+            "这是用户整批弃核决定，不是逐项人工盲审；"
+            "报告必须保留未人工复核标记"
+        ),
+    }
+    snapshot = _snapshot_annotation_version(
+        output_root,
+        state,
+        pool,
+        reason=(
+            f"用户整批弃核接受 AI 初筛结果：{waiver_reason}"
+        ),
+    )
+    _save_state(output_root, state)
+    return {
+        "accepted_pairs": accepted,
+        "accepted_positive_pairs": accepted_positive,
+        "accepted_empty_pairs": accepted_empty,
+        "uncertain_accepted_as_empty_pairs": uncertain_as_empty,
+        "annotation_version": snapshot["annotation_version"],
+        "pool_version": pool["pool_version"],
+        "reviewer_id": reviewer,
+        **_sampling_stats(state, pool),
+    }
+
+
 def build_review_queue_view(
     output_root: Path,
     *,
@@ -1487,6 +1637,8 @@ def _annotation_payload(
     }
     if isinstance(state.get("ai_acceptance"), Mapping):
         payload["ai_acceptance"] = deepcopy(state["ai_acceptance"])
+    if isinstance(state.get("user_ai_waiver"), Mapping):
+        payload["user_ai_waiver"] = deepcopy(state["user_ai_waiver"])
     return payload
 
 
@@ -1695,4 +1847,8 @@ def export_reviewed_pool(
     }
     if isinstance(payload.get("ai_acceptance"), Mapping):
         exported["ai_acceptance"] = deepcopy(payload["ai_acceptance"])
+    if isinstance(payload.get("user_ai_waiver"), Mapping):
+        exported["user_ai_waiver"] = deepcopy(
+            payload["user_ai_waiver"]
+        )
     return exported

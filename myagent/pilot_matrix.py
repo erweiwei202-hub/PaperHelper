@@ -70,6 +70,10 @@ def _annotation_identity(
             "actual_human_reviewed_pairs"
         ),
         "ai_accepted_pairs": annotation.get("ai_accepted_pairs"),
+        "user_waived_ai_pairs": annotation.get(
+            "user_waived_ai_pairs"
+        ),
+        "user_ai_waiver": annotation.get("user_ai_waiver"),
     }
 
 
@@ -727,19 +731,53 @@ def _review_gate(
         annotations.get("actual_human_reviewed_pairs", 0)
     )
     ai_accepted_pairs = int(annotations.get("ai_accepted_pairs", 0))
+    user_waived_ai_pairs = int(
+        annotations.get("user_waived_ai_pairs", 0)
+    )
+    raw_waiver = annotations.get("user_ai_waiver")
+    user_ai_waiver = (
+        dict(raw_waiver) if isinstance(raw_waiver, Mapping) else None
+    )
+    waiver_valid = bool(
+        user_ai_waiver
+        and user_ai_waiver.get("decision")
+        == "accept_ai_without_item_review"
+        and user_ai_waiver.get("reviewer_id")
+        and user_ai_waiver.get("reason")
+        and user_ai_waiver.get("person_review_claim") is False
+    )
+    calculation_ready = (
+        reviewed_pairs > 0
+        and pending_pairs == 0
+        and disputed_pairs == 0
+        and (actual_human_pairs > 0 or (waiver_valid and user_waived_ai_pairs > 0))
+    )
     return {
         "annotation_version": annotations.get("version"),
         "pool_version": annotations.get("pool_version"),
         "human_reviewed_pairs": reviewed_pairs,
         "actual_human_reviewed_pairs": actual_human_pairs,
         "ai_accepted_pairs": ai_accepted_pairs,
+        "user_waived_ai_pairs": user_waived_ai_pairs,
+        "user_ai_waiver": user_ai_waiver,
         "pending_review_pairs": pending_pairs,
         "disputed_pairs": disputed_pairs,
+        "calculation_ready": calculation_ready,
         "formal_selection_ready": (
             reviewed_pairs > 0
             and actual_human_pairs > 0
             and pending_pairs == 0
             and disputed_pairs == 0
+        ),
+        "selection_ready_under_user_waiver": (
+            calculation_ready and waiver_valid
+        ),
+        "review_basis": (
+            "human_reviewed"
+            if actual_human_pairs > 0 and pending_pairs == 0 and disputed_pairs == 0
+            else "user_waived_ai_only"
+            if calculation_ready and waiver_valid
+            else "incomplete"
         ),
     }
 
@@ -1096,9 +1134,15 @@ def format_pilot_matrix_report(report: Mapping[str, Any]) -> str:
             f"{reconciliation['unpaired']}"
         ),
         (
-            f"人工已审题块对 {review['human_reviewed_pairs']}，待审 "
+            f"已最终化题块对 {review['human_reviewed_pairs']}，实际人工已审 "
+            f"{review.get('actual_human_reviewed_pairs', 0)}，待审 "
             f"{review['pending_review_pairs']}，争议 "
             f"{review['disputed_pairs']}"
+        ),
+        (
+            f"用户整批弃核接受 AI {review.get('user_waived_ai_pairs', 0)}，"
+            f"审查依据 {review.get('review_basis')}，"
+            f"正式人工选型门槛 {review.get('formal_selection_ready')}"
         ),
     ]
     pool = report.get("candidate_pool")

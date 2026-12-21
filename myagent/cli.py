@@ -916,6 +916,30 @@ def build_parser() -> ArgumentParser:
         "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
     )
 
+    review_waiver = review_actions.add_parser(
+        "accept-ai-waiver",
+        help="记录用户整批弃核，并原样接受 AI 初筛结果；不计作人工审核",
+    )
+    review_waiver.add_argument(
+        "--reviewer-id", required=True, help="作出整批弃核决定的真实用户"
+    )
+    review_waiver.add_argument(
+        "--reason", required=True, help="整批弃核决定的原始理由"
+    )
+    review_waiver.add_argument(
+        "--accepted-at",
+        default=None,
+        help="可选 ISO-8601 接受时间；默认使用当前 UTC 时间",
+    )
+    review_waiver.add_argument(
+        "--confirm",
+        action="store_true",
+        help="确认接受当前全部 AI facets，且不把该操作计作人工逐项复核",
+    )
+    review_waiver.add_argument(
+        "--output-root", type=Path, default=DEFAULT_REVIEW_ROOT
+    )
+
     review_add = review_actions.add_parser(
         "add-equivalent", help="补入新等价证据并生成新标注版本"
     )
@@ -2128,6 +2152,7 @@ def _read_chunk_jsonl(path: Path) -> list[dict]:
 def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
     from myagent.review_pool import (
         accept_ai_reviews,
+        accept_ai_without_human_review,
         add_equivalent_evidence,
         apply_ai_reviews,
         apply_human_reviews,
@@ -2192,6 +2217,29 @@ def _run_review_pool(args: Namespace, parser: ArgumentParser) -> int:
                 f"（正例 {summary['accepted_positive_pairs']}，"
                 f"空集 {summary['accepted_empty_pairs']}）；"
                 f"实际人审 {summary['actual_human_reviewed_pairs']}，"
+                f"标注版本 v{summary['annotation_version']}"
+            )
+            return 0
+        if args.review_action == "accept-ai-waiver":
+            if not args.confirm:
+                raise ValueError(
+                    "accept-ai-waiver 必须显式传入 --confirm；"
+                    "该操作不会把整批接受计作逐项人工复核"
+                )
+            summary = accept_ai_without_human_review(
+                args.output_root,
+                reviewer_id=args.reviewer_id,
+                reason=args.reason,
+                accepted_at=args.accepted_at,
+            )
+            print(
+                f"整批弃核接受 AI {summary['accepted_pairs']} 项"
+                f"（正例 {summary['accepted_positive_pairs']}，"
+                f"空集 {summary['accepted_empty_pairs']}，"
+                f"其中灰区按现有空 facets 接受 "
+                f"{summary['uncertain_accepted_as_empty_pairs']}）；"
+                f"实际人工审核仍为 "
+                f"{summary['actual_human_reviewed_pairs']}，"
                 f"标注版本 v{summary['annotation_version']}"
             )
             return 0

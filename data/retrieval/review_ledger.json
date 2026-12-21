@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "bank_version": "retrieval-bank-v1",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "question_and_facets_confirmation": {
     "confirmed_question_ids": [
       "DEV-001",
@@ -33,7 +33,7 @@
     "newly_verified_quote_count": 0
   },
   "blind_pool_review": {
-    "status": "pending_human",
+    "status": "user_waived_ai_accepted",
     "scope": "首批 12 题 12 个最终检索配置运行与初始正例合并后的候选池",
     "pool_root": "data/retrieval/review-pilot-v4",
     "pool_version": "4c9930593a845bdefccb2ac839a0fb82fec411e53f5bd1f936a2e047100d518e",
@@ -80,10 +80,22 @@
     "sampling_fraction": 0.1,
     "sample_agreement_rate": null,
     "systematic_expansion_rounds": 0,
-    "annotation_version": 0,
+    "annotation_version": 1,
     "ai_accepted_pairs": 0,
+    "user_waived_ai_pairs": 596,
+    "user_ai_waiver": {
+      "reviewer_id": "文杰",
+      "reason": "用户明确表示：我就不复查这个内容了，默认ai生产的都是对的，拿来用。",
+      "accepted_at": "2026-12-22T00:22:35+08:00",
+      "decision": "accept_ai_without_item_review",
+      "ai_decision_policy": "accept_current_ai_facets_as_is",
+      "accepted_ai_positive_pairs": 43,
+      "accepted_ai_empty_pairs": 553,
+      "uncertain_with_empty_ai_facets": 160,
+      "person_review_claim": false
+    },
     "formal_selection_ready": false,
-    "note": "真实 BGE-M3 语义初筛覆盖全部 596 个题块对：支持 43、空集 393、灰区争议 160；人工队列 204（160 个争议 + 44 个随机抽查）。实际人工审核量仍为 0，未执行 accept-ai，formal_selection_ready=false。未把 AI 初筛、测试夹具人工记录或初始正例映射冒充成人工盲审。完整模型与索引身份记录在 data/retrieval/review-pilot-v4/review_state.json。"
+    "note": "用户以整批弃核决定接受当前 AI 初筛结果：596 项均写入 user_waived_ai 最终标注（正例 43、空集 553，其中 160 个语义灰区项按当前 AI facets 为空原样接受）。实际逐项人工审核仍为 0，formal_selection_ready=false；结果只能标为 user_waived_ai_only，不能写成人工盲审或正式人工选型。"
   },
   "blind_pool_review_history": [
     {
