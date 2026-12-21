@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-import hashlib
 import json
 import os
 import tempfile
@@ -11,15 +10,34 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+from myagent.evidence_review import (
+    decisions_payload as build_decisions_payload,
+    review_snapshot as build_review_snapshot,
+)
 from myagent.pilot_label_corrections import (
     COMPARED_RECORD_FIELDS,
     MAIN_METRICS,
     METHOD_LABELS,
-    _canonical_sha256,
-    _file_sha256,
     _sorted_facets,
+    build_revised_annotation,
     load_chunks,
     question_fingerprint,
+)
+from myagent.review_common import (
+    canonical_sha256 as _canonical_sha256,
+    normalize_match_text,
+    normalize_quotes,
+    normalized_file_bytes,
+    normalized_file_sha256 as _file_sha256,
+    normalized_text_bytes,
+    normalized_text_sha256,
+    pair_identity_sha256,
+    pair_source_metadata,
+    question_identity_sha256,
+    read_json_object,
+    strict_json_load,
+    text_sha256,
+    validate_question_text_fields,
 )
 from myagent.scoring_report import (
     build_retrieval_report,
@@ -39,35 +57,8 @@ BLOCKING_REVIEW_STATUSES = {
 }
 
 
-def _strict_json_load(path: Path, description: str) -> Any:
-    """读取 JSON 并拒绝重复对象键，避免重复计数被静默覆盖。"""
-    path = Path(path)
-
-    def reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-        result: dict[str, Any] = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError(f"{description}存在重复键：{key}（{path}）")
-            result[key] = value
-        return result
-
-    try:
-        payload = json.loads(
-            path.read_text(encoding="utf-8"),
-            object_pairs_hook=reject_duplicate_keys,
-        )
-    except FileNotFoundError:
-        raise
-    except json.JSONDecodeError as error:
-        raise ValueError(f"{description}不是合法 JSON：{path}") from error
-    return payload
-
-
 def _read_json_object(path: Path, description: str) -> dict[str, Any]:
-    payload = _strict_json_load(path, description)
-    if not isinstance(payload, dict):
-        raise ValueError(f"{description}必须是 JSON 对象：{path}")
-    return payload
+    return read_json_object(Path(path), description)
 
 
 def _as_payload(
@@ -105,11 +96,7 @@ def _json_bytes(payload: Any) -> bytes:
 
 
 def _text_bytes(text: str) -> bytes:
-    return text.replace("\r\n", "\n").encode("utf-8")
-
-
-def _sha256_bytes(encoded: bytes) -> str:
-    return hashlib.sha256(encoded).hexdigest()
+    return normalized_text_bytes(text)
 
 
 def _add_conflict(
@@ -179,7 +166,13 @@ def _question_snapshot_matches(
         "facets": dict(question.get("facets") or {}),
         "paper_ids": list(question.get("paper_ids") or []),
     }
-    return actual == expected
+    if actual != expected:
+        return False
+    if "standalone_query" in snapshot and (
+        snapshot.get("standalone_query") != question.get("standalone_query")
+    ):
+        return False
+    return True
 
 
 def _selected_pool_questions(
@@ -218,48 +211,89 @@ def _normalize_annotation_parts(
 
 
 def _chunk_quote_in_text(quote: str, text: str) -> bool:
-    def normalize(value: str) -> str:
-        return " ".join(value.split())
-
-    return normalize(quote) in normalize(text)
+    return normalize_match_text(quote) in normalize_match_text(text)
 
 
-def _decision_core(entry: Mapping[str, Any]) -> dict[str, Any]:
-    """提取复核决策的可比较字段，用于识别重复条目。"""
-    return {
-        field: copy.deepcopy(entry.get(field))
+def _is_proposal_origin(pair: Mapping[str, Any]) -> bool:
+    return (
+        str(pair.get("candidate_origin", "")).strip()
+        == "equivalent_evidence_proposal"
+        or isinstance(pair.get("equivalent_evidence_proposal"), Mapping)
+    )
+
+
+def _load_pool_manifest(pool_path: Path) -> dict[str, Any]:
+    manifest_path = Path(pool_path).parent / "manifest.json"
+    if not manifest_path.is_file():
+        return {}
+    return _read_json_object(manifest_path, "候选池清单")
+
+
+def _review_source_annotation_present(state: Mapping[str, Any]) -> bool:
+    return any(
+        state.get(field) not in (None, "", 0)
         for field in (
-            "status",
-            "facets",
-            "quotes",
-            "rationale",
-            "checks",
-            "findings",
-            "reviewer_id",
-            "model",
-            "prompt_version",
-            "rule_version",
-            "conflict",
-            "adjudication",
+            "source_annotation_path",
+            "source_annotation_version",
+            "source_annotation_sha256",
+            "source_annotation_pool_version",
         )
-    }
+    )
 
 
-def _proposal_core(proposal: Mapping[str, Any]) -> dict[str, Any]:
-    """提取等价证据提案的可比较字段，用于识别重复条目。"""
-    return {
-        field: copy.deepcopy(proposal.get(field))
-        for field in (
-            "proposed_facets",
-            "base_v2_facets",
-            "quote",
-            "rationale",
-            "reviewer_id",
-            "human_review_claimed",
-            "status",
-            "confirmed_case_ref",
-        )
-    }
+def _review_snapshot_differences(
+    existing: Mapping[str, Any],
+    expected: Mapping[str, Any],
+) -> tuple[bool, list[str], bool]:
+    """比较当前复核快照；仅兼容旧快照缺少新增元数据字段。"""
+    if _canonical_sha256(existing) == _canonical_sha256(expected):
+        return True, [], False
+    if "source_annotation_pool_version" not in existing:
+        compatible = copy.deepcopy(dict(expected))
+        compatible.pop("source_annotation_pool_version", None)
+        if _canonical_sha256(existing) == _canonical_sha256(compatible):
+            return True, [], True
+    differing_fields = sorted(
+        field
+        for field in set(existing) | set(expected)
+        if existing.get(field) != expected.get(field)
+    )
+    return False, differing_fields, False
+
+
+def _old_versions_preserved(
+    *,
+    review_split_dir: Path,
+    review_version: Any,
+    annotation_version: int,
+    base_annotation_path: Path | None,
+    base_version: int,
+    confirmed_annotation_path: Path | None,
+    confirmed_version: int | None,
+) -> bool:
+    if base_annotation_path is None or not base_annotation_path.is_file():
+        return False
+    if base_version >= annotation_version:
+        return False
+    if confirmed_annotation_path is not None:
+        if not confirmed_annotation_path.is_file():
+            return False
+        if confirmed_version is None or confirmed_version >= annotation_version:
+            return False
+    try:
+        current_review_version = int(review_version)
+    except (TypeError, ValueError):
+        return False
+    if current_review_version < 1:
+        return False
+    return all(
+        (
+            review_split_dir
+            / "versions"
+            / f"review-v{version:04d}.json"
+        ).is_file()
+        for version in range(1, current_review_version + 1)
+    )
 
 
 def _annotation_version(annotation: Mapping[str, Any]) -> int:
@@ -302,6 +336,7 @@ def _source_fingerprints(
         "pool_canonical_sha256": _canonical_sha256(pool),
         "pool_file_sha256": _file_sha256(pool_path),
         "base_annotation_version": _annotation_version(base_annotation),
+        "base_annotation_pool_version": base_annotation.get("pool_version"),
         "base_annotation_path": (
             _relative_path(base_annotation_path)
             if base_annotation_path is not None
@@ -342,6 +377,15 @@ def _source_fingerprints(
         ),
         "review_version": review_state.get("review_version"),
         "review_rule_version": review_state.get("rule_version"),
+        "source_annotation_version": review_state.get(
+            "source_annotation_version"
+        ),
+        "source_annotation_pool_version": review_state.get(
+            "source_annotation_pool_version"
+        ),
+        "source_annotation_sha256": review_state.get(
+            "source_annotation_sha256"
+        ),
         "review_path": _relative_path(review_state_path),
         "review_state_canonical_sha256": _canonical_sha256(review_state),
         "review_state_file_sha256": _file_sha256(review_state_path),
@@ -405,6 +449,25 @@ def build_frozen_annotation(
     pool, pool_path = _load_pool(Path(pool_root))
     pool_version = str(pool["pool_version"])
     pool_canonical_sha = _canonical_sha256(pool)
+    pool_manifest = _load_pool_manifest(pool_path)
+    allowed_source_pool_versions = {pool_version}
+    derived_from_pool_version = str(
+        pool_manifest.get("derived_from_pool_version", "")
+    ).strip()
+    if derived_from_pool_version:
+        manifest_pool_version = str(
+            pool_manifest.get("pool_version", "")
+        ).strip()
+        if manifest_pool_version and manifest_pool_version != pool_version:
+            _add_conflict(
+                conflicts,
+                "pool_version_mismatch",
+                "候选池清单的 pool_version 与候选池文件不一致",
+                field="pool_version",
+                expected=pool_version,
+                actual=manifest_pool_version,
+            )
+        allowed_source_pool_versions.add(derived_from_pool_version)
     selected_questions = _selected_pool_questions(pool, split)
     if not selected_questions:
         raise ValueError(f"候选池中没有 {split} 划分题目")
@@ -420,16 +483,18 @@ def build_frozen_annotation(
         else None
     )
     base_version = _annotation_version(base_payload)
-    if base_payload.get("pool_version") != pool_version:
+    base_pool_version = str(base_payload.get("pool_version", "")).strip()
+    if base_pool_version not in allowed_source_pool_versions:
         _add_conflict(
             conflicts,
             "pool_version_mismatch",
             (
                 f"基础标注 pool_version 与候选池不一致："
-                f"期望 {pool_version}，实际 {base_payload.get('pool_version')}"
+                f"期望 {sorted(allowed_source_pool_versions)}，"
+                f"实际 {base_payload.get('pool_version')}"
             ),
             field="pool_version",
-            expected=pool_version,
+            expected=sorted(allowed_source_pool_versions),
             actual=base_payload.get("pool_version"),
         )
     base_pools, base_provenance = _normalize_annotation_parts(base_payload)
@@ -458,17 +523,21 @@ def build_frozen_annotation(
             actual=base_version,
         )
     if confirmed_payload is not None:
-        if confirmed_payload.get("pool_version") not in (None, pool_version):
+        if confirmed_payload.get("pool_version") not in (
+            None,
+            *allowed_source_pool_versions,
+        ):
             _add_conflict(
                 conflicts,
                 "pool_version_mismatch",
                 "确认判例的 pool_version 与候选池不一致",
                 field="pool_version",
-                expected=pool_version,
+                expected=sorted(allowed_source_pool_versions),
                 actual=confirmed_payload.get("pool_version"),
             )
 
     # 校验候选池题目、块正文与题库快照。
+    proposal_origin_keys: set[tuple[str, str]] = set()
     for question_id, question in sorted(selected_questions.items()):
         catalog_question = catalog.get(question_id)
         if catalog_question is None:
@@ -492,16 +561,30 @@ def build_frozen_annotation(
                     actual=copy.deepcopy(question.get("question_snapshot")),
                 )
         pair_keys = set(question.get("pairs", {}))
+        raw_pairs = question.get("pairs", {})
+        for chunk_id, raw_pair in raw_pairs.items():
+            if isinstance(raw_pair, Mapping) and _is_proposal_origin(raw_pair):
+                proposal_origin_keys.add((question_id, str(chunk_id)))
         base_pairs = base_pools.get(question_id)
+        all_proposal_origin = bool(raw_pairs) and all(
+            isinstance(raw_pair, Mapping)
+            and _is_proposal_origin(raw_pair)
+            for raw_pair in raw_pairs.values()
+        )
         if base_pairs is None:
-            _add_conflict(
-                conflicts,
-                "base_question_missing",
-                f"基础标注缺少题目：{question_id}",
-                question_id=question_id,
-            )
+            if not all_proposal_origin:
+                _add_conflict(
+                    conflicts,
+                    "base_question_missing",
+                    f"基础标注缺少题目：{question_id}",
+                    question_id=question_id,
+                )
         else:
-            missing_base = sorted(pair_keys - set(base_pairs))
+            missing_base = sorted(
+                chunk_id
+                for chunk_id in pair_keys - set(base_pairs)
+                if (question_id, str(chunk_id)) not in proposal_origin_keys
+            )
             extra_base = sorted(set(base_pairs) - pair_keys)
             for chunk_id in missing_base:
                 _add_conflict(
@@ -520,6 +603,15 @@ def build_frozen_annotation(
                     chunk_id=chunk_id,
                 )
         for chunk_id, pair in sorted(question.get("pairs", {}).items()):
+            if not isinstance(pair, Mapping):
+                _add_conflict(
+                    conflicts,
+                    "chunk_mismatch",
+                    f"候选池题块元数据无效：{question_id}/{chunk_id}",
+                    question_id=question_id,
+                    chunk_id=chunk_id,
+                )
+                continue
             chunk = chunks.get(str(chunk_id))
             if chunk is None:
                 _add_conflict(
@@ -530,6 +622,49 @@ def build_frozen_annotation(
                     chunk_id=chunk_id,
                 )
                 continue
+            pair_text = str(pair.get("text", ""))
+            declared_text_sha = str(pair.get("text_sha256", "")).strip()
+            actual_text_sha = text_sha256(pair_text) if pair_text else ""
+            if not declared_text_sha:
+                _add_conflict(
+                    conflicts,
+                    "chunk_mismatch",
+                    f"候选池题块缺少 text_sha256：{question_id}/{chunk_id}",
+                    question_id=question_id,
+                    chunk_id=chunk_id,
+                    field="text_sha256",
+                    expected=actual_text_sha or None,
+                    actual=None,
+                )
+            elif pair_text and declared_text_sha != actual_text_sha:
+                _add_conflict(
+                    conflicts,
+                    "chunk_mismatch",
+                    f"候选池块正文摘要不匹配：{question_id}/{chunk_id}",
+                    question_id=question_id,
+                    chunk_id=chunk_id,
+                    field="text_sha256",
+                    expected=actual_text_sha,
+                    actual=declared_text_sha,
+                )
+            chunk_text = str(chunk.get("text", ""))
+            declared_chunk_sha = str(chunk.get("text_sha256", "")).strip()
+            actual_chunk_sha = text_sha256(chunk_text) if chunk_text else ""
+            if (
+                declared_chunk_sha
+                and chunk_text
+                and declared_chunk_sha != actual_chunk_sha
+            ):
+                _add_conflict(
+                    conflicts,
+                    "chunk_mismatch",
+                    f"块库正文摘要不匹配：{question_id}/{chunk_id}",
+                    question_id=question_id,
+                    chunk_id=chunk_id,
+                    field="text_sha256",
+                    expected=actual_chunk_sha,
+                    actual=declared_chunk_sha,
+                )
             checked_fields = (
                 ("text_sha256", pair.get("text_sha256"), chunk.get("text_sha256")),
                 ("paper_id", pair.get("paper_id"), chunk.get("paper_id")),
@@ -548,10 +683,36 @@ def build_frozen_annotation(
                         expected=expected,
                         actual=actual,
                     )
+            declared_pair_identity = str(
+                pair.get("pair_identity_sha256", "")
+            ).strip()
+            if declared_pair_identity:
+                try:
+                    expected_pair_identity = pair_identity_sha256(
+                        pair,
+                        text_sha=declared_text_sha
+                        or str(chunk.get("text_sha256", "")),
+                    )
+                except ValueError:
+                    expected_pair_identity = None
+                if (
+                    expected_pair_identity is not None
+                    and declared_pair_identity != expected_pair_identity
+                ):
+                    _add_conflict(
+                        conflicts,
+                        "chunk_mismatch",
+                        f"候选池题块身份摘要不匹配：{question_id}/{chunk_id}",
+                        question_id=question_id,
+                        chunk_id=chunk_id,
+                        field="pair_identity_sha256",
+                        expected=expected_pair_identity,
+                        actual=declared_pair_identity,
+                    )
             if (
                 "text" in pair
                 and "text" in chunk
-                and str(pair.get("text")) != str(chunk.get("text"))
+                and pair_text != chunk_text
             ):
                 _add_conflict(
                     conflicts,
@@ -752,51 +913,160 @@ def build_frozen_annotation(
                 expected=expected_revision_version,
                 actual=revision_version,
             )
-        if confirmed_annotation_payload.get("pool_version") != pool_version:
+        if confirmed_annotation_payload.get("pool_version") not in (
+            None,
+            *allowed_source_pool_versions,
+        ):
             _add_conflict(
                 conflicts,
                 "pool_version_mismatch",
                 "T15 修订标注的 pool_version 与候选池不一致",
                 field="pool_version",
-                expected=pool_version,
+                expected=sorted(allowed_source_pool_versions),
                 actual=confirmed_annotation_payload.get("pool_version"),
             )
-        confirmed_pools, _ = _normalize_annotation_parts(
-            confirmed_annotation_payload
-        )
-        for question_id, question in sorted(selected_questions.items()):
-            base_pairs = base_pools.get(question_id, {})
-            revised_pairs = confirmed_pools.get(question_id, {})
-            if set(base_pairs) != set(revised_pairs):
-                _add_conflict(
-                    conflicts,
-                    "confirmed_annotation_pair_mismatch",
-                    f"T15 修订标注的题块对集合与基础标注不一致：{question_id}",
-                    question_id=question_id,
-                    expected=sorted(base_pairs),
-                    actual=sorted(revised_pairs),
+        expected_annotation: dict[str, Any] | None = None
+        if confirmed_payload is None:
+            _add_conflict(
+                conflicts,
+                "confirmed_annotation_build_failed",
+                "提供 T15 修订标注时缺少确认判例，无法重建期望版本",
+            )
+        else:
+            confirmed_cases_pool_version = str(
+                confirmed_payload.get("pool_version")
+                or base_pool_version
+            ).strip()
+            selected_confirmed_payload = copy.deepcopy(
+                dict(confirmed_payload)
+            )
+            rebuild_pool_version = str(
+                base_payload.get("pool_version") or ""
+            ).strip()
+            if (
+                confirmed_cases_pool_version
+                and rebuild_pool_version
+                and confirmed_cases_pool_version != rebuild_pool_version
+                and confirmed_cases_pool_version
+                in allowed_source_pool_versions
+                and rebuild_pool_version in allowed_source_pool_versions
+            ):
+                selected_confirmed_payload["pool_version"] = (
+                    rebuild_pool_version
                 )
-            for chunk_id, base_facets in sorted(base_pairs.items()):
-                key = (question_id, chunk_id)
-                expected_facets = (
-                    confirmations[key]["target_facets"]
-                    if key in confirmations
-                    else base_facets
+            raw_confirmed_cases = selected_confirmed_payload.get("cases")
+            selected_confirmed_cases: list[dict[str, Any]] = []
+            if isinstance(raw_confirmed_cases, list):
+                selected_confirmed_cases = [
+                    copy.deepcopy(dict(case))
+                    for case in raw_confirmed_cases
+                    if isinstance(case, Mapping)
+                    and str(case.get("question_id", "")).strip()
+                    in selected_questions
+                ]
+                selected_confirmed_payload["cases"] = (
+                    selected_confirmed_cases
                 )
-                actual_facets = revised_pairs.get(chunk_id)
-                if actual_facets != expected_facets:
+            raw_confirmed_questions = selected_confirmed_payload.get(
+                "questions"
+            )
+            if isinstance(raw_confirmed_questions, Mapping):
+                selected_confirmed_payload["questions"] = {
+                    str(question_id): copy.deepcopy(dict(question_snapshot))
+                    for question_id, question_snapshot in (
+                        raw_confirmed_questions.items()
+                    )
+                    if str(question_id) in selected_questions
+                    and isinstance(question_snapshot, Mapping)
+                }
+            if not selected_confirmed_cases:
+                expected_annotation = copy.deepcopy(base_payload)
+            else:
+                rebuild_pool_version = str(
+                    selected_confirmed_payload.get("pool_version")
+                    or base_payload.get("pool_version")
+                    or ""
+                ).strip()
+                rebuilt = build_revised_annotation(
+                    selected_confirmed_payload,
+                    base_annotation=base_payload,
+                    question_root=Path(question_root),
+                    chunks_path=Path(chunks_path),
+                    pool_path=(
+                        pool_path
+                        if rebuild_pool_version == pool_version
+                        else None
+                    ),
+                )
+                if rebuilt.get("ok") and isinstance(
+                    rebuilt.get("annotation"), Mapping
+                ):
+                    expected_annotation = copy.deepcopy(
+                        dict(rebuilt["annotation"])
+                    )
+                else:
                     _add_conflict(
                         conflicts,
-                        "confirmed_annotation_mismatch",
-                        (
-                            f"T15 修订标注与'仅应用确认判例'不一致："
-                            f"{question_id}/{chunk_id}"
+                        "confirmed_annotation_build_failed",
+                        "无法由基础标注与确认判例重建 T15 修订标注",
+                        nested_conflicts=copy.deepcopy(
+                            list(rebuilt.get("conflicts") or [])
                         ),
-                        question_id=question_id,
-                        chunk_id=chunk_id,
-                        expected=expected_facets,
-                        actual=actual_facets,
                     )
+        if expected_annotation is None:
+            _add_conflict(
+                conflicts,
+                "confirmed_annotation_mismatch",
+                "T15 修订标注无法与基础标注+确认判例的期望版本核对",
+                expected_sha256=None,
+                actual_sha256=_canonical_sha256(
+                    confirmed_annotation_payload
+                ),
+            )
+        else:
+            expected_questions = expected_annotation.get("questions")
+            actual_questions = confirmed_annotation_payload.get("questions")
+            expected_selected = {
+                question_id: (
+                    copy.deepcopy(expected_questions.get(question_id))
+                    if isinstance(expected_questions, Mapping)
+                    else None
+                )
+                for question_id in sorted(selected_questions)
+            }
+            actual_selected = {
+                question_id: (
+                    copy.deepcopy(actual_questions.get(question_id))
+                    if isinstance(actual_questions, Mapping)
+                    else None
+                )
+                for question_id in sorted(selected_questions)
+            }
+            if _canonical_sha256(
+                expected_selected
+            ) != _canonical_sha256(actual_selected):
+                differing_questions = sorted(
+                    question_id
+                    for question_id in selected_questions
+                    if _canonical_sha256(
+                        expected_selected.get(question_id)
+                    )
+                    != _canonical_sha256(
+                        actual_selected.get(question_id)
+                    )
+                )
+                _add_conflict(
+                    conflicts,
+                    "confirmed_annotation_mismatch",
+                    "T15 修订标注与基础标注+当前划分确认判例的期望结果不一致",
+                    question_ids=differing_questions,
+                    expected_sha256=_canonical_sha256(
+                        expected_selected
+                    ),
+                    actual_sha256=_canonical_sha256(
+                        actual_selected
+                    ),
+                )
 
     # 读取并校验 T16 复核状态。
     review_split_dir = Path(review_root) / "splits" / split
@@ -837,6 +1107,28 @@ def build_frozen_annotation(
             expected=pool_canonical_sha,
             actual=review_state.get("source_pool_sha256"),
         )
+    if _review_source_annotation_present(review_state):
+        state_annotation_pool_version = str(
+            review_state.get("source_annotation_pool_version") or ""
+        ).strip()
+        if not state_annotation_pool_version:
+            _add_conflict(
+                conflicts,
+                "source_annotation_pool_version_missing",
+                "T16 复核状态缺少源标注的 pool_version",
+                field="source_annotation_pool_version",
+                expected=sorted(allowed_source_pool_versions),
+                actual=None,
+            )
+        elif state_annotation_pool_version not in allowed_source_pool_versions:
+            _add_conflict(
+                conflicts,
+                "source_annotation_pool_version_mismatch",
+                "T16 复核状态记录的源标注 pool_version 不在允许的来源版本中",
+                field="source_annotation_pool_version",
+                expected=sorted(allowed_source_pool_versions),
+                actual=state_annotation_pool_version,
+            )
     if review_state.get("source_annotation_version") not in (
         None,
         base_version,
@@ -898,31 +1190,54 @@ def build_frozen_annotation(
         )
 
     review_version = review_state.get("review_version")
-    if review_version is not None:
+    try:
+        review_version_number = int(review_version)
+    except (TypeError, ValueError):
+        review_version_number = None
+    if review_version_number is None or review_version_number < 1:
+        _add_conflict(
+            conflicts,
+            "review_snapshot_mismatch",
+            "T16 复核状态缺少有效的 review_version",
+            field="review_version",
+            expected="正整数",
+            actual=review_version,
+        )
+    else:
         snapshot_path = (
             review_split_dir
             / "versions"
-            / f"review-v{int(review_version):04d}.json"
+            / f"review-v{review_version_number:04d}.json"
         )
-        if snapshot_path.is_file():
-            snapshot = _read_json_object(snapshot_path, "T16 不可变复核快照")
-            for field, expected in (
-                ("pool_version", review_state.get("pool_version")),
-                ("rule_version", review_state.get("rule_version")),
-                (
-                    "source_annotation_sha256",
-                    review_state.get("source_annotation_sha256"),
-                ),
-            ):
-                if snapshot.get(field) != expected:
-                    _add_conflict(
-                        conflicts,
-                        "review_snapshot_mismatch",
-                        f"T16 不可变复核快照的 {field} 与当前状态不一致",
-                        field=field,
-                        expected=expected,
-                        actual=snapshot.get(field),
-                    )
+        if not snapshot_path.is_file():
+            _add_conflict(
+                conflicts,
+                "review_snapshot_missing",
+                f"缺少当前复核版本的不可变快照：{snapshot_path}",
+                field="review_version",
+                expected=snapshot_path.as_posix(),
+                actual=None,
+            )
+        else:
+            snapshot = _read_json_object(
+                snapshot_path, "T16 不可变复核快照"
+            )
+            expected_snapshot = build_review_snapshot(review_state)
+            snapshot_matches, differing_fields, legacy_compatible = (
+                _review_snapshot_differences(snapshot, expected_snapshot)
+            )
+            if not snapshot_matches:
+                _add_conflict(
+                    conflicts,
+                    "review_snapshot_mismatch",
+                    "T16 当前复核版本快照与复核状态投影不一致",
+                    question_id=None,
+                    chunk_id=None,
+                    differing_fields=differing_fields,
+                    expected_sha256=_canonical_sha256(expected_snapshot),
+                    actual_sha256=_canonical_sha256(snapshot),
+                    legacy_compatible=legacy_compatible,
+                )
 
     reviews: dict[tuple[str, str], dict[str, Any]] = {}
     for question_id, pool_question in sorted(selected_questions.items()):
@@ -1002,10 +1317,23 @@ def build_frozen_annotation(
                     }
                 )
                 continue
-            if (
-                pair_state.get("text_sha256") is not None
-                and pair_state.get("text_sha256") != pool_pair.get("text_sha256")
-            ):
+            declared_text_sha = str(
+                pair_state.get("text_sha256", "")
+            ).strip()
+            if not declared_text_sha:
+                _add_conflict(
+                    conflicts,
+                    "chunk_mismatch",
+                    f"T16 复核记录缺少块正文摘要：{question_id}/{chunk_id}",
+                    question_id=question_id,
+                    chunk_id=chunk_id,
+                    field="text_sha256",
+                    expected=pool_pair.get("text_sha256"),
+                    actual=None,
+                )
+            elif declared_text_sha != str(
+                pool_pair.get("text_sha256", "")
+            ).strip():
                 _add_conflict(
                     conflicts,
                     "chunk_mismatch",
@@ -1014,41 +1342,47 @@ def build_frozen_annotation(
                     chunk_id=chunk_id,
                     field="text_sha256",
                     expected=pool_pair.get("text_sha256"),
-                    actual=pair_state.get("text_sha256"),
+                    actual=declared_text_sha,
                 )
-            if pair_state.get("pair_identity_sha256") is not None:
-                pair_identity = hashlib.sha256(
-                    json.dumps(
-                        {
-                            "paper_id": pool_pair.get("paper_id", ""),
-                            "title": pool_pair.get("title", ""),
-                            "section": pool_pair.get("section", ""),
-                            "section_heading_line": pool_pair.get(
-                                "section_heading_line"
-                            ),
-                            "line_start": pool_pair.get("line_start"),
-                            "line_end": pool_pair.get("line_end"),
-                            "char_start": pool_pair.get("char_start"),
-                            "char_end": pool_pair.get("char_end"),
-                            "source_path": pool_pair.get("source_path", ""),
-                            "text_sha256": pool_pair.get("text_sha256", ""),
-                        },
-                        ensure_ascii=False,
-                        sort_keys=True,
-                        separators=(",", ":"),
-                    ).encode("utf-8")
-                ).hexdigest()
-                if pair_state.get("pair_identity_sha256") != pair_identity:
-                    _add_conflict(
-                        conflicts,
-                        "chunk_mismatch",
-                        f"T16 复核记录的题块身份摘要不一致：{question_id}/{chunk_id}",
-                        question_id=question_id,
-                        chunk_id=chunk_id,
-                        field="pair_identity_sha256",
-                        expected=pair_identity,
-                        actual=pair_state.get("pair_identity_sha256"),
-                    )
+            expected_pair_identity: str | None = None
+            try:
+                expected_pair_identity = pair_identity_sha256(
+                    pool_pair,
+                    text_sha=str(
+                        pool_pair.get("text_sha256", "")
+                    ).strip()
+                    or None,
+                )
+            except ValueError:
+                expected_pair_identity = None
+            declared_pair_identity = str(
+                pair_state.get("pair_identity_sha256", "")
+            ).strip()
+            if not declared_pair_identity:
+                _add_conflict(
+                    conflicts,
+                    "chunk_mismatch",
+                    f"T16 复核记录缺少题块身份摘要：{question_id}/{chunk_id}",
+                    question_id=question_id,
+                    chunk_id=chunk_id,
+                    field="pair_identity_sha256",
+                    expected=expected_pair_identity,
+                    actual=None,
+                )
+            elif (
+                expected_pair_identity is not None
+                and declared_pair_identity != expected_pair_identity
+            ):
+                _add_conflict(
+                    conflicts,
+                    "chunk_mismatch",
+                    f"T16 复核记录的题块身份摘要不一致：{question_id}/{chunk_id}",
+                    question_id=question_id,
+                    chunk_id=chunk_id,
+                    field="pair_identity_sha256",
+                    expected=expected_pair_identity,
+                    actual=declared_pair_identity,
+                )
             status = str(
                 pair_state.get("review_status", "pending")
             ).strip()
@@ -1138,23 +1472,33 @@ def build_frozen_annotation(
                     question_id=question_id,
                     chunk_id=chunk_id,
                 )
-            quotes = review.get("quotes") or []
             pool_pair = pool_question["pairs"][chunk_id]
-            for quote_entry in quotes:
-                if not isinstance(quote_entry, Mapping):
-                    continue
-                quote_text = str(quote_entry.get("quote", ""))
-                if quote_text and not _chunk_quote_in_text(
-                    quote_text, str(pool_pair.get("text", ""))
-                ):
-                    _add_conflict(
-                        conflicts,
-                        "review_quote_missing",
-                        f"复核短引不在块正文中：{question_id}/{chunk_id}",
-                        question_id=question_id,
-                        chunk_id=chunk_id,
-                        quote=quote_text,
-                    )
+            try:
+                normalize_quotes(
+                    review,
+                    text=str(pool_pair.get("text", "")),
+                    supported_facets=facets,
+                    all_facets=required_facets,
+                    strict_supported=status == "supported",
+                )
+            except ValueError as error:
+                detail = str(error)
+                kind = (
+                    "review_quote_missing"
+                    if "不可见" in detail
+                    else "review_quote_invalid"
+                )
+                _add_conflict(
+                    conflicts,
+                    kind,
+                    (
+                        f"复核短引校验失败：{question_id}/{chunk_id}"
+                        f"（{detail}）"
+                    ),
+                    question_id=question_id,
+                    chunk_id=chunk_id,
+                    detail=detail,
+                )
             reviews[key] = {
                 "status": status,
                 "facets": facets,
@@ -1177,21 +1521,73 @@ def build_frozen_annotation(
         actual_human_reviewed_pairs = int(
             decisions_payload.get("actual_human_reviewed_pairs", 0) or 0
         )
-        raw_decisions = decisions_payload.get("decisions") or []
+        expected_decisions_payload = build_decisions_payload(review_state)
+        for field in (
+            "schema_version",
+            "rule_version",
+            "split",
+            "review_version",
+            "pool_version",
+            "source_annotation_version",
+        ):
+            if decisions_payload.get(field) != expected_decisions_payload.get(
+                field
+            ):
+                _add_conflict(
+                    conflicts,
+                    "review_decision_metadata_mismatch",
+                    f"T16 决策文件的 {field} 与复核状态不一致",
+                    field=field,
+                    expected=expected_decisions_payload.get(field),
+                    actual=decisions_payload.get(field),
+                )
+        if _canonical_sha256(
+            decisions_payload.get("counts")
+        ) != _canonical_sha256(expected_decisions_payload.get("counts")):
+            _add_conflict(
+                conflicts,
+                "review_decision_metadata_mismatch",
+                "T16 决策文件的 counts 与复核状态投影不一致",
+                field="counts",
+                expected=expected_decisions_payload.get("counts"),
+                actual=decisions_payload.get("counts"),
+            )
+        expected_rows = {
+            (
+                str(row.get("question_id", "")).strip(),
+                str(row.get("chunk_id", "")).strip(),
+            ): row
+            for row in expected_decisions_payload.get("decisions", [])
+        }
+        raw_decisions = decisions_payload.get("decisions")
+        if not isinstance(raw_decisions, list):
+            _add_conflict(
+                conflicts,
+                "review_decisions_invalid",
+                "T16 决策文件的 decisions 必须是数组",
+                field="decisions",
+                expected="array",
+                actual=type(raw_decisions).__name__,
+            )
+            raw_decisions = []
         seen_decision_pairs: dict[tuple[str, str], dict[str, Any]] = {}
-        for entry in raw_decisions:
+        for index, entry in enumerate(raw_decisions):
             if not isinstance(entry, Mapping):
+                _add_conflict(
+                    conflicts,
+                    "review_decision_invalid",
+                    f"T16 决策文件第 {index} 项必须是 JSON 对象",
+                    index=index,
+                )
                 continue
             key = (
-                str(entry.get("question_id", "")),
-                str(entry.get("chunk_id", "")),
+                str(entry.get("question_id", "")).strip(),
+                str(entry.get("chunk_id", "")).strip(),
             )
-            if key[0] not in selected_questions:
-                continue
             if key in seen_decision_pairs:
                 if _canonical_sha256(
-                    _decision_core(seen_decision_pairs[key])
-                ) == _canonical_sha256(_decision_core(entry)):
+                    seen_decision_pairs[key]
+                ) == _canonical_sha256(entry):
                     duplicate_decision_pairs += 1
                     continue
                 _add_conflict(
@@ -1206,35 +1602,77 @@ def build_frozen_annotation(
                 )
                 continue
             seen_decision_pairs[key] = copy.deepcopy(dict(entry))
-            state_entry = reviews.get(key)
-            if state_entry is not None:
-                actual_status = str(entry.get("status", "")).strip()
-                if actual_status and actual_status != state_entry["status"]:
-                    _add_conflict(
-                        conflicts,
-                        "review_decision_mismatch",
-                        (
-                            "T16 决策文件与复核状态的支持状态不一致："
-                            f"{key[0]}/{key[1]}"
-                        ),
-                        question_id=key[0],
-                        chunk_id=key[1],
-                        expected=state_entry["status"],
-                        actual=actual_status,
-                    )
-                if (
-                    _sorted_facets(entry.get("facets"))
-                    != state_entry["facets"]
-                ):
-                    _add_conflict(
-                        conflicts,
-                        "review_decision_mismatch",
-                        f"T16 决策文件与复核状态的要点不一致：{key[0]}/{key[1]}",
-                        question_id=key[0],
-                        chunk_id=key[1],
-                        expected=state_entry["facets"],
-                        actual=_sorted_facets(entry.get("facets")),
-                    )
+            expected_row = expected_rows.get(key)
+            if expected_row is None:
+                _add_conflict(
+                    conflicts,
+                    "review_decision_unknown_pair",
+                    f"T16 决策文件含复核状态之外的题块对：{key[0]}/{key[1]}",
+                    question_id=key[0],
+                    chunk_id=key[1],
+                )
+                continue
+            missing_fields = sorted(
+                set(expected_row) - set(entry)
+            )
+            extra_fields = sorted(set(entry) - set(expected_row))
+            if missing_fields:
+                _add_conflict(
+                    conflicts,
+                    "review_decision_missing_fields",
+                    (
+                        "T16 决策条目缺少字段："
+                        f"{key[0]}/{key[1]}（{', '.join(missing_fields)}）"
+                    ),
+                    question_id=key[0],
+                    chunk_id=key[1],
+                    fields=missing_fields,
+                )
+            if extra_fields:
+                _add_conflict(
+                    conflicts,
+                    "review_decision_extra_fields",
+                    (
+                        "T16 决策条目含未知字段："
+                        f"{key[0]}/{key[1]}（{', '.join(extra_fields)}）"
+                    ),
+                    question_id=key[0],
+                    chunk_id=key[1],
+                    fields=extra_fields,
+                )
+            differing_fields = sorted(
+                field
+                for field in set(expected_row) & set(entry)
+                if entry.get(field) != expected_row.get(field)
+            )
+            if differing_fields:
+                _add_conflict(
+                    conflicts,
+                    "review_decision_mismatch",
+                    (
+                        "T16 决策条目与复核状态投影不一致："
+                        f"{key[0]}/{key[1]}（{', '.join(differing_fields)}）"
+                    ),
+                    question_id=key[0],
+                    chunk_id=key[1],
+                    fields=differing_fields,
+                    expected={
+                        field: copy.deepcopy(expected_row.get(field))
+                        for field in differing_fields
+                    },
+                    actual={
+                        field: copy.deepcopy(entry.get(field))
+                        for field in differing_fields
+                    },
+                )
+        for key in sorted(set(expected_rows) - set(seen_decision_pairs)):
+            _add_conflict(
+                conflicts,
+                "review_decision_missing_pair",
+                f"T16 决策文件缺少题块对：{key[0]}/{key[1]}",
+                question_id=key[0],
+                chunk_id=key[1],
+            )
 
     proposals_path = review_split_dir / "equivalent_evidence_proposals.json"
     proposals_payload = (
@@ -1243,10 +1681,47 @@ def build_frozen_annotation(
         else None
     )
     proposal_map: dict[tuple[str, str], dict[str, Any]] = {}
+    ignored_proposals: list[dict[str, Any]] = []
+    ignored_proposal_keys: set[tuple[str, str]] = set()
     duplicate_proposal_pairs = 0
     proposals_new_candidates = 0
     if proposals_payload is not None:
-        raw_proposals = proposals_payload.get("proposals") or []
+        raw_ignored = proposals_payload.get("ignored_proposals", [])
+        if not isinstance(raw_ignored, list):
+            _add_conflict(
+                conflicts,
+                "proposal_invalid",
+                "等价证据提案的 ignored_proposals 必须是数组",
+            )
+            raw_ignored = []
+        for raw_ignored_item in raw_ignored:
+            if not isinstance(raw_ignored_item, Mapping):
+                _add_conflict(
+                    conflicts,
+                    "proposal_invalid",
+                    "ignored_proposals 条目必须是 JSON 对象",
+                )
+                continue
+            ignored_item = copy.deepcopy(dict(raw_ignored_item))
+            ignored_question_id = str(
+                ignored_item.get("question_id", "")
+            ).strip()
+            ignored_chunk_id = str(
+                ignored_item.get("chunk_id", "")
+            ).strip()
+            ignored_key = (ignored_question_id, ignored_chunk_id)
+            if ignored_key not in ignored_proposal_keys:
+                ignored_proposals.append(ignored_item)
+                ignored_proposal_keys.add(ignored_key)
+
+        raw_proposals = proposals_payload.get("proposals", [])
+        if not isinstance(raw_proposals, list):
+            _add_conflict(
+                conflicts,
+                "proposal_invalid",
+                "等价证据提案的 proposals 必须是数组",
+            )
+            raw_proposals = []
         for raw_proposal in raw_proposals:
             if not isinstance(raw_proposal, Mapping):
                 _add_conflict(
@@ -1258,13 +1733,23 @@ def build_frozen_annotation(
             proposal = copy.deepcopy(dict(raw_proposal))
             question_id = str(proposal.get("question_id", "")).strip()
             chunk_id = str(proposal.get("chunk_id", "")).strip()
-            if question_id not in selected_questions:
-                continue
             key = (question_id, chunk_id)
+            if question_id not in selected_questions:
+                if key not in ignored_proposal_keys:
+                    ignored_proposals.append(
+                        {
+                            "question_id": question_id or None,
+                            "chunk_id": chunk_id or None,
+                            "reason": "other_split_or_outside_pool",
+                            "proposal": copy.deepcopy(proposal),
+                        }
+                    )
+                    ignored_proposal_keys.add(key)
+                continue
             if key in proposal_map:
-                if _canonical_sha256(
-                    _proposal_core(proposal_map[key])
-                ) == _canonical_sha256(_proposal_core(proposal)):
+                if _canonical_sha256(proposal_map[key]) == _canonical_sha256(
+                    proposal
+                ):
                     duplicate_proposal_pairs += 1
                     continue
                 _add_conflict(
@@ -1355,6 +1840,7 @@ def build_frozen_annotation(
         "equivalent_evidence_new_proposals": 0,
         "proposals_already_in_pool": 0,
         "proposals_new_candidates": proposals_new_candidates,
+        "ignored_proposals": len(ignored_proposals),
         "new_pool_version_required": proposals_new_candidates > 0,
         "new_index_required": proposals_new_candidates > 0,
         "independent_human_blind_review_pairs": 0,
@@ -1394,7 +1880,19 @@ def build_frozen_annotation(
             key = (question_id, chunk_id)
             question_row["total_pairs"] += 1
             summary_counts["total_pairs"] += 1
-            base_facets = base_pools.get(question_id, {}).get(chunk_id, [])
+            base_question_pairs = base_pools.get(question_id)
+            base_pair_present = (
+                isinstance(base_question_pairs, Mapping)
+                and chunk_id in base_question_pairs
+            )
+            if base_pair_present:
+                base_facets: list[str] | None = list(
+                    base_question_pairs[chunk_id]
+                )
+            elif key in proposal_origin_keys:
+                base_facets = None
+            else:
+                base_facets = []
             base_meta = (base_provenance.get(question_id) or {}).get(
                 chunk_id, {}
             )
@@ -1407,7 +1905,7 @@ def build_frozen_annotation(
 
             if review_entry is not None:
                 t16_facets = review_entry["facets"]
-                if t16_facets != base_facets:
+                if base_facets is not None and t16_facets != base_facets:
                     question_row["ai_changed_from_v2_pairs"] += 1
                     summary_counts["ai_changed_from_v2_pairs"] += 1
                     if not base_facets and t16_facets:
@@ -1786,6 +2284,19 @@ def build_frozen_annotation(
         proposals_path=proposals_path,
     )
     summary = dict(summary_counts)
+    old_versions_preserved = _old_versions_preserved(
+        review_split_dir=review_split_dir,
+        review_version=review_version,
+        annotation_version=annotation_version,
+        base_annotation_path=base_annotation_path,
+        base_version=base_version,
+        confirmed_annotation_path=confirmed_annotation_path,
+        confirmed_version=(
+            _annotation_version(confirmed_annotation_payload)
+            if confirmed_annotation_payload is not None
+            else None
+        ),
+    )
     annotation_core = {
         "schema_version": SCHEMA_VERSION,
         "annotation_version": annotation_version,
@@ -1840,6 +2351,7 @@ def build_frozen_annotation(
             "counts": summary,
             "conflicts": all_conflicts,
             "ignored_confirmed_cases": ignored_confirmed_cases,
+            "ignored_proposals": copy.deepcopy(ignored_proposals),
         },
     }
     annotation_core["label_freeze"]["freeze_id"] = _canonical_sha256(
@@ -1922,6 +2434,7 @@ def build_frozen_annotation(
         "blocked": blocked,
         "legacy_audit_summary": legacy_summary,
         "confirmed_case_differences": confirmed_differences,
+        "ignored_proposals": copy.deepcopy(ignored_proposals),
         "limitations": [
             "本冻结只覆盖当前划分的已复核题块对，不代表独立人工盲审真值。",
             "判断仅依据块内可见正文；截断内容不跨块补全。",
@@ -1931,7 +2444,7 @@ def build_frozen_annotation(
         "trace": {
             "rankings_replayed": False,
             "metric_cache_used": False,
-            "old_versions_preserved": True,
+            "old_versions_preserved": old_versions_preserved,
         },
     }
     return {
@@ -2147,7 +2660,7 @@ def write_frozen_artifacts(
                     "path": path.relative_to(output_root).as_posix(),
                     "role": role,
                     "bytes": len(encoded),
-                    "sha256": _sha256_bytes(encoded),
+                    "sha256": normalized_text_sha256(text),
                 }
             )
         manifest = {
@@ -2199,8 +2712,10 @@ def write_frozen_artifacts(
                 "ok": True,
                 "freeze_id": quality_report["freeze_id"],
                 "annotation_version": version,
+                "frozen_at": quality_report.get("frozen_at"),
                 "annotation_path": str(annotation_path),
                 "quality_report_path": str(report_path),
+                "quality_markdown_path": str(markdown_path),
                 "manifest_path": str(manifest_path),
             }
         ),
@@ -2282,6 +2797,12 @@ def render_freeze_markdown(report: Mapping[str, Any]) -> str:
 def read_frozen_timestamp(output_root: Path) -> str | None:
     """读取已冻结产物中的冻结时间，供 verify 按同一时间戳重建比较。"""
     output_root = Path(output_root)
+    status_path = output_root / "freeze-status.json"
+    if status_path.is_file():
+        status = _read_json_object(status_path, "冻结状态")
+        frozen_at = status.get("frozen_at")
+        if isinstance(frozen_at, str) and frozen_at.strip():
+            return frozen_at
     report_path = output_root / "quality-report.json"
     if report_path.is_file():
         report = _read_json_object(report_path, "冻结质量报告")
@@ -2291,7 +2812,13 @@ def read_frozen_timestamp(output_root: Path) -> str | None:
     manifest_path = output_root / "manifest.json"
     if manifest_path.is_file():
         manifest = _read_json_object(manifest_path, "冻结清单")
-        for entry in manifest.get("files") or []:
+        frozen_at = manifest.get("frozen_at")
+        if isinstance(frozen_at, str) and frozen_at.strip():
+            return frozen_at
+        raw_files = manifest.get("files") or []
+        for entry in raw_files if isinstance(raw_files, list) else []:
+            if not isinstance(entry, Mapping):
+                continue
             if entry.get("role") == "annotation" or str(
                 entry.get("path", "")
             ).startswith("annotations/"):
@@ -2374,21 +2901,178 @@ def verify_frozen_artifacts(
         }
 
     manifest = _read_json_object(manifest_path, "冻结清单")
-    manifest_files = {
-        str(entry.get("path")): entry
-        for entry in manifest.get("files") or []
-        if isinstance(entry, Mapping)
+    expected_manifest_entries = {
+        "annotation": (
+            annotation_path.relative_to(output_root).as_posix(),
+            annotation_path,
+        ),
+        "quality_report": (
+            report_path.relative_to(output_root).as_posix(),
+            report_path,
+        ),
+        "quality_markdown": (
+            markdown_path.relative_to(output_root).as_posix(),
+            markdown_path,
+        ),
     }
-    for relative_name, entry in sorted(manifest_files.items()):
-        path = output_root / relative_name
-        actual_sha = _file_sha256(path) if path.is_file() else None
+    raw_manifest_files = manifest.get("files")
+    manifest_files_valid = isinstance(raw_manifest_files, list) and all(
+        isinstance(entry, Mapping) for entry in raw_manifest_files
+    )
+    add_check(
+        "manifest_files_list",
+        isinstance(raw_manifest_files, list),
+        "冻结清单的 files 必须是数组",
+        expected="array",
+        actual=type(raw_manifest_files).__name__,
+    )
+    add_check(
+        "manifest_files_objects",
+        manifest_files_valid,
+        "冻结清单的每个文件条目都必须是 JSON 对象",
+        expected=True,
+        actual=manifest_files_valid,
+    )
+    manifest_entries = (
+        [entry for entry in raw_manifest_files if isinstance(entry, Mapping)]
+        if isinstance(raw_manifest_files, list)
+        else []
+    )
+    manifest_paths = [
+        str(entry.get("path", "")).strip() for entry in manifest_entries
+    ]
+    manifest_roles = [
+        str(entry.get("role", "")).strip() for entry in manifest_entries
+    ]
+    duplicate_manifest_paths = sorted(
+        {path for path in manifest_paths if path and manifest_paths.count(path) > 1}
+    )
+    empty_manifest_paths = sum(1 for path in manifest_paths if not path)
+    add_check(
+        "manifest_unique_paths",
+        not duplicate_manifest_paths and not empty_manifest_paths,
+        "冻结清单文件路径无空值且无重复",
+        expected={"duplicates": [], "empty_count": 0},
+        actual={
+            "duplicates": duplicate_manifest_paths,
+            "empty_count": empty_manifest_paths,
+        },
+    )
+    expected_paths = {
+        relative_name
+        for relative_name, _ in expected_manifest_entries.values()
+    }
+    expected_roles = set(expected_manifest_entries)
+    add_check(
+        "manifest_roles_exact",
+        set(manifest_roles) == expected_roles
+        and len(manifest_roles) == len(expected_roles),
+        "冻结清单精确包含 annotation、quality_report、quality_markdown 三个角色",
+        expected=sorted(expected_roles),
+        actual=sorted(manifest_roles),
+    )
+    add_check(
+        "manifest_paths_exact",
+        set(manifest_paths) == expected_paths
+        and len(manifest_paths) == len(expected_paths),
+        "冻结清单精确覆盖三个产物路径",
+        expected=sorted(expected_paths),
+        actual=sorted(manifest_paths),
+    )
+    role_path_mismatches: list[dict[str, Any]] = []
+    for role, (expected_relative, _) in sorted(
+        expected_manifest_entries.items()
+    ):
+        matching = [
+            entry
+            for entry in manifest_entries
+            if str(entry.get("role", "")).strip() == role
+        ]
+        if (
+            len(matching) != 1
+            or str(matching[0].get("path", "")).strip()
+            != expected_relative
+        ):
+            role_path_mismatches.append(
+                {
+                    "role": role,
+                    "expected_path": expected_relative,
+                    "actual_paths": [
+                        str(entry.get("path", "")) for entry in matching
+                    ],
+                }
+            )
+    add_check(
+        "manifest_role_paths_exact",
+        not role_path_mismatches,
+        "冻结清单的角色与路径一一对应",
+        expected={
+            role: relative_name
+            for role, (relative_name, _) in expected_manifest_entries.items()
+        },
+        actual=role_path_mismatches,
+    )
+    manifest_by_path = {
+        str(entry.get("path", "")).strip(): entry
+        for entry in manifest_entries
+    }
+    for _, (relative_name, path) in sorted(
+        expected_manifest_entries.items(),
+        key=lambda item: item[1][0],
+    ):
+        entry = manifest_by_path.get(relative_name)
+        actual_bytes = (
+            len(normalized_file_bytes(path)) if path.is_file() else None
+        )
+        actual_sha = (
+            _file_sha256(path) if path.is_file() else None
+        )
+        entry_bytes = entry.get("bytes") if entry is not None else None
+        entry_sha = entry.get("sha256") if entry is not None else None
+        add_check(
+            f"manifest_bytes:{relative_name}",
+            entry is not None and entry_bytes == actual_bytes,
+            f"清单记录的 {relative_name} 字节数与磁盘规范 LF 文本一致",
+            expected=actual_bytes,
+            actual=entry_bytes,
+        )
         add_check(
             f"manifest_sha256:{relative_name}",
-            actual_sha == entry.get("sha256"),
+            entry is not None and actual_sha == entry_sha,
             f"清单记录的 {relative_name} 摘要与磁盘文件一致",
-            expected=entry.get("sha256"),
-            actual=actual_sha,
+            expected=actual_sha,
+            actual=entry_sha,
         )
+    for extra_path in sorted(set(manifest_paths) - expected_paths):
+        add_check(
+            f"manifest_unknown_path:{extra_path}",
+            False,
+            f"冻结清单包含未知产物路径：{extra_path}",
+            expected=sorted(expected_paths),
+            actual=extra_path,
+        )
+    add_check(
+        "manifest_annotation_version",
+        manifest.get("annotation_version") == version,
+        "清单 annotation_version 与重建结果一致",
+        expected=version,
+        actual=manifest.get("annotation_version"),
+    )
+    add_check(
+        "manifest_pool_version",
+        manifest.get("pool_version") == annotation.get("pool_version"),
+        "清单 pool_version 与重建标注一致",
+        expected=annotation.get("pool_version"),
+        actual=manifest.get("pool_version"),
+    )
+    add_check(
+        "manifest_source_versions",
+        _canonical_sha256(manifest.get("source_versions"))
+        == _canonical_sha256(quality_report.get("source_versions")),
+        "清单 source_versions 与重建质量报告一致",
+        expected=quality_report.get("source_versions"),
+        actual=manifest.get("source_versions"),
+    )
     add_check(
         "manifest_freeze_id",
         manifest.get("freeze_id") == quality_report.get("freeze_id"),
@@ -2425,11 +3109,19 @@ def verify_frozen_artifacts(
     existing_sources = existing_report.get("source_versions") or {}
     rebuilt_sources = quality_report.get("source_versions") or {}
     source_fields = (
+        "pool_version",
         "pool_canonical_sha256",
+        "base_annotation_version",
+        "base_annotation_pool_version",
         "base_annotation_canonical_sha256",
         "confirmed_cases_sha256",
+        "confirmed_annotation_version",
         "confirmed_annotation_sha256",
+        "review_version",
         "review_state_canonical_sha256",
+        "source_annotation_version",
+        "source_annotation_pool_version",
+        "source_annotation_sha256",
         "proposals_sha256",
         "chunks_file_sha256",
     )

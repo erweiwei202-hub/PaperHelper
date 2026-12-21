@@ -162,6 +162,7 @@ def build_fixture(
                 "split": question["split"],
                 "type": question["question_snapshot"]["type"],
                 "question": question["question_snapshot"]["question"],
+                "standalone_query": question["question_snapshot"]["question"],
                 "facets": question["question_snapshot"]["facets"],
                 "version": question["question_version"],
             },
@@ -756,6 +757,9 @@ def test_incremental_candidate_preserves_reviews_and_updates_denominator(
     pool["questions"]["DEV-001"]["candidate_rows"] = 3
     pool["questions"]["DEV-001"]["deduplicated_candidates"] = 3
     write_json(pool_path, pool)
+    annotations = read_json(fixture["annotations_path"])
+    annotations["pool_version"] = "pool-v2"
+    write_json(fixture["annotations_path"], annotations)
     chunks_path = fixture["chunks_path"]
     chunks_path.write_text(
         chunks_path.read_text(encoding="utf-8")
@@ -883,6 +887,9 @@ def test_version_change_marks_stale_and_preserves_old_immutable_version(
         "alpha version two"
     )
     write_json(pool_path, pool)
+    annotations = read_json(fixture["annotations_path"])
+    annotations["pool_version"] = "pool-v2"
+    write_json(fixture["annotations_path"], annotations)
     chunks_path = fixture["chunks_path"]
     chunk_payload = json.loads(chunks_path.read_text(encoding="utf-8"))
     chunk_payload["text"] = "alpha version two"

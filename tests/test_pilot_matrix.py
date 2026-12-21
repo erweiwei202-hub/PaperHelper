@@ -56,7 +56,7 @@ def build_pilot_fixture(
                 "id": question_id,
                 "split": "dev",
                 "type": "fact",
-                "question": f"问题 {number}",
+                "question": f"P1 查询 {number}",
                 "standalone_query": f"P1 查询 {number}",
                 "paper_ids": ["selfrag"],
                 "paper_hint": "explicit",

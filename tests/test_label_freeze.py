@@ -779,21 +779,10 @@ def test_t15_confirmed_case_takes_priority_and_records_t16_conflict(
     state = json.loads(state_path.read_text(encoding="utf-8"))
     pair = state["questions"]["DEV-001"]["pairs"][DEV_1_A]
     pair["review"]["facets"] = ["F1", "F2"]
-    state_path.write_text(
-        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
+    pair["review"]["quotes"].append(
+        {"facet": "F2", "quote": "F1 alpha evidence"}
     )
-    decisions_path = state_path.with_name("decisions.json")
-    decisions = json.loads(decisions_path.read_text(encoding="utf-8"))
-    for entry in decisions["decisions"]:
-        if entry["question_id"] == "DEV-001" and entry["chunk_id"] == DEV_1_A:
-            entry["facets"] = ["F1", "F2"]
-    decisions_path.write_text(
-        json.dumps(decisions, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    _persist_review_state(state_path, state)
 
     result = build_frozen_annotation(**_build_kwargs(fixture))
 
@@ -839,6 +828,33 @@ def _write_json_file(path: Path, payload: dict) -> None:
     )
 
 
+def _persist_review_state(
+    state_path: Path,
+    state: dict,
+    *,
+    bump_version: bool = True,
+) -> None:
+    """写入新的复核版本、不可变快照、当前投影与决策导出。"""
+    from myagent.evidence_review import decisions_payload, review_snapshot
+
+    if bump_version:
+        state["review_version"] = int(state.get("review_version", 0)) + 1
+    snapshot = review_snapshot(state)
+    split_dir = state_path.parent
+    _write_json_file(state_path, state)
+    _write_json_file(
+        split_dir
+        / "versions"
+        / f"review-v{state['review_version']:04d}.json",
+        snapshot,
+    )
+    _write_json_file(split_dir / "current_review.json", snapshot)
+    _write_json_file(
+        split_dir / "decisions.json",
+        decisions_payload(state),
+    )
+
+
 def _set_pair_review(
     fixture: dict,
     question_id: str,
@@ -854,18 +870,7 @@ def _set_pair_review(
         pair["review"]["facets"] = list(facets)
     if status is not None:
         pair["review_status"] = status
-    _write_json_file(state_path, state)
-    decisions = _load_json_file(decisions_path)
-    for entry in decisions["decisions"]:
-        if (
-            entry["question_id"] == question_id
-            and entry["chunk_id"] == chunk_id
-        ):
-            if facets is not None:
-                entry["facets"] = list(facets)
-            if status is not None:
-                entry["status"] = status
-    _write_json_file(decisions_path, decisions)
+    _persist_review_state(state_path, state)
 
 
 def test_missing_pending_stale_and_unresolved_pairs_block_with_affected_configs(
@@ -883,7 +888,7 @@ def test_missing_pending_stale_and_unresolved_pairs_block_with_affected_configs(
 
     state = _load_json_file(state_path)
     del state["questions"]["DEV-001"]["pairs"][DEV_1_C]
-    _write_json_file(state_path, state)
+    _persist_review_state(state_path, state)
 
     result = build_frozen_annotation(**_build_kwargs(fixture))
     assert result["ok"] is False
@@ -1258,6 +1263,552 @@ def test_duplicate_decisions_and_proposals_are_deduplicated_or_detected(
     )
 
 
+def test_review_snapshots_decisions_and_quotes_are_strict(
+    tmp_path: Path,
+) -> None:
+    from myagent.label_freeze import build_frozen_annotation
+
+    def conflict_kinds(result: dict) -> set[str]:
+        return {item["kind"] for item in result["conflicts"]}
+
+    fixture = build_fixture(tmp_path / "missing-snapshot")
+    state_path, _ = _review_paths(fixture)
+    state = _load_json_file(state_path)
+    snapshot_path = (
+        state_path.parent
+        / "versions"
+        / f"review-v{int(state['review_version']):04d}.json"
+    )
+    snapshot_path.unlink()
+    result = build_frozen_annotation(**_build_kwargs(fixture))
+    assert result["ok"] is False
+    assert "review_snapshot_missing" in conflict_kinds(result)
+
+    fixture = build_fixture(tmp_path / "tampered-snapshot")
+    state_path, _ = _review_paths(fixture)
+    state = _load_json_file(state_path)
+    snapshot_path = (
+        state_path.parent
+        / "versions"
+        / f"review-v{int(state['review_version']):04d}.json"
+    )
+    snapshot = _load_json_file(snapshot_path)
+    first_pair = next(
+        iter(snapshot["questions"]["DEV-001"]["pairs"].values())
+    )
+    first_pair["status"] = "pending"
+    _write_json_file(snapshot_path, snapshot)
+    result = build_frozen_annotation(**_build_kwargs(fixture))
+    assert result["ok"] is False
+    assert "review_snapshot_mismatch" in conflict_kinds(result)
+
+    fixture = build_fixture(tmp_path / "legacy-snapshot")
+    state_path, _ = _review_paths(fixture)
+    state = _load_json_file(state_path)
+    snapshot_path = (
+        state_path.parent
+        / "versions"
+        / f"review-v{int(state['review_version']):04d}.json"
+    )
+    legacy_snapshot = _load_json_file(snapshot_path)
+    legacy_snapshot.pop("source_annotation_pool_version", None)
+    _write_json_file(snapshot_path, legacy_snapshot)
+    assert build_frozen_annotation(**_build_kwargs(fixture))["ok"] is True
+
+    fixture = build_fixture(tmp_path / "wrong-source-pool")
+    state_path, _ = _review_paths(fixture)
+    state = _load_json_file(state_path)
+    state["source_annotation_pool_version"] = "wrong-source-pool"
+    _persist_review_state(state_path, state)
+    result = build_frozen_annotation(**_build_kwargs(fixture))
+    assert result["ok"] is False
+    assert "source_annotation_pool_version_mismatch" in conflict_kinds(
+        result
+    )
+
+    fixture = build_fixture(tmp_path / "missing-source-pool")
+    state_path, _ = _review_paths(fixture)
+    state = _load_json_file(state_path)
+    state.pop("source_annotation_pool_version", None)
+    _persist_review_state(state_path, state)
+    result = build_frozen_annotation(**_build_kwargs(fixture))
+    assert result["ok"] is False
+    assert "source_annotation_pool_version_missing" in conflict_kinds(
+        result
+    )
+
+    fixture = build_fixture(tmp_path / "missing-old-version")
+    state_path, _ = _review_paths(fixture)
+    (state_path.parent / "versions" / "review-v0001.json").unlink()
+    result = build_frozen_annotation(**_build_kwargs(fixture))
+    assert result["ok"] is True
+    assert (
+        result["quality_report"]["trace"]["old_versions_preserved"]
+        is False
+    )
+
+    fixture = build_fixture(tmp_path / "decision-tamper")
+    _, decisions_path = _review_paths(fixture)
+    original_bytes = decisions_path.read_bytes()
+    original = _load_json_file(decisions_path)
+
+    decision_cases = [
+        (
+            lambda payload: payload.update({"decisions": {}}),
+            "review_decisions_invalid",
+        ),
+        (
+            lambda payload: payload["decisions"].append("not-an-object"),
+            "review_decision_invalid",
+        ),
+        (
+            lambda payload: payload["decisions"].append(
+                {
+                    **copy.deepcopy(payload["decisions"][0]),
+                    "chunk_id": "not-in-pool",
+                }
+            ),
+            "review_decision_unknown_pair",
+        ),
+        (
+            lambda payload: payload["decisions"][0].pop(
+                "pair_identity_sha256"
+            ),
+            "review_decision_missing_fields",
+        ),
+        (
+            lambda payload: payload["decisions"][0].update(
+                {"unexpected_field": "x"}
+            ),
+            "review_decision_extra_fields",
+        ),
+        (
+            lambda payload: payload["decisions"][0].update(
+                {"facets": ["F9"]}
+            ),
+            "review_decision_mismatch",
+        ),
+        (
+            lambda payload: payload["decisions"].pop(0),
+            "review_decision_missing_pair",
+        ),
+        (
+            lambda payload: payload.update(
+                {
+                    "review_version": int(
+                        payload["review_version"]
+                    )
+                    + 1
+                }
+            ),
+            "review_decision_metadata_mismatch",
+        ),
+        (
+            lambda payload: payload["counts"].update(
+                {
+                    "total_pairs": int(
+                        payload["counts"]["total_pairs"]
+                    )
+                    + 1
+                }
+            ),
+            "review_decision_metadata_mismatch",
+        ),
+    ]
+    for mutate, expected_kind in decision_cases:
+        payload = copy.deepcopy(original)
+        mutate(payload)
+        _write_json_file(decisions_path, payload)
+        result = build_frozen_annotation(**_build_kwargs(fixture))
+        assert result["ok"] is False
+        assert expected_kind in conflict_kinds(result)
+        decisions_path.write_bytes(original_bytes)
+
+
+def test_review_quotes_require_minimum_length_visibility_and_full_coverage(
+    tmp_path: Path,
+) -> None:
+    from myagent.label_freeze import build_frozen_annotation
+
+    def build_with_quote(
+        folder: str,
+        *,
+        facets: list[str] | None = None,
+        quotes: list[dict],
+    ) -> dict:
+        fixture = build_fixture(tmp_path / folder)
+        state_path, _ = _review_paths(fixture)
+        state = _load_json_file(state_path)
+        pair = state["questions"]["DEV-001"]["pairs"][DEV_1_A]
+        if facets is not None:
+            pair["review"]["facets"] = facets
+        pair["review"]["quotes"] = quotes
+        _persist_review_state(state_path, state)
+        return build_frozen_annotation(**_build_kwargs(fixture))
+
+    short = build_with_quote(
+        "too-short",
+        quotes=[{"facet": "F1", "quote": "F1"}],
+    )
+    assert short["ok"] is False
+    assert any(
+        item["kind"] == "review_quote_invalid"
+        and "过短" in item.get("detail", "")
+        for item in short["conflicts"]
+    )
+
+    invisible = build_with_quote(
+        "invisible",
+        quotes=[
+            {
+                "facet": "F1",
+                "quote": "not present in the chunk text",
+            }
+        ],
+    )
+    assert invisible["ok"] is False
+    assert any(
+        item["kind"] == "review_quote_missing"
+        and "不可见" in item.get("detail", "")
+        for item in invisible["conflicts"]
+    )
+
+    uncovered = build_with_quote(
+        "uncovered-facet",
+        facets=["F1", "F2"],
+        quotes=[
+            {
+                "facet": "F1",
+                "quote": "evaluates whether retrieved passages are relevant",
+            }
+        ],
+    )
+    assert uncovered["ok"] is False
+    assert any(
+        item["kind"] == "review_quote_invalid"
+        and "缺少可核验短引" in item.get("detail", "")
+        for item in uncovered["conflicts"]
+    )
+
+
+@pytest.mark.parametrize("change", ("version", "question", "facets"))
+def test_question_changes_mark_review_pairs_stale(
+    tmp_path: Path, change: str
+) -> None:
+    from myagent.evidence_review import initialize_review
+    from myagent.label_freeze import build_frozen_annotation
+
+    fixture = build_fixture(tmp_path / change)
+    pool_path = fixture["pool_root"] / "pool" / "pool.json"
+    pool = _load_json_file(pool_path)
+    pool["pool_version"] = f"fixture-freeze-pool-v2-{change}"
+    pool_snapshot = pool["questions"]["DEV-001"]["question_snapshot"]
+    question_path = fixture["question_root"] / "dev" / "DEV-001.json"
+    question = _load_json_file(question_path)
+    if change == "version":
+        pool_snapshot["version"] = 2
+        question["version"] = 2
+    elif change == "question":
+        changed = "改写后的 DEV-001 问题是什么？"
+        pool_snapshot["question"] = changed
+        question["question"] = changed
+        question["standalone_query"] = changed
+    else:
+        pool_snapshot["facets"] = {
+            **dict(pool_snapshot["facets"]),
+            "F3": "新增要点三",
+        }
+        question["facets"] = {
+            **dict(question["facets"]),
+            "F3": "新增要点三",
+        }
+    pool["questions"]["DEV-001"]["question"] = question["question"]
+    pool["questions"]["DEV-001"]["question_version"] = question["version"]
+    _write_json_file(pool_path, pool)
+    _write_json_file(question_path, question)
+    confirmed_cases = _load_json_file(fixture["confirmed_cases_path"])
+    confirmed_cases["pool_version"] = pool["pool_version"]
+    confirmed_question = confirmed_cases["questions"]["DEV-001"]
+    for field in (
+        "version",
+        "question",
+        "standalone_query",
+        "facets",
+        "paper_ids",
+    ):
+        confirmed_question[field] = copy.deepcopy(question[field])
+    confirmed_question["fingerprint"] = _canonical_sha256(
+        {
+            "id": question["id"],
+            "version": question["version"],
+            "question": question["question"],
+            "standalone_query": question["standalone_query"],
+            "facets": question["facets"],
+            "paper_ids": question["paper_ids"],
+        }
+    )
+    _write_json_file(fixture["confirmed_cases_path"], confirmed_cases)
+    for annotation_path in (
+        fixture["pool_root"] / "current_annotations.json",
+        fixture["base_annotation_path"],
+        fixture["confirmed_annotation_path"],
+    ):
+        annotation = _load_json_file(annotation_path)
+        annotation["pool_version"] = pool["pool_version"]
+        _write_json_file(annotation_path, annotation)
+
+    synced = initialize_review(
+        fixture["pool_root"],
+        fixture["review_root"],
+        split="dev",
+        question_root=fixture["question_root"],
+        chunks=fixture["chunks_path"],
+        now="2026-12-22T00:10:00+00:00",
+    )
+    assert synced["stale_pairs"] >= 1
+
+    result = build_frozen_annotation(**_build_kwargs(fixture))
+    assert result["ok"] is False
+    assert any(
+        item["question_id"] == "DEV-001"
+        and item["chunk_id"] == DEV_1_A
+        for item in result["blocked"]["stale_pairs"]
+    )
+
+
+def test_freeze_manifest_verification_rejects_missing_extra_and_bad_entries(
+    tmp_path: Path,
+) -> None:
+    from myagent.label_freeze import (
+        build_frozen_annotation,
+        verify_frozen_artifacts,
+        write_frozen_artifacts,
+    )
+
+    fixture = build_fixture(tmp_path)
+    frozen = build_frozen_annotation(**_build_kwargs(fixture))
+    output_root = tmp_path / "freeze-out"
+    written = write_frozen_artifacts(frozen, output_root=output_root)
+    assert written["ok"] is True
+    assert verify_frozen_artifacts(frozen, output_root=output_root)["ok"] is True
+
+    manifest_path = output_root / "manifest.json"
+    original_bytes = manifest_path.read_bytes()
+    baseline = _load_json_file(manifest_path)
+
+    def verify_mutation(
+        mutate,
+        expected_false_check: str,
+    ) -> None:
+        payload = copy.deepcopy(baseline)
+        mutate(payload)
+        _write_json_file(manifest_path, payload)
+        verified = verify_frozen_artifacts(
+            frozen, output_root=output_root
+        )
+        assert verified["ok"] is False
+        checks = {item["name"]: item for item in verified["checks"]}
+        assert checks[expected_false_check]["ok"] is False
+        manifest_path.write_bytes(original_bytes)
+
+    verify_mutation(
+        lambda payload: payload["files"].pop(),
+        "manifest_paths_exact",
+    )
+    verify_mutation(
+        lambda payload: payload["files"].append(
+            {
+                "path": "unexpected.json",
+                "role": "unexpected",
+                "bytes": 0,
+                "sha256": "0" * 64,
+            }
+        ),
+        "manifest_paths_exact",
+    )
+    verify_mutation(
+        lambda payload: payload["files"].append(
+            copy.deepcopy(payload["files"][0])
+        ),
+        "manifest_unique_paths",
+    )
+    first_path = baseline["files"][0]["path"]
+    verify_mutation(
+        lambda payload: payload["files"][0].update(
+            {"bytes": int(payload["files"][0]["bytes"]) + 1}
+        ),
+        f"manifest_bytes:{first_path}",
+    )
+    verify_mutation(
+        lambda payload: payload["files"][0].update(
+            {"sha256": "0" * 64}
+        ),
+        f"manifest_sha256:{first_path}",
+    )
+    verify_mutation(
+        lambda payload: payload["files"].append("not-an-object"),
+        "manifest_files_objects",
+    )
+
+
+def test_out_of_pool_proposal_promotes_new_pool_and_freezes_rescore_chain(
+    tmp_path: Path,
+) -> None:
+    from myagent.evidence_review import (
+        add_equivalent_evidence_proposals,
+        export_blind_view,
+        import_review_decisions,
+        initialize_review,
+        promote_equivalent_evidence_proposals,
+    )
+    from myagent.label_freeze import build_frozen_annotation
+    from myagent.label_rescore import build_label_freeze_rescore
+
+    fixture = build_fixture(tmp_path)
+    new_chunk_id = "selfrag:1-introduction:l61-70:c6000-7000:new"
+    new_text = (
+        "Self-RAG checks whether the generated output is supported "
+        "by the passage. F2 delta evidence."
+    )
+    new_chunk = {
+        "chunk_id": new_chunk_id,
+        "paper_id": "selfrag",
+        "title": "selfrag",
+        "section": "1 Introduction",
+        "section_heading_line": 1,
+        "line_start": 61,
+        "line_end": 70,
+        "char_start": 6000,
+        "char_end": 7000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "text": new_text,
+        "text_sha256": _text_sha256(new_text),
+    }
+    with fixture["chunks_path"].open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(
+            json.dumps(new_chunk, ensure_ascii=False) + "\n"
+        )
+
+    proposal = {
+        "question_id": "DEV-001",
+        "chunk_id": new_chunk_id,
+        "proposed_facets": ["F2"],
+        "quote": "checks whether the generated output is supported by the passage",
+        "rationale": "池外候选块的可见原句直接支持生成回答有依据这一要点。",
+    }
+    proposed = add_equivalent_evidence_proposals(
+        fixture["review_root"],
+        "dev",
+        [proposal],
+        question_root=fixture["question_root"],
+        chunks=fixture["chunks_path"],
+        now="2026-12-22T00:20:00+00:00",
+    )
+    assert proposed["out_of_pool_proposals"] == 1
+
+    pre_freeze = build_frozen_annotation(**_build_kwargs(fixture))
+    assert pre_freeze["ok"] is False
+    assert any(
+        item["kind"] == "proposal_pair_not_in_pool"
+        for item in pre_freeze["conflicts"]
+    )
+    assert (
+        pre_freeze["quality_report"]["summary"]["proposals_new_candidates"]
+        == 1
+    )
+
+    promoted_pool = tmp_path / "promoted-pool"
+    promoted = promote_equivalent_evidence_proposals(
+        fixture["review_root"],
+        "dev",
+        output_pool_root=promoted_pool,
+        question_root=fixture["question_root"],
+        chunks=fixture["chunks_path"],
+        now="2026-12-22T00:21:00+00:00",
+    )
+    assert promoted["changed"] is True
+    assert [item["chunk_id"] for item in promoted["added_pairs"]] == [
+        new_chunk_id
+    ]
+    promoted_annotation = _load_json_file(fixture["base_annotation_path"])
+    promoted_annotation["pool_version"] = promoted["pool_version"]
+    promoted_annotation_path = promoted_pool / "current_annotations.json"
+    _write_json_file(promoted_annotation_path, promoted_annotation)
+    promoted_v3_annotation = _load_json_file(
+        fixture["confirmed_annotation_path"]
+    )
+    promoted_v3_annotation["pool_version"] = promoted["pool_version"]
+    promoted_v3_annotation_path = promoted_pool / "review-v0003.json"
+    _write_json_file(
+        promoted_v3_annotation_path, promoted_v3_annotation
+    )
+
+    synced = initialize_review(
+        promoted_pool,
+        fixture["review_root"],
+        split="dev",
+        question_root=fixture["question_root"],
+        chunks=fixture["chunks_path"],
+        now="2026-12-22T00:22:00+00:00",
+    )
+    assert synced["candidate_added_pairs"] == 1
+
+    pending_view = export_blind_view(
+        fixture["review_root"], "dev", pending_only=True
+    )
+    assert len(pending_view["items"]) == 1
+    assert pending_view["items"][0]["text"] == new_text
+    imported = import_review_decisions(
+        fixture["review_root"],
+        "dev",
+        [
+            {
+                "question_id": "DEV-001",
+                "review_item_id": pending_view["items"][0][
+                    "review_item_id"
+                ],
+                "status": "supported",
+                "facets": ["F2"],
+                "quotes": [
+                    {
+                        "facet": "F2",
+                        "quote": "checks whether the generated output is supported by the passage",
+                    }
+                ],
+                "rationale": "提升块内原句直接支持 F2。",
+                "reviewer_id": "codex-ai-reviewer",
+                "model": "codex",
+                "rule_version": "evidence-review-v1",
+            }
+        ],
+        now="2026-12-22T00:23:00+00:00",
+    )
+    assert imported["changed"] == 1
+
+    kwargs = _build_kwargs(fixture)
+    kwargs["pool_root"] = promoted_pool
+    kwargs["base_annotation"] = promoted_annotation_path
+    frozen = build_frozen_annotation(**kwargs)
+    assert frozen["ok"] is True
+    assert frozen["quality_report"]["summary"]["proposals_new_candidates"] == 0
+    assert frozen["quality_report"]["summary"]["proposals_already_in_pool"] == 4
+    assert (
+        frozen["annotation"]["questions"]["DEV-001"]["reviewed_pool"][
+            new_chunk_id
+        ]
+        == ["F2"]
+    )
+
+    rescored = build_label_freeze_rescore(
+        evidence_package=fixture["evidence_package"],
+        v2_annotation=promoted_annotation_path,
+        v3_annotation=promoted_v3_annotation_path,
+        merged_annotation=frozen["annotation"],
+        verify_repeatability=False,
+    )
+    assert rescored["ok"] is True
+
+
 def test_rescore_compares_three_versions_with_fixed_rankings_and_writes_outputs(
     tmp_path: Path,
 ) -> None:
@@ -1540,7 +2091,7 @@ def test_label_freeze_cli_freeze_verify_versions_rescore_and_blocked(
     state_path, _ = _review_paths(fixture)
     state = _load_json_file(state_path)
     del state["questions"]["DEV-001"]["pairs"][DEV_1_C]
-    _write_json_file(state_path, state)
+    _persist_review_state(state_path, state)
     blocked_output = tmp_path / "blocked-cli"
     blocked = run_cli(
         "freeze",

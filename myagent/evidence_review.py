@@ -13,6 +13,19 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 from myagent.corpus import PROJECT_ROOT
+from myagent.review_common import (
+    canonical_sha256 as _canonical_sha256,
+    normalize_match_text as _normalize_match_text,
+    normalize_quotes as _normalize_quotes_common,
+    pair_identity_sha256 as _pair_identity_sha256,
+    pair_source_metadata as _pair_source_metadata,
+    question_identity_sha256 as _question_identity_sha256,
+    question_snapshot as _question_snapshot,
+    read_json_object as _strict_read_json_object,
+    read_jsonl_objects as _read_jsonl_objects,
+    text_sha256 as _text_sha256,
+    validate_question_text_fields as _validate_question_text_fields,
+)
 
 
 SCHEMA_VERSION = 1
@@ -93,38 +106,8 @@ ISSUE_TYPES = {
     "other",
 }
 
-_DASH_TRANSLATION = str.maketrans(
-    {
-        "\u00a0": " ",
-        "\u00ad": "",
-        "\u2010": "-",
-        "\u2011": "-",
-        "\u2012": "-",
-        "\u2013": "-",
-        "\u2014": "-",
-        "\u2212": "-",
-    }
-)
-
-
-def _canonical_sha256(payload: Any) -> str:
-    encoded = json.dumps(
-        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-    ).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest()
-
-
 def _read_json(path: Path, label: str) -> dict[str, Any]:
-    path = Path(path)
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        raise
-    except json.JSONDecodeError as error:
-        raise ValueError(f"{label}不是合法 JSON：{path}") from error
-    if not isinstance(payload, dict):
-        raise ValueError(f"{label}必须是 JSON 对象：{path}")
-    return payload
+    return _strict_read_json_object(path, label)
 
 
 def _atomic_write_json(path: Path, payload: Any) -> None:
@@ -188,14 +171,6 @@ def _split_dir(output_root: Path, split: str) -> Path:
     return Path(output_root) / "splits" / _normalize_split(split)
 
 
-def _normalize_match_text(value: str) -> str:
-    return " ".join(str(value).translate(_DASH_TRANSLATION).split())
-
-
-def _text_sha256(text: str) -> str:
-    return hashlib.sha256(str(text).encode("utf-8")).hexdigest()
-
-
 def evidence_item_id(question_id: str, chunk_id: str) -> str:
     """生成不直接暴露块 ID 的稳定盲审别名。"""
     digest = hashlib.sha256(
@@ -243,51 +218,6 @@ def _read_annotations(path: Path | None) -> dict[str, Any] | None:
     return payload
 
 
-def _question_snapshot(question: Mapping[str, Any]) -> dict[str, Any]:
-    raw = question.get("question_snapshot")
-    snapshot = deepcopy(raw) if isinstance(raw, Mapping) else {}
-    question_id = str(question.get("question_id", snapshot.get("id", ""))).strip()
-    if not question_id:
-        raise ValueError("候选池题目缺少 question_id")
-    snapshot["id"] = question_id
-    snapshot.setdefault("question", str(question.get("question", "")).strip())
-    snapshot.setdefault("facets", deepcopy(question.get("facets", {})))
-    snapshot.setdefault(
-        "version", int(question.get("question_version", 1))
-    )
-    if not isinstance(snapshot.get("facets"), Mapping) or not snapshot["facets"]:
-        raise ValueError(f"{question_id} 缺少要点定义")
-    if not str(snapshot.get("question", "")).strip():
-        raise ValueError(f"{question_id} 缺少题目正文")
-    return snapshot
-
-
-def _question_identity_sha256(
-    question_id: str, snapshot: Mapping[str, Any]
-) -> str:
-    return _canonical_sha256({"id": question_id, "snapshot": snapshot})
-
-
-def _pair_source_metadata(pair: Mapping[str, Any]) -> dict[str, Any]:
-    return {
-        "paper_id": str(pair.get("paper_id", "")),
-        "title": str(pair.get("title", "")),
-        "section": str(pair.get("section", "")),
-        "section_heading_line": pair.get("section_heading_line"),
-        "line_start": pair.get("line_start"),
-        "line_end": pair.get("line_end"),
-        "char_start": pair.get("char_start"),
-        "char_end": pair.get("char_end"),
-        "source_path": str(pair.get("source_path", "")),
-    }
-
-
-def _pair_identity_sha256(pair: Mapping[str, Any]) -> str:
-    metadata = _pair_source_metadata(pair)
-    metadata["text_sha256"] = str(pair["text_sha256"])
-    return _canonical_sha256(metadata)
-
-
 def _load_question_bank(question_root: Path) -> dict[str, dict[str, Any]]:
     root = Path(question_root)
     if not root.is_dir():
@@ -309,6 +239,7 @@ def _load_question_bank(question_root: Path) -> dict[str, dict[str, Any]]:
         question_id = str(payload.get("id", "")).strip()
         if not question_id:
             raise ValueError(f"题目缺少 id：{path}")
+        _validate_question_text_fields(payload, f"题目 {question_id}")
         if question_id in questions:
             raise ValueError(f"题号重复：{question_id}")
         questions[question_id] = payload
@@ -325,10 +256,7 @@ def _load_chunk_records(
     records: list[Any]
     if isinstance(chunks, (str, os.PathLike)):
         path = Path(chunks)
-        records = []
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                records.append(json.loads(line))
+        records = _read_jsonl_objects(path, "块库")
     else:
         records = list(chunks)
     index: dict[str, dict[str, Any]] = {}
@@ -384,6 +312,13 @@ def _validate_questions_input(
             raise ValueError(
                 f"题目快照与题库不一致：{question_id}（{', '.join(diffs)}）"
             )
+        if "standalone_query" in snapshot and (
+            str(snapshot.get("standalone_query"))
+            != str(source.get("standalone_query"))
+        ):
+            raise ValueError(
+                f"题目快照与题库不一致：{question_id}（standalone_query）"
+            )
         hashes[question_id] = _canonical_sha256(expected)
     return hashes
 
@@ -402,12 +337,22 @@ def _validate_chunks_input(
                 raise ValueError(
                     f"块库缺少候选块：{question_id}/{chunk_id}"
                 )
-            if "text" in record and str(record["text"]) != str(pair["text"]):
+            record_text = str(record.get("text", ""))
+            if not record_text:
+                raise ValueError(
+                    f"块库缺少块正文：{question_id}/{chunk_id}"
+                )
+            if record_text != str(pair["text"]):
                 raise ValueError(
                     f"候选池正文与块库不一致：{question_id}/{chunk_id}"
                 )
-            record_sha = str(record.get("text_sha256", "")).strip()
-            if record_sha and record_sha != str(pair["text_sha256"]):
+            record_sha = _text_sha256(record_text)
+            declared_record_sha = str(record.get("text_sha256", "")).strip()
+            if declared_record_sha and declared_record_sha != record_sha:
+                raise ValueError(
+                    f"块库正文摘要不匹配：{question_id}/{chunk_id}"
+                )
+            if record_sha != str(pair["text_sha256"]):
                 raise ValueError(
                     f"候选池正文摘要与块库不一致：{question_id}/{chunk_id}"
                 )
@@ -440,26 +385,50 @@ def _prepare_selected_questions(
                 raise ValueError(f"{question_id}/{chunk_id} 缺少块正文")
             actual_sha = _text_sha256(text)
             declared_sha = str(pair.get("text_sha256", "")).strip()
-            if declared_sha and declared_sha != actual_sha:
+            if not declared_sha:
+                raise ValueError(
+                    f"候选池块缺少 text_sha256：{question_id}/{chunk_id}"
+                )
+            if declared_sha != actual_sha:
                 raise ValueError(
                     f"候选池块正文摘要不匹配：{question_id}/{chunk_id}"
                 )
             normalized_pair = dict(pair)
             normalized_pair["text"] = text
             normalized_pair["text_sha256"] = actual_sha
-            normalized_pair["pair_identity_sha256"] = _pair_identity_sha256(
-                normalized_pair
+            pair_identity = _pair_identity_sha256(
+                normalized_pair, text_sha=actual_sha
             )
+            declared_pair_identity = str(
+                pair.get("pair_identity_sha256", "")
+            ).strip()
+            if (
+                declared_pair_identity
+                and declared_pair_identity != pair_identity
+            ):
+                raise ValueError(
+                    f"候选池题块身份摘要不匹配：{question_id}/{chunk_id}"
+                )
+            normalized_pair["pair_identity_sha256"] = pair_identity
             normalized_pairs[chunk_id] = normalized_pair
         snapshot = _question_snapshot(question)
+        question_identity = _question_identity_sha256(question_id, snapshot)
+        declared_question_identity = str(
+            question.get("question_identity_sha256", "")
+        ).strip()
+        if (
+            declared_question_identity
+            and declared_question_identity != question_identity
+        ):
+            raise ValueError(
+                f"候选池题目身份摘要不匹配：{question_id}"
+            )
         selected[question_id] = {
             "question_id": question_id,
             "split": split,
             "question_version": int(snapshot.get("version", 1)),
             "question_snapshot": snapshot,
-            "question_identity_sha256": _question_identity_sha256(
-                question_id, snapshot
-            ),
+            "question_identity_sha256": question_identity,
             "pairs": normalized_pairs,
         }
     if not selected:
@@ -518,6 +487,68 @@ def _load_pool_for_state(state: Mapping[str, Any]) -> dict[str, Any]:
         raise ValueError(
             "源候选池内容已变化但未更新 pool_version，请生成新版本后同步"
         )
+    selected = _prepare_selected_questions(pool, str(state.get("split", "")))
+    if set(state.get("questions", {})) != set(selected):
+        raise ValueError("复核状态题目集合与源候选池不一致，请先运行 init 同步")
+    for question_id, selected_question in selected.items():
+        question_state = state["questions"][question_id]
+        snapshot = question_state.get("question_snapshot")
+        if (
+            not isinstance(snapshot, Mapping)
+            or _canonical_sha256(snapshot)
+            != _canonical_sha256(selected_question["question_snapshot"])
+        ):
+            raise ValueError(
+                f"复核状态题目快照与源候选池不一致：{question_id}"
+            )
+        declared_question_identity = str(
+            question_state.get("question_identity_sha256", "")
+        ).strip()
+        if not declared_question_identity:
+            raise ValueError(
+                f"复核状态缺少 question_identity_sha256：{question_id}"
+            )
+        if (
+            declared_question_identity
+            != selected_question["question_identity_sha256"]
+        ):
+            raise ValueError(
+                f"复核状态题目身份摘要不一致：{question_id}"
+            )
+        state_pairs = question_state.get("pairs")
+        if not isinstance(state_pairs, Mapping) or set(state_pairs) != set(
+            selected_question["pairs"]
+        ):
+            raise ValueError(
+                f"复核状态题块集合与源候选池不一致：{question_id}"
+            )
+        for chunk_id, selected_pair in selected_question["pairs"].items():
+            pair_state = state_pairs[chunk_id]
+            declared_text_sha = str(
+                pair_state.get("text_sha256", "")
+            ).strip()
+            if not declared_text_sha:
+                raise ValueError(
+                    f"复核状态缺少 text_sha256：{question_id}/{chunk_id}"
+                )
+            if declared_text_sha != selected_pair["text_sha256"]:
+                raise ValueError(
+                    f"复核状态块正文摘要不一致：{question_id}/{chunk_id}"
+                )
+            declared_pair_identity = str(
+                pair_state.get("pair_identity_sha256", "")
+            ).strip()
+            if not declared_pair_identity:
+                raise ValueError(
+                    f"复核状态缺少 pair_identity_sha256：{question_id}/{chunk_id}"
+                )
+            if (
+                declared_pair_identity
+                != selected_pair["pair_identity_sha256"]
+            ):
+                raise ValueError(
+                    f"复核状态题块身份摘要不一致：{question_id}/{chunk_id}"
+                )
     return pool
 
 
@@ -549,7 +580,7 @@ def _question_and_pair_maps(
     return question_snapshots, pair_metadata, item_index
 
 
-def _summarize_state(state: Mapping[str, Any]) -> dict[str, Any]:
+def _count_pair_reviews(pairs: Iterable[Mapping[str, Any]]) -> dict[str, int]:
     counts = {
         "total_pairs": 0,
         "supported_pairs": 0,
@@ -560,33 +591,37 @@ def _summarize_state(state: Mapping[str, Any]) -> dict[str, Any]:
         "reused_legacy_pairs": 0,
         "new_review_pairs": 0,
         "resolved_conflict_pairs": 0,
-        "completed_review_pairs": 0,
-        "item_review_record_pairs": 0,
-        "completed_review_coverage": 0.0,
-        "item_review_record_coverage": 0.0,
     }
-    for question in state["questions"].values():
-        for pair in question["pairs"].values():
-            counts["total_pairs"] += 1
-            status = pair.get("review_status", STATUS_PENDING)
-            review = pair.get("review")
-            if status == STATUS_SUPPORTED:
-                counts["supported_pairs"] += 1
-            elif status == STATUS_REVIEWED_NO_SUPPORT:
-                counts["reviewed_no_support_pairs"] += 1
-            elif status == STATUS_UNRESOLVED:
-                counts["unresolved_pairs"] += 1
-            elif status == STATUS_STALE:
-                counts["stale_pairs"] += 1
+    for pair in pairs:
+        counts["total_pairs"] += 1
+        status = pair.get("review_status", STATUS_PENDING)
+        review = pair.get("review")
+        if status == STATUS_SUPPORTED:
+            counts["supported_pairs"] += 1
+        elif status == STATUS_REVIEWED_NO_SUPPORT:
+            counts["reviewed_no_support_pairs"] += 1
+        elif status == STATUS_UNRESOLVED:
+            counts["unresolved_pairs"] += 1
+        elif status == STATUS_STALE:
+            counts["stale_pairs"] += 1
+        else:
+            counts["pending_pairs"] += 1
+        if review and status in FINAL_STATUSES | {STATUS_UNRESOLVED}:
+            if review.get("review_source") == "reused_legacy":
+                counts["reused_legacy_pairs"] += 1
             else:
-                counts["pending_pairs"] += 1
-            if review and status in FINAL_STATUSES | {STATUS_UNRESOLVED}:
-                if review.get("review_source") == "reused_legacy":
-                    counts["reused_legacy_pairs"] += 1
-                else:
-                    counts["new_review_pairs"] += 1
-            if review and isinstance(review.get("adjudication"), Mapping):
-                counts["resolved_conflict_pairs"] += 1
+                counts["new_review_pairs"] += 1
+        if review and isinstance(review.get("adjudication"), Mapping):
+            counts["resolved_conflict_pairs"] += 1
+    return counts
+
+
+def _summarize_state(state: Mapping[str, Any]) -> dict[str, Any]:
+    counts = _count_pair_reviews(
+        pair
+        for question in state["questions"].values()
+        for pair in question["pairs"].values()
+    )
     counts["completed_review_pairs"] = (
         counts["supported_pairs"] + counts["reviewed_no_support_pairs"]
     )
@@ -654,6 +689,9 @@ def _review_snapshot(state: Mapping[str, Any]) -> dict[str, Any]:
         "review_version": state["review_version"],
         "pool_version": state["pool_version"],
         "source_annotation_version": state.get("source_annotation_version", 0),
+        "source_annotation_pool_version": state.get(
+            "source_annotation_pool_version"
+        ),
         "source_annotation_path": state.get("source_annotation_path"),
         "source_annotation_sha256": state.get("source_annotation_sha256"),
         "source_pool_path": state.get("source_pool_path"),
@@ -665,6 +703,10 @@ def _review_snapshot(state: Mapping[str, Any]) -> dict[str, Any]:
         "counts": counts,
         "questions": questions,
     }
+
+
+def review_snapshot(state: Mapping[str, Any]) -> dict[str, Any]:
+    return _review_snapshot(state)
 
 
 def _decisions_payload(state: Mapping[str, Any]) -> dict[str, Any]:
@@ -712,6 +754,9 @@ def _decisions_payload(state: Mapping[str, Any]) -> dict[str, Any]:
                     if review
                     else None,
                     "text_sha256": pair["text_sha256"],
+                    "pair_identity_sha256": pair.get(
+                        "pair_identity_sha256"
+                    ),
                     "reviewed_at": review.get("reviewed_at")
                     if review
                     else None,
@@ -729,6 +774,10 @@ def _decisions_payload(state: Mapping[str, Any]) -> dict[str, Any]:
         "counts": counts,
         "decisions": decisions,
     }
+
+
+def decisions_payload(state: Mapping[str, Any]) -> dict[str, Any]:
+    return _decisions_payload(state)
 
 
 def _update_root_manifest(
@@ -802,16 +851,23 @@ def _read_source_annotation_identity(
             "source_annotation_path": None,
             "source_annotation_version": 0,
             "source_annotation_sha256": None,
+            "source_annotation_pool_version": None,
         }
     annotations = _read_annotations(path)
     assert annotations is not None
     annotation_version = int(annotations.get("annotation_version", 0))
-    annotation_pool_version = annotations.get("pool_version")
+    annotation_pool_version = str(annotations.get("pool_version", "")).strip()
+    if not annotation_pool_version:
+        raise ValueError(f"源标注快照缺少 pool_version：{path}")
+    if annotation_pool_version != str(pool["pool_version"]):
+        raise ValueError(
+            "源标注快照的 pool_version 与候选池不一致，请生成匹配版本后再初始化复核"
+        )
     return {
         "source_annotation_path": _path_to_record(path),
         "source_annotation_version": annotation_version,
         "source_annotation_sha256": _canonical_sha256(annotations),
-        "source_annotation_pool_version": str(annotation_pool_version or ""),
+        "source_annotation_pool_version": annotation_pool_version,
     }
 
 
@@ -999,7 +1055,7 @@ def initialize_review(
                 old_pair.get("pair_identity_sha256")
                 != pair["pair_identity_sha256"]
             )
-            if content_changed:
+            if content_changed or question_changed:
                 previous_status = old_pair.get("review_status")
                 reason_code = (
                     "question_changed"
@@ -1026,6 +1082,19 @@ def initialize_review(
                         "previous_text_sha256": old_pair.get("text_sha256"),
                         "current_text_sha256": pair["text_sha256"],
                     }
+                    if question_changed:
+                        stale_reason["previous_question_version"] = (
+                            old_question.get("question_version")
+                        )
+                        stale_reason["current_question_version"] = question[
+                            "question_version"
+                        ]
+                        stale_reason["previous_question_identity_sha256"] = (
+                            old_question.get("question_identity_sha256")
+                        )
+                        stale_reason["current_question_identity_sha256"] = (
+                            question["question_identity_sha256"]
+                        )
                     old_pair["review_status"] = STATUS_STALE
                     old_pair["stale_reason"] = stale_reason
                     stale_marked += 1
@@ -1036,7 +1105,8 @@ def initialize_review(
                             "reason": stale_reason,
                         }
                     )
-                structural_changes += 1
+                if content_changed:
+                    structural_changes += 1
             old_pair["review_item_id"] = evidence_item_id(
                 question_id, chunk_id
             )
@@ -1100,6 +1170,8 @@ def initialize_review(
             != annotation_identity["source_annotation_version"],
             state.get("source_annotation_sha256")
             != annotation_identity["source_annotation_sha256"],
+            state.get("source_annotation_pool_version")
+            != annotation_identity["source_annotation_pool_version"],
         ]
     )
     state_changed = bool(structural_changes or metadata_changed)
@@ -1258,7 +1330,7 @@ def _normalize_status(raw_status: Any, facets: Sequence[str]) -> str:
         "no_support": STATUS_REVIEWED_NO_SUPPORT,
         "empty": STATUS_REVIEWED_NO_SUPPORT,
         "unresolved": STATUS_UNRESOLVED,
-        "pending": STATUS_UNRESOLVED,
+        "pending": STATUS_PENDING,
         "undetermined": STATUS_UNRESOLVED,
     }
     if status not in aliases:
@@ -1306,74 +1378,13 @@ def _normalize_quotes(
     all_facets: set[str],
     strict_supported: bool,
 ) -> list[dict[str, Any]]:
-    quotes: list[dict[str, Any]] = []
-    facet_quotes = decision.get("facet_quotes")
-    if facet_quotes is not None:
-        if not isinstance(facet_quotes, Mapping):
-            raise ValueError("facet_quotes 必须是对象")
-        for facet, value in facet_quotes.items():
-            facet_id = str(facet).strip()
-            if facet_id not in all_facets:
-                raise ValueError(f"引用包含未知要点：{facet_id}")
-            values = value if isinstance(value, list) else [value]
-            for item in values:
-                quotes.append({"facet": facet_id, "quote": str(item).strip()})
-    raw_quotes = decision.get("quotes")
-    if raw_quotes is not None:
-        if not isinstance(raw_quotes, list):
-            raise ValueError("quotes 必须是数组")
-        for item in raw_quotes:
-            if isinstance(item, str):
-                quotes.append({"facet": None, "quote": item.strip()})
-            elif isinstance(item, Mapping):
-                facet_value = item.get("facet")
-                facet_id = str(facet_value).strip() if facet_value is not None else None
-                if facet_id is not None and facet_id not in all_facets:
-                    raise ValueError(f"引用包含未知要点：{facet_id}")
-                quotes.append(
-                    {"facet": facet_id, "quote": str(item.get("quote", "")).strip()}
-                )
-            else:
-                raise ValueError("quotes 条目必须是字符串或对象")
-
-    if len(supported_facets) == 1 and all(
-        quote["facet"] is None for quote in quotes
-    ):
-        for quote in quotes:
-            quote["facet"] = supported_facets[0]
-
-    deduplicated: list[dict[str, Any]] = []
-    seen: set[tuple[str | None, str]] = set()
-    normalized_text = _normalize_match_text(text)
-    for quote in quotes:
-        quote_text = str(quote.get("quote", "")).strip()
-        if not quote_text:
-            continue
-        key = (quote.get("facet"), quote_text)
-        if key in seen:
-            continue
-        seen.add(key)
-        normalized_quote = _normalize_match_text(quote_text)
-        if len(normalized_quote) < 4:
-            raise ValueError(f"短引过短，无法核验：{quote_text}")
-        if normalized_quote not in normalized_text:
-            raise ValueError(f"短引在块内不可见：{quote_text}")
-        deduplicated.append({"facet": quote["facet"], "quote": quote_text})
-
-    if strict_supported and supported_facets:
-        covered = {
-            quote["facet"]
-            for quote in deduplicated
-            if quote.get("facet") in supported_facets
-        }
-        missing = set(supported_facets) - covered
-        if not deduplicated:
-            raise ValueError("支持项必须提供可核验短引")
-        if missing:
-            raise ValueError(
-                f"支持项缺少可核验短引：{sorted(missing)}"
-            )
-    return deduplicated
+    return _normalize_quotes_common(
+        decision,
+        text=text,
+        supported_facets=supported_facets,
+        all_facets=all_facets,
+        strict_supported=strict_supported,
+    )
 
 
 def _normalize_checks(raw_checks: Any) -> dict[str, bool]:
@@ -2045,10 +2056,18 @@ def _prepare_all_questions(
             text = str(pair.get("text", ""))
             pair["text"] = text
             pair["text_sha256"] = _text_sha256(text)
+            pair["pair_identity_sha256"] = _pair_identity_sha256(
+                pair, text_sha=pair["text_sha256"]
+            )
             pairs[str(chunk_id)] = pair
+        snapshot = _question_snapshot(question)
         result[question_id] = {
             **question,
             "question_id": question_id,
+            "question_snapshot": snapshot,
+            "question_identity_sha256": _question_identity_sha256(
+                question_id, snapshot
+            ),
             "pairs": pairs,
         }
     return result
@@ -2235,8 +2254,6 @@ def _resolve_proposal_target(
         raise ValueError(f"等价证据盲审 ID 不在当前复核集合：{review_item_id}")
     if not question_id or not chunk_id:
         raise ValueError("等价证据必须提供 question_id+chunk_id 或 review_item_id")
-    if question_id not in state["questions"] or chunk_id not in state["questions"][question_id]["pairs"]:
-        raise ValueError(f"等价证据题块对不在当前复核集合：{question_id}/{chunk_id}")
     return question_id, chunk_id
 
 
@@ -2244,12 +2261,18 @@ def _normalize_proposal_quote(raw: Mapping[str, Any]) -> str:
     value = raw.get("quote")
     if isinstance(value, str) and value.strip():
         return value.strip()
+    if "quote" in raw and value is not None:
+        raise ValueError("等价证据提案 quote 必须是非空字符串")
     quotes = raw.get("quotes")
     if isinstance(quotes, list) and quotes:
         first = quotes[0]
         if isinstance(first, str) and first.strip():
             return first.strip()
-        if isinstance(first, Mapping) and str(first.get("quote", "")).strip():
+        if (
+            isinstance(first, Mapping)
+            and isinstance(first.get("quote"), str)
+            and first["quote"].strip()
+        ):
             return str(first["quote"]).strip()
     raise ValueError("等价证据提案必须提供块内短引 quote")
 
@@ -2271,8 +2294,67 @@ def _proposal_semantic_payload(proposal: Mapping[str, Any]) -> dict[str, Any]:
             "base_annotation_version",
             "status",
             "confirmed_case_ref",
+            "in_current_pool",
+            "candidate_origin",
+            "chunk_text_sha256",
         )
     }
+
+
+def _resolve_state_question_root(
+    state: Mapping[str, Any], question_root: Path | None
+) -> Path | None:
+    if question_root is not None:
+        return Path(question_root)
+    value = state.get("question_root")
+    return _record_to_path(str(value)) if value else None
+
+
+def _resolve_state_chunks(
+    state: Mapping[str, Any],
+    chunks: Sequence[Mapping[str, Any]] | Path | None,
+) -> Sequence[Mapping[str, Any]] | Path | None:
+    if chunks is not None:
+        return chunks
+    value = state.get("chunks_path")
+    return _record_to_path(str(value)) if value else None
+
+
+def _question_snapshot_from_bank(
+    question_id: str, question: Mapping[str, Any]
+) -> dict[str, Any]:
+    _validate_question_text_fields(question, f"题库题目 {question_id}")
+    facets = question.get("facets")
+    if not isinstance(facets, Mapping) or not facets:
+        raise ValueError(f"题库题目 {question_id} 缺少要点定义")
+    return {
+        "id": question_id,
+        "type": str(question.get("type", "")),
+        "question": str(question["question"]),
+        "facets": deepcopy(dict(facets)),
+        "paper_ids": list(question.get("paper_ids") or []),
+        "paper_hint": question.get("paper_hint"),
+        "version": int(question.get("version", 1)),
+    }
+
+
+def _validate_chunk_text(chunk: Mapping[str, Any], chunk_id: str) -> tuple[str, str]:
+    text = str(chunk.get("text", ""))
+    if not text:
+        raise ValueError(f"块库缺少块正文：{chunk_id}")
+    actual_sha = _text_sha256(text)
+    declared_sha = str(chunk.get("text_sha256", "")).strip()
+    if declared_sha and declared_sha != actual_sha:
+        raise ValueError(f"块库正文摘要不匹配：{chunk_id}")
+    return text, actual_sha
+
+
+def _validate_proposal_quote(quote: str, text: str) -> None:
+    normalized_quote = _normalize_match_text(quote)
+    if len(normalized_quote) < 4:
+        raise ValueError(f"等价证据短引过短，无法核验：{quote}")
+    if normalized_quote not in _normalize_match_text(text):
+        raise ValueError(f"等价证据短引在块内不可见：{quote}")
 
 
 def add_equivalent_evidence_proposals(
@@ -2282,6 +2364,8 @@ def add_equivalent_evidence_proposals(
     *,
     reviewer_id: str = "codex-ai-reviewer",
     confirmed_cases: Sequence[Mapping[str, Any]] | None = None,
+    question_root: Path | None = None,
+    chunks: Sequence[Mapping[str, Any]] | Path | None = None,
     now: str | None = None,
 ) -> dict[str, Any]:
     """保存可追溯的等价证据提案 sidecar，不修改源候选池或 v2 快照。"""
@@ -2303,6 +2387,7 @@ def add_equivalent_evidence_proposals(
             "version": 0,
             "human_review_claimed": False,
             "proposals": [],
+            "ignored_proposals": [],
         }
     timestamp = _now(now)
     confirmed_map: dict[tuple[str, str], Mapping[str, Any]] = {}
@@ -2321,22 +2406,95 @@ def add_equivalent_evidence_proposals(
     existing = {
         (item["question_id"], item["chunk_id"]): deepcopy(item)
         for item in store.get("proposals", [])
+        if isinstance(item, Mapping)
+        and str(item.get("question_id", "")).strip()
+        and str(item.get("chunk_id", "")).strip()
+    }
+    ignored_map: dict[tuple[str, str], dict[str, Any]] = {
+        (
+            str(item.get("question_id", "")).strip(),
+            str(item.get("chunk_id", "")).strip(),
+        ): deepcopy(dict(item))
+        for item in store.get("ignored_proposals", [])
+        if isinstance(item, Mapping)
+        and str(item.get("question_id", "")).strip()
+        and str(item.get("chunk_id", "")).strip()
     }
     candidate_map = deepcopy(existing)
+    resolved_question_root = _resolve_state_question_root(state, question_root)
+    resolved_chunks = _resolve_state_chunks(state, chunks)
+    question_bank: dict[str, dict[str, Any]] | None = None
+    chunk_index: dict[str, dict[str, Any]] | None = None
+
+    def load_question_bank() -> dict[str, dict[str, Any]]:
+        nonlocal question_bank
+        if question_bank is None:
+            if resolved_question_root is None:
+                raise ValueError("池外提案需要题库目录才能校验题目")
+            question_bank = _load_question_bank(resolved_question_root)
+        return question_bank
+
+    def load_chunk_index() -> dict[str, dict[str, Any]]:
+        nonlocal chunk_index
+        if chunk_index is None:
+            if resolved_chunks is None:
+                raise ValueError("池外提案需要块库才能校验块正文")
+            loaded = _load_chunk_records(resolved_chunks)
+            assert loaded is not None
+            chunk_index = loaded
+        return chunk_index
+
     for raw in proposals:
         if not isinstance(raw, Mapping):
             raise ValueError("等价证据提案必须是对象数组")
         question_id, chunk_id = _resolve_proposal_target(raw, state)
-        snapshot = state["questions"][question_id]["question_snapshot"]
+        in_current_pool = (
+            question_id in state["questions"]
+            and chunk_id in state["questions"][question_id]["pairs"]
+        )
+        if in_current_pool:
+            snapshot = state["questions"][question_id]["question_snapshot"]
+            text = str(pair_metadata[(question_id, chunk_id)]["text"])
+            text_digest = _text_sha256(text)
+            review_item_id = state["questions"][question_id]["pairs"][chunk_id][
+                "review_item_id"
+            ]
+        else:
+            bank = load_question_bank()
+            bank_question = bank.get(question_id)
+            if bank_question is None:
+                raise ValueError(f"等价证据提案引用了题库外题目：{question_id}")
+            bank_split = str(bank_question.get("split", "")).strip().lower()
+            if bank_split != split:
+                ignored_map[(question_id, chunk_id)] = {
+                    "question_id": question_id,
+                    "chunk_id": chunk_id,
+                    "reason": "other_split",
+                    "split": bank_split,
+                }
+                continue
+            chunk = load_chunk_index().get(chunk_id)
+            if chunk is None:
+                raise ValueError(f"等价证据提案引用了块库外块：{chunk_id}")
+            snapshot = _question_snapshot_from_bank(
+                question_id, bank_question
+            )
+            text, text_digest = _validate_chunk_text(chunk, chunk_id)
+            declared_chunk_sha = str(
+                raw.get("chunk_text_sha256", "")
+            ).strip()
+            if declared_chunk_sha and declared_chunk_sha != text_digest:
+                raise ValueError(
+                    f"等价证据提案的块正文摘要不匹配：{chunk_id}"
+                )
+            review_item_id = None
         proposed_facets = _normalize_facets(
             raw.get("proposed_facets", raw.get("facets", [])), snapshot
         )
         if not proposed_facets:
             raise ValueError("等价证据提案必须给出至少一个支持要点")
-        text = str(pair_metadata[(question_id, chunk_id)]["text"])
         quote = _normalize_proposal_quote(raw)
-        if _normalize_match_text(quote) not in _normalize_match_text(text):
-            raise ValueError(f"等价证据短引在块内不可见：{quote}")
+        _validate_proposal_quote(quote, text)
         rationale = str(raw.get("rationale", "")).strip()
         if not _is_concrete_rationale(rationale):
             raise ValueError("等价证据提案必须填写具体理由")
@@ -2347,9 +2505,15 @@ def add_equivalent_evidence_proposals(
             raise ValueError("等价证据提案必须填写 reviewer_id")
         if raw.get("human_review_claimed") is True:
             raise ValueError("等价证据提案不得声称人工复核")
-        base_v2_facets = sorted(
-            str(item) for item in raw.get("base_v2_facets", v2_map.get((question_id, chunk_id), []))
-        )
+        if in_current_pool:
+            base_v2_facets = sorted(
+                str(item)
+                for item in raw.get(
+                    "base_v2_facets", v2_map.get((question_id, chunk_id), [])
+                )
+            )
+        else:
+            base_v2_facets = []
         key = (question_id, chunk_id)
         existing_item = existing.get(key)
         status = "proposed"
@@ -2375,9 +2539,10 @@ def add_equivalent_evidence_proposals(
         candidate_map[key] = {
             "question_id": question_id,
             "chunk_id": chunk_id,
-            "review_item_id": state["questions"][question_id]["pairs"][chunk_id][
-                "review_item_id"
-            ],
+            "review_item_id": review_item_id,
+            "in_current_pool": in_current_pool,
+            "candidate_origin": "equivalent_evidence_proposal",
+            "chunk_text_sha256": text_digest,
             "proposed_facets": proposed_facets,
             "base_v2_facets": base_v2_facets,
             "is_new_equivalent": proposed_facets != base_v2_facets,
@@ -2401,9 +2566,17 @@ def add_equivalent_evidence_proposals(
         ) != _canonical_sha256(_proposal_semantic_payload(item)):
             changed_items.append(key)
     changed_set = set(changed_items)
+    ignored_list = [
+        ignored_map[key]
+        for key in sorted(ignored_map)
+        if key not in candidate_map
+    ]
+    ignored_changed = _canonical_sha256(ignored_list) != _canonical_sha256(
+        list(store.get("ignored_proposals", []))
+    )
     new_version = (
         int(store.get("version", 0)) + 1
-        if changed_items
+        if changed_items or ignored_changed
         else int(store.get("version", 0))
     )
     for key, item in candidate_map.items():
@@ -2414,7 +2587,7 @@ def add_equivalent_evidence_proposals(
             item["proposal_version"] = previous_version
         else:
             item["proposal_version"] = new_version
-    if changed_items:
+    if changed_items or ignored_changed:
         store_payload = {
             "schema_version": SCHEMA_VERSION,
             "rule_version": state["rule_version"],
@@ -2429,6 +2602,7 @@ def add_equivalent_evidence_proposals(
             "proposals": [
                 candidate_map[key] for key in sorted(candidate_map)
             ],
+            "ignored_proposals": ignored_list,
         }
         _write_immutable_json(
             split_dir
@@ -2442,6 +2616,7 @@ def add_equivalent_evidence_proposals(
         store["proposals"] = [
             candidate_map[key] for key in sorted(candidate_map)
         ]
+        store["ignored_proposals"] = ignored_list
 
     differences_payload: dict[str, Any] | None = None
     if confirmed_cases is not None:
@@ -2537,6 +2712,7 @@ def add_equivalent_evidence_proposals(
                 "differences": differences,
                 "extra_proposals": len(extra_proposals),
                 "total_proposals": len(candidate_map),
+                "ignored_proposals": len(ignored_list),
             },
             "confirmed_cases": confirmed_rows,
             "extra_proposals": extra_proposals,
@@ -2550,11 +2726,315 @@ def add_equivalent_evidence_proposals(
         "version": store.get("version", 0),
         "changed": len(changed_items),
         "total_proposals": len(candidate_map),
+        "in_pool_proposals": sum(
+            1 for item in candidate_map.values() if item.get("in_current_pool") is not False
+        ),
+        "out_of_pool_proposals": sum(
+            1 for item in candidate_map.values() if item.get("in_current_pool") is False
+        ),
+        "ignored": len(ignored_list),
+        "ignored_proposals": deepcopy(ignored_list),
         "confirmed_case_summary": (
             differences_payload["summary"]
             if differences_payload is not None
             else None
         ),
+    }
+
+
+def _promotion_pair_metadata(
+    chunk: Mapping[str, Any],
+    *,
+    text: str,
+    text_digest: str,
+    proposal: Mapping[str, Any],
+    proposal_version: int,
+) -> dict[str, Any]:
+    missing = [
+        field
+        for field in (
+            "paper_id",
+            "line_start",
+            "line_end",
+            "char_start",
+            "char_end",
+        )
+        if field not in chunk
+    ]
+    if missing:
+        raise ValueError(
+            f"块库缺少提升等价证据所需字段：{chunk.get('chunk_id')}（{', '.join(missing)}）"
+        )
+    paper_id = str(chunk["paper_id"])
+    metadata = {
+        "paper_id": paper_id,
+        "title": str(chunk.get("title", "")),
+        "section": str(chunk.get("section", "")),
+        "section_heading_line": chunk.get("section_heading_line"),
+        "line_start": chunk["line_start"],
+        "line_end": chunk["line_end"],
+        "char_start": chunk["char_start"],
+        "char_end": chunk["char_end"],
+        "source_path": str(
+            chunk.get(
+                "source_path",
+                f"reference/corpus/papers/text/{paper_id}.txt",
+            )
+        ),
+        "text": text,
+        "text_sha256": text_digest,
+        "sources": [
+            {
+                "run_dir": "manual",
+                "run_id": "equivalent-evidence-proposal",
+                "run_version": f"proposal-v{proposal_version}",
+                "protocol": "manual",
+                "method": "equivalent_evidence_proposal",
+                "rank": None,
+                "score": None,
+            }
+        ],
+        "initial_positive": False,
+        "initial_facets": [],
+        "candidate_origin": "equivalent_evidence_proposal",
+        "equivalent_evidence_proposal": deepcopy(dict(proposal)),
+    }
+    metadata["pair_identity_sha256"] = _pair_identity_sha256(
+        metadata, text_sha=text_digest
+    )
+    return metadata
+
+
+def promote_equivalent_evidence_proposals(
+    output_root: Path,
+    split: str,
+    *,
+    output_pool_root: Path,
+    question_root: Path | None = None,
+    chunks: Sequence[Mapping[str, Any]] | Path | None = None,
+    now: str | None = None,
+) -> dict[str, Any]:
+    """把池外等价证据提案消费为独立的新候选池版本，不覆盖旧池。"""
+    split = _normalize_split(split)
+    output_root = Path(output_root)
+    output_pool_root = Path(output_pool_root)
+    state = load_review_state(output_root, split)
+    pool = _load_pool_for_state(state)
+    source_pool_path = _record_to_path(str(state["source_pool_path"]))
+    if (
+        output_pool_root.resolve()
+        == source_pool_path.parent.parent.resolve()
+    ):
+        raise ValueError("新候选池必须写入独立目录，不能覆盖源候选池")
+
+    store_path = _split_dir(output_root, split) / PROPOSALS_FILENAME
+    if not store_path.is_file():
+        raise FileNotFoundError(f"等价证据提案 sidecar 不存在：{store_path}")
+    store = _read_json(store_path, "等价证据提案")
+    resolved_question_root = _resolve_state_question_root(state, question_root)
+    resolved_chunks = _resolve_state_chunks(state, chunks)
+    if resolved_question_root is None:
+        raise ValueError("提升等价证据提案需要题库目录")
+    if resolved_chunks is None:
+        raise ValueError("提升等价证据提案需要块库")
+    question_bank = _load_question_bank(resolved_question_root)
+    chunk_index = _load_chunk_records(resolved_chunks)
+    assert chunk_index is not None
+    ignored_keys = {
+        (
+            str(item.get("question_id", "")).strip(),
+            str(item.get("chunk_id", "")).strip(),
+        )
+        for item in store.get("ignored_proposals", [])
+        if isinstance(item, Mapping)
+    }
+    pending: list[dict[str, Any]] = []
+    for raw in store.get("proposals", []):
+        if not isinstance(raw, Mapping):
+            raise ValueError("等价证据提案必须是对象数组")
+        question_id = str(raw.get("question_id", "")).strip()
+        chunk_id = str(raw.get("chunk_id", "")).strip()
+        if not question_id or not chunk_id:
+            raise ValueError("等价证据提案缺少 question_id 或 chunk_id")
+        key = (question_id, chunk_id)
+        if key in ignored_keys:
+            continue
+        if (
+            question_id in pool["questions"]
+            and chunk_id in pool["questions"][question_id].get("pairs", {})
+        ):
+            continue
+        bank_question = question_bank.get(question_id)
+        if bank_question is None:
+            raise ValueError(f"等价证据提案引用了题库外题目：{question_id}")
+        bank_split = str(bank_question.get("split", "")).strip().lower()
+        if bank_split != split:
+            raise ValueError(
+                f"等价证据提案不属于 {split} 划分：{question_id}"
+            )
+        chunk = chunk_index.get(chunk_id)
+        if chunk is None:
+            raise ValueError(f"等价证据提案引用了块库外块：{chunk_id}")
+        snapshot = _question_snapshot_from_bank(question_id, bank_question)
+        proposed_facets = _normalize_facets(
+            raw.get("proposed_facets", raw.get("facets", [])), snapshot
+        )
+        if not proposed_facets:
+            raise ValueError("等价证据提案必须给出至少一个支持要点")
+        text, text_digest = _validate_chunk_text(chunk, chunk_id)
+        declared_chunk_sha = str(raw.get("chunk_text_sha256", "")).strip()
+        if declared_chunk_sha and declared_chunk_sha != text_digest:
+            raise ValueError(
+                f"等价证据提案的块正文摘要不匹配：{chunk_id}"
+            )
+        quote = _normalize_proposal_quote(raw)
+        _validate_proposal_quote(quote, text)
+        rationale = str(raw.get("rationale", "")).strip()
+        if not _is_concrete_rationale(rationale):
+            raise ValueError("等价证据提案必须填写具体理由")
+        if raw.get("human_review_claimed") is True:
+            raise ValueError("等价证据提案不得声称人工复核")
+        pending.append(
+            {
+                "proposal": deepcopy(dict(raw)),
+                "question_id": question_id,
+                "chunk_id": chunk_id,
+                "question": bank_question,
+                "snapshot": snapshot,
+                "chunk": chunk,
+                "text": text,
+                "text_sha256": text_digest,
+            }
+        )
+
+    if not pending:
+        return {
+            "changed": False,
+            "source_pool_version": pool["pool_version"],
+            "pool_version": pool["pool_version"],
+            "added_pairs": [],
+            "added_questions": [],
+            "output_pool_root": None,
+            "pool_path": None,
+            "manifest_path": None,
+        }
+
+    timestamp = _now(now)
+    proposal_version = int(store.get("version", 0) or 0)
+    updated_questions = deepcopy(pool["questions"])
+    added_pairs: list[dict[str, Any]] = []
+    added_questions: list[str] = []
+    for entry in sorted(
+        pending, key=lambda item: (item["question_id"], item["chunk_id"])
+    ):
+        question_id = entry["question_id"]
+        chunk_id = entry["chunk_id"]
+        if question_id not in updated_questions:
+            snapshot = entry["snapshot"]
+            added_questions.append(question_id)
+            updated_questions[question_id] = {
+                "question_id": question_id,
+                "split": split,
+                "question": snapshot["question"],
+                "question_version": int(snapshot.get("version", 1)),
+                "question_snapshot": snapshot,
+                "candidate_rows": 0,
+                "deduplicated_candidates": 0,
+                "initial_positive_count": 0,
+                "initial_positives_outside_pool": 0,
+                "pairs": {},
+            }
+        question = updated_questions[question_id]
+        pair = _promotion_pair_metadata(
+            entry["chunk"],
+            text=entry["text"],
+            text_digest=entry["text_sha256"],
+            proposal=entry["proposal"],
+            proposal_version=proposal_version,
+        )
+        question.setdefault("pairs", {})[chunk_id] = pair
+        added_pairs.append(
+            {
+                "question_id": question_id,
+                "chunk_id": chunk_id,
+                "text_sha256": entry["text_sha256"],
+                "pair_identity_sha256": pair["pair_identity_sha256"],
+            }
+        )
+
+    identity_payload = {
+        "schema_version": pool.get("schema_version", SCHEMA_VERSION),
+        "source_runs": deepcopy(pool.get("source_runs", [])),
+        "questions": updated_questions,
+    }
+    new_pool_version = _canonical_sha256(identity_payload)
+    new_pool = {**identity_payload, "pool_version": new_pool_version}
+    source_manifest_path = source_pool_path.parent / "manifest.json"
+    source_manifest = (
+        _read_json(source_manifest_path, "源候选池清单")
+        if source_manifest_path.is_file()
+        else {}
+    )
+    pool_dir = output_pool_root / "pool"
+    pool_path = pool_dir / "pool.json"
+    version_path = pool_dir / f"{new_pool_version}.json"
+    manifest_path = pool_dir / "manifest.json"
+    manifest = {
+        **{
+            key: deepcopy(value)
+            for key, value in source_manifest.items()
+            if key
+            not in {
+                "pool_version",
+                "pool_path",
+                "question_count",
+                "candidate_rows",
+                "deduplicated_candidates",
+                "initial_positives_outside_pool",
+                "pair_count",
+                "equivalent_evidence_added_pairs",
+                "derived_from_pool_version",
+                "proposal_version",
+            }
+        },
+        "schema_version": pool.get("schema_version", SCHEMA_VERSION),
+        "pool_version": new_pool_version,
+        "pool_path": _path_to_record(pool_path),
+        "question_count": len(updated_questions),
+        "candidate_rows": sum(
+            int(item.get("candidate_rows", 0))
+            for item in updated_questions.values()
+        ),
+        "deduplicated_candidates": sum(
+            int(item.get("deduplicated_candidates", 0))
+            for item in updated_questions.values()
+        ),
+        "initial_positives_outside_pool": sum(
+            int(item.get("initial_positives_outside_pool", 0))
+            for item in updated_questions.values()
+        ),
+        "pair_count": sum(
+            len(item.get("pairs", {})) for item in updated_questions.values()
+        ),
+        "equivalent_evidence_added_pairs": len(added_pairs),
+        "derived_from_pool_version": pool["pool_version"],
+        "proposal_version": proposal_version,
+        "source_runs": deepcopy(pool.get("source_runs", [])),
+        "promoted_at": timestamp,
+    }
+    _write_immutable_json(version_path, new_pool)
+    _write_immutable_json(pool_path, new_pool)
+    _write_immutable_json(manifest_path, manifest)
+    return {
+        "changed": True,
+        "source_pool_version": pool["pool_version"],
+        "pool_version": new_pool_version,
+        "added_pairs": added_pairs,
+        "added_questions": sorted(added_questions),
+        "output_pool_root": str(output_pool_root),
+        "pool_path": str(pool_path),
+        "manifest_path": str(manifest_path),
+        "proposal_version": proposal_version,
     }
 
 
@@ -2667,15 +3147,18 @@ def _build_review_report(
 
     for question_id in sorted(state["questions"]):
         question = state["questions"][question_id]
+        pair_counts = _count_pair_reviews(question["pairs"].values())
         breakdown = {
-            "total_pairs": len(question["pairs"]),
-            "supported_pairs": 0,
-            "reviewed_no_support_pairs": 0,
-            "unresolved_pairs": 0,
-            "pending_pairs": 0,
-            "stale_pairs": 0,
-            "reused_legacy_pairs": 0,
-            "new_review_pairs": 0,
+            "total_pairs": pair_counts["total_pairs"],
+            "supported_pairs": pair_counts["supported_pairs"],
+            "reviewed_no_support_pairs": pair_counts[
+                "reviewed_no_support_pairs"
+            ],
+            "unresolved_pairs": pair_counts["unresolved_pairs"],
+            "pending_pairs": pair_counts["pending_pairs"],
+            "stale_pairs": pair_counts["stale_pairs"],
+            "reused_legacy_pairs": pair_counts["reused_legacy_pairs"],
+            "new_review_pairs": pair_counts["new_review_pairs"],
             "changed_from_v2_pairs": 0,
             "equivalent_evidence_proposals": 0,
         }
@@ -2689,7 +3172,6 @@ def _build_review_report(
                 else None
             )
             if status == STATUS_SUPPORTED:
-                breakdown["supported_pairs"] += 1
                 if len(supported_samples) < 3:
                     supported_samples.append(
                         {
@@ -2703,9 +3185,8 @@ def _build_review_report(
                         }
                     )
             elif status == STATUS_REVIEWED_NO_SUPPORT:
-                breakdown["reviewed_no_support_pairs"] += 1
+                pass
             elif status == STATUS_UNRESOLVED:
-                breakdown["unresolved_pairs"] += 1
                 if len(unresolved_samples) < 3:
                     unresolved_samples.append(
                         {
@@ -2716,16 +3197,6 @@ def _build_review_report(
                             "source": _pair_source_for_sample(pair),
                         }
                     )
-            elif status == STATUS_STALE:
-                breakdown["stale_pairs"] += 1
-            else:
-                breakdown["pending_pairs"] += 1
-
-            if review and status in FINAL_STATUSES:
-                if review.get("review_source") == "reused_legacy":
-                    breakdown["reused_legacy_pairs"] += 1
-                else:
-                    breakdown["new_review_pairs"] += 1
             if review and isinstance(review.get("adjudication"), Mapping):
                 if len(conflict_samples) < 3:
                     conflict_samples.append(
@@ -2788,6 +3259,9 @@ def _build_review_report(
                 question_breakdown[qid]["equivalent_evidence_proposals"] += 1
 
     proposal_list = list((proposals or {}).get("proposals", []))
+    ignored_proposal_list = list(
+        (proposals or {}).get("ignored_proposals", [])
+    )
     confirmed_summary = (confirmed_differences or {}).get("summary", {})
     legacy_summary = (legacy_audit or {}).get("summary", {})
     original_pool_pairs = legacy_summary.get("total_pairs", counts["total_pairs"])
@@ -2835,6 +3309,13 @@ def _build_review_report(
             **counts,
             "changed_from_v2_pairs": len(changed_rows),
             "equivalent_evidence_proposals": len(proposal_list),
+            "out_of_pool_proposals": sum(
+                1
+                for item in proposal_list
+                if isinstance(item, Mapping)
+                and item.get("in_current_pool") is False
+            ),
+            "ignored_proposals": len(ignored_proposal_list),
             "confirmed_case_matches": int(confirmed_summary.get("matches", 0)),
             "confirmed_case_differences": int(
                 confirmed_summary.get("differences", 0)
@@ -2867,6 +3348,7 @@ def _build_review_report(
         "question_breakdown": question_breakdown,
         "changed_from_v2": changed_rows,
         "equivalent_evidence_proposals": proposal_list,
+        "ignored_proposals": ignored_proposal_list,
         "confirmed_case_differences": confirmed_differences,
         "samples": {
             "supported": supported_samples,
@@ -2875,6 +3357,7 @@ def _build_review_report(
             "unresolved": unresolved_samples,
             "findings": finding_samples,
             "equivalent_evidence_proposals": proposal_list[:3],
+            "ignored_proposals": ignored_proposal_list[:3],
         },
     }
     return report

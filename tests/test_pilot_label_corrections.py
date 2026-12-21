@@ -410,6 +410,7 @@ def test_conflicts_list_question_chunk_version_and_base_facet_differences(
 
     changed_question = copy.deepcopy(fixture["question"])
     changed_question["question"] = "被改写的题目"
+    changed_question["standalone_query"] = "被改写的题目"
     _write_json(
         fixture["question_root"] / "dev" / "DEV-001.json",
         changed_question,
