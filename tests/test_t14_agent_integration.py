@@ -912,6 +912,16 @@ def test_missing_retrieval_assets_fail_at_retrieve_and_skip_generate(
             "p1-dr",
             "--dense-dir",
             str(tmp_path / "missing-dense"),
+            "--chunks",
+            str(store["chunks_path"]),
+            "--chunks-manifest",
+            str(store["chunks_manifest_path"]),
+            "--chunk-config",
+            str(store["chunk_config_path"]),
+            "--metadata",
+            str(store["metadata_path"]),
+            "--text-dir",
+            str(store["text_dir"]),
         ],
         model=cli_model,
     )
@@ -924,8 +934,10 @@ def test_missing_retrieval_assets_fail_at_retrieve_and_skip_generate(
 
 
 def test_search_command_keeps_phrase_bm25_dense_hybrid_entries(
+    tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
+    from myagent.bm25 import build_bm25_index
     from myagent.cli import build_parser, main
 
     parser = build_parser()
@@ -933,12 +945,93 @@ def test_search_command_keeps_phrase_bm25_dense_hybrid_entries(
         assert parser.parse_args(["search", "query", "--mode", mode]).mode == mode
     assert parser.parse_args(["search", "query"]).mode == "phrase"
 
-    exit_code = main(
-        ["search", "retrieval token", "--mode", "bm25", "--limit", "1"]
+    store = build_toy_store(tmp_path)
+    store_args = [
+        "--chunks",
+        str(store["chunks_path"]),
+        "--chunks-manifest",
+        str(store["chunks_manifest_path"]),
+        "--chunk-config",
+        str(store["chunk_config_path"]),
+        "--metadata",
+        str(store["metadata_path"]),
+        "--text-dir",
+        str(store["text_dir"]),
+    ]
+    config_path = tmp_path / "bm25.json"
+    config_path.write_text(
+        Path("configs/bm25.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+        newline="\n",
     )
-    captured = capsys.readouterr()
-    assert exit_code == 0
-    assert "selfrag" in captured.out
+    index_path = tmp_path / "index" / "bm25.sqlite"
+    index_manifest_path = tmp_path / "index" / "bm25_manifest.json"
+    build_bm25_index(
+        chunks_path=store["chunks_path"],
+        chunks_manifest_path=store["chunks_manifest_path"],
+        chunk_config_path=store["chunk_config_path"],
+        metadata_path=store["metadata_path"],
+        text_dir=store["text_dir"],
+        config_path=config_path,
+        index_path=index_path,
+        manifest_path=index_manifest_path,
+    )
+    bm25_code = main(
+        [
+            "search",
+            "retrieval",
+            "--mode",
+            "bm25",
+            "--limit",
+            "1",
+            "--config",
+            str(config_path),
+            "--index",
+            str(index_path),
+            "--index-manifest",
+            str(index_manifest_path),
+            *store_args,
+        ]
+    )
+    assert bm25_code == 0
+    assert "BM25 检索" in capsys.readouterr().out
+
+    phrase_code = main(
+        [
+            "search",
+            "retrieval reflection",
+            "--mode",
+            "phrase",
+            "--corpus-dir",
+            str(store["text_dir"]),
+            "--limit",
+            "1",
+        ]
+    )
+    assert phrase_code == 0
+    assert "命中句：" in capsys.readouterr().out
+
+    for mode in ("dense", "hybrid"):
+        with pytest.raises(SystemExit) as error:
+            main(
+                [
+                    "search",
+                    "retrieval",
+                    "--mode",
+                    mode,
+                    "--dense-dir",
+                    str(tmp_path / "missing-dense"),
+                    "--config",
+                    str(config_path),
+                    "--index",
+                    str(index_path),
+                    "--index-manifest",
+                    str(index_manifest_path),
+                    *store_args,
+                ]
+            )
+        assert error.value.code == 2
+        assert "缺少完整的向量索引" in capsys.readouterr().err
 
 
 def test_chat_cli_missing_model_configuration_still_names_environment_variables(
