@@ -250,9 +250,89 @@ def _load_chunk_store_manifest(path: Path) -> dict[str, Any]:
     for key in ("schema_version", "policy", "corpus", "store"):
         if key not in payload:
             raise ValueError(f"块库清单缺少 {key}")
-    if payload.get("schema_version") != SCHEMA_VERSION:
+    schema_version = payload.get("schema_version")
+    if isinstance(schema_version, bool) or schema_version != SCHEMA_VERSION:
         raise ValueError("块库清单的 schema_version 不受支持")
+    for key in ("policy", "corpus", "store"):
+        if not isinstance(payload.get(key), dict):
+            raise ValueError(f"块库清单的 {key} 必须是 JSON 对象")
+    corpus = payload["corpus"]
+    papers = corpus.get("papers")
+    if not isinstance(papers, list):
+        raise ValueError("块库清单的 corpus.papers 必须是 JSON 对象数组")
+    seen_paper_ids: set[str] = set()
+    for position, entry in enumerate(papers, start=1):
+        if not isinstance(entry, dict):
+            raise ValueError(
+                f"块库清单的 corpus.papers 第 {position} 项必须是 JSON 对象"
+            )
+        paper_id = entry.get("paper_id")
+        if not isinstance(paper_id, str) or not paper_id.strip():
+            raise ValueError(
+                f"块库清单的 corpus.papers 第 {position} 项缺少有效 paper_id"
+            )
+        normalized_paper_id = paper_id.strip()
+        if normalized_paper_id in seen_paper_ids:
+            raise ValueError(
+                "块库清单的 corpus.papers 存在重复 paper_id："
+                f"{normalized_paper_id}"
+            )
+        seen_paper_ids.add(normalized_paper_id)
+    paper_count = corpus.get("paper_count")
+    if (
+        isinstance(paper_count, bool)
+        or not isinstance(paper_count, int)
+        or paper_count < 0
+    ):
+        raise ValueError("块库清单的 corpus.paper_count 必须是非负整数")
+    if paper_count != len(papers):
+        raise ValueError(
+            "块库清单的 corpus.paper_count 与 papers 数量不一致："
+            f"{paper_count} != {len(papers)}"
+        )
     return payload
+
+
+def verify_chunk_store_state(
+    *,
+    chunks_path: Path = DEFAULT_CHUNKS_PATH,
+    chunks_manifest_path: Path = DEFAULT_STORE_MANIFEST_PATH,
+    chunk_config_path: Path = DEFAULT_CHUNK_CONFIG_PATH,
+    metadata_path: Path = DEFAULT_METADATA_PATH,
+    text_dir: Path = DEFAULT_TEXT_DIR,
+) -> dict[str, Any]:
+    """公开块库与语料状态校验，供检索与本地诊断复用同一口径。"""
+    return _verify_chunk_store_state(
+        chunks_path=chunks_path,
+        chunks_manifest_path=chunks_manifest_path,
+        chunk_config_path=chunk_config_path,
+        metadata_path=metadata_path,
+        text_dir=text_dir,
+    )
+
+
+def verify_index_state(
+    *,
+    config_path: Path = DEFAULT_BM25_CONFIG_PATH,
+    index_path: Path = DEFAULT_BM25_INDEX_PATH,
+    manifest_path: Path = DEFAULT_BM25_MANIFEST_PATH,
+    chunks_path: Path = DEFAULT_CHUNKS_PATH,
+    chunks_manifest_path: Path = DEFAULT_STORE_MANIFEST_PATH,
+    chunk_config_path: Path = DEFAULT_CHUNK_CONFIG_PATH,
+    metadata_path: Path = DEFAULT_METADATA_PATH,
+    text_dir: Path = DEFAULT_TEXT_DIR,
+) -> dict[str, Any]:
+    """公开 BM25 索引校验，完整核对语料、块库、配置与索引指纹。"""
+    return _verify_index_state(
+        config_path=config_path,
+        index_path=index_path,
+        manifest_path=manifest_path,
+        chunks_path=chunks_path,
+        chunks_manifest_path=chunks_manifest_path,
+        chunk_config_path=chunk_config_path,
+        metadata_path=metadata_path,
+        text_dir=text_dir,
+    )
 
 
 def _stale_chunk_store_error(detail: str) -> ValueError:

@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "source": "data/demo.jsonl",
+  "mode": "offline_fixed_model_responses_with_recorded_bm25_hits",
+  "notes": "离线回放夹具：固定模型响应不访问网络；检索 Top-5 从项目 BM25 索引实际运行截取，块正文由 corpus/chunks.jsonl 回填。",
+  "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+  "retrieval_fixture": {
+    "Self-RAG retrieval token adaptive retrieval when needed critique tokens": [
+      {
+        "rank": 1,
+        "score": 32.75565212089518,
+        "chunk_id": "selfrag:3-1-problem-formalization-and-overview:l264-275:c12000-13000:3f2d039ccb1e"
+      },
+      {
+        "rank": 2,
+        "score": 29.450976610612905,
+        "chunk_id": "selfrag:unknown:l1076-1091:c37600-38600:0586bce77c67"
+      },
+      {
+        "rank": 3,
+        "score": 29.128754254997773,
+        "chunk_id": "selfrag:3-3-self-rag-inference:l480-496:c21600-22600:046d3a1224f2"
+      },
+      {
+        "rank": 4,
+        "score": 27.55798318459057,
+        "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78"
+      },
+      {
+        "rank": 5,
+        "score": 26.507408082620795,
+        "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d"
+      }
+    ],
+    "Self-RAG critique tokens factuality overall quality generation": [
+      {
+        "rank": 1,
+        "score": 35.86475965760609,
+        "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78"
+      },
+      {
+        "rank": 2,
+        "score": 33.67904725319087,
+        "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d"
+      },
+      {
+        "rank": 3,
+        "score": 33.15583742281079,
+        "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025"
+      },
+      {
+        "rank": 4,
+        "score": 30.0042931042864,
+        "chunk_id": "selfrag:unknown:l1076-1091:c37600-38600:0586bce77c67"
+      },
+      {
+        "rank": 5,
+        "score": 28.01025332106863,
+        "chunk_id": "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9"
+      }
+    ],
+    "Self-RAG reflection tokens critique tokens Reflexion linguistic feedback episodic memory": [
+      {
+        "rank": 1,
+        "score": 25.30953505732332,
+        "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025"
+      },
+      {
+        "rank": 2,
+        "score": 23.92672552632842,
+        "chunk_id": "reflexion:unknown:l34-51:c800-1800:76c713b061a8"
+      },
+      {
+        "rank": 3,
+        "score": 23.105624897230783,
+        "chunk_id": "reflexion:unknown:l1-37:c0-1000:42acd115d940"
+      },
+      {
+        "rank": 4,
+        "score": 22.871204980855325,
+        "chunk_id": "reflexion:unknown:l746-763:c24800-25800:dfe7daeb71e7"
+      },
+      {
+        "rank": 5,
+        "score": 22.70808761633133,
+        "chunk_id": "selfrag:3-2-2-training-the-generator-model:l452-470:c20000-21000:ae7afdb4cb9c"
+      }
+    ],
+    "Self-RAG training energy electricity GPU": [
+      {
+        "rank": 1,
+        "score": 12.362366680749954,
+        "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025"
+      },
+      {
+        "rank": 2,
+        "score": 12.352207761801491,
+        "chunk_id": "selfrag:appendix:l1951-1965:c74400-75400:542e753da885"
+      },
+      {
+        "rank": 3,
+        "score": 12.305246077358959,
+        "chunk_id": "selfrag:appendix:l1457-1514:c56000-57000:07f1cda5a820"
+      },
+      {
+        "rank": 4,
+        "score": 11.753744211312032,
+        "chunk_id": "selfrag:appendix:l1646-1679:c62400-63400:02dd2586f6d3"
+      },
+      {
+        "rank": 5,
+        "score": 11.501880625170388,
+        "chunk_id": "selfrag:appendix:l1963-1974:c75200-76200:a695044ff6fa"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "DEMO-001",
+      "conversation_id": "DEMO-C01",
+      "session_id": "demo-c01",
+      "query": "Self-RAG 每一步都会检索吗？",
+      "nlu": {
+        "standalone_query": "Self-RAG 每一步都会检索吗？",
+        "retrieval_query": "Self-RAG retrieval token adaptive retrieval when needed critique tokens",
+        "intent": "answer",
+        "entities": [
+          "Self-RAG"
+        ]
+      },
+      "generate": {
+        "answer": "不会。Self-RAG 会先判断检索对继续生成是否有帮助，只有需要时才生成 retrieval token 并按需调用检索器；不需要检索时就像普通语言模型一样直接预测下一段。",
+        "claims": [
+          {
+            "text": "SELF-RAG 会先判断检索是否有助于继续生成，需要时才输出 retrieval token 调用检索器。",
+            "chunk_ranks": [
+              1,
+              4
+            ]
+          },
+          {
+            "text": "不需要检索时，模型像普通语言模型一样直接预测下一段。",
+            "chunk_ranks": [
+              1
+            ]
+          }
+        ],
+        "insufficient_evidence": false
+      },
+      "expected_action": "answer",
+      "expected_min_citations": 1
+    },
+    {
+      "id": "DEMO-002",
+      "conversation_id": "DEMO-C01",
+      "session_id": "demo-c01",
+      "query": "它怎样判断自己生成得好不好？",
+      "nlu": {
+        "standalone_query": "Self-RAG 怎样判断自己生成得好不好？",
+        "retrieval_query": "Self-RAG critique tokens factuality overall quality generation",
+        "intent": "answer",
+        "entities": [
+          "Self-RAG"
+        ]
+      },
+      "generate": {
+        "answer": "它指 Self-RAG；它用 critique tokens 评价自己的输出，并按事实性（factuality）和整体质量（overall quality）选择最好的结果。retrieval token 只负责判断是否需要检索，不负责评价生成质量。",
+        "claims": [
+          {
+            "text": "Self-RAG 用 critique tokens 评价自己的输出，并按事实性和整体质量选择最佳结果。",
+            "chunk_ranks": [
+              1,
+              3
+            ]
+          },
+          {
+            "text": "retrieval token 判断是否需要检索，critique token 评价生成质量。",
+            "chunk_ranks": [
+              1
+            ]
+          }
+        ],
+        "insufficient_evidence": false
+      },
+      "expected_action": "answer",
+      "expected_min_citations": 1
+    },
+    {
+      "id": "DEMO-003",
+      "conversation_id": "DEMO-C01",
+      "session_id": "demo-c01",
+      "query": "那和 Reflexion 的反思有什么区别？",
+      "nlu": {
+        "standalone_query": "Self-RAG 的反思机制和 Reflexion 的反思有什么区别？",
+        "retrieval_query": "Self-RAG reflection tokens critique tokens Reflexion linguistic feedback episodic memory",
+        "intent": "answer",
+        "entities": [
+          "Self-RAG",
+          "Reflexion"
+        ]
+      },
+      "generate": {
+        "answer": "Self-RAG 在推理时生成特殊的 reflection tokens：retrieval tokens 决定是否检索，critique tokens 评价生成质量；Reflexion 不更新模型权重，而是通过语言反馈进行反思，并把反思文本保存在情景记忆缓冲区中，用于后续试验的决策。",
+        "claims": [
+          {
+            "text": "Self-RAG 生成 retrieval 与 critique 两类 reflection tokens，分别用于检索控制和生成质量评价。",
+            "chunk_ranks": [
+              5
+            ]
+          },
+          {
+            "text": "Reflexion 不更新权重，而是通过语言反馈反思，并把反思文本保存在 episodic memory buffer 中。",
+            "chunk_ranks": [
+              2
+            ]
+          }
+        ],
+        "insufficient_evidence": false
+      },
+      "expected_action": "answer",
+      "expected_min_citations": 1
+    },
+    {
+      "id": "DEMO-004",
+      "conversation_id": "DEMO-C01",
+      "session_id": "demo-c01",
+      "query": "所以哪个更好？",
+      "nlu": {
+        "standalone_query": "请明确要比较 Self-RAG 与 Reflexion 的任务、数据集和评价指标。",
+        "retrieval_query": "",
+        "intent": "clarify",
+        "entities": [
+          "Self-RAG",
+          "Reflexion"
+        ],
+        "response": "还不能直接判断哪个更好；请先明确比较任务、数据集或场景以及评价指标（例如事实性、引用准确性、任务准确率或推理成本），再按对应证据比较。"
+      },
+      "generate": null,
+      "expected_action": "clarify",
+      "expected_min_citations": 0
+    },
+    {
+      "id": "DEMO-005",
+      "conversation_id": "DEMO-C02",
+      "session_id": "demo-c02",
+      "query": "帮我订明天去上海的车票。",
+      "nlu": {
+        "standalone_query": "帮我订明天去上海的车票。",
+        "retrieval_query": "",
+        "intent": "out_of_scope",
+        "entities": [],
+        "response": "我只能基于项目内的论文语料回答研究内容问题，不能订票或执行交易类操作。"
+      },
+      "generate": null,
+      "expected_action": "out_of_scope",
+      "expected_min_citations": 0
+    },
+    {
+      "id": "DEMO-006",
+      "conversation_id": "DEMO-C03",
+      "session_id": "demo-c03",
+      "query": "Self-RAG 训练生成器总共耗电多少千瓦时？",
+      "nlu": {
+        "standalone_query": "Self-RAG 训练生成器总共耗电多少千瓦时？",
+        "retrieval_query": "Self-RAG training energy electricity GPU",
+        "intent": "answer",
+        "entities": [
+          "Self-RAG"
+        ]
+      },
+      "generate": {
+        "answer": "参考语料没有给出 Self-RAG 训练生成器的总耗电量或功率数据；论文只报告了训练硬件与超参数，没有训练小时数、功率或 kWh 数字，无法计算千瓦时，因此证据不足，不能给出具体数值。",
+        "claims": [],
+        "insufficient_evidence": true
+      },
+      "expected_action": "insufficient_evidence",
+      "expected_min_citations": 0
+    }
+  ]
+}
