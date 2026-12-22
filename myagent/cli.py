@@ -397,6 +397,12 @@ def build_parser() -> ArgumentParser:
         help="冻结快照根目录",
     )
     questions_freeze.add_argument(
+        "--report-root",
+        type=Path,
+        default=Path("data/retrieval/reports"),
+        help="冻结质量报告根目录",
+    )
+    questions_freeze.add_argument(
         "--report-out",
         type=Path,
         default=None,
@@ -1777,7 +1783,7 @@ def build_parser() -> ArgumentParser:
     )
     formal_preflight = formal_actions.add_parser(
         "preflight",
-        help="核对十二配置、题目覆盖、P2 改写快照与重排来源",
+        help="核对阶段配置、题目覆盖、P2 改写快照与重排来源",
     )
     formal_preflight.add_argument(
         "--question-root",
@@ -1797,7 +1803,12 @@ def build_parser() -> ArgumentParser:
         action="append",
         type=Path,
         required=True,
-        help="十二个配置的最终运行目录，可重复指定",
+        help="阶段计分运行目录，可重复指定",
+    )
+    formal_preflight.add_argument(
+        "--stage",
+        default="dev",
+        help="证据阶段：dev 核对十二配置，validation 核对四配置与 P1-D 支持运行",
     )
     formal_build = formal_actions.add_parser(
         "build",
@@ -1827,13 +1838,13 @@ def build_parser() -> ArgumentParser:
         action="append",
         type=Path,
         required=True,
-        help="十二个配置的最终运行目录，可重复指定",
+        help="阶段计分运行目录，可重复指定；validation 阶段另加 P1-D 支持运行",
     )
     formal_build.add_argument(
         "--annotations",
         type=Path,
         required=True,
-        help="冻结的开发集标注快照",
+        help="冻结的阶段标注快照",
     )
     formal_build.add_argument(
         "--review-pool-root",
@@ -2016,6 +2027,326 @@ def build_parser() -> ArgumentParser:
         default=PROJECT_ROOT,
         help="语料与配置根目录",
     )
+
+    validation_build_v2 = validation_actions.add_parser(
+        "build-v2",
+        help="按 VAL-050 题面纠错与 v2 题库生成不可变验证冻结计划 v2",
+    )
+    validation_build_v2.add_argument(
+        "--source-plan",
+        type=Path,
+        default=PROJECT_ROOT
+        / "data"
+        / "retrieval"
+        / "validation-plan-v1.json",
+        help="已冻结的 v1 验证计划",
+    )
+    validation_build_v2.add_argument(
+        "--source-manifest",
+        type=Path,
+        default=None,
+        help="可选：v1 验证计划清单",
+    )
+    validation_build_v2.add_argument(
+        "--question-root-v1",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval",
+        help="v1 题库根目录",
+    )
+    validation_build_v2.add_argument(
+        "--question-root-v2",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval" / "val-v2",
+        help="v2 题库根目录",
+    )
+    validation_build_v2.add_argument(
+        "--frozen-bank-manifest",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "frozen"
+            / "retrieval-bank-v2"
+            / "val.manifest.json"
+        ),
+        help="retrieval-bank-v2 冻结清单",
+    )
+    validation_build_v2.add_argument(
+        "--output",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "validation-plan-v2.json"
+        ),
+        help="验证冻结计划 v2 输出路径",
+    )
+    validation_build_v2.add_argument(
+        "--manifest-output",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "validation-plan-v2.manifest.json"
+        ),
+        help="验证冻结计划 v2 清单输出路径",
+    )
+    validation_build_v2.add_argument(
+        "--generated-at",
+        default=None,
+        help="可选：显式指定生成时间",
+    )
+    validation_build_v2.add_argument(
+        "--correction-time",
+        default=None,
+        help="可选：题面纠错记录时间",
+    )
+    validation_build_v2.add_argument(
+        "--first-use-time",
+        default=None,
+        help="可选：VAL 首次使用时间；缺省读取记录文件",
+    )
+    validation_build_v2.add_argument(
+        "--first-use-path",
+        type=Path,
+        default=Path("E:/Myagent/runs/t13/first-use.txt"),
+        help="VAL 首次使用时间记录文件",
+    )
+    validation_build_v2.add_argument(
+        "--v1-run-root",
+        default="E:/Myagent/runs/t13",
+        help="v1 原始运行根目录",
+    )
+    validation_build_v2.add_argument(
+        "--v2-run-root",
+        default="E:/Myagent/runs/t13-v2",
+        help="v2 原始运行根目录",
+    )
+    validation_build_v2.add_argument(
+        "--rerank-cache-root",
+        default="E:/Myagent/runs/t13/cache/rerank",
+        help="重排冻结缓存目录",
+    )
+    validation_build_v2.add_argument(
+        "--project-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="项目根目录，用于相对路径解析",
+    )
+    validation_build_v2.add_argument(
+        "--skip-source-verify",
+        action="store_true",
+        help="跳过对 v1 源计划的完整重建校验（仅用于测试/诊断）",
+    )
+
+    validation_verify_v2 = validation_actions.add_parser(
+        "verify-v2",
+        help="核对验证冻结计划 v2 字节、摘要、清单与重建一致性",
+    )
+    validation_verify_v2.add_argument(
+        "plan",
+        nargs="?",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "validation-plan-v2.json"
+        ),
+        help="验证冻结计划 v2 路径",
+    )
+    validation_verify_v2.add_argument(
+        "--manifest",
+        type=Path,
+        default=None,
+        help="可选：验证冻结计划 v2 清单路径",
+    )
+    validation_verify_v2.add_argument(
+        "--project-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="项目根目录，用于相对路径解析",
+    )
+    validation_verify_v2.add_argument(
+        "--skip-source-verify",
+        action="store_true",
+        help="跳过对 v1 源计划的完整重建校验（仅用于测试/诊断）",
+    )
+
+    validation_build_v3 = validation_actions.add_parser(
+        "build-v3",
+        help="按 VAL-029 要点拆分与 v3 题库生成不可变验证冻结计划 v3",
+    )
+    validation_build_v3.add_argument(
+        "--source-plan",
+        type=Path,
+        default=PROJECT_ROOT
+        / "data"
+        / "retrieval"
+        / "validation-plan-v2.json",
+        help="已冻结的 v2 验证计划",
+    )
+    validation_build_v3.add_argument(
+        "--source-manifest",
+        type=Path,
+        default=None,
+        help="可选：v2 验证计划清单",
+    )
+    validation_build_v3.add_argument(
+        "--question-root-v1",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval",
+        help="v1 题库根目录",
+    )
+    validation_build_v3.add_argument(
+        "--question-root-v2",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval" / "val-v2",
+        help="v2 题库根目录",
+    )
+    validation_build_v3.add_argument(
+        "--question-root-v3",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval" / "val-v3",
+        help="v3 题库根目录",
+    )
+    validation_build_v3.add_argument(
+        "--frozen-bank-v2-manifest",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "frozen"
+            / "retrieval-bank-v2"
+            / "val.manifest.json"
+        ),
+        help="retrieval-bank-v2 冻结清单",
+    )
+    validation_build_v3.add_argument(
+        "--frozen-bank-v3-manifest",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "frozen"
+            / "retrieval-bank-v3"
+            / "val.manifest.json"
+        ),
+        help="retrieval-bank-v3 冻结清单",
+    )
+    validation_build_v3.add_argument(
+        "--output",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "validation-plan-v3.json"
+        ),
+        help="验证冻结计划 v3 输出路径",
+    )
+    validation_build_v3.add_argument(
+        "--manifest-output",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "validation-plan-v3.manifest.json"
+        ),
+        help="验证冻结计划 v3 清单输出路径",
+    )
+    validation_build_v3.add_argument(
+        "--generated-at",
+        default=None,
+        help="可选：显式指定生成时间",
+    )
+    validation_build_v3.add_argument(
+        "--revision-time",
+        default=None,
+        help="可选：v3 题面修订记录时间",
+    )
+    validation_build_v3.add_argument(
+        "--first-use-time",
+        default=None,
+        help="可选：VAL 首次使用时间；缺省读取 v2 计划或记录文件",
+    )
+    validation_build_v3.add_argument(
+        "--first-use-path",
+        type=Path,
+        default=Path("E:/Myagent/runs/t13/first-use.txt"),
+        help="VAL 首次使用时间记录文件",
+    )
+    validation_build_v3.add_argument(
+        "--v1-run-root",
+        default="E:/Myagent/runs/t13",
+        help="v1 原始运行根目录",
+    )
+    validation_build_v3.add_argument(
+        "--v2-run-root",
+        default="E:/Myagent/runs/t13-v2",
+        help="v2 原始运行根目录",
+    )
+    validation_build_v3.add_argument(
+        "--v3-run-root",
+        default="E:/Myagent/runs/t13-v3",
+        help="v3 原始运行根目录",
+    )
+    validation_build_v3.add_argument(
+        "--rerank-cache-root",
+        default="E:/Myagent/runs/t13/cache/rerank",
+        help="重排冻结缓存目录",
+    )
+    validation_build_v3.add_argument(
+        "--project-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="项目根目录，用于相对路径解析",
+    )
+    validation_build_v3.add_argument(
+        "--skip-source-verify",
+        action="store_true",
+        help="跳过对 v2/v1 源计划的完整重建校验（仅用于测试/诊断）",
+    )
+
+    validation_verify_v3 = validation_actions.add_parser(
+        "verify-v3",
+        help="核对验证冻结计划 v3 字节、摘要、清单与重建一致性",
+    )
+    validation_verify_v3.add_argument(
+        "plan",
+        nargs="?",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "validation-plan-v3.json"
+        ),
+        help="验证冻结计划 v3 路径",
+    )
+    validation_verify_v3.add_argument(
+        "--manifest",
+        type=Path,
+        default=None,
+        help="可选：验证冻结计划 v3 清单路径",
+    )
+    validation_verify_v3.add_argument(
+        "--project-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="项目根目录，用于相对路径解析",
+    )
+    validation_verify_v3.add_argument(
+        "--skip-source-verify",
+        action="store_true",
+        help="跳过对 v2/v1 源计划的完整重建校验（仅用于测试/诊断）",
+    )
     return parser
 
 
@@ -2150,6 +2481,7 @@ def _run_questions(args: Namespace, parser: ArgumentParser) -> int:
                 version=args.version,
                 question_root=args.question_root,
                 frozen_root=args.frozen_root,
+                report_root=args.report_root,
             )
             if args.report_out is not None:
                 report = validate_split(
@@ -3918,6 +4250,7 @@ def _run_formal_evidence(args: Namespace, parser: ArgumentParser) -> int:
                 args.run_dirs,
                 question_root=args.question_root,
                 rewrite_run_dir=args.rewrite_run_dir,
+                stage=args.stage,
             )
             print(format_preflight(result))
             return 0 if result["ok"] else 1
@@ -3958,9 +4291,27 @@ def _run_formal_evidence(args: Namespace, parser: ArgumentParser) -> int:
             )
             return 0
         if args.formal_action == "analyze":
-            from myagent.formal_analysis import build_formal_analysis
+            from myagent.formal_evidence import (
+                _normalize_stage,
+                load_formal_manifest,
+            )
 
-            analysis = build_formal_analysis(args.package_dir)
+            manifest = load_formal_manifest(args.package_dir)
+            normalized_stage = _normalize_stage(
+                manifest.get("stage") or "dev"
+            )
+            if normalized_stage == "validation":
+                from myagent.validation_analysis import (
+                    build_validation_analysis,
+                )
+
+                analysis = build_validation_analysis(args.package_dir)
+                label = "验证集分析"
+            else:
+                from myagent.formal_analysis import build_formal_analysis
+
+                analysis = build_formal_analysis(args.package_dir)
+                label = "卡片分析"
             if args.output is not None:
                 text = (
                     json.dumps(analysis, ensure_ascii=False, indent=2)
@@ -3971,7 +4322,7 @@ def _run_formal_evidence(args: Namespace, parser: ArgumentParser) -> int:
                     text, encoding="utf-8", newline="\n"
                 )
                 print(
-                    f"卡片分析：{display_path(args.output)}；"
+                    f"{label}：{display_path(args.output)}；"
                     f"报告 {analysis.get('report_id')}"
                 )
             else:
@@ -3996,6 +4347,16 @@ def _run_validation_plan(
         format_build_result,
         format_verify_result,
         verify_validation_plan,
+    )
+    from myagent.validation_revision import (
+        build_validation_plan_v2,
+        build_validation_plan_v3,
+        format_build_v2_result,
+        format_build_v3_result,
+        format_verify_v2_result,
+        format_verify_v3_result,
+        verify_validation_plan_v2,
+        verify_validation_plan_v3,
     )
 
     try:
@@ -4024,6 +4385,69 @@ def _run_validation_plan(
                 source_root=args.source_root,
             )
             print(format_verify_result(result))
+            return 0 if result["ok"] else 1
+        if args.validation_action == "build-v2":
+            result = build_validation_plan_v2(
+                source_plan_path=args.source_plan,
+                source_manifest_path=args.source_manifest,
+                question_root_v1=args.question_root_v1,
+                question_root_v2=args.question_root_v2,
+                frozen_bank_v2_manifest_path=args.frozen_bank_manifest,
+                output_path=args.output,
+                manifest_path=args.manifest_output,
+                generated_at=args.generated_at,
+                correction_time=args.correction_time,
+                first_use_time=args.first_use_time,
+                first_use_path=args.first_use_path,
+                v1_run_root=args.v1_run_root,
+                v2_run_root=args.v2_run_root,
+                rerank_cache_root=args.rerank_cache_root,
+                project_root=args.project_root,
+                verify_source=not args.skip_source_verify,
+            )
+            print(format_build_v2_result(result))
+            return 0
+        if args.validation_action == "verify-v2":
+            result = verify_validation_plan_v2(
+                args.plan,
+                manifest_path=args.manifest,
+                project_root=args.project_root,
+                verify_source=not args.skip_source_verify,
+            )
+            print(format_verify_v2_result(result))
+            return 0 if result["ok"] else 1
+        if args.validation_action == "build-v3":
+            result = build_validation_plan_v3(
+                source_plan_path=args.source_plan,
+                source_manifest_path=args.source_manifest,
+                question_root_v1=args.question_root_v1,
+                question_root_v2=args.question_root_v2,
+                question_root_v3=args.question_root_v3,
+                frozen_bank_v2_manifest_path=args.frozen_bank_v2_manifest,
+                frozen_bank_v3_manifest_path=args.frozen_bank_v3_manifest,
+                output_path=args.output,
+                manifest_path=args.manifest_output,
+                generated_at=args.generated_at,
+                revision_time=args.revision_time,
+                first_use_time=args.first_use_time,
+                first_use_path=args.first_use_path,
+                v1_run_root=args.v1_run_root,
+                v2_run_root=args.v2_run_root,
+                v3_run_root=args.v3_run_root,
+                rerank_cache_root=args.rerank_cache_root,
+                project_root=args.project_root,
+                verify_source=not args.skip_source_verify,
+            )
+            print(format_build_v3_result(result))
+            return 0
+        if args.validation_action == "verify-v3":
+            result = verify_validation_plan_v3(
+                args.plan,
+                manifest_path=args.manifest,
+                project_root=args.project_root,
+                verify_source=not args.skip_source_verify,
+            )
+            print(format_verify_v3_result(result))
             return 0 if result["ok"] else 1
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))

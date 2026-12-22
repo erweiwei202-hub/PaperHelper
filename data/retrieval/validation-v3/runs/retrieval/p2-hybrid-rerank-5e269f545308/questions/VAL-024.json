@@ -1,0 +1,6301 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-5e269f545308",
+  "run_version": "5e269f54530872cd5624e80265d61e5a9e1cc5faa2190c50a8c4232a04bee180",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "VAL-024",
+  "split": "val",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\val-v3\\val\\VAL-024.json",
+  "query": "What did the WorldArena decomposition experiment find about increasing the intellectual identity of the body?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+    "chunk_config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "metadata_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-a78eac206c65/questions/VAL-024.json",
+    "sha256": "995536dec2defff2ae6164aa85f5eee531a94aafec7163fcea42424fdc51ba6b",
+    "run_id": "p2-rewrite-a78eac206c65",
+    "run_version": "a78eac206c650021efa39ecfd30db95d95a5661d645e630eea64afe527e474cb",
+    "question_id": "VAL-024",
+    "question_version": 1,
+    "visible_input_sha256": "dc438d70a4b58784fb4ed28c8ca5255a9b93e78daee0facde3c186d932cd837d",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1090,
+      "line_end": 1112,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "5bff815a38a042cfdbc6508ff6a63e7389e10cf06cb714e95c161088031d9ae7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4664246141910553,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-2-analysis-of-agent-behavior:l1032-1043:c33600-34600:4bc047ab3d8d",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.2 Analysis of Agent Behavior",
+      "section_heading_line": 923,
+      "line_start": 1032,
+      "line_end": 1043,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "4bc047ab3d8d23c215214e9ffd131ac11780297dfddba724b74ebf4f0673507e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.880770934294729
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.880770934294729,
+          "raw_bm25": -12.880770934294729
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4242,
+      "line_end": 4277,
+      "char_start": 122400,
+      "char_end": 123400,
+      "text_sha256": "26734b17de66095bcdf3856e95836be475ca9d9753b0ef17c71426deb1a6cbac",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.926288885095085
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.926288885095085,
+          "raw_bm25": -10.926288885095085
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.46319514513015747,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 114,
+      "line_end": 126,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4459784924983978,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:5-4-ablation-study:l1154-1174:c40000-41000:4d56d3bd7392",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "5.4 Ablation Study",
+      "section_heading_line": 1031,
+      "line_start": 1154,
+      "line_end": 1174,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "4d56d3bd7392d2add7b035d42d436b854961cb3a93f8ed43420ef731fd95890c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.91973080786203
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.91973080786203,
+          "raw_bm25": -10.91973080786203
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4168,
+      "line_end": 4198,
+      "char_start": 120000,
+      "char_end": 121000,
+      "text_sha256": "24c202bdf2f128ae2c3b1716e426e209d36099feba94b913a844b9e3b752f677",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.619574617441938
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.619574617441938,
+          "raw_bm25": -10.619574617441938
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1611-1648:c59200-60200:d7b94056ecc3",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1611,
+      "line_end": 1648,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "d7b94056ecc32bf91def59873eff56b6ca07c236f2a362505b7677e3d32cf99c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4422086477279663,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:references:l1349-1380:c51200-52200:c34c0997d6dd",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "References",
+      "section_heading_line": 411,
+      "line_start": 1349,
+      "line_end": 1380,
+      "char_start": 51200,
+      "char_end": 52200,
+      "text_sha256": "c34c0997d6ddf4199121dee99f8eb0738e1aa94a71b509fbcae6aa42e8f99b45",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.578663259188199
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.578663259188199,
+          "raw_bm25": -10.578663259188199
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 41,
+      "line_end": 58,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4413185119628906,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4154-4171:c119200-120200:2679331c7e20",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4154,
+      "line_end": 4171,
+      "char_start": 119200,
+      "char_end": 120200,
+      "text_sha256": "2679331c7e2013aa99741bd699ccabe6fa3a652490332bc0350a487051fea9ec",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.258877089485152
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.258877089485152,
+          "raw_bm25": -10.258877089485152
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 133,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "8e23574f3cb6fe5aadfe27f388bc8d4841075e3e0506bcfe9fa21b493c086ccc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.43673908710479736,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l814-833:c36800-37800:e66097c2328f",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 814,
+      "line_end": 833,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "e66097c2328fcf2547e7e2dd3f841721197bfa2f0a9fb32d66c73f3594ce20b7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4327065646648407,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:3-2-evaluation-annotation:l555-596:c25600-26600:aeb79161ff7c",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "3.2 EVALUATION ANNOTATION",
+      "section_heading_line": 491,
+      "line_start": 555,
+      "line_end": 596,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "aeb79161ff7c9bf6db823bf190fd32b14e853f3fd7d994fbc70619fd5dbe5a3d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.942990326461452
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.942990326461452,
+          "raw_bm25": -9.942990326461452
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1905-1929:c68000-69000:1e58c3836c31",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1905,
+      "line_end": 1929,
+      "char_start": 68000,
+      "char_end": 69000,
+      "text_sha256": "1e58c3836c31f0675ef711910ffb694c8d83f9c8a15e8cf4dff5f57c5118f639",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.42970627546310425,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "2 RELATED WORK",
+      "section_heading_line": 117,
+      "line_start": 223,
+      "line_end": 288,
+      "char_start": 9600,
+      "char_end": 10600,
+      "text_sha256": "2a5c6491dceb5e03dcd9b961c502b3c1597a47448e37ded84225200936e9469b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.87817814081443
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.87817814081443,
+          "raw_bm25": -9.87817814081443
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "agentbench:appendix:l3067-3093:c106400-107400:a2f177b5d739",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "Appendix",
+      "section_heading_line": 1956,
+      "line_start": 3067,
+      "line_end": 3093,
+      "char_start": 106400,
+      "char_end": 107400,
+      "text_sha256": "a2f177b5d739f268fd40084650eb1a84dddd40691a31d4a61c15729a6c338b27",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.461169397015569
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.461169397015569,
+          "raw_bm25": -9.461169397015569
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "agentbench:references:l1492-1514:c44800-45800:e688c017dcf9",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "References",
+      "section_heading_line": 1406,
+      "line_start": 1492,
+      "line_end": 1514,
+      "char_start": 44800,
+      "char_end": 45800,
+      "text_sha256": "e688c017dcf91e56f9f3116192b54ad7ec185404c4db4ce316169c66dda3d933",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4291885793209076,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l632-647:c21600-22600:111343bd0606",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 632,
+      "line_end": 647,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "111343bd06066daef4364954b7aa23689470410e057ca31711a5e8ba689807aa",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.42904776334762573,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l2597-2632:c88800-89800:d21d96da7e48",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 2597,
+      "line_end": 2632,
+      "char_start": 88800,
+      "char_end": 89800,
+      "text_sha256": "d21d96da7e4897e31d7bbdf4c7149a5f255dadd21f254103d0ffbb4d6aef3231",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.430065036833398
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.430065036833398,
+          "raw_bm25": -9.430065036833398
+        }
+      },
+      "best_channel_rank": 10
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1090,
+      "line_end": 1112,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "5bff815a38a042cfdbc6508ff6a63e7389e10cf06cb714e95c161088031d9ae7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4664246141910553,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-2-analysis-of-agent-behavior:l1032-1043:c33600-34600:4bc047ab3d8d",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.2 Analysis of Agent Behavior",
+      "section_heading_line": 923,
+      "line_start": 1032,
+      "line_end": 1043,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "4bc047ab3d8d23c215214e9ffd131ac11780297dfddba724b74ebf4f0673507e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.880770934294729
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.880770934294729,
+          "raw_bm25": -12.880770934294729
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4242,
+      "line_end": 4277,
+      "char_start": 122400,
+      "char_end": 123400,
+      "text_sha256": "26734b17de66095bcdf3856e95836be475ca9d9753b0ef17c71426deb1a6cbac",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.926288885095085
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.926288885095085,
+          "raw_bm25": -10.926288885095085
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.46319514513015747,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 114,
+      "line_end": 126,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4459784924983978,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1090,
+        "line_end": 1112,
+        "char_start": 40000,
+        "char_end": 41000,
+        "text_sha256": "5bff815a38a042cfdbc6508ff6a63e7389e10cf06cb714e95c161088031d9ae7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4664246141910553,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-2-analysis-of-agent-behavior:l1032-1043:c33600-34600:4bc047ab3d8d",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.2 Analysis of Agent Behavior",
+        "section_heading_line": 923,
+        "line_start": 1032,
+        "line_end": 1043,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "4bc047ab3d8d23c215214e9ffd131ac11780297dfddba724b74ebf4f0673507e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.880770934294729
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.880770934294729,
+            "raw_bm25": -12.880770934294729
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4242,
+        "line_end": 4277,
+        "char_start": 122400,
+        "char_end": 123400,
+        "text_sha256": "26734b17de66095bcdf3856e95836be475ca9d9753b0ef17c71426deb1a6cbac",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.926288885095085
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.926288885095085,
+            "raw_bm25": -10.926288885095085
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 913,
+        "line_end": 934,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.46319514513015747,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 114,
+        "line_end": 126,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4459784924983978,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:5-4-ablation-study:l1154-1174:c40000-41000:4d56d3bd7392",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "5.4 Ablation Study",
+        "section_heading_line": 1031,
+        "line_start": 1154,
+        "line_end": 1174,
+        "char_start": 40000,
+        "char_end": 41000,
+        "text_sha256": "4d56d3bd7392d2add7b035d42d436b854961cb3a93f8ed43420ef731fd95890c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.91973080786203
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.91973080786203,
+            "raw_bm25": -10.91973080786203
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4168,
+        "line_end": 4198,
+        "char_start": 120000,
+        "char_end": 121000,
+        "text_sha256": "24c202bdf2f128ae2c3b1716e426e209d36099feba94b913a844b9e3b752f677",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.619574617441938
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.619574617441938,
+            "raw_bm25": -10.619574617441938
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1611-1648:c59200-60200:d7b94056ecc3",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1611,
+        "line_end": 1648,
+        "char_start": 59200,
+        "char_end": 60200,
+        "text_sha256": "d7b94056ecc32bf91def59873eff56b6ca07c236f2a362505b7677e3d32cf99c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4422086477279663,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:references:l1349-1380:c51200-52200:c34c0997d6dd",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 1349,
+        "line_end": 1380,
+        "char_start": 51200,
+        "char_end": 52200,
+        "text_sha256": "c34c0997d6ddf4199121dee99f8eb0738e1aa94a71b509fbcae6aa42e8f99b45",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.578663259188199
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.578663259188199,
+            "raw_bm25": -10.578663259188199
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 41,
+        "line_end": 58,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4413185119628906,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l4154-4171:c119200-120200:2679331c7e20",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4154,
+        "line_end": 4171,
+        "char_start": 119200,
+        "char_end": 120200,
+        "text_sha256": "2679331c7e2013aa99741bd699ccabe6fa3a652490332bc0350a487051fea9ec",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.258877089485152
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.258877089485152,
+            "raw_bm25": -10.258877089485152
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 133,
+        "line_end": 144,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "8e23574f3cb6fe5aadfe27f388bc8d4841075e3e0506bcfe9fa21b493c086ccc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.43673908710479736,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:unknown:l814-833:c36800-37800:e66097c2328f",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 814,
+        "line_end": 833,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "e66097c2328fcf2547e7e2dd3f841721197bfa2f0a9fb32d66c73f3594ce20b7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4327065646648407,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:3-2-evaluation-annotation:l555-596:c25600-26600:aeb79161ff7c",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "3.2 EVALUATION ANNOTATION",
+        "section_heading_line": 491,
+        "line_start": 555,
+        "line_end": 596,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "aeb79161ff7c9bf6db823bf190fd32b14e853f3fd7d994fbc70619fd5dbe5a3d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.942990326461452
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.942990326461452,
+            "raw_bm25": -9.942990326461452
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1905-1929:c68000-69000:1e58c3836c31",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1905,
+        "line_end": 1929,
+        "char_start": 68000,
+        "char_end": 69000,
+        "text_sha256": "1e58c3836c31f0675ef711910ffb694c8d83f9c8a15e8cf4dff5f57c5118f639",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42970627546310425,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 223,
+        "line_end": 288,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "2a5c6491dceb5e03dcd9b961c502b3c1597a47448e37ded84225200936e9469b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.87817814081443
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.87817814081443,
+            "raw_bm25": -9.87817814081443
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "agentbench:appendix:l3067-3093:c106400-107400:a2f177b5d739",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 3067,
+        "line_end": 3093,
+        "char_start": 106400,
+        "char_end": 107400,
+        "text_sha256": "a2f177b5d739f268fd40084650eb1a84dddd40691a31d4a61c15729a6c338b27",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.461169397015569
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.461169397015569,
+            "raw_bm25": -9.461169397015569
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "agentbench:references:l1492-1514:c44800-45800:e688c017dcf9",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "References",
+        "section_heading_line": 1406,
+        "line_start": 1492,
+        "line_end": 1514,
+        "char_start": 44800,
+        "char_end": 45800,
+        "text_sha256": "e688c017dcf91e56f9f3116192b54ad7ec185404c4db4ce316169c66dda3d933",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4291885793209076,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l632-647:c21600-22600:111343bd0606",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 632,
+        "line_end": 647,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "111343bd06066daef4364954b7aa23689470410e057ca31711a5e8ba689807aa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42904776334762573,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l2597-2632:c88800-89800:d21d96da7e48",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 2597,
+        "line_end": 2632,
+        "char_start": 88800,
+        "char_end": 89800,
+        "text_sha256": "d21d96da7e4897e31d7bbdf4c7149a5f255dadd21f254103d0ffbb4d6aef3231",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.430065036833398
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.430065036833398,
+            "raw_bm25": -9.430065036833398
+          }
+        },
+        "best_channel_rank": 10
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1090,
+        "line_end": 1112,
+        "char_start": 40000,
+        "char_end": 41000,
+        "text_sha256": "5bff815a38a042cfdbc6508ff6a63e7389e10cf06cb714e95c161088031d9ae7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4664246141910553,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-2-analysis-of-agent-behavior:l1032-1043:c33600-34600:4bc047ab3d8d",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.2 Analysis of Agent Behavior",
+        "section_heading_line": 923,
+        "line_start": 1032,
+        "line_end": 1043,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "4bc047ab3d8d23c215214e9ffd131ac11780297dfddba724b74ebf4f0673507e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.880770934294729
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.880770934294729,
+            "raw_bm25": -12.880770934294729
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4242,
+        "line_end": 4277,
+        "char_start": 122400,
+        "char_end": 123400,
+        "text_sha256": "26734b17de66095bcdf3856e95836be475ca9d9753b0ef17c71426deb1a6cbac",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.926288885095085
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.926288885095085,
+            "raw_bm25": -10.926288885095085
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 913,
+        "line_end": 934,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.46319514513015747,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 114,
+        "line_end": 126,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4459784924983978,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:5-4-ablation-study:l1154-1174:c40000-41000:4d56d3bd7392",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "5.4 Ablation Study",
+        "section_heading_line": 1031,
+        "line_start": 1154,
+        "line_end": 1174,
+        "char_start": 40000,
+        "char_end": 41000,
+        "text_sha256": "4d56d3bd7392d2add7b035d42d436b854961cb3a93f8ed43420ef731fd95890c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.91973080786203
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.91973080786203,
+            "raw_bm25": -10.91973080786203
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4168,
+        "line_end": 4198,
+        "char_start": 120000,
+        "char_end": 121000,
+        "text_sha256": "24c202bdf2f128ae2c3b1716e426e209d36099feba94b913a844b9e3b752f677",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.619574617441938
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.619574617441938,
+            "raw_bm25": -10.619574617441938
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1611-1648:c59200-60200:d7b94056ecc3",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1611,
+        "line_end": 1648,
+        "char_start": 59200,
+        "char_end": 60200,
+        "text_sha256": "d7b94056ecc32bf91def59873eff56b6ca07c236f2a362505b7677e3d32cf99c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4422086477279663,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:references:l1349-1380:c51200-52200:c34c0997d6dd",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 1349,
+        "line_end": 1380,
+        "char_start": 51200,
+        "char_end": 52200,
+        "text_sha256": "c34c0997d6ddf4199121dee99f8eb0738e1aa94a71b509fbcae6aa42e8f99b45",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.578663259188199
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.578663259188199,
+            "raw_bm25": -10.578663259188199
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 41,
+        "line_end": 58,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4413185119628906,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l4154-4171:c119200-120200:2679331c7e20",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4154,
+        "line_end": 4171,
+        "char_start": 119200,
+        "char_end": 120200,
+        "text_sha256": "2679331c7e2013aa99741bd699ccabe6fa3a652490332bc0350a487051fea9ec",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.258877089485152
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.258877089485152,
+            "raw_bm25": -10.258877089485152
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 133,
+        "line_end": 144,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "8e23574f3cb6fe5aadfe27f388bc8d4841075e3e0506bcfe9fa21b493c086ccc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.43673908710479736,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:unknown:l814-833:c36800-37800:e66097c2328f",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 814,
+        "line_end": 833,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "e66097c2328fcf2547e7e2dd3f841721197bfa2f0a9fb32d66c73f3594ce20b7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4327065646648407,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:3-2-evaluation-annotation:l555-596:c25600-26600:aeb79161ff7c",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "3.2 EVALUATION ANNOTATION",
+        "section_heading_line": 491,
+        "line_start": 555,
+        "line_end": 596,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "aeb79161ff7c9bf6db823bf190fd32b14e853f3fd7d994fbc70619fd5dbe5a3d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.942990326461452
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.942990326461452,
+            "raw_bm25": -9.942990326461452
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1905-1929:c68000-69000:1e58c3836c31",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1905,
+        "line_end": 1929,
+        "char_start": 68000,
+        "char_end": 69000,
+        "text_sha256": "1e58c3836c31f0675ef711910ffb694c8d83f9c8a15e8cf4dff5f57c5118f639",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42970627546310425,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 223,
+        "line_end": 288,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "2a5c6491dceb5e03dcd9b961c502b3c1597a47448e37ded84225200936e9469b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.87817814081443
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.87817814081443,
+            "raw_bm25": -9.87817814081443
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "agentbench:appendix:l3067-3093:c106400-107400:a2f177b5d739",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 3067,
+        "line_end": 3093,
+        "char_start": 106400,
+        "char_end": 107400,
+        "text_sha256": "a2f177b5d739f268fd40084650eb1a84dddd40691a31d4a61c15729a6c338b27",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.461169397015569
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.461169397015569,
+            "raw_bm25": -9.461169397015569
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "agentbench:references:l1492-1514:c44800-45800:e688c017dcf9",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "References",
+        "section_heading_line": 1406,
+        "line_start": 1492,
+        "line_end": 1514,
+        "char_start": 44800,
+        "char_end": 45800,
+        "text_sha256": "e688c017dcf91e56f9f3116192b54ad7ec185404c4db4ce316169c66dda3d933",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4291885793209076,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l632-647:c21600-22600:111343bd0606",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 632,
+        "line_end": 647,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "111343bd06066daef4364954b7aa23689470410e057ca31711a5e8ba689807aa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42904776334762573,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l2597-2632:c88800-89800:d21d96da7e48",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 2597,
+        "line_end": 2632,
+        "char_start": 88800,
+        "char_end": 89800,
+        "text_sha256": "d21d96da7e4897e31d7bbdf4c7149a5f255dadd21f254103d0ffbb4d6aef3231",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.430065036833398
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.430065036833398,
+            "raw_bm25": -9.430065036833398
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l2396-2418:c96800-97800:1c3ff04bf301",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 2396,
+        "line_end": 2418,
+        "char_start": 96800,
+        "char_end": 97800,
+        "text_sha256": "1c3ff04bf301fa1aedd3b3872af6e71d71a95dc4d08046241a52a612f92928b2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.100279254935932
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.100279254935932,
+            "raw_bm25": -9.100279254935932
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:unknown:l904-919:c36800-37800:2b6e78fc0600",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 904,
+        "line_end": 919,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "2b6e78fc06003f96fbf383b89b56c27d4f1d935253dc494429cfae3f6c3e0251",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4280732274055481,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 247,
+        "line_end": 261,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42666035890579224,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 905,
+        "line_end": 920,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "f177d7843d97034632fe6b3d74a25f17065a89054f4304f6d318344e9049c9e7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.095030182208095
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.095030182208095,
+            "raw_bm25": -9.095030182208095
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l2186-2226:c77600-78600:2353ccb3dabf",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2186,
+        "line_end": 2226,
+        "char_start": 77600,
+        "char_end": 78600,
+        "text_sha256": "2353ccb3dabf98f2bfbbae6c57e68e06504c50866097e130163208ef6c162ffa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.089284432683897
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.089284432683897,
+            "raw_bm25": -9.089284432683897
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l499-526:c20000-21000:834c90aea60e",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 499,
+        "line_end": 526,
+        "char_start": 20000,
+        "char_end": 21000,
+        "text_sha256": "834c90aea60ebc7765b613595615746dabd3b8c9aa7c43d5f58be81d72d32a86",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4262441396713257,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:references:l1378-1394:c52000-53000:a2d13febd415",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 1378,
+        "line_end": 1394,
+        "char_start": 52000,
+        "char_end": 53000,
+        "text_sha256": "a2d13febd4153b13715a7ad759bdec2deb2c0109c6485c07e7368fd55efb86ed",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.03221499036236
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.03221499036236,
+            "raw_bm25": -9.03221499036236
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 139,
+        "line_end": 156,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4261368215084076,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l3089-3113:c107200-108200:289228655736",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 3089,
+        "line_end": 3113,
+        "char_start": 107200,
+        "char_end": 108200,
+        "text_sha256": "289228655736ad26beaa3d9dd68f0f887ad42ba59b450a4581e5327665233625",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.891614171729765
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.891614171729765,
+            "raw_bm25": -8.891614171729765
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 123,
+        "line_end": 135,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42352575063705444,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 512,
+        "line_end": 531,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "9c8a119a15d3526433fa3a02b2f8073806b0c77753c17d886b8cf5f7598d0fb2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42251041531562805,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l4915-4959:c148000-149000:1a6b47d06f46",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4915,
+        "line_end": 4959,
+        "char_start": 148000,
+        "char_end": 149000,
+        "text_sha256": "1a6b47d06f464c5918069854ecc4f39649b274e69fb90c52d9d18d548924a7f7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.88067607086928
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.88067607086928,
+            "raw_bm25": -8.88067607086928
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l2962-2976:c100800-101800:191d330c0ed4",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 2962,
+        "line_end": 2976,
+        "char_start": 100800,
+        "char_end": 101800,
+        "text_sha256": "191d330c0ed4660d21ca095b045075289135899286aaafef4e213a007832c094",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.834314104694363
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.834314104694363,
+            "raw_bm25": -8.834314104694363
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 201,
+        "line_end": 224,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "879a8aebec8001cc0a62e2f5d9db5d691179e55139580e5c46af83f09db996a4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42218801379203796,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l1031-1052:c33600-34600:3a22eb562059",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1031,
+        "line_end": 1052,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "3a22eb56205932e341ed31b88290c84adf5547e74f74c56f74bcf901e7bc953e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.765294537911458
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.765294537911458,
+            "raw_bm25": -8.765294537911458
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:references:l1070-1094:c39200-40200:ee3ac14ee829",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1070,
+        "line_end": 1094,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "ee3ac14ee8291bc9e22d6702895bcccad0264967ce66e3e5f50b60b037bc75c9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42149797081947327,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 37,
+        "fusion_rank": 37,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l1046-1067:c34400-35400:c184f56b95bf",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1046,
+        "line_end": 1067,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "c184f56b95bffa448f373cdd7ed15dc0fdddf1f0cc86011982372ffeb839dafe",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.763190645266087
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.763190645266087,
+            "raw_bm25": -8.763190645266087
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 38,
+        "fusion_rank": 38,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 601,
+        "line_end": 637,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "6901986ae7a431e482f5ed89232525d0de7acdb78a2e25e3232c416d0bf3e1cc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4213913679122925,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 39,
+        "fusion_rank": 39,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:references:l1281-1350:c46400-47400:6c55ae762f15",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1281,
+        "line_end": 1350,
+        "char_start": 46400,
+        "char_end": 47400,
+        "text_sha256": "6c55ae762f15d1939bd7c38a487937f29b8f690c3caa598ab1fa175bee3ccb4e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.683724329923667
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.683724329923667,
+            "raw_bm25": -8.683724329923667
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 40,
+        "fusion_rank": 40,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l152-172:c5600-6600:963a95f1578a",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 152,
+        "line_end": 172,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "963a95f1578a9c238fcc087d097c0f96d2599be365c19d238a7b003668edc34f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4212223291397095,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l2396-2418:c96800-97800:1c3ff04bf301",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 2396,
+        "line_end": 2418,
+        "char_start": 96800,
+        "char_end": 97800,
+        "text_sha256": "1c3ff04bf301fa1aedd3b3872af6e71d71a95dc4d08046241a52a612f92928b2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.100279254935932
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.100279254935932,
+            "raw_bm25": -9.100279254935932
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:unknown:l904-919:c36800-37800:2b6e78fc0600",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 904,
+        "line_end": 919,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "2b6e78fc06003f96fbf383b89b56c27d4f1d935253dc494429cfae3f6c3e0251",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4280732274055481,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 247,
+        "line_end": 261,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42666035890579224,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 905,
+        "line_end": 920,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "f177d7843d97034632fe6b3d74a25f17065a89054f4304f6d318344e9049c9e7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.095030182208095
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.095030182208095,
+            "raw_bm25": -9.095030182208095
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l2186-2226:c77600-78600:2353ccb3dabf",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2186,
+        "line_end": 2226,
+        "char_start": 77600,
+        "char_end": 78600,
+        "text_sha256": "2353ccb3dabf98f2bfbbae6c57e68e06504c50866097e130163208ef6c162ffa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.089284432683897
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.089284432683897,
+            "raw_bm25": -9.089284432683897
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l499-526:c20000-21000:834c90aea60e",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 499,
+        "line_end": 526,
+        "char_start": 20000,
+        "char_end": 21000,
+        "text_sha256": "834c90aea60ebc7765b613595615746dabd3b8c9aa7c43d5f58be81d72d32a86",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4262441396713257,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:references:l1378-1394:c52000-53000:a2d13febd415",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 1378,
+        "line_end": 1394,
+        "char_start": 52000,
+        "char_end": 53000,
+        "text_sha256": "a2d13febd4153b13715a7ad759bdec2deb2c0109c6485c07e7368fd55efb86ed",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.03221499036236
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.03221499036236,
+            "raw_bm25": -9.03221499036236
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 139,
+        "line_end": 156,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4261368215084076,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l3089-3113:c107200-108200:289228655736",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 3089,
+        "line_end": 3113,
+        "char_start": 107200,
+        "char_end": 108200,
+        "text_sha256": "289228655736ad26beaa3d9dd68f0f887ad42ba59b450a4581e5327665233625",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.891614171729765
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.891614171729765,
+            "raw_bm25": -8.891614171729765
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 123,
+        "line_end": 135,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42352575063705444,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 512,
+        "line_end": 531,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "9c8a119a15d3526433fa3a02b2f8073806b0c77753c17d886b8cf5f7598d0fb2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42251041531562805,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l4915-4959:c148000-149000:1a6b47d06f46",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4915,
+        "line_end": 4959,
+        "char_start": 148000,
+        "char_end": 149000,
+        "text_sha256": "1a6b47d06f464c5918069854ecc4f39649b274e69fb90c52d9d18d548924a7f7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.88067607086928
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.88067607086928,
+            "raw_bm25": -8.88067607086928
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l2962-2976:c100800-101800:191d330c0ed4",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 2962,
+        "line_end": 2976,
+        "char_start": 100800,
+        "char_end": 101800,
+        "text_sha256": "191d330c0ed4660d21ca095b045075289135899286aaafef4e213a007832c094",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.834314104694363
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.834314104694363,
+            "raw_bm25": -8.834314104694363
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 201,
+        "line_end": 224,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "879a8aebec8001cc0a62e2f5d9db5d691179e55139580e5c46af83f09db996a4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42218801379203796,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l1031-1052:c33600-34600:3a22eb562059",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1031,
+        "line_end": 1052,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "3a22eb56205932e341ed31b88290c84adf5547e74f74c56f74bcf901e7bc953e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.765294537911458
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.765294537911458,
+            "raw_bm25": -8.765294537911458
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:references:l1070-1094:c39200-40200:ee3ac14ee829",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1070,
+        "line_end": 1094,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "ee3ac14ee8291bc9e22d6702895bcccad0264967ce66e3e5f50b60b037bc75c9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.42149797081947327,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 37,
+        "fusion_rank": 37,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l1046-1067:c34400-35400:c184f56b95bf",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1046,
+        "line_end": 1067,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "c184f56b95bffa448f373cdd7ed15dc0fdddf1f0cc86011982372ffeb839dafe",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.763190645266087
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.763190645266087,
+            "raw_bm25": -8.763190645266087
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 38,
+        "fusion_rank": 38,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 601,
+        "line_end": 637,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "6901986ae7a431e482f5ed89232525d0de7acdb78a2e25e3232c416d0bf3e1cc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4213913679122925,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 39,
+        "fusion_rank": 39,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:references:l1281-1350:c46400-47400:6c55ae762f15",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1281,
+        "line_end": 1350,
+        "char_start": 46400,
+        "char_end": 47400,
+        "text_sha256": "6c55ae762f15d1939bd7c38a487937f29b8f690c3caa598ab1fa175bee3ccb4e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.683724329923667
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.683724329923667,
+            "raw_bm25": -8.683724329923667
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 40,
+        "fusion_rank": 40,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l152-172:c5600-6600:963a95f1578a",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 152,
+        "line_end": 172,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "963a95f1578a9c238fcc087d097c0f96d2599be365c19d238a7b003668edc34f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4212223291397095,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 29.3163
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 184.8312
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "did",
+      "the",
+      "worldarena",
+      "decomposition",
+      "experiment",
+      "find",
+      "about",
+      "increasing",
+      "intellectual",
+      "identity",
+      "of",
+      "body"
+    ],
+    "fts_query": "\"what\" OR \"did\" OR \"the\" OR \"worldarena\" OR \"decomposition\" OR \"experiment\" OR \"find\" OR \"about\" OR \"increasing\" OR \"intellectual\" OR \"identity\" OR \"of\" OR \"body\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.19549999706214294,
+    "query_encode_ms": 28.153899998869747,
+    "dense_search_ms": 0.8508999962941743,
+    "total_query_ms": 214.1684,
+    "bm25_search_ms": 184.8312,
+    "fusion_ms": 0.1656,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.8423
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1342.7327999961562,
+    "index_load_ms": 53.000100000645034,
+    "model_load_ms": 3301.6746000066632,
+    "total_load_ms": 4698.741399995924
+  },
+  "elapsed_ms": 216.6015,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-7f7797ca9210",
+  "source_run_version": "7f7797ca9210638344380710d35c79aff8016734a80baa1f5ded06d0a49d8828",
+  "source_result_sha256": "06d6063c14156acb0aaad31afe17859a43c296055017024e8e2b12a8747c9f3d",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1611-1648:c59200-60200:d7b94056ecc3",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1611,
+      "line_end": 1648,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "d7b94056ecc32bf91def59873eff56b6ca07c236f2a362505b7677e3d32cf99c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4422086477279663,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 8,
+      "rerank_score": -4.791183948516846,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1090,
+      "line_end": 1112,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "5bff815a38a042cfdbc6508ff6a63e7389e10cf06cb714e95c161088031d9ae7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4664246141910553,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -6.086725234985352,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.46319514513015747,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 4,
+      "rerank_score": -7.473293304443359,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 114,
+      "line_end": 126,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4459784924983978,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": -7.9858245849609375,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 133,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "8e23574f3cb6fe5aadfe27f388bc8d4841075e3e0506bcfe9fa21b493c086ccc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.43673908710479736,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -8.191117286682129,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 41,
+      "line_end": 58,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4413185119628906,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 10,
+      "rerank_score": -8.222635269165039,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:references:l1349-1380:c51200-52200:c34c0997d6dd",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "References",
+      "section_heading_line": 411,
+      "line_start": 1349,
+      "line_end": 1380,
+      "char_start": 51200,
+      "char_end": 52200,
+      "text_sha256": "c34c0997d6ddf4199121dee99f8eb0738e1aa94a71b509fbcae6aa42e8f99b45",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.578663259188199
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.578663259188199,
+          "raw_bm25": -10.578663259188199
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 9,
+      "rerank_score": -8.410188674926758,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l814-833:c36800-37800:e66097c2328f",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 814,
+      "line_end": 833,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "e66097c2328fcf2547e7e2dd3f841721197bfa2f0a9fb32d66c73f3594ce20b7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4327065646648407,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 13,
+      "rerank_score": -8.573195457458496,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "agentbench:appendix:l3067-3093:c106400-107400:a2f177b5d739",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "Appendix",
+      "section_heading_line": 1956,
+      "line_start": 3067,
+      "line_end": 3093,
+      "char_start": 106400,
+      "char_end": 107400,
+      "text_sha256": "a2f177b5d739f268fd40084650eb1a84dddd40691a31d4a61c15729a6c338b27",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.461169397015569
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.461169397015569,
+          "raw_bm25": -9.461169397015569
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -8.628692626953125,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:5-4-ablation-study:l1154-1174:c40000-41000:4d56d3bd7392",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "5.4 Ablation Study",
+      "section_heading_line": 1031,
+      "line_start": 1154,
+      "line_end": 1174,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "4d56d3bd7392d2add7b035d42d436b854961cb3a93f8ed43420ef731fd95890c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.91973080786203
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.91973080786203,
+          "raw_bm25": -10.91973080786203
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 6,
+      "rerank_score": -9.11474323272705,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4242,
+      "line_end": 4277,
+      "char_start": 122400,
+      "char_end": 123400,
+      "text_sha256": "26734b17de66095bcdf3856e95836be475ca9d9753b0ef17c71426deb1a6cbac",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.926288885095085
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.926288885095085,
+          "raw_bm25": -10.926288885095085
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 3,
+      "rerank_score": -9.667370796203613,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4168,
+      "line_end": 4198,
+      "char_start": 120000,
+      "char_end": 121000,
+      "text_sha256": "24c202bdf2f128ae2c3b1716e426e209d36099feba94b913a844b9e3b752f677",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.619574617441938
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.619574617441938,
+          "raw_bm25": -10.619574617441938
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 7,
+      "rerank_score": -9.858518600463867,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1905-1929:c68000-69000:1e58c3836c31",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1905,
+      "line_end": 1929,
+      "char_start": 68000,
+      "char_end": 69000,
+      "text_sha256": "1e58c3836c31f0675ef711910ffb694c8d83f9c8a15e8cf4dff5f57c5118f639",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.42970627546310425,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 15,
+      "rerank_score": -9.97097396850586,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4154-4171:c119200-120200:2679331c7e20",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4154,
+      "line_end": 4171,
+      "char_start": 119200,
+      "char_end": 120200,
+      "text_sha256": "2679331c7e2013aa99741bd699ccabe6fa3a652490332bc0350a487051fea9ec",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.258877089485152
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.258877089485152,
+          "raw_bm25": -10.258877089485152
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 11,
+      "rerank_score": -10.018270492553711,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:3-2-evaluation-annotation:l555-596:c25600-26600:aeb79161ff7c",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "3.2 EVALUATION ANNOTATION",
+      "section_heading_line": 491,
+      "line_start": 555,
+      "line_end": 596,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "aeb79161ff7c9bf6db823bf190fd32b14e853f3fd7d994fbc70619fd5dbe5a3d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.942990326461452
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.942990326461452,
+          "raw_bm25": -9.942990326461452
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 14,
+      "rerank_score": -10.097400665283203,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l2597-2632:c88800-89800:d21d96da7e48",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 2597,
+      "line_end": 2632,
+      "char_start": 88800,
+      "char_end": 89800,
+      "text_sha256": "d21d96da7e4897e31d7bbdf4c7149a5f255dadd21f254103d0ffbb4d6aef3231",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.430065036833398
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.430065036833398,
+          "raw_bm25": -9.430065036833398
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": -10.550201416015625,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "agentbench:references:l1492-1514:c44800-45800:e688c017dcf9",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "References",
+      "section_heading_line": 1406,
+      "line_start": 1492,
+      "line_end": 1514,
+      "char_start": 44800,
+      "char_end": 45800,
+      "text_sha256": "e688c017dcf91e56f9f3116192b54ad7ec185404c4db4ce316169c66dda3d933",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4291885793209076,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 18,
+      "rerank_score": -10.659529685974121,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l632-647:c21600-22600:111343bd0606",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 632,
+      "line_end": 647,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "111343bd06066daef4364954b7aa23689470410e057ca31711a5e8ba689807aa",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.42904776334762573,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 19,
+      "rerank_score": -10.705976486206055,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "2 RELATED WORK",
+      "section_heading_line": 117,
+      "line_start": 223,
+      "line_end": 288,
+      "char_start": 9600,
+      "char_end": 10600,
+      "text_sha256": "2a5c6491dceb5e03dcd9b961c502b3c1597a47448e37ded84225200936e9469b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.87817814081443
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.87817814081443,
+          "raw_bm25": -9.87817814081443
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 16,
+      "rerank_score": -10.914019584655762,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-2-analysis-of-agent-behavior:l1032-1043:c33600-34600:4bc047ab3d8d",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.2 Analysis of Agent Behavior",
+      "section_heading_line": 923,
+      "line_start": 1032,
+      "line_end": 1043,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "4bc047ab3d8d23c215214e9ffd131ac11780297dfddba724b74ebf4f0673507e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.880770934294729
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.880770934294729,
+          "raw_bm25": -12.880770934294729
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 2,
+      "rerank_score": -10.942191123962402,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1611-1648:c59200-60200:d7b94056ecc3",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1611,
+      "line_end": 1648,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "d7b94056ecc32bf91def59873eff56b6ca07c236f2a362505b7677e3d32cf99c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4422086477279663,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 8,
+      "rerank_score": -4.791183948516846,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1090,
+      "line_end": 1112,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "5bff815a38a042cfdbc6508ff6a63e7389e10cf06cb714e95c161088031d9ae7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4664246141910553,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -6.086725234985352,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.46319514513015747,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 4,
+      "rerank_score": -7.473293304443359,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 114,
+      "line_end": 126,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4459784924983978,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": -7.9858245849609375,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 133,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "8e23574f3cb6fe5aadfe27f388bc8d4841075e3e0506bcfe9fa21b493c086ccc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.43673908710479736,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -8.191117286682129,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1611-1648:c59200-60200:d7b94056ecc3",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1611,
+      "line_end": 1648,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "d7b94056ecc32bf91def59873eff56b6ca07c236f2a362505b7677e3d32cf99c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4422086477279663,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 8,
+      "rerank_score": -4.791183948516846,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1090,
+      "line_end": 1112,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "5bff815a38a042cfdbc6508ff6a63e7389e10cf06cb714e95c161088031d9ae7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4664246141910553,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -6.086725234985352,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.46319514513015747,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 4,
+      "rerank_score": -7.473293304443359,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 114,
+      "line_end": 126,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "3bb2d34e2ed5484875ad78c1756193eed083b6b18862d150528a84ac2629243b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.4459784924983978,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": -7.9858245849609375,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 133,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "8e23574f3cb6fe5aadfe27f388bc8d4841075e3e0506bcfe9fa21b493c086ccc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.43673908710479736,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -8.191117286682129,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.8423,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+      "sweagent:5-2-analysis-of-agent-behavior:l1032-1043:c33600-34600:4bc047ab3d8d",
+      "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+      "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+      "workarena:5-4-ablation-study:l1154-1174:c40000-41000:4d56d3bd7392",
+      "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+      "lats:references:l1611-1648:c59200-60200:d7b94056ecc3",
+      "promptbench:references:l1349-1380:c51200-52200:c34c0997d6dd",
+      "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+      "dsagent:appendix:l4154-4171:c119200-120200:2679331c7e20",
+      "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+      "selfrefine:unknown:l814-833:c36800-37800:e66097c2328f",
+      "webarena:3-2-evaluation-annotation:l555-596:c25600-26600:aeb79161ff7c",
+      "lats:references:l1905-1929:c68000-69000:1e58c3836c31",
+      "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+      "agentbench:appendix:l3067-3093:c106400-107400:a2f177b5d739",
+      "agentbench:references:l1492-1514:c44800-45800:e688c017dcf9",
+      "reflexion:unknown:l632-647:c21600-22600:111343bd0606",
+      "selfrefine:references:l2597-2632:c88800-89800:d21d96da7e48"
+    ],
+    "reranked_candidate_ids": [
+      "lats:references:l1611-1648:c59200-60200:d7b94056ecc3",
+      "reflexion:references:l1090-1112:c40000-41000:5bff815a38a0",
+      "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "webarena:1-introduction:l114-126:c4000-5000:3bb2d34e2ed5",
+      "webarena:1-introduction:l133-144:c5600-6600:8e23574f3cb6",
+      "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+      "promptbench:references:l1349-1380:c51200-52200:c34c0997d6dd",
+      "selfrefine:unknown:l814-833:c36800-37800:e66097c2328f",
+      "agentbench:appendix:l3067-3093:c106400-107400:a2f177b5d739",
+      "workarena:5-4-ablation-study:l1154-1174:c40000-41000:4d56d3bd7392",
+      "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+      "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+      "lats:references:l1905-1929:c68000-69000:1e58c3836c31",
+      "dsagent:appendix:l4154-4171:c119200-120200:2679331c7e20",
+      "webarena:3-2-evaluation-annotation:l555-596:c25600-26600:aeb79161ff7c",
+      "selfrefine:references:l2597-2632:c88800-89800:d21d96da7e48",
+      "agentbench:references:l1492-1514:c44800-45800:e688c017dcf9",
+      "reflexion:unknown:l632-647:c21600-22600:111343bd0606",
+      "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+      "sweagent:5-2-analysis-of-agent-behavior:l1032-1043:c33600-34600:4bc047ab3d8d"
+    ],
+    "candidate_snapshot_sha256": "4f972cc4f59ef11229d18bd73d5e77138b44b9b9c025ef81bea233874dee181d"
+  }
+}

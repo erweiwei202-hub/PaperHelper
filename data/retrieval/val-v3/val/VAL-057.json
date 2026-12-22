@@ -1,0 +1,93 @@
+{
+  "id": "VAL-057",
+  "split": "val",
+  "type": "cross_paper",
+  "question": "ToolLLM 和 SWE-agent 分别怎样训练或支持检索、代码编辑等关键组件？",
+  "standalone_query": "ToolLLM 和 SWE-agent 分别怎样训练或支持检索、代码编辑等关键组件？",
+  "paper_ids": [
+    "toolllm",
+    "sweagent"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "API 检索器基于 BERTBASE 用 Sentence-BERT 训练为稠密检索器，将指令和 API 文档编码为两个嵌入并计算相似度；训练时把指令的相关 API 作为正例，并采样其他 API 作为负例进行对比学习。",
+    "F2": "SWE-agent 的文件编辑器和查看器把编辑过程整合为单一命令，支持便捷的多行编辑并提供一致反馈，编辑后还会自动更新智能体所看到的文件视图。"
+  },
+  "evidence": [
+    {
+      "paper_id": "toolllm",
+      "start_line": 750,
+      "end_line": 751,
+      "quote": "The API retriever encodes the instruction and API document into two\nembeddings, and calculates their relevance with embedding similarity",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "toolllm:3-1-preliminary-experiments:l739-753:c24000-25000:f7ee88cb8900"
+      ]
+    },
+    {
+      "paper_id": "sweagent",
+      "start_line": 619,
+      "end_line": 621,
+      "quote": "SWE-agent’s file editor and viewer are\ndesigned to consolidate the editing process into a single command that enables easy multi-line edits\nwith consistent feedback and automatically updates the agent’s view of the file after editing.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

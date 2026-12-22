@@ -1,0 +1,93 @@
+{
+  "id": "VAL-058",
+  "split": "val",
+  "type": "cross_paper",
+  "question": "WorkArena 和 DS-Agent 的完成验证或迭代改进分别依赖什么反馈？",
+  "standalone_query": "WorkArena 和 DS-Agent 的完成验证或迭代改进分别依赖什么反馈？",
+  "paper_ids": [
+    "workarena",
+    "dsagent"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "WorkArena 使用验证函数提供实时反馈，识别从轻微错误（如未填必填字段）到严重错误（如向数据库推送无效数据）的问题；同时使用手工编写的 oracle 函数作为自动完成任务的基准。",
+    "F2": "DS-Agent 采用 ReviseRank 步骤，将检索到的 top-k 案例交给 LLM，根据上一轮迭代的执行反馈对这些案例按估计效用进行降序排列。"
+  },
+  "evidence": [
+    {
+      "paper_id": "workarena",
+      "start_line": 327,
+      "end_line": 330,
+      "quote": "The validation functions\noffer real-time feedback to agents, identifying errors ranging\nfrom minor (e.g., unfilled mandatory fields) to critical (such\nas pushing invalid data to the database).",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "workarena:3-1-workarena-tasks:l297-334:c12000-13000:00b002d31903"
+      ]
+    },
+    {
+      "paper_id": "dsagent",
+      "start_line": 522,
+      "end_line": 525,
+      "quote": "We then prompt LLMs to generate the permu-\ntation of theses cases in descending order of their estimated\nutility for the current data science task, as informed by the\nfeedback from the last iteration.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "dsagent:3-1-development-stage-automatic-iteration-pipeline:l506-529:c15200-16200:bc8124249e23"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

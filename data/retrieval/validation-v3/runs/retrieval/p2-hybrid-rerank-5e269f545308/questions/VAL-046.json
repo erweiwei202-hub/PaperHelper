@@ -1,0 +1,5690 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-5e269f545308",
+  "run_version": "5e269f54530872cd5624e80265d61e5a9e1cc5faa2190c50a8c4232a04bee180",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "VAL-046",
+  "split": "val",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\val-v3\\val\\VAL-046.json",
+  "query": "How does the SWE-agent file editor design support efficient editing?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+    "chunk_config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "metadata_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-a78eac206c65/questions/VAL-046.json",
+    "sha256": "8a9d448a97f08316de3665e2b697f4c6320f134cfa4ea359887fbce0d17ac2c3",
+    "run_id": "p2-rewrite-a78eac206c65",
+    "run_version": "a78eac206c650021efa39ecfd30db95d95a5661d645e630eea64afe527e474cb",
+    "question_id": "VAL-046",
+    "question_version": 1,
+    "visible_input_sha256": "9fac8ff1fb27d4a92ca9bf9abff2edb7acca65cbf6677de358dfaef6171fca28",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 616,
+      "line_end": 627,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "c24bf3b1f5181404d779c5323329fac94691ce6de1652be758166521b1901659",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6993945837020874,
+        "bm25": 21.117885550824358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 21.117885550824358,
+          "raw_bm25": -21.117885550824358
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1531-1563:c58400-59400:aada92d44729",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1531,
+      "line_end": 1563,
+      "char_start": 58400,
+      "char_end": 59400,
+      "text_sha256": "aada92d44729ea3038ad19619904ffc2b61f2482070e0617a14e70d4d9b57a6f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.6708660125732422,
+        "bm25": 16.585915184878207
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.585915184878207,
+          "raw_bm25": -16.585915184878207
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:3-swe-agent-designing-an-aci-for-software-engineering:l360-373:c14400-15400:c9e6e8760116",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "3 SWE-agent: Designing an ACI for Software Engineering",
+      "section_heading_line": 204,
+      "line_start": 360,
+      "line_end": 373,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "c9e6e8760116866d84a43a8e6e7a7388d733cf27c4cc88e5430022e08cb2d063",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.030117753623188408,
+      "fusion_score": 0.030117753623188408,
+      "ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.665763258934021,
+        "bm25": 14.924440091279052
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.924440091279052,
+          "raw_bm25": -14.924440091279052
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 532,
+      "line_end": 610,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02967032967032967,
+      "fusion_score": 0.02967032967032967,
+      "ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.6342522501945496,
+        "bm25": 17.515572626145403
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.515572626145403,
+          "raw_bm25": -17.515572626145403
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 905,
+      "line_end": 920,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "f177d7843d97034632fe6b3d74a25f17065a89054f4304f6d318344e9049c9e7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02967032967032967,
+      "fusion_score": 0.02967032967032967,
+      "ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": 0.6633774042129517,
+        "bm25": 14.317809870783334
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.317809870783334,
+          "raw_bm25": -14.317809870783334
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1560-1599:c59200-60200:9b3eed0314f4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1560,
+      "line_end": 1599,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "9b3eed0314f44a3eec21791337ac29502a78e92b7bb25810ec55fc6706625f93",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.029551337359792925,
+      "fusion_score": 0.029551337359792925,
+      "ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6228687167167664,
+        "bm25": 23.54064008460055
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.54064008460055,
+          "raw_bm25": -23.54064008460055
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 11939,
+      "line_end": 11953,
+      "char_start": 286400,
+      "char_end": 287400,
+      "text_sha256": "f2c725c7d4859478df27493a23ba4746305b74180c544f35dfd0003b49177dc3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.028381642512077296,
+      "fusion_score": 0.028381642512077296,
+      "ranks": {
+        "dense": 9,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.6347293853759766,
+        "bm25": 13.270441462255251
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.270441462255251,
+          "raw_bm25": -13.270441462255251
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l4732-4744:c125600-126600:65723668dffb",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 4732,
+      "line_end": 4744,
+      "char_start": 125600,
+      "char_end": 126600,
+      "text_sha256": "65723668dffb83bf6b9feab8f5f2935424ba606935313700be2b7bc81c74d29d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02684684684684685,
+      "fusion_score": 0.02684684684684685,
+      "ranks": {
+        "dense": 15,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.6253412961959839,
+        "bm25": 12.550472615207322
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.550472615207322,
+          "raw_bm25": -12.550472615207322
+        }
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l11951-11965:c287200-288200:dd35084570b4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 11951,
+      "line_end": 11965,
+      "char_start": 287200,
+      "char_end": 288200,
+      "text_sha256": "dd35084570b4a00d349101c37ef44be5b7a52dffac78f008ab72a731103512f4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02667140825035562,
+      "fusion_score": 0.02667140825035562,
+      "ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.013157894736842105
+      },
+      "channel_raw_scores": {
+        "dense": 0.6258021593093872,
+        "bm25": 12.369175082659922
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.369175082659922,
+          "raw_bm25": -12.369175082659922
+        }
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:2-the-agent-computer-interface:l176-191:c8800-9800:012d80f220f3",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "2 The Agent-Computer Interface",
+      "section_heading_line": 115,
+      "line_start": 176,
+      "line_end": 191,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "012d80f220f3a0bf6c28fac28d37a832cc50231ec5087a6db7ad3bf814923d66",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.938630126185924
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.938630126185924,
+          "raw_bm25": -17.938630126185924
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "6c1b125fdf22e2a05688a880157d6277d78f218f4317690a32ea390003aea12c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6699405312538147,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1812-1826:c68000-69000:ac9f8589fa76",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1812,
+      "line_end": 1826,
+      "char_start": 68000,
+      "char_end": 69000,
+      "text_sha256": "ac9f8589fa762977a007c1caa354136b301a8732b5771a002267a7083d34e6d7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.778023089883657
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.778023089883657,
+          "raw_bm25": -17.778023089883657
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1613-1628:c60800-61800:7e5f89e358b5",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1613,
+      "line_end": 1628,
+      "char_start": 60800,
+      "char_end": 61800,
+      "text_sha256": "7e5f89e358b50489083622ee5b64fbdb9888a2ce4519c73aa0ac0c23e716e86f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.646467924118042,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l198-214:c10400-11400:c56d838355c4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 198,
+      "line_end": 214,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "c56d838355c42f97bd1c45a6c4d4b468eb77671ebc9369353e1e95a6d28b2fa1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.997814420446304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.997814420446304,
+          "raw_bm25": -16.997814420446304
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l1-27:c0-1000:0b7d3bb84513",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 27,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "0b7d3bb84513dae6216c19b05ce754becb0c594dd697b41f90b75846eb95ec95",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6450377702713013,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:2-the-agent-computer-interface:l118-146:c5600-6600:16ccc81082cc",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "2 The Agent-Computer Interface",
+      "section_heading_line": 115,
+      "line_start": 118,
+      "line_end": 146,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "16ccc81082cc91591b883dab573d5a7499e95859839730d8575b2c06dcc1d562",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.469339209054676
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.469339209054676,
+          "raw_bm25": -15.469339209054676
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l11963-11977:c288000-289000:5f5efbe0455f",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 11963,
+      "line_end": 11977,
+      "char_start": 288000,
+      "char_end": 289000,
+      "text_sha256": "5f5efbe0455f2e920c268915f59d1fa04c9a8883445b160e2cd0b077f99ff6d6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6418547630310059,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l5169-5181:c140000-141000:4e54fabf9241",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 5169,
+      "line_end": 5181,
+      "char_start": 140000,
+      "char_end": 141000,
+      "text_sha256": "4e54fabf92417ffd8a5a84f8a4b96a76aee768f66893b6f5d9c5083ef3d2682f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "bm25": 11
+      },
+      "source_ranks": {
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.390558018872737
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.390558018872737,
+          "raw_bm25": -13.390558018872737
+        }
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 400,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6314361691474915,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1801-1814:c67200-68200:403a951fde83",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1801,
+      "line_end": 1814,
+      "char_start": 67200,
+      "char_end": 68200,
+      "text_sha256": "403a951fde8316bed4117591901f02982ab3585fff198d036a7f7ee1b06a95ce",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6305820941925049,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 616,
+      "line_end": 627,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "c24bf3b1f5181404d779c5323329fac94691ce6de1652be758166521b1901659",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6993945837020874,
+        "bm25": 21.117885550824358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 21.117885550824358,
+          "raw_bm25": -21.117885550824358
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1531-1563:c58400-59400:aada92d44729",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1531,
+      "line_end": 1563,
+      "char_start": 58400,
+      "char_end": 59400,
+      "text_sha256": "aada92d44729ea3038ad19619904ffc2b61f2482070e0617a14e70d4d9b57a6f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.6708660125732422,
+        "bm25": 16.585915184878207
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.585915184878207,
+          "raw_bm25": -16.585915184878207
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:3-swe-agent-designing-an-aci-for-software-engineering:l360-373:c14400-15400:c9e6e8760116",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "3 SWE-agent: Designing an ACI for Software Engineering",
+      "section_heading_line": 204,
+      "line_start": 360,
+      "line_end": 373,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "c9e6e8760116866d84a43a8e6e7a7388d733cf27c4cc88e5430022e08cb2d063",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.030117753623188408,
+      "fusion_score": 0.030117753623188408,
+      "ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.665763258934021,
+        "bm25": 14.924440091279052
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.924440091279052,
+          "raw_bm25": -14.924440091279052
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 532,
+      "line_end": 610,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02967032967032967,
+      "fusion_score": 0.02967032967032967,
+      "ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.6342522501945496,
+        "bm25": 17.515572626145403
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.515572626145403,
+          "raw_bm25": -17.515572626145403
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 905,
+      "line_end": 920,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "f177d7843d97034632fe6b3d74a25f17065a89054f4304f6d318344e9049c9e7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02967032967032967,
+      "fusion_score": 0.02967032967032967,
+      "ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": 0.6633774042129517,
+        "bm25": 14.317809870783334
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.317809870783334,
+          "raw_bm25": -14.317809870783334
+        }
+      },
+      "best_channel_rank": 5
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 616,
+        "line_end": 627,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "c24bf3b1f5181404d779c5323329fac94691ce6de1652be758166521b1901659",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.03252247488101534,
+        "fusion_score": 0.03252247488101534,
+        "ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.6993945837020874,
+          "bm25": 21.117885550824358
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 21.117885550824358,
+            "raw_bm25": -21.117885550824358
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1531-1563:c58400-59400:aada92d44729",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1531,
+        "line_end": 1563,
+        "char_start": 58400,
+        "char_end": 59400,
+        "text_sha256": "aada92d44729ea3038ad19619904ffc2b61f2482070e0617a14e70d4d9b57a6f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.031054405392392875,
+        "fusion_score": 0.031054405392392875,
+        "ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.6708660125732422,
+          "bm25": 16.585915184878207
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.585915184878207,
+            "raw_bm25": -16.585915184878207
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:3-swe-agent-designing-an-aci-for-software-engineering:l360-373:c14400-15400:c9e6e8760116",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "3 SWE-agent: Designing an ACI for Software Engineering",
+        "section_heading_line": 204,
+        "line_start": 360,
+        "line_end": 373,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "c9e6e8760116866d84a43a8e6e7a7388d733cf27c4cc88e5430022e08cb2d063",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.030117753623188408,
+        "fusion_score": 0.030117753623188408,
+        "ranks": {
+          "dense": 4,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.665763258934021,
+          "bm25": 14.924440091279052
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.924440091279052,
+            "raw_bm25": -14.924440091279052
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 532,
+        "line_end": 610,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.02967032967032967,
+        "fusion_score": 0.02967032967032967,
+        "ranks": {
+          "dense": 10,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.6342522501945496,
+          "bm25": 17.515572626145403
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.515572626145403,
+            "raw_bm25": -17.515572626145403
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 905,
+        "line_end": 920,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "f177d7843d97034632fe6b3d74a25f17065a89054f4304f6d318344e9049c9e7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.02967032967032967,
+        "fusion_score": 0.02967032967032967,
+        "ranks": {
+          "dense": 5,
+          "bm25": 10
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": 0.6633774042129517,
+          "bm25": 14.317809870783334
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.317809870783334,
+            "raw_bm25": -14.317809870783334
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1560-1599:c59200-60200:9b3eed0314f4",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1560,
+        "line_end": 1599,
+        "char_start": 59200,
+        "char_end": 60200,
+        "text_sha256": "9b3eed0314f44a3eec21791337ac29502a78e92b7bb25810ec55fc6706625f93",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.029551337359792925,
+        "fusion_score": 0.029551337359792925,
+        "ranks": {
+          "dense": 16,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6228687167167664,
+          "bm25": 23.54064008460055
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 23.54064008460055,
+            "raw_bm25": -23.54064008460055
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11939,
+        "line_end": 11953,
+        "char_start": 286400,
+        "char_end": 287400,
+        "text_sha256": "f2c725c7d4859478df27493a23ba4746305b74180c544f35dfd0003b49177dc3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.028381642512077296,
+        "fusion_score": 0.028381642512077296,
+        "ranks": {
+          "dense": 9,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.6347293853759766,
+          "bm25": 13.270441462255251
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.270441462255251,
+            "raw_bm25": -13.270441462255251
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l4732-4744:c125600-126600:65723668dffb",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 4732,
+        "line_end": 4744,
+        "char_start": 125600,
+        "char_end": 126600,
+        "text_sha256": "65723668dffb83bf6b9feab8f5f2935424ba606935313700be2b7bc81c74d29d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.02684684684684685,
+        "fusion_score": 0.02684684684684685,
+        "ranks": {
+          "dense": 15,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.6253412961959839,
+          "bm25": 12.550472615207322
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.550472615207322,
+            "raw_bm25": -12.550472615207322
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l11951-11965:c287200-288200:dd35084570b4",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11951,
+        "line_end": 11965,
+        "char_start": 287200,
+        "char_end": 288200,
+        "text_sha256": "dd35084570b4a00d349101c37ef44be5b7a52dffac78f008ab72a731103512f4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.02667140825035562,
+        "fusion_score": 0.02667140825035562,
+        "ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.6258021593093872,
+          "bm25": 12.369175082659922
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.369175082659922,
+            "raw_bm25": -12.369175082659922
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:2-the-agent-computer-interface:l176-191:c8800-9800:012d80f220f3",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "2 The Agent-Computer Interface",
+        "section_heading_line": 115,
+        "line_start": 176,
+        "line_end": 191,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "012d80f220f3a0bf6c28fac28d37a832cc50231ec5087a6db7ad3bf814923d66",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.938630126185924
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.938630126185924,
+            "raw_bm25": -17.938630126185924
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 24,
+        "line_end": 40,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "6c1b125fdf22e2a05688a880157d6277d78f218f4317690a32ea390003aea12c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6699405312538147,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1812-1826:c68000-69000:ac9f8589fa76",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1812,
+        "line_end": 1826,
+        "char_start": 68000,
+        "char_end": 69000,
+        "text_sha256": "ac9f8589fa762977a007c1caa354136b301a8732b5771a002267a7083d34e6d7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.778023089883657
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.778023089883657,
+            "raw_bm25": -17.778023089883657
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1613-1628:c60800-61800:7e5f89e358b5",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1613,
+        "line_end": 1628,
+        "char_start": 60800,
+        "char_end": 61800,
+        "text_sha256": "7e5f89e358b50489083622ee5b64fbdb9888a2ce4519c73aa0ac0c23e716e86f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.646467924118042,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l198-214:c10400-11400:c56d838355c4",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 198,
+        "line_end": 214,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "c56d838355c42f97bd1c45a6c4d4b468eb77671ebc9369353e1e95a6d28b2fa1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.997814420446304
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.997814420446304,
+            "raw_bm25": -16.997814420446304
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l1-27:c0-1000:0b7d3bb84513",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 27,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "0b7d3bb84513dae6216c19b05ce754becb0c594dd697b41f90b75846eb95ec95",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6450377702713013,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:2-the-agent-computer-interface:l118-146:c5600-6600:16ccc81082cc",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "2 The Agent-Computer Interface",
+        "section_heading_line": 115,
+        "line_start": 118,
+        "line_end": 146,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "16ccc81082cc91591b883dab573d5a7499e95859839730d8575b2c06dcc1d562",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.469339209054676
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.469339209054676,
+            "raw_bm25": -15.469339209054676
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l11963-11977:c288000-289000:5f5efbe0455f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11963,
+        "line_end": 11977,
+        "char_start": 288000,
+        "char_end": 289000,
+        "text_sha256": "5f5efbe0455f2e920c268915f59d1fa04c9a8883445b160e2cd0b077f99ff6d6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6418547630310059,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l5169-5181:c140000-141000:4e54fabf9241",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 5169,
+        "line_end": 5181,
+        "char_start": 140000,
+        "char_end": 141000,
+        "text_sha256": "4e54fabf92417ffd8a5a84f8a4b96a76aee768f66893b6f5d9c5083ef3d2682f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.390558018872737
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.390558018872737,
+            "raw_bm25": -13.390558018872737
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 380,
+        "line_end": 400,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6314361691474915,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1801-1814:c67200-68200:403a951fde83",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1801,
+        "line_end": 1814,
+        "char_start": 67200,
+        "char_end": 68200,
+        "text_sha256": "403a951fde8316bed4117591901f02982ab3585fff198d036a7f7ee1b06a95ce",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6305820941925049,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 616,
+        "line_end": 627,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "c24bf3b1f5181404d779c5323329fac94691ce6de1652be758166521b1901659",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.03252247488101534,
+        "fusion_score": 0.03252247488101534,
+        "ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.6993945837020874,
+          "bm25": 21.117885550824358
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 21.117885550824358,
+            "raw_bm25": -21.117885550824358
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1531-1563:c58400-59400:aada92d44729",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1531,
+        "line_end": 1563,
+        "char_start": 58400,
+        "char_end": 59400,
+        "text_sha256": "aada92d44729ea3038ad19619904ffc2b61f2482070e0617a14e70d4d9b57a6f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.031054405392392875,
+        "fusion_score": 0.031054405392392875,
+        "ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.6708660125732422,
+          "bm25": 16.585915184878207
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.585915184878207,
+            "raw_bm25": -16.585915184878207
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:3-swe-agent-designing-an-aci-for-software-engineering:l360-373:c14400-15400:c9e6e8760116",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "3 SWE-agent: Designing an ACI for Software Engineering",
+        "section_heading_line": 204,
+        "line_start": 360,
+        "line_end": 373,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "c9e6e8760116866d84a43a8e6e7a7388d733cf27c4cc88e5430022e08cb2d063",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.030117753623188408,
+        "fusion_score": 0.030117753623188408,
+        "ranks": {
+          "dense": 4,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.665763258934021,
+          "bm25": 14.924440091279052
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.924440091279052,
+            "raw_bm25": -14.924440091279052
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 532,
+        "line_end": 610,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.02967032967032967,
+        "fusion_score": 0.02967032967032967,
+        "ranks": {
+          "dense": 10,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.6342522501945496,
+          "bm25": 17.515572626145403
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.515572626145403,
+            "raw_bm25": -17.515572626145403
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 905,
+        "line_end": 920,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "f177d7843d97034632fe6b3d74a25f17065a89054f4304f6d318344e9049c9e7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.02967032967032967,
+        "fusion_score": 0.02967032967032967,
+        "ranks": {
+          "dense": 5,
+          "bm25": 10
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": 0.6633774042129517,
+          "bm25": 14.317809870783334
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.317809870783334,
+            "raw_bm25": -14.317809870783334
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1560-1599:c59200-60200:9b3eed0314f4",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1560,
+        "line_end": 1599,
+        "char_start": 59200,
+        "char_end": 60200,
+        "text_sha256": "9b3eed0314f44a3eec21791337ac29502a78e92b7bb25810ec55fc6706625f93",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.029551337359792925,
+        "fusion_score": 0.029551337359792925,
+        "ranks": {
+          "dense": 16,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6228687167167664,
+          "bm25": 23.54064008460055
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 23.54064008460055,
+            "raw_bm25": -23.54064008460055
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11939,
+        "line_end": 11953,
+        "char_start": 286400,
+        "char_end": 287400,
+        "text_sha256": "f2c725c7d4859478df27493a23ba4746305b74180c544f35dfd0003b49177dc3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.028381642512077296,
+        "fusion_score": 0.028381642512077296,
+        "ranks": {
+          "dense": 9,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.6347293853759766,
+          "bm25": 13.270441462255251
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.270441462255251,
+            "raw_bm25": -13.270441462255251
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l4732-4744:c125600-126600:65723668dffb",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 4732,
+        "line_end": 4744,
+        "char_start": 125600,
+        "char_end": 126600,
+        "text_sha256": "65723668dffb83bf6b9feab8f5f2935424ba606935313700be2b7bc81c74d29d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.02684684684684685,
+        "fusion_score": 0.02684684684684685,
+        "ranks": {
+          "dense": 15,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.6253412961959839,
+          "bm25": 12.550472615207322
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.550472615207322,
+            "raw_bm25": -12.550472615207322
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l11951-11965:c287200-288200:dd35084570b4",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11951,
+        "line_end": 11965,
+        "char_start": 287200,
+        "char_end": 288200,
+        "text_sha256": "dd35084570b4a00d349101c37ef44be5b7a52dffac78f008ab72a731103512f4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.02667140825035562,
+        "fusion_score": 0.02667140825035562,
+        "ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.6258021593093872,
+          "bm25": 12.369175082659922
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.369175082659922,
+            "raw_bm25": -12.369175082659922
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:2-the-agent-computer-interface:l176-191:c8800-9800:012d80f220f3",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "2 The Agent-Computer Interface",
+        "section_heading_line": 115,
+        "line_start": 176,
+        "line_end": 191,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "012d80f220f3a0bf6c28fac28d37a832cc50231ec5087a6db7ad3bf814923d66",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.938630126185924
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.938630126185924,
+            "raw_bm25": -17.938630126185924
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 24,
+        "line_end": 40,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "6c1b125fdf22e2a05688a880157d6277d78f218f4317690a32ea390003aea12c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6699405312538147,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1812-1826:c68000-69000:ac9f8589fa76",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1812,
+        "line_end": 1826,
+        "char_start": 68000,
+        "char_end": 69000,
+        "text_sha256": "ac9f8589fa762977a007c1caa354136b301a8732b5771a002267a7083d34e6d7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.778023089883657
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.778023089883657,
+            "raw_bm25": -17.778023089883657
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1613-1628:c60800-61800:7e5f89e358b5",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1613,
+        "line_end": 1628,
+        "char_start": 60800,
+        "char_end": 61800,
+        "text_sha256": "7e5f89e358b50489083622ee5b64fbdb9888a2ce4519c73aa0ac0c23e716e86f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.646467924118042,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l198-214:c10400-11400:c56d838355c4",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 198,
+        "line_end": 214,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "c56d838355c42f97bd1c45a6c4d4b468eb77671ebc9369353e1e95a6d28b2fa1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.997814420446304
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.997814420446304,
+            "raw_bm25": -16.997814420446304
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l1-27:c0-1000:0b7d3bb84513",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 27,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "0b7d3bb84513dae6216c19b05ce754becb0c594dd697b41f90b75846eb95ec95",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6450377702713013,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:2-the-agent-computer-interface:l118-146:c5600-6600:16ccc81082cc",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "2 The Agent-Computer Interface",
+        "section_heading_line": 115,
+        "line_start": 118,
+        "line_end": 146,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "16ccc81082cc91591b883dab573d5a7499e95859839730d8575b2c06dcc1d562",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.469339209054676
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.469339209054676,
+            "raw_bm25": -15.469339209054676
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l11963-11977:c288000-289000:5f5efbe0455f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11963,
+        "line_end": 11977,
+        "char_start": 288000,
+        "char_end": 289000,
+        "text_sha256": "5f5efbe0455f2e920c268915f59d1fa04c9a8883445b160e2cd0b077f99ff6d6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6418547630310059,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l5169-5181:c140000-141000:4e54fabf9241",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 5169,
+        "line_end": 5181,
+        "char_start": 140000,
+        "char_end": 141000,
+        "text_sha256": "4e54fabf92417ffd8a5a84f8a4b96a76aee768f66893b6f5d9c5083ef3d2682f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.390558018872737
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.390558018872737,
+            "raw_bm25": -13.390558018872737
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 380,
+        "line_end": 400,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6314361691474915,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l1801-1814:c67200-68200:403a951fde83",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1801,
+        "line_end": 1814,
+        "char_start": 67200,
+        "char_end": 68200,
+        "text_sha256": "403a951fde8316bed4117591901f02982ab3585fff198d036a7f7ee1b06a95ce",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6305820941925049,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:1-introduction:l86-99:c3200-4200:655ab2b3aae0",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "1 Introduction",
+        "section_heading_line": 35,
+        "line_start": 86,
+        "line_end": 99,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "655ab2b3aae06ea669ada5b1aaf9acf4591d43ad231cb43486347263de1cda9b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.628774881362915,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l1954-1968:c74400-75400:d3689836cd6d",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1954,
+        "line_end": 1968,
+        "char_start": 74400,
+        "char_end": 75400,
+        "text_sha256": "d3689836cd6da15a442811eafbc8c3887cf2e6270dd2f8b32effca824c9f165d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.895732803957252
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.895732803957252,
+            "raw_bm25": -12.895732803957252
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:5-2-2-memory-in-parametric-form:l1694-1706:c62400-63400:be2d177699fd",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "5.2.2 Memory in Parametric Form",
+        "section_heading_line": 1652,
+        "line_start": 1694,
+        "line_end": 1706,
+        "char_start": 62400,
+        "char_end": 63400,
+        "text_sha256": "be2d177699fd9a5e86dc86808bcac2be0fb8846218f9e187e3689170ee1c6ca8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.533787774434165
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.533787774434165,
+            "raw_bm25": -12.533787774434165
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l598-619:c22400-23400:42b3260ff7ad",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 598,
+        "line_end": 619,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "42b3260ff7ad55394b2b1ab0a6026572ebfadecc46e7fc1f6d9f02358ed8214d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.316585280095758
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.316585280095758,
+            "raw_bm25": -12.316585280095758
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l4600-4651:c122400-123400:d04503efe7a9",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 4600,
+        "line_end": 4651,
+        "char_start": 122400,
+        "char_end": 123400,
+        "text_sha256": "d04503efe7a9885903384552407f6e7a3c275d0da2164dfda6286d4fd1f52c1c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6224390268325806,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l1648-1698:c62400-63400:452feea4118f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1648,
+        "line_end": 1698,
+        "char_start": 62400,
+        "char_end": 63400,
+        "text_sha256": "452feea4118f3ea751308dee78e7ca4c5b20edd3f225bbbd14d9e580e12deb30",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.299549553819674
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.299549553819674,
+            "raw_bm25": -12.299549553819674
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l1999-2012:c77600-78600:8f463a84ed86",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1999,
+        "line_end": 2012,
+        "char_start": 77600,
+        "char_end": 78600,
+        "text_sha256": "8f463a84ed86b5e608184a0f6fb16c37dcbab3cd7a7a6b04f3dab2074036c7d6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6196367740631104,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:1-introduction:l95-108:c4000-5000:b4eeee5b253c",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "1 Introduction",
+        "section_heading_line": 35,
+        "line_start": 95,
+        "line_end": 108,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "b4eeee5b253c1ab248326f55858f409360e01dec459ce1c8c4c3a9ce1a878bf3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6184940934181213,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:2-the-agent-computer-interface:l188-201:c9600-10600:8a566359a4da",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "2 The Agent-Computer Interface",
+        "section_heading_line": 115,
+        "line_start": 188,
+        "line_end": 201,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "8a566359a4dacb85a686aa4b3be375563de44cb06d997e864f0a9e39b0d0d7ff",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.291378602004873
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.291378602004873,
+            "raw_bm25": -12.291378602004873
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:1-introduction:l68-88:c2400-3400:0c98716e009e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "1 Introduction",
+        "section_heading_line": 35,
+        "line_start": 68,
+        "line_end": 88,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "0c98716e009ed9458cbae1c018e679e024d40b73277c0790829a5f4bc3468110",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6182661056518555,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l865-909:c28000-29000:cb70abdb6c86",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 865,
+        "line_end": 909,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "cb70abdb6c86006cb6c688921895899836f9ac24fe583ad180b1cdb7c8750d7c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.282878587908503
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.282878587908503,
+            "raw_bm25": -12.282878587908503
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:1-introduction:l86-99:c3200-4200:655ab2b3aae0",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "1 Introduction",
+        "section_heading_line": 35,
+        "line_start": 86,
+        "line_end": 99,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "655ab2b3aae06ea669ada5b1aaf9acf4591d43ad231cb43486347263de1cda9b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.628774881362915,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l1954-1968:c74400-75400:d3689836cd6d",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1954,
+        "line_end": 1968,
+        "char_start": 74400,
+        "char_end": 75400,
+        "text_sha256": "d3689836cd6da15a442811eafbc8c3887cf2e6270dd2f8b32effca824c9f165d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.895732803957252
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.895732803957252,
+            "raw_bm25": -12.895732803957252
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:5-2-2-memory-in-parametric-form:l1694-1706:c62400-63400:be2d177699fd",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "5.2.2 Memory in Parametric Form",
+        "section_heading_line": 1652,
+        "line_start": 1694,
+        "line_end": 1706,
+        "char_start": 62400,
+        "char_end": 63400,
+        "text_sha256": "be2d177699fd9a5e86dc86808bcac2be0fb8846218f9e187e3689170ee1c6ca8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.533787774434165
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.533787774434165,
+            "raw_bm25": -12.533787774434165
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l598-619:c22400-23400:42b3260ff7ad",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 598,
+        "line_end": 619,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "42b3260ff7ad55394b2b1ab0a6026572ebfadecc46e7fc1f6d9f02358ed8214d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.316585280095758
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.316585280095758,
+            "raw_bm25": -12.316585280095758
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l4600-4651:c122400-123400:d04503efe7a9",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 4600,
+        "line_end": 4651,
+        "char_start": 122400,
+        "char_end": 123400,
+        "text_sha256": "d04503efe7a9885903384552407f6e7a3c275d0da2164dfda6286d4fd1f52c1c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6224390268325806,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l1648-1698:c62400-63400:452feea4118f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1648,
+        "line_end": 1698,
+        "char_start": 62400,
+        "char_end": 63400,
+        "text_sha256": "452feea4118f3ea751308dee78e7ca4c5b20edd3f225bbbd14d9e580e12deb30",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.299549553819674
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.299549553819674,
+            "raw_bm25": -12.299549553819674
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l1999-2012:c77600-78600:8f463a84ed86",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 1999,
+        "line_end": 2012,
+        "char_start": 77600,
+        "char_end": 78600,
+        "text_sha256": "8f463a84ed86b5e608184a0f6fb16c37dcbab3cd7a7a6b04f3dab2074036c7d6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6196367740631104,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:1-introduction:l95-108:c4000-5000:b4eeee5b253c",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "1 Introduction",
+        "section_heading_line": 35,
+        "line_start": 95,
+        "line_end": 108,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "b4eeee5b253c1ab248326f55858f409360e01dec459ce1c8c4c3a9ce1a878bf3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6184940934181213,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:2-the-agent-computer-interface:l188-201:c9600-10600:8a566359a4da",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "2 The Agent-Computer Interface",
+        "section_heading_line": 115,
+        "line_start": 188,
+        "line_end": 201,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "8a566359a4dacb85a686aa4b3be375563de44cb06d997e864f0a9e39b0d0d7ff",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.291378602004873
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.291378602004873,
+            "raw_bm25": -12.291378602004873
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:1-introduction:l68-88:c2400-3400:0c98716e009e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "1 Introduction",
+        "section_heading_line": 35,
+        "line_start": 68,
+        "line_end": 88,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "0c98716e009ed9458cbae1c018e679e024d40b73277c0790829a5f4bc3468110",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6182661056518555,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l865-909:c28000-29000:cb70abdb6c86",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 865,
+        "line_end": 909,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "cb70abdb6c86006cb6c688921895899836f9ac24fe583ad180b1cdb7c8750d7c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.282878587908503
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.282878587908503,
+            "raw_bm25": -12.282878587908503
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 26.0031
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 175.6084
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "how",
+      "does",
+      "the",
+      "swe",
+      "agent",
+      "file",
+      "editor",
+      "design",
+      "support",
+      "efficient",
+      "editing"
+    ],
+    "fts_query": "\"how\" OR \"does\" OR \"the\" OR \"swe\" OR \"agent\" OR \"file\" OR \"editor\" OR \"design\" OR \"support\" OR \"efficient\" OR \"editing\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.2361999941058457,
+    "query_encode_ms": 24.771100004727487,
+    "dense_search_ms": 0.890900002559647,
+    "total_query_ms": 201.6624,
+    "bm25_search_ms": 175.6084,
+    "fusion_ms": 0.1115,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.8062
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1342.7327999961562,
+    "index_load_ms": 53.000100000645034,
+    "model_load_ms": 3301.6746000066632,
+    "total_load_ms": 4698.741399995924
+  },
+  "elapsed_ms": 203.7816,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-7f7797ca9210",
+  "source_run_version": "7f7797ca9210638344380710d35c79aff8016734a80baa1f5ded06d0a49d8828",
+  "source_result_sha256": "447ef3f4f354f2d1092f8c8e76e271f9120286ed1605247d4e296cf19c463934",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 616,
+      "line_end": 627,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "c24bf3b1f5181404d779c5323329fac94691ce6de1652be758166521b1901659",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6993945837020874,
+        "bm25": 21.117885550824358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 21.117885550824358,
+          "raw_bm25": -21.117885550824358
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 3.8995845317840576,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:2-the-agent-computer-interface:l176-191:c8800-9800:012d80f220f3",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "2 The Agent-Computer Interface",
+      "section_heading_line": 115,
+      "line_start": 176,
+      "line_end": 191,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "012d80f220f3a0bf6c28fac28d37a832cc50231ec5087a6db7ad3bf814923d66",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.938630126185924
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.938630126185924,
+          "raw_bm25": -17.938630126185924
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 10,
+      "rerank_score": 1.4096908569335938,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "6c1b125fdf22e2a05688a880157d6277d78f218f4317690a32ea390003aea12c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6699405312538147,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 11,
+      "rerank_score": 0.6877099275588989,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l198-214:c10400-11400:c56d838355c4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 198,
+      "line_end": 214,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "c56d838355c42f97bd1c45a6c4d4b468eb77671ebc9369353e1e95a6d28b2fa1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.997814420446304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.997814420446304,
+          "raw_bm25": -16.997814420446304
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 14,
+      "rerank_score": 0.6580785512924194,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1560-1599:c59200-60200:9b3eed0314f4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1560,
+      "line_end": 1599,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "9b3eed0314f44a3eec21791337ac29502a78e92b7bb25810ec55fc6706625f93",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.029551337359792925,
+      "fusion_score": 0.029551337359792925,
+      "ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6228687167167664,
+        "bm25": 23.54064008460055
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.54064008460055,
+          "raw_bm25": -23.54064008460055
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 6,
+      "rerank_score": 0.5730127096176147,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:3-swe-agent-designing-an-aci-for-software-engineering:l360-373:c14400-15400:c9e6e8760116",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "3 SWE-agent: Designing an ACI for Software Engineering",
+      "section_heading_line": 204,
+      "line_start": 360,
+      "line_end": 373,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "c9e6e8760116866d84a43a8e6e7a7388d733cf27c4cc88e5430022e08cb2d063",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.030117753623188408,
+      "fusion_score": 0.030117753623188408,
+      "ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.665763258934021,
+        "bm25": 14.924440091279052
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.924440091279052,
+          "raw_bm25": -14.924440091279052
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 3,
+      "rerank_score": 0.4441225528717041,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 905,
+      "line_end": 920,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "f177d7843d97034632fe6b3d74a25f17065a89054f4304f6d318344e9049c9e7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02967032967032967,
+      "fusion_score": 0.02967032967032967,
+      "ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": 0.6633774042129517,
+        "bm25": 14.317809870783334
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.317809870783334,
+          "raw_bm25": -14.317809870783334
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 5,
+      "rerank_score": 0.3972918689250946,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1531-1563:c58400-59400:aada92d44729",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1531,
+      "line_end": 1563,
+      "char_start": 58400,
+      "char_end": 59400,
+      "text_sha256": "aada92d44729ea3038ad19619904ffc2b61f2482070e0617a14e70d4d9b57a6f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.6708660125732422,
+        "bm25": 16.585915184878207
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.585915184878207,
+          "raw_bm25": -16.585915184878207
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": 0.3786858916282654,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 400,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6314361691474915,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11,
+      "original_rank": 19,
+      "rerank_score": 0.08942455798387527,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l4732-4744:c125600-126600:65723668dffb",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 4732,
+      "line_end": 4744,
+      "char_start": 125600,
+      "char_end": 126600,
+      "text_sha256": "65723668dffb83bf6b9feab8f5f2935424ba606935313700be2b7bc81c74d29d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02684684684684685,
+      "fusion_score": 0.02684684684684685,
+      "ranks": {
+        "dense": 15,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.6253412961959839,
+        "bm25": 12.550472615207322
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.550472615207322,
+          "raw_bm25": -12.550472615207322
+        }
+      },
+      "best_channel_rank": 14,
+      "original_rank": 8,
+      "rerank_score": -0.23343181610107422,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l11951-11965:c287200-288200:dd35084570b4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 11951,
+      "line_end": 11965,
+      "char_start": 287200,
+      "char_end": 288200,
+      "text_sha256": "dd35084570b4a00d349101c37ef44be5b7a52dffac78f008ab72a731103512f4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02667140825035562,
+      "fusion_score": 0.02667140825035562,
+      "ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.013157894736842105
+      },
+      "channel_raw_scores": {
+        "dense": 0.6258021593093872,
+        "bm25": 12.369175082659922
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.369175082659922,
+          "raw_bm25": -12.369175082659922
+        }
+      },
+      "best_channel_rank": 14,
+      "original_rank": 9,
+      "rerank_score": -0.428359717130661,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 532,
+      "line_end": 610,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.02967032967032967,
+      "fusion_score": 0.02967032967032967,
+      "ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.6342522501945496,
+        "bm25": 17.515572626145403
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.515572626145403,
+          "raw_bm25": -17.515572626145403
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 4,
+      "rerank_score": -0.4931079149246216,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 11939,
+      "line_end": 11953,
+      "char_start": 286400,
+      "char_end": 287400,
+      "text_sha256": "f2c725c7d4859478df27493a23ba4746305b74180c544f35dfd0003b49177dc3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.028381642512077296,
+      "fusion_score": 0.028381642512077296,
+      "ranks": {
+        "dense": 9,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.6347293853759766,
+        "bm25": 13.270441462255251
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.270441462255251,
+          "raw_bm25": -13.270441462255251
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 7,
+      "rerank_score": -0.5380141139030457,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1812-1826:c68000-69000:ac9f8589fa76",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1812,
+      "line_end": 1826,
+      "char_start": 68000,
+      "char_end": 69000,
+      "text_sha256": "ac9f8589fa762977a007c1caa354136b301a8732b5771a002267a7083d34e6d7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.778023089883657
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.778023089883657,
+          "raw_bm25": -17.778023089883657
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 12,
+      "rerank_score": -0.8320357799530029,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1801-1814:c67200-68200:403a951fde83",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1801,
+      "line_end": 1814,
+      "char_start": 67200,
+      "char_end": 68200,
+      "text_sha256": "403a951fde8316bed4117591901f02982ab3585fff198d036a7f7ee1b06a95ce",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6305820941925049,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12,
+      "original_rank": 20,
+      "rerank_score": -1.0984373092651367,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l5169-5181:c140000-141000:4e54fabf9241",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 5169,
+      "line_end": 5181,
+      "char_start": 140000,
+      "char_end": 141000,
+      "text_sha256": "4e54fabf92417ffd8a5a84f8a4b96a76aee768f66893b6f5d9c5083ef3d2682f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "bm25": 11
+      },
+      "source_ranks": {
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.390558018872737
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.390558018872737,
+          "raw_bm25": -13.390558018872737
+        }
+      },
+      "best_channel_rank": 11,
+      "original_rank": 18,
+      "rerank_score": -1.1658262014389038,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l11963-11977:c288000-289000:5f5efbe0455f",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 11963,
+      "line_end": 11977,
+      "char_start": 288000,
+      "char_end": 289000,
+      "text_sha256": "5f5efbe0455f2e920c268915f59d1fa04c9a8883445b160e2cd0b077f99ff6d6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6418547630310059,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 17,
+      "rerank_score": -1.2129818201065063,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l1-27:c0-1000:0b7d3bb84513",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 27,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "0b7d3bb84513dae6216c19b05ce754becb0c594dd697b41f90b75846eb95ec95",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6450377702713013,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -1.746979832649231,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1613-1628:c60800-61800:7e5f89e358b5",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1613,
+      "line_end": 1628,
+      "char_start": 60800,
+      "char_end": 61800,
+      "text_sha256": "7e5f89e358b50489083622ee5b64fbdb9888a2ce4519c73aa0ac0c23e716e86f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.646467924118042,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 13,
+      "rerank_score": -1.795460820198059,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:2-the-agent-computer-interface:l118-146:c5600-6600:16ccc81082cc",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "2 The Agent-Computer Interface",
+      "section_heading_line": 115,
+      "line_start": 118,
+      "line_end": 146,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "16ccc81082cc91591b883dab573d5a7499e95859839730d8575b2c06dcc1d562",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.469339209054676
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.469339209054676,
+          "raw_bm25": -15.469339209054676
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 16,
+      "rerank_score": -4.652068614959717,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 616,
+      "line_end": 627,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "c24bf3b1f5181404d779c5323329fac94691ce6de1652be758166521b1901659",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6993945837020874,
+        "bm25": 21.117885550824358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 21.117885550824358,
+          "raw_bm25": -21.117885550824358
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 3.8995845317840576,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:2-the-agent-computer-interface:l176-191:c8800-9800:012d80f220f3",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "2 The Agent-Computer Interface",
+      "section_heading_line": 115,
+      "line_start": 176,
+      "line_end": 191,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "012d80f220f3a0bf6c28fac28d37a832cc50231ec5087a6db7ad3bf814923d66",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.938630126185924
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.938630126185924,
+          "raw_bm25": -17.938630126185924
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 10,
+      "rerank_score": 1.4096908569335938,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "6c1b125fdf22e2a05688a880157d6277d78f218f4317690a32ea390003aea12c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6699405312538147,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 11,
+      "rerank_score": 0.6877099275588989,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l198-214:c10400-11400:c56d838355c4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 198,
+      "line_end": 214,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "c56d838355c42f97bd1c45a6c4d4b468eb77671ebc9369353e1e95a6d28b2fa1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.997814420446304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.997814420446304,
+          "raw_bm25": -16.997814420446304
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 14,
+      "rerank_score": 0.6580785512924194,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1560-1599:c59200-60200:9b3eed0314f4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1560,
+      "line_end": 1599,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "9b3eed0314f44a3eec21791337ac29502a78e92b7bb25810ec55fc6706625f93",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.029551337359792925,
+      "fusion_score": 0.029551337359792925,
+      "ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6228687167167664,
+        "bm25": 23.54064008460055
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.54064008460055,
+          "raw_bm25": -23.54064008460055
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 6,
+      "rerank_score": 0.5730127096176147,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 616,
+      "line_end": 627,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "c24bf3b1f5181404d779c5323329fac94691ce6de1652be758166521b1901659",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6993945837020874,
+        "bm25": 21.117885550824358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 21.117885550824358,
+          "raw_bm25": -21.117885550824358
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 3.8995845317840576,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:2-the-agent-computer-interface:l176-191:c8800-9800:012d80f220f3",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "2 The Agent-Computer Interface",
+      "section_heading_line": 115,
+      "line_start": 176,
+      "line_end": 191,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "012d80f220f3a0bf6c28fac28d37a832cc50231ec5087a6db7ad3bf814923d66",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.938630126185924
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.938630126185924,
+          "raw_bm25": -17.938630126185924
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 10,
+      "rerank_score": 1.4096908569335938,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "6c1b125fdf22e2a05688a880157d6277d78f218f4317690a32ea390003aea12c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6699405312538147,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 11,
+      "rerank_score": 0.6877099275588989,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l198-214:c10400-11400:c56d838355c4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 198,
+      "line_end": 214,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "c56d838355c42f97bd1c45a6c4d4b468eb77671ebc9369353e1e95a6d28b2fa1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.997814420446304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.997814420446304,
+          "raw_bm25": -16.997814420446304
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 14,
+      "rerank_score": 0.6580785512924194,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l1560-1599:c59200-60200:9b3eed0314f4",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 1560,
+      "line_end": 1599,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "9b3eed0314f44a3eec21791337ac29502a78e92b7bb25810ec55fc6706625f93",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.029551337359792925,
+      "fusion_score": 0.029551337359792925,
+      "ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6228687167167664,
+        "bm25": 23.54064008460055
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.54064008460055,
+          "raw_bm25": -23.54064008460055
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 6,
+      "rerank_score": 0.5730127096176147,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.8062,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+      "sweagent:appendix:l1531-1563:c58400-59400:aada92d44729",
+      "sweagent:3-swe-agent-designing-an-aci-for-software-engineering:l360-373:c14400-15400:c9e6e8760116",
+      "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+      "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+      "sweagent:appendix:l1560-1599:c59200-60200:9b3eed0314f4",
+      "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+      "sweagent:appendix:l4732-4744:c125600-126600:65723668dffb",
+      "sweagent:appendix:l11951-11965:c287200-288200:dd35084570b4",
+      "sweagent:2-the-agent-computer-interface:l176-191:c8800-9800:012d80f220f3",
+      "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22",
+      "sweagent:appendix:l1812-1826:c68000-69000:ac9f8589fa76",
+      "sweagent:appendix:l1613-1628:c60800-61800:7e5f89e358b5",
+      "sweagent:unknown:l198-214:c10400-11400:c56d838355c4",
+      "sweagent:unknown:l1-27:c0-1000:0b7d3bb84513",
+      "sweagent:2-the-agent-computer-interface:l118-146:c5600-6600:16ccc81082cc",
+      "sweagent:appendix:l11963-11977:c288000-289000:5f5efbe0455f",
+      "sweagent:appendix:l5169-5181:c140000-141000:4e54fabf9241",
+      "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "sweagent:appendix:l1801-1814:c67200-68200:403a951fde83"
+    ],
+    "reranked_candidate_ids": [
+      "sweagent:5-1-analysis-of-aci-design:l616-627:c23200-24200:c24bf3b1f518",
+      "sweagent:2-the-agent-computer-interface:l176-191:c8800-9800:012d80f220f3",
+      "sweagent:unknown:l24-40:c800-1800:6c1b125fdf22",
+      "sweagent:unknown:l198-214:c10400-11400:c56d838355c4",
+      "sweagent:appendix:l1560-1599:c59200-60200:9b3eed0314f4",
+      "sweagent:3-swe-agent-designing-an-aci-for-software-engineering:l360-373:c14400-15400:c9e6e8760116",
+      "sweagent:5-1-analysis-of-aci-design:l905-920:c28800-29800:f177d7843d97",
+      "sweagent:appendix:l1531-1563:c58400-59400:aada92d44729",
+      "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "sweagent:appendix:l4732-4744:c125600-126600:65723668dffb",
+      "sweagent:appendix:l11951-11965:c287200-288200:dd35084570b4",
+      "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+      "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+      "sweagent:appendix:l1812-1826:c68000-69000:ac9f8589fa76",
+      "sweagent:appendix:l1801-1814:c67200-68200:403a951fde83",
+      "sweagent:appendix:l5169-5181:c140000-141000:4e54fabf9241",
+      "sweagent:appendix:l11963-11977:c288000-289000:5f5efbe0455f",
+      "sweagent:unknown:l1-27:c0-1000:0b7d3bb84513",
+      "sweagent:appendix:l1613-1628:c60800-61800:7e5f89e358b5",
+      "sweagent:2-the-agent-computer-interface:l118-146:c5600-6600:16ccc81082cc"
+    ],
+    "candidate_snapshot_sha256": "930f4639681a2ad75dcbefdd64c2480c04410d8b666bf94a5ffebde0810ec4ba"
+  }
+}

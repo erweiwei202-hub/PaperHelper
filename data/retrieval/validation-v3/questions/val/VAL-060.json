@@ -1,0 +1,93 @@
+{
+  "id": "VAL-060",
+  "split": "val",
+  "type": "cross_paper",
+  "question": "LongBench 和那篇记忆机制综述分别怎样处理长输入限制或归纳记忆实现维度？",
+  "standalone_query": "LongBench 和那篇记忆机制综述分别怎样处理长输入限制或归纳记忆实现维度？",
+  "paper_ids": [
+    "longbench",
+    "memorysurvey"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "当输入长度超过模型的最大上下文长度时，LongBench 从序列中间截断，保留开头和结尾部分，因为开头和结尾可能包含指令或问题等关键信息。",
+    "F2": "该综述从记忆来源、记忆形式和记忆操作三个维度讨论记忆模块的实现。"
+  },
+  "evidence": [
+    {
+      "paper_id": "longbench",
+      "start_line": 1019,
+      "end_line": 1022,
+      "quote": "we trun-\ncate the input sequence S from the middle since\nthe front and end of the sequence may contain cru-\ncial information such as the instruction or question",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "longbench:4-experiments:l1002-1025:c24000-25000:5e262b2f79b3"
+      ]
+    },
+    {
+      "paper_id": "memorysurvey",
+      "start_line": 1079,
+      "end_line": 1081,
+      "quote": "we discuss the implementation of the memory module from three perspectives: memory\nsources, memory forms, and memory operations. Memory sources refer to where the memory contents\ncome from.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "memorysurvey:unknown:l1072-1090:c40000-41000:3cf67f1e4d4d"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}
