@@ -1460,7 +1460,7 @@ def _batch_readme(
             "## 导入前校验（不写状态）",
             "",
             "```powershell",
-            "E:/Myagent/.venv/Scripts/python.exe -X utf8 -m myagent evidence-review import `",
+            r".\.venv\Scripts\python.exe -X utf8 -m myagent evidence-review import `",
             f"  --input <批次决策JSON> --output-root {Path(output_root)} `",
             f"  --split {split} --dry-run",
             "```",

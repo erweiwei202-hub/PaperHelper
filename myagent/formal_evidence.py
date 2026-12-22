@@ -8,6 +8,8 @@ import hashlib
 import json
 import shutil
 import sys
+import tempfile
+import uuid
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -62,6 +64,7 @@ STAGE_PROFILES = {
 BASE_METHODS = ("bm25", "dense", "hybrid")
 SUCCESS_STATUSES = {"completed", "completed_empty"}
 REMOVED_BODY_FIELDS = ("text", "snippet")
+EXPECTED_QUESTION_COUNT = 60
 
 
 def _normalize_stage(stage: str | None) -> str:
@@ -76,6 +79,36 @@ def _normalize_stage(stage: str | None) -> str:
 def _stage_profile(stage: str | None) -> tuple[str, dict[str, Any]]:
     normalized = _normalize_stage(stage)
     return normalized, STAGE_PROFILES[normalized]
+
+
+def _expected_question_ids(stage: str | None) -> list[str]:
+    _, profile = _stage_profile(stage)
+    prefix = str(profile["question_prefix"])
+    return [
+        f"{prefix}{number:03d}"
+        for number in range(1, EXPECTED_QUESTION_COUNT + 1)
+    ]
+
+
+def _question_id_set_matches(
+    raw_ids: Any,
+    expected_ids: Sequence[str],
+) -> tuple[bool, str]:
+    if not isinstance(raw_ids, list):
+        return False, "必须是题号列表"
+    ids = [str(item) for item in raw_ids]
+    if len(ids) != len(set(ids)):
+        return False, "含重复题号"
+    if set(ids) != set(expected_ids):
+        missing = sorted(set(expected_ids) - set(ids))
+        unexpected = sorted(set(ids) - set(expected_ids))
+        parts: list[str] = []
+        if missing:
+            parts.append("缺少 " + "、".join(missing[:10]))
+        if unexpected:
+            parts.append("多出 " + "、".join(unexpected[:10]))
+        return False, "；".join(parts) or "题号集合不一致"
+    return True, f"覆盖 {len(expected_ids)} 道题"
 
 
 def _json_bytes(payload: Any) -> bytes:
@@ -262,6 +295,23 @@ def _read_rewrite_identity(
     run_id = str(summary.get("run_id") or "").strip()
     if not run_id:
         raise ValueError("P2 改写摘要缺少 run_id")
+    planned_raw = summary.get("planned_question_ids")
+    if not isinstance(planned_raw, list) or not planned_raw:
+        raise ValueError("P2 改写摘要缺少 planned_question_ids")
+    planned_ids = [str(item) for item in planned_raw]
+    if len(planned_ids) != len(set(planned_ids)):
+        raise ValueError("P2 改写摘要 planned_question_ids 含重复题号")
+    if set(planned_ids) != set(str(item) for item in question_ids):
+        raise ValueError(
+            "P2 改写摘要 planned_question_ids 与运行题号不一致"
+        )
+    planned_count = summary.get("planned")
+    if isinstance(planned_count, int) and not isinstance(
+        planned_count, bool
+    ) and planned_count != len(planned_ids):
+        raise ValueError(
+            "P2 改写摘要 planned 与 planned_question_ids 数量不一致"
+        )
     snapshots: dict[str, dict[str, Any]] = {}
     for question_id in question_ids:
         path = rewrite_run_dir / "questions" / f"{question_id}.json"
@@ -270,6 +320,14 @@ def _read_rewrite_identity(
                 f"P2 改写快照不存在：{question_id}（{path}）"
             )
         payload = read_json_object(path, "P2 查询快照")
+        if payload.get("question_id") not in (None, question_id):
+            raise ValueError(
+                f"P2 改写快照题号不一致：{question_id}"
+            )
+        if payload.get("run_id") not in (None, run_id):
+            raise ValueError(
+                f"P2 改写快照运行 ID 不一致：{question_id}"
+            )
         query = payload.get("query")
         if not isinstance(query, str) or not query.strip():
             raise ValueError(f"P2 改写快照缺少有效查询：{question_id}")
@@ -286,6 +344,7 @@ def _read_rewrite_identity(
         "summary_sha256": raw_file_sha256(summary_path),
         "run_id": run_id,
         "run_version": summary.get("run_version"),
+        "planned_question_ids": planned_ids,
         "snapshots": snapshots,
     }
 
@@ -296,6 +355,7 @@ def inspect_formal_runs(
     question_root: Path,
     rewrite_run_dir: Path,
     stage: str = "dev",
+    formal: bool = True,
 ) -> dict[str, Any]:
     """核对阶段配置、题目覆盖、P2 快照与重排来源；失败时给出可读错误。"""
     normalized_stage, profile = _stage_profile(stage)
@@ -376,6 +436,17 @@ def inspect_formal_runs(
             f"题号前缀不符合 {normalized_stage} 阶段（{question_prefix}）："
             + "、".join(wrong_prefix[:10])
         )
+    if formal:
+        expected_ids = _expected_question_ids(normalized_stage)
+        matches, detail = _question_id_set_matches(
+            question_ids, expected_ids
+        )
+        if not matches:
+            errors.append(
+                f"正式证据必须精确覆盖 {expected_ids[0]}～"
+                f"{expected_ids[-1]}（{EXPECTED_QUESTION_COUNT} 题）："
+                f"{detail}"
+            )
     catalog: dict[str, dict[str, Any]] = {}
     if question_ids:
         try:
@@ -670,6 +741,7 @@ def inspect_formal_runs(
         "errors": errors,
         "warnings": warnings,
         "stage": normalized_stage,
+        "formal": formal,
         "question_root": Path(question_root),
         "question_ids": question_ids_sorted,
         "catalog": catalog,
@@ -692,12 +764,14 @@ def preflight_formal_evidence(
     question_root: Path,
     rewrite_run_dir: Path,
     stage: str = "dev",
+    formal: bool = True,
 ) -> dict[str, Any]:
     return inspect_formal_runs(
         run_dirs,
         question_root=question_root,
         rewrite_run_dir=rewrite_run_dir,
         stage=stage,
+        formal=formal,
     )
 
 
@@ -815,7 +889,25 @@ def _compacted_pool_files(
     return files, metadata
 
 
-def build_formal_evidence_package(
+def _replace_report_run_dirs(
+    value: Any,
+    replacements: Mapping[str, str],
+) -> Any:
+    if isinstance(value, Mapping):
+        return {
+            key: _replace_report_run_dirs(item, replacements)
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [
+            _replace_report_run_dirs(item, replacements) for item in value
+        ]
+    if isinstance(value, str):
+        return replacements.get(value, value)
+    return value
+
+
+def _build_formal_evidence_package_into(
     output_dir: Path,
     *,
     run_dirs: Sequence[Path],
@@ -825,12 +917,18 @@ def build_formal_evidence_package(
     review_pool_root: Path | None = None,
     approvals: Path | None = None,
     stage: str = "dev",
-    overwrite: bool = False,
+    formal: bool = True,
+    final_output_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """把阶段配置运行、题目、P2 快照、标注与评分归档为不可变证据包。"""
+    """在指定空目录内完成预检、归档和自检。"""
     normalized_stage, profile = _stage_profile(stage)
     report_stage = str(profile["report_stage"])
     output_dir = Path(output_dir)
+    final_output_dir = (
+        Path(final_output_dir)
+        if final_output_dir is not None
+        else output_dir
+    )
     approvals_record: dict[str, Any] | None = None
     approvals_files: dict[str, bytes] = {}
     if approvals is not None:
@@ -844,12 +942,9 @@ def build_formal_evidence_package(
             "file_sha256": hashlib.sha256(approvals_bytes).hexdigest(),
         }
     if output_dir.exists() and any(output_dir.iterdir()):
-        if not overwrite:
-            raise FileExistsError(
-                f"证据包目录已存在且非空：{output_dir}；"
-                "如确认覆盖请使用 overwrite=True"
-            )
-        shutil.rmtree(output_dir)
+        raise FileExistsError(
+            f"构建暂存目录必须为空：{output_dir}"
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
 
     question_root = Path(question_root)
@@ -858,6 +953,7 @@ def build_formal_evidence_package(
         question_root=question_root,
         rewrite_run_dir=rewrite_run_dir,
         stage=normalized_stage,
+        formal=formal,
     )
     if not preflight["ok"]:
         raise ValueError(
@@ -1011,6 +1107,17 @@ def build_formal_evidence_package(
         annotations=output_dir / "review" / "annotation.json",
         stage=report_stage,
     )
+    replacements = {
+        str(output_dir / "runs" / "retrieval" / str(record["run_id"])): str(
+            final_output_dir
+            / "runs"
+            / "retrieval"
+            / str(record["run_id"])
+        )
+        for record in run_records
+    }
+    if replacements:
+        report = _replace_report_run_dirs(report, replacements)
     report_id = str(report["report_id"])
     report_rel = f"reports/report-{report_id[:16]}"
     _write_json(output_dir / report_rel / "report.json", report)
@@ -1119,24 +1226,126 @@ def build_formal_evidence_package(
         "files": file_entries,
     }
     _write_json(output_dir / MANIFEST_NAME, manifest)
-    verification = verify_formal_evidence(output_dir)
+    verification = verify_formal_evidence(output_dir, formal=formal)
     if not verification["ok"]:
         raise ValueError(
             "正式证据包自检失败："
             + "；".join(verification["errors"][:10])
         )
     return {
-        "package_dir": str(output_dir),
-        "manifest_path": str(output_dir / MANIFEST_NAME),
+        "package_dir": str(final_output_dir),
+        "manifest_path": str(final_output_dir / MANIFEST_NAME),
         "package_version": PACKAGE_VERSION,
         "question_count": len(question_ids),
         "run_count": len(run_records),
         "file_count": len(file_entries),
         "total_bytes": sum(entry["bytes"] for entry in file_entries),
         "expected_report_id": report_id,
-        "report_dir": str(output_dir / report_rel),
+        "report_dir": str(final_output_dir / report_rel),
         "verified": True,
     }
+
+
+def _existing_package_version(output_dir: Path) -> str | None:
+    manifest_path = Path(output_dir) / MANIFEST_NAME
+    if not manifest_path.is_file():
+        return None
+    try:
+        manifest = read_json_object(manifest_path, "已有证据包清单")
+    except ValueError:
+        return None
+    value = manifest.get("package_version")
+    return str(value) if value is not None else None
+
+
+def _replace_package_directory(staging_dir: Path, output_dir: Path) -> None:
+    staging_dir = Path(staging_dir)
+    output_dir = Path(output_dir)
+    backup_dir: Path | None = None
+    if output_dir.exists():
+        if not output_dir.is_dir():
+            raise FileExistsError(f"证据包目标不是目录：{output_dir}")
+        if any(output_dir.iterdir()):
+            backup_dir = output_dir.with_name(
+                f".{output_dir.name}.backup-{uuid.uuid4().hex}"
+            )
+            output_dir.rename(backup_dir)
+        else:
+            output_dir.rmdir()
+    try:
+        staging_dir.rename(output_dir)
+    except Exception:
+        if backup_dir is not None and backup_dir.exists() and not output_dir.exists():
+            backup_dir.rename(output_dir)
+        raise
+    if backup_dir is not None and backup_dir.exists():
+        shutil.rmtree(backup_dir, ignore_errors=True)
+
+
+def build_formal_evidence_package(
+    output_dir: Path,
+    *,
+    run_dirs: Sequence[Path],
+    question_root: Path,
+    annotations: Path,
+    rewrite_run_dir: Path,
+    review_pool_root: Path | None = None,
+    approvals: Path | None = None,
+    stage: str = "dev",
+    overwrite: bool = False,
+    formal: bool = True,
+    allow_formal_overwrite: bool = False,
+) -> dict[str, Any]:
+    """把阶段配置运行、题目、P2 快照、标注与评分归档为不可变证据包。"""
+    normalized_stage, _ = _stage_profile(stage)
+    output_dir = Path(output_dir)
+    target_nonempty = output_dir.exists() and any(output_dir.iterdir())
+    if target_nonempty and not overwrite:
+        raise FileExistsError(
+            f"证据包目录已存在且非空：{output_dir}；"
+            "如确认覆盖请使用 overwrite=True"
+        )
+    if target_nonempty and overwrite:
+        existing_version = _existing_package_version(output_dir)
+        if (
+            existing_version == PACKAGE_VERSION
+            and not allow_formal_overwrite
+        ):
+            raise FileExistsError(
+                f"已存在正式证据包，拒绝覆盖：{output_dir}；"
+                "正式证据包默认不可变，确需替换请显式设置 "
+                "allow_formal_overwrite=True"
+            )
+    if formal and (approvals is None or review_pool_root is None):
+        raise ValueError(
+            "正式证据包必须提供批准记录与原始候选池；"
+            "非正式夹具请显式设置 formal=False"
+        )
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    staging_dir = Path(
+        tempfile.mkdtemp(
+            prefix=f".{output_dir.name}.staging-",
+            dir=str(output_dir.parent),
+        )
+    )
+    try:
+        result = _build_formal_evidence_package_into(
+            staging_dir,
+            run_dirs=run_dirs,
+            question_root=question_root,
+            annotations=annotations,
+            rewrite_run_dir=rewrite_run_dir,
+            review_pool_root=review_pool_root,
+            approvals=approvals,
+            stage=normalized_stage,
+            formal=formal,
+            final_output_dir=output_dir,
+        )
+        _replace_package_directory(staging_dir, output_dir)
+    except Exception:
+        shutil.rmtree(staging_dir, ignore_errors=True)
+        raise
+    return result
 
 
 def load_formal_manifest(package_dir: Path) -> dict[str, Any]:
@@ -1179,7 +1388,7 @@ def _rebuild_selection_report(
     )
 
 
-def verify_formal_evidence(
+def _verify_formal_evidence_basic(
     package_dir: Path, *, rebuild_report: bool = True
 ) -> dict[str, Any]:
     package_dir = Path(package_dir)
@@ -1372,6 +1581,664 @@ def verify_formal_evidence(
     }
 
 
+def _verify_package_consistency(
+    package_dir: Path,
+    manifest: Mapping[str, Any],
+    *,
+    formal: bool,
+) -> list[str]:
+    errors: list[str] = []
+    normalized_stage, profile = _stage_profile(
+        manifest.get("stage") or "dev"
+    )
+    expected_labels = list(profile["expected_config_labels"])
+    support_labels = list(profile["support_config_labels"])
+    question_count = manifest.get("question_count")
+    if isinstance(question_count, bool) or not isinstance(
+        question_count, int
+    ):
+        errors.append("清单 question_count 必须是整数")
+        question_count = 0
+    raw_question_ids = manifest.get("question_ids")
+    if not isinstance(raw_question_ids, list):
+        errors.append("清单 question_ids 必须是数组")
+        question_ids: list[str] = []
+    else:
+        if any(
+            not isinstance(item, str) or not item.strip()
+            for item in raw_question_ids
+        ):
+            errors.append("清单 question_ids 含无效题号")
+        question_ids = [str(item) for item in raw_question_ids]
+    if len(question_ids) != len(set(question_ids)):
+        errors.append("清单 question_ids 含重复题号")
+    if len(question_ids) != question_count:
+        errors.append(
+            f"清单 question_count={question_count} 与 "
+            f"question_ids 数量 {len(question_ids)} 不一致"
+        )
+    expected_ids = _expected_question_ids(normalized_stage)
+    if formal:
+        matches, detail = _question_id_set_matches(
+            question_ids, expected_ids
+        )
+        if not matches:
+            errors.append(
+                f"正式清单必须精确覆盖 {expected_ids[0]}～"
+                f"{expected_ids[-1]}（{EXPECTED_QUESTION_COUNT} 题）："
+                f"{detail}"
+            )
+    elif not question_ids:
+        errors.append("非正式清单也必须至少包含 1 道题")
+    expected_set = set(question_ids)
+    expected_count_for_ids = len(expected_set)
+
+    listed = {
+        str(entry.get("path")): entry
+        for entry in manifest.get("files") or []
+        if isinstance(entry, Mapping) and entry.get("path")
+    }
+
+    def listed_file(relative: Any, label: str) -> Path | None:
+        if not isinstance(relative, str) or not relative.strip():
+            errors.append(f"{label} 缺少路径")
+            return None
+        if relative not in listed:
+            errors.append(f"{label} 未列入清单：{relative}")
+        path = Path(package_dir) / relative
+        if not path.is_file():
+            errors.append(f"{label} 文件不存在：{relative}")
+            return None
+        return path
+
+    def read_checked_json(relative: Any, label: str) -> dict[str, Any] | None:
+        path = listed_file(relative, label)
+        if path is None:
+            return None
+        try:
+            return read_json_object(path, label)
+        except (OSError, ValueError) as error:
+            errors.append(f"{label} 无法读取：{error}")
+            return None
+
+    raw_runs = manifest.get("runs")
+    raw_support_runs = manifest.get("support_runs") or []
+    if not isinstance(raw_runs, list):
+        errors.append("清单 runs 必须是数组")
+        raw_runs = []
+    if not isinstance(raw_support_runs, list):
+        errors.append("清单 support_runs 必须是数组")
+        raw_support_runs = []
+    runs = [item for item in raw_runs if isinstance(item, Mapping)]
+    support_runs = [
+        item for item in raw_support_runs if isinstance(item, Mapping)
+    ]
+    if len(runs) != len(raw_runs):
+        errors.append("清单 runs 含非对象条目")
+    if len(support_runs) != len(raw_support_runs):
+        errors.append("清单 support_runs 含非对象条目")
+    run_count = manifest.get("run_count")
+    if isinstance(run_count, bool) or not isinstance(run_count, int):
+        errors.append("清单 run_count 必须是整数")
+    elif run_count != len(runs):
+        errors.append(
+            f"清单 run_count={run_count} 与 runs 数量 {len(runs)} 不一致"
+        )
+    support_run_count = manifest.get("support_run_count")
+    if support_run_count is not None:
+        if isinstance(support_run_count, bool) or not isinstance(
+            support_run_count, int
+        ):
+            errors.append("清单 support_run_count 必须是整数")
+        elif support_run_count != len(support_runs):
+            errors.append(
+                f"清单 support_run_count={support_run_count} 与 "
+                f"support_runs 数量 {len(support_runs)} 不一致"
+            )
+
+    # 题目归档必须逐题存在且题号一致。
+    split_name = "dev" if normalized_stage == "dev" else "val"
+    for question_id in sorted(expected_set):
+        candidates = (
+            f"questions/{split_name}/{question_id}.json",
+            f"questions/{question_id}.json",
+        )
+        found = [
+            relative
+            for relative in candidates
+            if relative in listed
+            and (Path(package_dir) / relative).is_file()
+        ]
+        if not found:
+            errors.append(f"缺少题目归档：{question_id}")
+            continue
+        payload = read_checked_json(found[0], f"题目 {question_id}")
+        if payload is not None and payload.get("id") != question_id:
+            errors.append(
+                f"题目归档 {found[0]} 的 id={payload.get('id')} "
+                f"与文件名 {question_id} 不一致"
+            )
+
+    # 标注与候选池。
+    review = manifest.get("review")
+    if not isinstance(review, Mapping):
+        review = {}
+        errors.append("清单缺少 review 对象")
+    annotation_rel = str(
+        review.get("annotation") or "review/annotation.json"
+    )
+    annotation = read_checked_json(annotation_rel, "归档标注")
+    if annotation is not None:
+        annotation_questions = annotation.get("questions")
+        if not isinstance(annotation_questions, Mapping):
+            errors.append("归档标注缺少 questions 对象")
+        elif set(annotation_questions) != expected_set:
+            errors.append(
+                "归档标注题号与清单不一致："
+                f"标注 {len(annotation_questions)} 题，"
+                f"清单 {len(expected_set)} 题"
+            )
+    pool_included = review.get("pool_included") is True
+    if formal and not pool_included:
+        errors.append("正式证据包缺少候选池（review.pool_included 必须为 true）")
+    pool_payload: dict[str, Any] | None = None
+    if pool_included or review.get("pool") or review.get("pool_manifest"):
+        pool_rel = review.get("pool")
+        pool_manifest_rel = review.get("pool_manifest")
+        pool_payload = read_checked_json(pool_rel, "归档候选池")
+        read_checked_json(pool_manifest_rel, "归档候选池清单")
+        if pool_payload is not None:
+            pool_questions = pool_payload.get("questions")
+            if not isinstance(pool_questions, Mapping):
+                errors.append("归档候选池缺少 questions 对象")
+            elif set(pool_questions) != expected_set:
+                errors.append(
+                    "归档候选池题号与清单不一致："
+                    f"候选池 {len(pool_questions)} 题，"
+                    f"清单 {len(expected_set)} 题"
+                )
+            review_pool_version = review.get("pool_version")
+            if (
+                review_pool_version is not None
+                and pool_payload.get("pool_version")
+                != review_pool_version
+            ):
+                errors.append("归档候选池 pool_version 与清单不一致")
+            source_count = review.get("source_question_count")
+            if (
+                isinstance(source_count, int)
+                and not isinstance(source_count, bool)
+                and source_count != expected_count_for_ids
+            ):
+                errors.append(
+                    f"清单 source_question_count={source_count} 与"
+                    f"题数 {expected_count_for_ids} 不一致"
+                )
+
+    # 批准记录。
+    approvals = manifest.get("approvals")
+    if approvals is None:
+        if formal:
+            errors.append("正式证据包缺少批准记录（approvals）")
+    elif not isinstance(approvals, Mapping):
+        errors.append("清单 approvals 必须是对象")
+    else:
+        approvals_rel = approvals.get("path")
+        approvals_path = listed_file(approvals_rel, "批准记录")
+        if approvals_path is not None:
+            actual_sha = raw_file_sha256(approvals_path)
+            if approvals.get("file_sha256") != actual_sha:
+                errors.append("批准记录文件摘要与清单不一致")
+
+    # P2 改写批次。
+    rewrites = manifest.get("rewrites")
+    rewrite_run_ids = manifest.get("rewrite_run_ids")
+    if not isinstance(rewrites, list) or not rewrites:
+        errors.append("清单缺少 rewrites 改写记录")
+        rewrites = []
+    if not isinstance(rewrite_run_ids, list):
+        errors.append("清单 rewrite_run_ids 必须是数组")
+        rewrite_run_ids = []
+    if len(rewrite_run_ids) != len(set(map(str, rewrite_run_ids))):
+        errors.append("清单 rewrite_run_ids 含重复运行")
+    seen_rewrite_ids: list[str] = []
+    for index, rewrite in enumerate(rewrites):
+        if not isinstance(rewrite, Mapping):
+            errors.append(f"清单 rewrites[{index}] 必须是对象")
+            continue
+        rewrite_run_id = str(rewrite.get("run_id") or "").strip()
+        if not rewrite_run_id:
+            errors.append(f"清单 rewrites[{index}] 缺少 run_id")
+            continue
+        seen_rewrite_ids.append(rewrite_run_id)
+        ids_ok, ids_detail = _question_id_set_matches(
+            rewrite.get("question_ids"), question_ids
+        )
+        if not ids_ok:
+            errors.append(
+                f"改写批次 {rewrite_run_id} 的清单题号不一致：{ids_detail}"
+            )
+        summary_rel = rewrite.get("summary")
+        summary_payload = read_checked_json(
+            summary_rel, f"改写摘要 {rewrite_run_id}"
+        )
+        if summary_payload is not None:
+            if summary_payload.get("run_id") not in (
+                None,
+                rewrite_run_id,
+            ):
+                errors.append(f"改写摘要 {rewrite_run_id} 的 run_id 不一致")
+            if (
+                summary_payload.get("run_version")
+                != rewrite.get("run_version")
+            ):
+                errors.append(
+                    f"改写摘要 {rewrite_run_id} 的 run_version 不一致"
+                )
+            planned_ok, planned_detail = _question_id_set_matches(
+                summary_payload.get("planned_question_ids"), question_ids
+            )
+            if not planned_ok:
+                errors.append(
+                    f"改写摘要 {rewrite_run_id} 计划题号不一致："
+                    f"{planned_detail}"
+                )
+            planned = summary_payload.get("planned")
+            if (
+                isinstance(planned, int)
+                and not isinstance(planned, bool)
+                and planned != expected_count_for_ids
+            ):
+                errors.append(
+                    f"改写摘要 {rewrite_run_id} planned={planned} "
+                    f"与题数 {expected_count_for_ids} 不一致"
+                )
+        for question_id in sorted(expected_set):
+            snapshot_rel = (
+                f"rewrites/{rewrite_run_id}/questions/"
+                f"{question_id}.json"
+            )
+            snapshot = read_checked_json(
+                snapshot_rel, f"改写快照 {rewrite_run_id}/{question_id}"
+            )
+            if snapshot is None:
+                continue
+            if snapshot.get("question_id") not in (None, question_id):
+                errors.append(
+                    f"改写快照 {rewrite_run_id}/{question_id} "
+                    "的题号不一致"
+                )
+            if snapshot.get("run_id") not in (None, rewrite_run_id):
+                errors.append(
+                    f"改写快照 {rewrite_run_id}/{question_id} "
+                    "的运行 ID 不一致"
+                )
+    if set(map(str, rewrite_run_ids)) != set(seen_rewrite_ids):
+        errors.append("清单 rewrite_run_ids 与 rewrites 记录不一致")
+
+    # 运行、结果、摘要与重排来源。
+    combined_runs = runs + support_runs
+    seen_run_ids: set[str] = set()
+    run_by_id: dict[str, Mapping[str, Any]] = {}
+    run_summaries: dict[str, Mapping[str, Any]] = {}
+    summary_paths: dict[str, Path] = {}
+    result_payloads: dict[tuple[str, str], Mapping[str, Any]] = {}
+    for kind, items in (
+        ("计分", runs),
+        ("支持", support_runs),
+    ):
+        for record in items:
+            run_id = str(record.get("run_id") or "").strip()
+            if not run_id:
+                errors.append(f"{kind}运行缺少 run_id")
+                continue
+            if run_id in seen_run_ids:
+                errors.append(f"清单运行 ID 重复：{run_id}")
+                continue
+            seen_run_ids.add(run_id)
+            run_by_id[run_id] = record
+            ids_ok, ids_detail = _question_id_set_matches(
+                record.get("question_ids"), question_ids
+            )
+            if not ids_ok:
+                errors.append(
+                    f"运行 {run_id} 的 manifest question_ids 不一致："
+                    f"{ids_detail}"
+                )
+            summary_rel = record.get("summary")
+            expected_summary_rel = (
+                f"runs/retrieval/{run_id}/summary.json"
+            )
+            if summary_rel != expected_summary_rel:
+                errors.append(
+                    f"运行 {run_id} 的 summary 路径不符合约定："
+                    f"{summary_rel}"
+                )
+            summary = read_checked_json(
+                summary_rel, f"运行摘要 {run_id}"
+            )
+            if summary is not None:
+                run_summaries[run_id] = summary
+                summary_path = Path(package_dir) / str(summary_rel)
+                if summary_path.is_file():
+                    summary_paths[run_id] = summary_path
+                if summary.get("run_id") not in (None, run_id):
+                    errors.append(f"运行摘要 {run_id} 的 run_id 不一致")
+                if summary.get("run_version") != record.get(
+                    "run_version"
+                ):
+                    errors.append(
+                        f"运行摘要 {run_id} 的 run_version 不一致"
+                    )
+                summary_protocol = str(
+                    summary.get("protocol") or ""
+                ).strip().upper()
+                if summary_protocol != str(
+                    record.get("protocol") or ""
+                ).strip().upper():
+                    errors.append(
+                        f"运行摘要 {run_id} 的 protocol 不一致"
+                    )
+                summary_method = str(
+                    summary.get("method") or ""
+                ).strip().lower()
+                if summary_method != str(
+                    record.get("method") or ""
+                ).strip().lower():
+                    errors.append(
+                        f"运行摘要 {run_id} 的 method 不一致"
+                    )
+                try:
+                    summary_base_method, summary_rerank = _parse_method(
+                        summary_method
+                    )
+                except ValueError as error:
+                    errors.append(
+                        f"运行摘要 {run_id} 的 method 无效：{error}"
+                    )
+                else:
+                    if summary_base_method != str(
+                        record.get("base_method") or ""
+                    ).strip().lower():
+                        errors.append(
+                            f"运行摘要 {run_id} 的 base_method 不一致"
+                        )
+                    summary_rerank_enabled = bool(
+                        summary_rerank
+                        or summary.get("rerank_enabled") is True
+                    )
+                    if summary_rerank_enabled != (
+                        record.get("rerank_enabled") is True
+                    ):
+                        errors.append(
+                            f"运行摘要 {run_id} 的 rerank_enabled 不一致"
+                        )
+                try:
+                    expected_label = _config_label(
+                        str(record.get("protocol") or ""),
+                        str(record.get("method") or ""),
+                    )
+                except ValueError as error:
+                    errors.append(
+                        f"运行 {run_id} 的配置标识无效：{error}"
+                    )
+                else:
+                    if record.get("config_label") != expected_label:
+                        errors.append(
+                            f"运行 {run_id} 的 config_label 与协议/"
+                            "方法不一致"
+                        )
+                planned_ok, planned_detail = _question_id_set_matches(
+                    summary.get("planned_question_ids"), question_ids
+                )
+                if not planned_ok:
+                    errors.append(
+                        f"运行摘要 {run_id} 计划题号不一致：{planned_detail}"
+                    )
+                planned = summary.get("planned")
+                if (
+                    isinstance(planned, int)
+                    and not isinstance(planned, bool)
+                    and planned != expected_count_for_ids
+                ):
+                    errors.append(
+                        f"运行摘要 {run_id} planned={planned} "
+                        f"与题数 {expected_count_for_ids} 不一致"
+                    )
+            result_files = record.get("result_files")
+            if not isinstance(result_files, Mapping):
+                errors.append(f"运行 {run_id} 缺少 result_files 对象")
+                continue
+            if set(map(str, result_files)) != expected_set:
+                errors.append(
+                    f"运行 {run_id} 的 result_files 题号与清单不一致"
+                )
+            for question_id in sorted(expected_set):
+                relative = result_files.get(question_id)
+                expected_relative = (
+                    f"runs/retrieval/{run_id}/questions/"
+                    f"{question_id}.json"
+                )
+                if relative != expected_relative:
+                    errors.append(
+                        f"运行 {run_id} 的 {question_id} 结果路径"
+                        f"不符合约定：{relative}"
+                    )
+                payload = read_checked_json(
+                    relative, f"运行结果 {run_id}/{question_id}"
+                )
+                if payload is None:
+                    continue
+                result_payloads[(run_id, question_id)] = payload
+                if payload.get("question_id") not in (
+                    None,
+                    question_id,
+                ):
+                    errors.append(
+                        f"运行结果 {run_id}/{question_id} 的题号不一致"
+                    )
+                if payload.get("run_id") not in (None, run_id):
+                    errors.append(
+                        f"运行结果 {run_id}/{question_id} 的运行 ID 不一致"
+                    )
+                leaked = _body_field_paths(payload)
+                if leaked:
+                    errors.append(
+                        f"紧凑结果残留正文字段：{relative} "
+                        f"含 {','.join(leaked[:3])}"
+                    )
+
+    scoring_labels = [
+        str(record.get("config_label") or "") for record in runs
+    ]
+    if Counter(scoring_labels) != Counter(expected_labels):
+        errors.append(
+            "清单计分运行配置不符：期望 "
+            f"{expected_labels}，实际 {scoring_labels}"
+        )
+    support_seen_labels = [
+        str(record.get("config_label") or "") for record in support_runs
+    ]
+    if support_labels:
+        if Counter(support_seen_labels) != Counter(support_labels):
+            errors.append(
+                "清单支持运行配置不符：期望 "
+                f"{support_labels}，实际 {support_seen_labels}"
+            )
+    elif support_seen_labels:
+        errors.append("开发集证据包不应包含支持运行")
+
+    rerank_checks = 0
+    for run_id, record in run_by_id.items():
+        if record.get("rerank_enabled") is not True:
+            continue
+        source_run_id = str(record.get("source_run_id") or "").strip()
+        if not source_run_id:
+            errors.append(f"重排运行 {run_id} 缺少 source_run_id")
+            continue
+        source_record = run_by_id.get(source_run_id)
+        if source_record is None:
+            errors.append(
+                f"重排运行 {run_id} 的来源运行不在包内：{source_run_id}"
+            )
+            continue
+        if source_record.get("rerank_enabled") is True:
+            errors.append(
+                f"重排运行 {run_id} 的来源也是重排运行：{source_run_id}"
+            )
+            continue
+        if (
+            str(source_record.get("protocol") or "")
+            != str(record.get("protocol") or "")
+            or str(source_record.get("base_method") or "")
+            != str(record.get("base_method") or "")
+        ):
+            errors.append(
+                f"重排运行 {run_id} 的来源配置不匹配：{source_run_id}"
+            )
+            continue
+        rerank_summary = run_summaries.get(run_id)
+        source_summary_path = summary_paths.get(source_run_id)
+        if rerank_summary is not None:
+            source_info = rerank_summary.get("source_run")
+            if not isinstance(source_info, Mapping):
+                errors.append(
+                    f"重排运行 {run_id} 的摘要缺少 source_run"
+                )
+            else:
+                if source_info.get("run_id") != source_run_id:
+                    errors.append(
+                        f"重排运行 {run_id} 的摘要来源运行 ID 不一致"
+                    )
+                if source_info.get("run_version") != source_record.get(
+                    "run_version"
+                ):
+                    errors.append(
+                        f"重排运行 {run_id} 的摘要来源版本不一致"
+                    )
+                if source_summary_path is not None:
+                    expected_summary_sha = raw_file_sha256(
+                        source_summary_path
+                    )
+                    if (
+                        source_info.get("summary_sha256")
+                        != expected_summary_sha
+                    ):
+                        errors.append(
+                            f"重排运行 {run_id} 的摘要来源摘要不一致"
+                        )
+        for question_id in sorted(expected_set):
+            rerank_payload = result_payloads.get((run_id, question_id))
+            source_payload = result_payloads.get(
+                (source_run_id, question_id)
+            )
+            if rerank_payload is None or source_payload is None:
+                continue
+            if rerank_payload.get("source_run_id") not in (
+                None,
+                source_run_id,
+            ):
+                errors.append(
+                    f"重排结果 {run_id}/{question_id} 的来源运行 ID 不一致"
+                )
+            if rerank_payload.get("source_run_version") not in (
+                None,
+                source_record.get("run_version"),
+            ):
+                errors.append(
+                    f"重排结果 {run_id}/{question_id} 的来源版本不一致"
+                )
+            source_result_sha = rerank_payload.get(
+                "source_result_sha256"
+            )
+            if (
+                not isinstance(source_result_sha, str)
+                or len(source_result_sha) != 64
+                or any(
+                    character not in "0123456789abcdef"
+                    for character in source_result_sha
+                )
+            ):
+                errors.append(
+                    f"重排结果 {run_id}/{question_id} 缺少有效的"
+                    " source_result_sha256"
+                )
+            try:
+                rerank_candidates = _chunk_ids(
+                    rerank_payload.get("candidates", []), "重排候选"
+                )
+                source_candidates = _chunk_ids(
+                    source_payload.get("candidates", []), "来源候选"
+                )
+            except ValueError as error:
+                errors.append(
+                    f"重排来源候选无效：{run_id}/{question_id}：{error}"
+                )
+                continue
+            if rerank_candidates != source_candidates:
+                errors.append(
+                    f"重排运行 {run_id} 的 {question_id} 候选序列"
+                    f"与来源 {source_run_id} 不一致"
+                )
+            rerank_checks += 1
+    preflight = manifest.get("preflight")
+    if isinstance(preflight, Mapping):
+        if "question_count" in preflight and (
+            preflight.get("question_count") != question_count
+        ):
+            errors.append("清单 preflight.question_count 与题数不一致")
+        if (
+            "config_count" in preflight
+            and preflight.get("config_count") != len(runs)
+        ):
+            errors.append("清单 preflight.config_count 与计分运行数不一致")
+        if (
+            "support_count" in preflight
+            and preflight.get("support_count") != len(support_runs)
+        ):
+            errors.append("清单 preflight.support_count 与支持运行数不一致")
+        if (
+            "rerank_source_checks" in preflight
+            and preflight.get("rerank_source_checks") != rerank_checks
+        ):
+            errors.append(
+                "清单 preflight.rerank_source_checks 与重排来源核对数不一致"
+            )
+    if pool_payload is not None:
+        leaked = _body_field_paths(pool_payload)
+        if leaked:
+            errors.append(
+                "候选池残留正文字段：" + ",".join(leaked[:3])
+            )
+    return errors
+
+
+def verify_formal_evidence(
+    package_dir: Path,
+    *,
+    rebuild_report: bool = True,
+    formal: bool = True,
+) -> dict[str, Any]:
+    package_dir = Path(package_dir)
+    basic = _verify_formal_evidence_basic(
+        package_dir, rebuild_report=rebuild_report
+    )
+    manifest = load_formal_manifest(package_dir)
+    extra_errors = _verify_package_consistency(
+        package_dir, manifest, formal=formal
+    )
+    errors = list(basic.get("errors") or []) + extra_errors
+    result = dict(basic)
+    result.update(
+        {
+            "ok": not errors,
+            "errors": errors,
+            "formal": formal,
+        }
+    )
+    return result
+
+
 def replay_formal_evidence(
     package_dir: Path, *, check_report_id: bool = True
 ) -> dict[str, Any]:
@@ -1434,6 +2301,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--run", dest="run_dirs", action="append", type=Path, required=True
     )
     preflight.add_argument("--stage", default="dev")
+    preflight.add_argument(
+        "--allow-non-formal",
+        action="store_true",
+        help="允许用于单元测试或演练的非正式小样本",
+    )
 
     build = actions.add_parser(
         "build", help="生成正式开发/验证集证据包并自检"
@@ -1449,9 +2321,24 @@ def build_parser() -> argparse.ArgumentParser:
     build.add_argument("--approvals", type=Path, default=None)
     build.add_argument("--stage", default="dev")
     build.add_argument("--overwrite", action="store_true")
+    build.add_argument(
+        "--allow-formal-overwrite",
+        action="store_true",
+        help="显式允许替换已存在的正式证据包",
+    )
+    build.add_argument(
+        "--allow-non-formal",
+        action="store_true",
+        help="允许用于单元测试或演练的非正式小样本",
+    )
 
     verify = actions.add_parser("verify", help="校验证据包完整性与重放一致性")
     verify.add_argument("package_dir", type=Path)
+    verify.add_argument(
+        "--allow-non-formal",
+        action="store_true",
+        help="按非正式小样本校验证据包",
+    )
 
     replay = actions.add_parser("replay", help="仅凭证据包重放统一评分报告")
     replay.add_argument("package_dir", type=Path)
@@ -1474,6 +2361,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 question_root=args.question_root,
                 rewrite_run_dir=args.rewrite_run_dir,
                 stage=args.stage,
+                formal=not args.allow_non_formal,
             )
             if not result["ok"]:
                 print(format_preflight(result))
@@ -1493,6 +2381,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 approvals=args.approvals,
                 stage=args.stage,
                 overwrite=args.overwrite,
+                formal=not args.allow_non_formal,
+                allow_formal_overwrite=args.allow_formal_overwrite,
             )
             print(
                 f"正式证据包：{result['package_dir']}；"
@@ -1503,7 +2393,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return 0
         if args.action == "verify":
-            result = verify_formal_evidence(args.package_dir)
+            result = verify_formal_evidence(
+                args.package_dir,
+                formal=not args.allow_non_formal,
+            )
             print(format_formal_verification(result))
             return 0 if result["ok"] else 1
         if args.action == "replay":

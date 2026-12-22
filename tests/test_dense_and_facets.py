@@ -21,11 +21,11 @@ def test_faiss_cosine_keeps_block_ids_and_limits_short_results():
         index.search(np.zeros(2))
 
 
-def test_dev001_mapping_and_complementary_evidence():
+def test_dev001_mapping_and_complementary_evidence(dev001_text_dir):
     path = PROJECT_ROOT / "data/retrieval/dev/DEV-001.json"
     question = json.loads(path.read_text(encoding="utf-8"))
     chunks = load_chunk_records()
-    mapped = map_evidence(question, chunks)
+    mapped = map_evidence(question, chunks, text_dir=dev001_text_dir)
     by_start = {
         chunk["line_start"]: mapped[chunk["chunk_id"]]
         for chunk in chunks if chunk["chunk_id"] in mapped

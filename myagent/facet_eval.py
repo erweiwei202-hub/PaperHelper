@@ -10,14 +10,19 @@ from myagent.chunking import clean_fragment
 from myagent.corpus import DEFAULT_TEXT_DIR
 
 
-def map_evidence(question: dict, chunks: Sequence[dict]) -> dict[str, set[str]]:
+def map_evidence(
+    question: dict,
+    chunks: Sequence[dict],
+    text_dir: Path = DEFAULT_TEXT_DIR,
+) -> dict[str, set[str]]:
     """仅返回已有原文支持的映射，其余块留给候选池复核。"""
+    text_dir = Path(text_dir)
     mapped: dict[str, set[str]] = {}
     sources = {}
     for paper in question["paper_ids"]:
         if not paper or Path(paper).name != paper:
             raise ValueError("论文 ID 无效")
-        path = DEFAULT_TEXT_DIR / f"{paper}.txt"
+        path = text_dir / f"{paper}.txt"
         sources[paper] = path.read_text(encoding="utf-8").splitlines()
 
     for item in question["evidence"]:

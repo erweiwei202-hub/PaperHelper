@@ -20,7 +20,7 @@ from myagent.bge import (
     BgeEncoder,
 )
 from myagent.chunk_store import DEFAULT_CHUNKS_PATH, load_chunk_records
-from myagent.corpus import PROJECT_ROOT
+from myagent.corpus import DEFAULT_TEXT_DIR, PROJECT_ROOT
 from myagent.dense import DenseIndex, normalize_vectors
 from myagent.facet_eval import map_evidence
 from myagent.runtime import peak_working_set_bytes
@@ -47,10 +47,11 @@ def _first_unused(
 def select_smoke_documents(
     question: dict,
     chunks: list[dict],
+    text_dir: Path = DEFAULT_TEXT_DIR,
 ) -> list[dict]:
     """为 DEV-001 选择两个支持块和三个具名来源的干扰块。"""
     by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
-    mapped = map_evidence(question, chunks)
+    mapped = map_evidence(question, chunks, text_dir=text_dir)
     ordered_supports = sorted(
         mapped,
         key=lambda chunk_id: (-len(mapped[chunk_id]), chunk_id),

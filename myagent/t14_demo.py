@@ -335,6 +335,19 @@ def _relative_path(path: Path, root: Path) -> str:
         return Path(path).as_posix()
 
 
+def _resolve_source_path(
+    source_path: Any, *, project_root: Path | None = None
+) -> Path:
+    path = Path(str(source_path or ""))
+    if path.is_absolute():
+        return path
+    root = Path(PROJECT_ROOT if project_root is None else project_root)
+    rooted = root / path
+    if rooted.is_file() or not path.is_file():
+        return rooted
+    return path
+
+
 def _hit_from_record(record: Mapping[str, Any], *, rank: int) -> dict[str, Any]:
     text = str(record["text"])
     return {
@@ -438,7 +451,7 @@ def _summarize_turn(
         )
         citations_resolved = all(
             citation.get("source_line_count", 0) > 0
-            and Path(str(citation.get("source_path", ""))).is_file()
+            and _resolve_source_path(citation.get("source_path")).is_file()
             for citation in citations
         )
     else:

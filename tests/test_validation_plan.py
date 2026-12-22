@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -388,6 +389,331 @@ def test_validation_plan_cli_build_and_verify(
     assert failed_code == 1
     output = capsys.readouterr().out
     assert "T12 验证冻结计划校验：失败" in output
+
+
+def test_validate_frozen_text_tree_rejects_inconsistent_snapshot():
+    from myagent.validation_plan import _validate_frozen_text_tree
+
+    manifest_lf = "a" * 64
+    raw_sha = "b" * 64
+    frozen = {
+        "path": "reference/corpus/papers/text",
+        "paper_count": 20,
+        "t11_observed_raw_sha256": [raw_sha],
+        "manifest_normalized_lf_tree_sha256": manifest_lf,
+        "local_status": "verified",
+        "raw_tree_sha256": raw_sha,
+        "crlf_tree_sha256": raw_sha,
+        "lf_tree_sha256": manifest_lf,
+        "matches_t11": True,
+    }
+    assert _validate_frozen_text_tree(
+        frozen,
+        manifest_lf_tree=manifest_lf,
+        t11_text_tree=[raw_sha],
+    ) == frozen
+
+    bad_lf = {**frozen, "lf_tree_sha256": "c" * 64}
+    with pytest.raises(ValueError, match="LF 树摘要"):
+        _validate_frozen_text_tree(
+            bad_lf,
+            manifest_lf_tree=manifest_lf,
+            t11_text_tree=[raw_sha],
+        )
+    bad_observed = {**frozen, "t11_observed_raw_sha256": ["d" * 64]}
+    with pytest.raises(ValueError, match="T11 观测摘要"):
+        _validate_frozen_text_tree(
+            bad_observed,
+            manifest_lf_tree=manifest_lf,
+            t11_text_tree=[raw_sha],
+        )
+    bad_count = {**frozen, "paper_count": 19}
+    with pytest.raises(ValueError, match="论文数"):
+        _validate_frozen_text_tree(
+            bad_count,
+            manifest_lf_tree=manifest_lf,
+            t11_text_tree=[raw_sha],
+        )
+    offline = {
+        **frozen,
+        "local_status": "not_present",
+        "raw_tree_sha256": None,
+        "crlf_tree_sha256": None,
+        "matches_t11": None,
+    }
+    assert _validate_frozen_text_tree(
+        offline,
+        manifest_lf_tree=manifest_lf,
+        t11_text_tree=[raw_sha],
+    ) == offline
+
+
+def test_reconcile_local_text_tree_accepts_equivalent_line_endings():
+    from myagent.validation_plan import _reconcile_local_text_tree
+
+    manifest_lf = "a" * 64
+    t11_crlf = "b" * 64
+    frozen = {
+        "path": "reference/corpus/papers/text",
+        "paper_count": 20,
+        "t11_observed_raw_sha256": [t11_crlf],
+        "manifest_normalized_lf_tree_sha256": manifest_lf,
+        "local_status": "verified",
+        "raw_tree_sha256": t11_crlf,
+        "crlf_tree_sha256": t11_crlf,
+        "lf_tree_sha256": manifest_lf,
+        "matches_t11": True,
+    }
+    reconciled = _reconcile_local_text_tree(
+        frozen,
+        manifest_lf_tree=manifest_lf,
+        t11_text_tree=[t11_crlf],
+        raw_tree=manifest_lf,
+        crlf_tree=t11_crlf,
+        lf_tree=manifest_lf,
+    )
+    assert reconciled == frozen
+
+    offline = {
+        **frozen,
+        "local_status": "not_present",
+        "raw_tree_sha256": None,
+        "crlf_tree_sha256": None,
+        "matches_t11": None,
+    }
+    assert (
+        _reconcile_local_text_tree(
+            offline,
+            manifest_lf_tree=manifest_lf,
+            t11_text_tree=[t11_crlf],
+            raw_tree=manifest_lf,
+            crlf_tree=t11_crlf,
+            lf_tree=manifest_lf,
+        )
+        == offline
+    )
+
+    bad_frozen = {**frozen, "raw_tree_sha256": "d" * 64}
+    with pytest.raises(ValueError, match="行尾变体"):
+        _reconcile_local_text_tree(
+            bad_frozen,
+            manifest_lf_tree=manifest_lf,
+            t11_text_tree=[t11_crlf],
+            raw_tree=manifest_lf,
+            crlf_tree=t11_crlf,
+            lf_tree=manifest_lf,
+        )
+
+
+def test_collect_corpus_snapshot_offline_and_require_local_text(tmp_path):
+    from myagent.validation_plan import _collect_corpus_snapshot
+
+    root = Path(__file__).resolve().parents[1]
+    official_plan_path = root / "data" / "retrieval" / "validation-plan-v1.json"
+    if not official_plan_path.is_file():
+        pytest.skip("缺少 T12 官方冻结计划")
+    official_plan = _read_json(official_plan_path)
+    source_root = tmp_path / "source"
+    for relative in (
+        "configs/chunking.json",
+        "configs/bm25.json",
+        "corpus/manifest.json",
+        "corpus/chunks.jsonl",
+        "corpus/bm25_manifest.json",
+        "reference/corpus/papers_meta.jsonl",
+    ):
+        destination = source_root / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / relative, destination)
+    bank = _read_json(root / "data" / "retrieval" / "bank_manifest.json")
+    observed = official_plan["source_hash_audit"]["observed_hash_sets"]
+    frozen_tree = official_plan["inputs"]["corpus"]["text_tree"]
+    snapshot = _collect_corpus_snapshot(
+        source_root,
+        bank,
+        observed,
+        frozen_text_tree=frozen_tree,
+    )
+    assert snapshot["text_tree"] == frozen_tree
+    assert any("离线校验" in warning for warning in snapshot["warnings"])
+    with pytest.raises(FileNotFoundError, match="require-local-text"):
+        _collect_corpus_snapshot(
+            source_root,
+            bank,
+            observed,
+            frozen_text_tree=frozen_tree,
+            require_local_text=True,
+        )
+
+
+def _write_bundle_with_selection(
+    bundle_root: Path,
+    *,
+    plan: dict,
+    selection: dict,
+) -> tuple[Path, Path, Path]:
+    plan_path = bundle_root / "data" / "retrieval" / "plan.json"
+    manifest_path = bundle_root / "data" / "retrieval" / "plan.manifest.json"
+    selection_path = (
+        bundle_root / "data" / "retrieval" / "reports" / "selection.json"
+    )
+    _write_json(plan_path, plan)
+    _write_json(selection_path, selection)
+    plan_bytes = plan_path.read_bytes()
+    selection_bytes = selection_path.read_bytes()
+    manifest = {
+        "schema_version": 1,
+        "manifest_version": "validation-plan-manifest-v1",
+        "plan_id": plan.get("plan_id"),
+        "generated_at": plan.get("generated_at"),
+        "plan": {
+            "path": "data/retrieval/plan.json",
+            "bytes": len(plan_bytes),
+            "sha256": hashlib.sha256(plan_bytes).hexdigest(),
+            "canonical_sha256": canonical_sha256(plan),
+        },
+        "selection_analysis": {
+            "path": "data/retrieval/reports/selection.json",
+            "bytes": len(selection_bytes),
+            "sha256": hashlib.sha256(selection_bytes).hexdigest(),
+            "canonical_sha256": canonical_sha256(selection),
+            "analysis_id": selection.get("analysis_id"),
+        },
+    }
+    _write_json(manifest_path, manifest)
+    return plan_path, manifest_path, selection_path
+
+
+def test_verify_resolves_selection_copy_and_requires_local_text_when_asked(
+    tmp_path, monkeypatch
+):
+    import myagent.validation_plan as validation_plan
+
+    payloads = _fake_build_payloads(
+        generated_at="2026-12-22T00:00:00+00:00"
+    )
+    bundle = tmp_path / "bundle"
+    plan_path, manifest_path, selection_path = _write_bundle_with_selection(
+        bundle,
+        plan=payloads["plan"],
+        selection=payloads["selection_analysis"],
+    )
+    decoy_root = tmp_path / "global"
+    _write_json(
+        decoy_root / "data" / "retrieval" / "reports" / "selection.json",
+        {**payloads["selection_analysis"], "note": "decoy"},
+    )
+    monkeypatch.setattr(validation_plan, "PROJECT_ROOT", decoy_root)
+    monkeypatch.setattr(
+        validation_plan, "_build_payloads", _fake_build_payloads
+    )
+    verified = validation_plan.verify_validation_plan(
+        plan_path,
+        manifest_path=manifest_path,
+        source_root=bundle,
+    )
+    assert verified["ok"] is True, verified["errors"]
+    assert Path(verified["selection_analysis_path"]) == selection_path
+
+    required = validation_plan.verify_validation_plan(
+        plan_path,
+        manifest_path=manifest_path,
+        source_root=bundle,
+        require_local_text=True,
+    )
+    assert required["ok"] is False
+    failed_names = {
+        check["name"] for check in required["failed_checks"]
+    }
+    assert "local_text_required" in failed_names
+
+    _write_json(selection_path, {**payloads["selection_analysis"], "note": "bad"})
+    failed = validation_plan.verify_validation_plan(
+        plan_path,
+        manifest_path=manifest_path,
+        source_root=bundle,
+    )
+    assert failed["ok"] is False
+    assert any(
+        check["name"] == "selection_analysis_sha256"
+        for check in failed["failed_checks"]
+    )
+
+
+def test_verify_accepts_known_legacy_run_command_template_only(
+    tmp_path, monkeypatch
+):
+    import myagent.validation_plan as validation_plan
+
+    selection = _fake_build_payloads(
+        generated_at="2026-12-22T00:00:00+00:00"
+    )["selection_analysis"]
+
+    def plan_with(prechecks):
+        body = {
+            "schema_version": 1,
+            "plan_version": "validation-plan-v1",
+            "generated_at": "2026-12-22T00:00:00+00:00",
+            "stage": "t12-selection-and-validation-freeze",
+            "status": "frozen_not_run",
+            "note": "ok",
+            "t13_experiment_card": {
+                "run_commands": {"prechecks": prechecks}
+            },
+        }
+        plan_id = canonical_sha256(body)
+        return {
+            "schema_version": 1,
+            "plan_version": "validation-plan-v1",
+            "plan_id": plan_id,
+            **{
+                key: value
+                for key, value in body.items()
+                if key not in {"schema_version", "plan_version"}
+            },
+        }
+
+    legacy_plan = plan_with(
+        [
+            "cd /d E:\\Myagent",
+            "chcp 65001 >nul",
+            'set "PY=E:\\Myagent\\.venv\\Scripts\\python.exe"',
+        ]
+    )
+    new_plan = plan_with(
+        [
+            "cd /d .",
+            "chcp 65001 >nul",
+            'set "PY=.venv\\Scripts\\python.exe"',
+        ]
+    )
+    bundle = tmp_path / "bundle"
+    plan_path, manifest_path, _ = _write_bundle_with_selection(
+        bundle,
+        plan=legacy_plan,
+        selection=selection,
+    )
+
+    def rebuilt_payloads(**_kwargs):
+        return {
+            "plan": new_plan,
+            "plan_id": new_plan["plan_id"],
+            "selection_analysis": selection,
+            "selection_analysis_id": selection["analysis_id"],
+            "warnings": [],
+        }
+
+    monkeypatch.setattr(
+        validation_plan, "_build_payloads", rebuilt_payloads
+    )
+    verified = validation_plan.verify_validation_plan(
+        plan_path,
+        manifest_path=manifest_path,
+        source_root=bundle,
+    )
+    assert verified["ok"] is True, verified["errors"]
+    names = {check["name"] for check in verified["checks"]}
+    assert "run_command_template_compatibility" in names
 
 
 def test_real_t12_build_freezes_four_configs_and_240_combinations(

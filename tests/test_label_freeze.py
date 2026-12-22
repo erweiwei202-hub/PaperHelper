@@ -2312,6 +2312,131 @@ def test_formal_profile_freezes_without_pilot_confirmed_cases(tmp_path):
     )
     assert "来源配置：`formal`" in markdown
     assert "正式标注冻结验收" in markdown
+    assert "默认检索路径" in frozen["quality_report"]["acceptance"][
+        "formal_selection_reason"
+    ]
+
+
+def test_formal_val_profile_uses_validation_wording_and_legacy_verify_switch(
+    tmp_path: Path,
+) -> None:
+    from myagent.cli import build_parser
+    from myagent.label_freeze import (
+        build_frozen_annotation,
+        verify_frozen_artifacts,
+        write_frozen_artifacts,
+    )
+
+    parser = build_parser()
+    assert (
+        parser.parse_args(
+            ["label-freeze", "verify"]
+        ).allow_legacy_split_wording
+        is False
+    )
+    assert (
+        parser.parse_args(
+            [
+                "label-freeze",
+                "verify",
+                "--allow-legacy-split-wording",
+            ]
+        ).allow_legacy_split_wording
+        is True
+    )
+
+    fixture = build_fixture(tmp_path)
+    kwargs = _build_kwargs(fixture)
+    kwargs.update(
+        {
+            "confirmed_cases": None,
+            "confirmed_annotation": None,
+            "source_profile": "formal",
+            "evidence_stage": "validation",
+            "split": "val",
+            "annotation_version": 1,
+        }
+    )
+    frozen = build_frozen_annotation(**kwargs)
+    assert frozen["ok"] is True
+    report = frozen["quality_report"]
+    assert report["split"] == "val"
+    assert report["source_profile"] == "formal"
+    assert "独立验证集（VAL）" in report["acceptance"][
+        "formal_selection_reason"
+    ]
+    assert "T12" not in report["acceptance"]["formal_selection_reason"]
+    assert report["limitations"][-1] == (
+        "本冻结覆盖独立验证集；若题面、证据映射或标注随后修订，"
+        "必须保留旧版并另建版本，不能据此宣称完全未触碰验证集。"
+    )
+
+    current_root = tmp_path / "formal-val-current"
+    assert write_frozen_artifacts(
+        frozen, output_root=current_root
+    )["ok"] is True
+    assert verify_frozen_artifacts(
+        frozen, output_root=current_root
+    )["ok"] is True
+
+    legacy_report = copy.deepcopy(report)
+    legacy_report["acceptance"]["formal_selection_reason"] = (
+        "本次冻结只覆盖当前正式划分的统一标注；默认检索路径、参数与"
+        "提示词仍需 T12 决策，独立验证需 T13 单独建池、冻结并运行。"
+    )
+    legacy_report["limitations"][-1] = (
+        "正式开发集结果不构成独立验证；T12 选择与 T13 验证须分别记录。"
+    )
+    legacy_frozen = copy.deepcopy(frozen)
+    legacy_frozen["quality_report"] = legacy_report
+    legacy_root = tmp_path / "formal-val-legacy"
+    assert write_frozen_artifacts(
+        legacy_frozen, output_root=legacy_root
+    )["ok"] is True
+
+    strict = verify_frozen_artifacts(frozen, output_root=legacy_root)
+    assert strict["ok"] is False
+    strict_checks = {
+        item["name"]: item for item in strict["checks"]
+    }
+    assert strict_checks["quality_report_matches_rebuild"]["ok"] is False
+    assert strict_checks["markdown_matches_render"]["ok"] is False
+
+    compatible = verify_frozen_artifacts(
+        frozen,
+        output_root=legacy_root,
+        allow_legacy_split_wording=True,
+    )
+    assert compatible["ok"] is True
+    compatible_checks = {
+        item["name"]: item for item in compatible["checks"]
+    }
+    assert "已知正式验证集旧文案" in compatible_checks[
+        "quality_report_matches_rebuild"
+    ]["explanation"]
+    assert "已知正式验证集旧文案" in compatible_checks[
+        "markdown_matches_render"
+    ]["explanation"]
+
+    tampered_report = copy.deepcopy(legacy_report)
+    tampered_report["limitations"][-1] += "（额外改动）"
+    tampered_frozen = copy.deepcopy(frozen)
+    tampered_frozen["quality_report"] = tampered_report
+    tampered_root = tmp_path / "formal-val-tampered"
+    assert write_frozen_artifacts(
+        tampered_frozen, output_root=tampered_root
+    )["ok"] is True
+    tampered = verify_frozen_artifacts(
+        frozen,
+        output_root=tampered_root,
+        allow_legacy_split_wording=True,
+    )
+    assert tampered["ok"] is False
+    tampered_checks = {
+        item["name"]: item for item in tampered["checks"]
+    }
+    assert tampered_checks["quality_report_matches_rebuild"]["ok"] is False
+    assert tampered_checks["markdown_matches_render"]["ok"] is False
 
 
 def test_formal_pool_baseline_annotation_uses_initial_facets(tmp_path):

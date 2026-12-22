@@ -371,6 +371,167 @@ def _resolve(root: Path, value: Path | str) -> Path:
     return path if path.is_absolute() else Path(root) / path
 
 
+def _is_sha256_hex(value: Any) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(character in "0123456789abcdef" for character in value)
+    )
+
+
+def _validate_frozen_text_tree(
+    frozen: Mapping[str, Any],
+    *,
+    manifest_lf_tree: str,
+    t11_text_tree: Sequence[str],
+) -> dict[str, Any]:
+    if not isinstance(frozen, Mapping):
+        raise ValueError("冻结 text_tree 必须是对象")
+    if frozen.get("path") != "reference/corpus/papers/text":
+        raise ValueError("冻结 text_tree 路径不是 reference/corpus/papers/text")
+    if frozen.get("paper_count") != 20:
+        raise ValueError("冻结 text_tree 论文数不是 20")
+    if frozen.get("manifest_normalized_lf_tree_sha256") != manifest_lf_tree:
+        raise ValueError("冻结 text_tree 的块库清单摘要与当前块库清单不一致")
+    observed = frozen.get("t11_observed_raw_sha256")
+    if not isinstance(observed, list) or not observed:
+        raise ValueError("冻结 text_tree 缺少 T11 观测摘要")
+    observed_set = {str(item) for item in observed}
+    expected_observed = {str(item) for item in t11_text_tree}
+    if observed_set != expected_observed:
+        raise ValueError("冻结 text_tree 的 T11 观测摘要与当前 T11 摘要不一致")
+    lf_tree = frozen.get("lf_tree_sha256")
+    raw_tree = frozen.get("raw_tree_sha256")
+    crlf_tree = frozen.get("crlf_tree_sha256")
+    if lf_tree != manifest_lf_tree:
+        raise ValueError("冻结 text_tree 的 LF 树摘要与块库清单不一致")
+    local_status = frozen.get("local_status")
+    if local_status == "verified":
+        if not all(
+            _is_sha256_hex(value)
+            for value in (raw_tree, crlf_tree, lf_tree)
+        ):
+            raise ValueError("冻结 text_tree 的 verified 状态缺少有效摘要")
+        if frozen.get("matches_t11") is not True:
+            raise ValueError("冻结 text_tree 的 matches_t11 必须为 true")
+        if not (observed_set & {raw_tree, crlf_tree, lf_tree}):
+            raise ValueError("冻结 text_tree 不匹配任何 T11 观测摘要")
+    elif local_status == "not_present":
+        if raw_tree is not None or crlf_tree is not None:
+            raise ValueError("冻结 text_tree 的 not_present 状态不应含本地摘要")
+        if frozen.get("matches_t11") is not None:
+            raise ValueError("冻结 text_tree 的 not_present 状态 matches_t11 应为 null")
+    else:
+        raise ValueError(f"冻结 text_tree 的 local_status 无效：{local_status!r}")
+    return copy.deepcopy(dict(frozen))
+
+
+def _reconcile_local_text_tree(
+    frozen: Mapping[str, Any],
+    *,
+    manifest_lf_tree: str,
+    t11_text_tree: Sequence[str],
+    raw_tree: str,
+    crlf_tree: str,
+    lf_tree: str,
+) -> dict[str, Any]:
+    frozen_tree = _validate_frozen_text_tree(
+        frozen,
+        manifest_lf_tree=manifest_lf_tree,
+        t11_text_tree=t11_text_tree,
+    )
+    if frozen_tree.get("local_status") == "verified":
+        local_variants = {raw_tree, crlf_tree, lf_tree}
+        frozen_variants = {
+            frozen_tree.get("raw_tree_sha256"),
+            frozen_tree.get("crlf_tree_sha256"),
+            frozen_tree.get("lf_tree_sha256"),
+        }
+        if not frozen_variants <= local_variants:
+            raise ValueError("冻结 text_tree 与本机正文行尾变体不一致")
+    return frozen_tree
+
+
+def _extract_frozen_text_tree(
+    plan: Mapping[str, Any],
+) -> Mapping[str, Any] | None:
+    candidates: list[Mapping[str, Any]] = []
+    for section_name in ("inputs", "frozen_conditions"):
+        section = plan.get(section_name)
+        if not isinstance(section, Mapping):
+            continue
+        corpus = section.get("corpus")
+        if not isinstance(corpus, Mapping):
+            continue
+        text_tree = corpus.get("text_tree")
+        if isinstance(text_tree, Mapping):
+            candidates.append(text_tree)
+    if not candidates:
+        return None
+    first = candidates[0]
+    for other in candidates[1:]:
+        if canonical_sha256(first) != canonical_sha256(other):
+            raise ValueError(
+                "计划 inputs 与 frozen_conditions 的 text_tree 不一致"
+            )
+    return first
+
+
+def _resolve_selection_analysis_path(
+    value: str,
+    *,
+    plan_path: Path,
+    manifest_path: Path,
+    source_root: Path,
+) -> Path:
+    relative = Path(value)
+    if relative.is_absolute():
+        return relative
+    for start in (plan_path.parent, manifest_path.parent):
+        for ancestor in (start, *start.parents):
+            candidate = ancestor / relative
+            if candidate.is_file():
+                return candidate
+    root = source_root.resolve()
+    try:
+        plan_path.resolve().relative_to(root)
+    except ValueError:
+        return Path(value)
+    candidate = root / relative
+    return candidate if candidate.is_file() else Path(value)
+
+
+LEGACY_RUN_COMMAND_TEMPLATE = {
+    "cd /d E:\\Myagent": "cd /d .",
+    'set "PY=E:\\Myagent\\.venv\\Scripts\\python.exe"': (
+        'set "PY=.venv\\Scripts\\python.exe"'
+    ),
+}
+
+
+def _normalize_run_command_template(
+    payload: Mapping[str, Any],
+) -> dict[str, Any]:
+    normalized = copy.deepcopy(dict(payload))
+    normalized.pop("plan_id", None)
+    card = normalized.get("t13_experiment_card")
+    if not isinstance(card, dict):
+        return normalized
+    commands = card.get("run_commands")
+    if not isinstance(commands, dict):
+        return normalized
+    prechecks = commands.get("prechecks")
+    if not isinstance(prechecks, list):
+        return normalized
+    commands["prechecks"] = [
+        LEGACY_RUN_COMMAND_TEMPLATE.get(item, item)
+        if isinstance(item, str)
+        else item
+        for item in prechecks
+    ]
+    return normalized
+
+
 def _artifact_path(path: Path) -> str:
     path = Path(path).resolve()
     try:
@@ -808,6 +969,9 @@ def _collect_corpus_snapshot(
     bank: Mapping[str, Any],
     observed_hashes: Mapping[str, Sequence[str]],
     corpus_manifest: Mapping[str, Any] | None = None,
+    *,
+    frozen_text_tree: Mapping[str, Any] | None = None,
+    require_local_text: bool = False,
 ) -> dict[str, Any]:
     source_root = Path(source_root)
     warnings: list[str] = []
@@ -956,6 +1120,10 @@ def _collect_corpus_snapshot(
     if not t11_text_tree:
         raise ValueError("T11 摘要未记录 text_tree_sha256")
     text_dir = source_root / "reference/corpus/papers/text"
+    if require_local_text and not text_dir.is_dir():
+        raise FileNotFoundError(
+            f"缺少本机论文正文目录：{text_dir}（--require-local-text 要求完整核对）"
+        )
     text_tree: dict[str, Any] = {
         "path": "reference/corpus/papers/text",
         "paper_count": 20,
@@ -1002,14 +1170,40 @@ def _collect_corpus_snapshot(
             raise ValueError("论文正文 LF 树摘要与块库清单不一致")
         if not (set(t11_text_tree) & {raw_tree, crlf_tree, lf_tree}):
             raise ValueError("论文正文目录树摘要与 T11 记录不一致")
-        text_tree.update(
-            {
-                "local_status": "verified",
-                "raw_tree_sha256": raw_tree,
-                "crlf_tree_sha256": crlf_tree,
-                "lf_tree_sha256": lf_tree,
-                "matches_t11": True,
-            }
+        if frozen_text_tree is not None:
+            text_tree = _reconcile_local_text_tree(
+                frozen_text_tree,
+                manifest_lf_tree=manifest_lf_tree,
+                t11_text_tree=t11_text_tree,
+                raw_tree=raw_tree,
+                crlf_tree=crlf_tree,
+                lf_tree=lf_tree,
+            )
+            if text_tree.get("local_status") == "not_present":
+                warnings.append(
+                    "本机正文已补齐并通过一致性核对；沿用冻结计划中的 "
+                    "text_tree（local_status=not_present）以保持计划可重建。"
+                )
+        else:
+            text_tree.update(
+                {
+                    "local_status": "verified",
+                    "raw_tree_sha256": raw_tree,
+                    "crlf_tree_sha256": crlf_tree,
+                    "lf_tree_sha256": lf_tree,
+                    "matches_t11": True,
+                }
+            )
+    elif frozen_text_tree is not None:
+        text_tree = _validate_frozen_text_tree(
+            frozen_text_tree,
+            manifest_lf_tree=manifest_lf_tree,
+            t11_text_tree=t11_text_tree,
+        )
+        warnings.append(
+            "未找到 reference/corpus/papers/text（被忽略的本机正文）；"
+            "本次按冻结计划内的 text_tree 做内部一致性离线校验，"
+            "未重新读取本机正文。"
         )
     else:
         warnings.append(
@@ -2357,9 +2551,9 @@ def _build_t13_card(
                 "请在同一 cmd 窗口按段执行以保留环境变量。"
             ),
             "prechecks": [
-                'cd /d E:\\Myagent',
+                "cd /d .",
                 'chcp 65001 >nul',
-                'set "PY=E:\\Myagent\\.venv\\Scripts\\python.exe"',
+                'set "PY=.venv\\Scripts\\python.exe"',
                 '"%PY%" -X utf8 -m myagent questions validate --split val',
                 '"%PY%" -X utf8 -m myagent chunks check',
             ],
@@ -2476,6 +2670,8 @@ def _build_payloads(
     bank_manifest_path: Path,
     source_root: Path,
     generated_at: str,
+    frozen_text_tree: Mapping[str, Any] | None = None,
+    require_local_text: bool = False,
 ) -> dict[str, Any]:
     formal_bundle = _load_formal_bundle(formal_package, t11_analysis_path)
     label_info = _load_label_freeze(
@@ -2504,6 +2700,8 @@ def _build_payloads(
         bank_info["bank"],
         observed_hashes,
         corpus_manifest=corpus_manifest,
+        frozen_text_tree=frozen_text_tree,
+        require_local_text=require_local_text,
     )
     # 块库清单与标注冻结的 chunks 摘要必须一致。
     chunks_record = next(
@@ -2748,6 +2946,7 @@ def build_validation_plan(
     bank_manifest_path: Path = DEFAULT_BANK_MANIFEST,
     source_root: Path = PROJECT_ROOT,
     generated_at: str | None = None,
+    require_local_text: bool = False,
 ) -> dict[str, Any]:
     output_path = Path(output_path)
     manifest_path = Path(manifest_path)
@@ -2762,6 +2961,7 @@ def build_validation_plan(
         bank_manifest_path=Path(bank_manifest_path),
         source_root=Path(source_root),
         generated_at=resolved_generated_at,
+        require_local_text=require_local_text,
     )
     plan = payloads["plan"]
     selection_analysis = payloads["selection_analysis"]
@@ -2799,6 +2999,7 @@ def verify_validation_plan(
     label_freeze_root: Path = DEFAULT_LABEL_FREEZE_ROOT,
     bank_manifest_path: Path = DEFAULT_BANK_MANIFEST,
     source_root: Path = PROJECT_ROOT,
+    require_local_text: bool = False,
 ) -> dict[str, Any]:
     plan_path = Path(plan_path)
     if manifest_path is None:
@@ -2855,14 +3056,17 @@ def verify_validation_plan(
     )
 
     selection_info = manifest.get("selection_analysis") or {}
-    selection_path = _resolve(
-        PROJECT_ROOT, selection_info.get("path") or ""
+    selection_value = str(selection_info.get("path") or "")
+    selection_path = (
+        _resolve_selection_analysis_path(
+            selection_value,
+            plan_path=plan_path,
+            manifest_path=manifest_path,
+            source_root=Path(source_root),
+        )
+        if selection_value
+        else Path("")
     )
-    if not selection_info.get("path") or not selection_path.is_file():
-        # 相对路径以项目根解析；若来自其他工作树则回退到计划目录。
-        candidate = plan_path.parent / str(selection_info.get("path") or "")
-        if candidate.is_file():
-            selection_path = candidate
     if not selection_path.is_file():
         add_check("selection_analysis_exists", False, "缺少选型分析文件")
         selection_analysis: dict[str, Any] | None = None
@@ -2902,36 +3106,92 @@ def verify_validation_plan(
     if not isinstance(generated_at, str) or not generated_at.strip():
         add_check("generated_at", False, "计划缺少 generated_at")
         generated_at = "unknown"
-    rebuilt = _build_payloads(
-        formal_package=Path(formal_package),
-        t11_analysis_path=(
-            Path(t11_analysis_path) if t11_analysis_path else None
-        ),
-        label_freeze_root=Path(label_freeze_root),
-        bank_manifest_path=Path(bank_manifest_path),
-        source_root=Path(source_root),
-        generated_at=generated_at,
-    )
-    warnings.extend(rebuilt.get("warnings") or [])
-    rebuilt_plan = rebuilt["plan"]
-    add_check(
-        "plan_rebuild",
-        canonical_sha256(rebuilt_plan) == canonical_sha256(plan),
-        "按当前输入重建的计划与冻结计划一致"
-        if canonical_sha256(rebuilt_plan) == canonical_sha256(plan)
-        else "按当前输入重建的计划与冻结计划不一致（源文件或计划内容已变化）",
-    )
-    if selection_analysis is not None:
-        rebuilt_selection = rebuilt["selection_analysis"]
+    source_root = Path(source_root)
+    text_dir = source_root / "reference/corpus/papers/text"
+    if text_dir.is_dir():
         add_check(
-            "selection_analysis_rebuild",
-            canonical_sha256(rebuilt_selection)
-            == canonical_sha256(selection_analysis),
-            "重建选型分析与冻结分析一致"
-            if canonical_sha256(rebuilt_selection)
-            == canonical_sha256(selection_analysis)
-            else "重建选型分析与冻结分析不一致",
+            "local_text_mode",
+            True,
+            "本机正文存在，将完整核对 raw/LF/CRLF 与 T11 摘要",
         )
+    elif require_local_text:
+        add_check(
+            "local_text_required",
+            False,
+            f"缺少本机正文目录：{text_dir}",
+        )
+    else:
+        add_check(
+            "local_text_mode",
+            True,
+            "本机正文缺失，将按计划冻结的 text_tree 做内部一致性离线校验",
+        )
+    try:
+        frozen_text_tree = _extract_frozen_text_tree(plan)
+        rebuilt = _build_payloads(
+            formal_package=Path(formal_package),
+            t11_analysis_path=(
+                Path(t11_analysis_path) if t11_analysis_path else None
+            ),
+            label_freeze_root=Path(label_freeze_root),
+            bank_manifest_path=Path(bank_manifest_path),
+            source_root=source_root,
+            generated_at=generated_at,
+            frozen_text_tree=frozen_text_tree,
+            require_local_text=require_local_text,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        add_check("plan_rebuild", False, f"按当前输入重建失败：{error}")
+        rebuilt = None
+    else:
+        warnings.extend(rebuilt.get("warnings") or [])
+        rebuilt_plan = rebuilt["plan"]
+        direct_match = canonical_sha256(rebuilt_plan) == canonical_sha256(
+            plan
+        )
+        compatible_match = False
+        if not direct_match:
+            compatible_match = canonical_sha256(
+                _normalize_run_command_template(rebuilt_plan)
+            ) == canonical_sha256(_normalize_run_command_template(plan))
+        if direct_match:
+            detail = "按当前输入重建的计划与冻结计划一致"
+        elif compatible_match:
+            detail = (
+                "旧冻结命令路径模板按已知占位归一化后与重建计划一致；"
+                "未改写冻结文件"
+            )
+        else:
+            detail = (
+                "按当前输入重建的计划与冻结计划不一致"
+                "（源文件或计划内容已变化）"
+            )
+        add_check("plan_rebuild", direct_match or compatible_match, detail)
+        if compatible_match and not direct_match:
+            add_check(
+                "run_command_template_compatibility",
+                True,
+                "仅将旧冻结 prechecks 中的两条项目根绝对路径"
+                "按已知模板归一化为相对项目根写法",
+            )
+    if selection_analysis is not None:
+        if rebuilt is None:
+            add_check(
+                "selection_analysis_rebuild",
+                False,
+                "因计划重建失败，无法比较重建选型分析",
+            )
+        else:
+            rebuilt_selection = rebuilt["selection_analysis"]
+            add_check(
+                "selection_analysis_rebuild",
+                canonical_sha256(rebuilt_selection)
+                == canonical_sha256(selection_analysis),
+                "重建选型分析与冻结分析一致"
+                if canonical_sha256(rebuilt_selection)
+                == canonical_sha256(selection_analysis)
+                else "重建选型分析与冻结分析不一致",
+            )
     return {
         "ok": not errors,
         "plan_path": str(plan_path),
@@ -3014,6 +3274,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     build.add_argument("--source-root", type=Path, default=PROJECT_ROOT)
     build.add_argument("--generated-at", default=None)
+    build.add_argument(
+        "--require-local-text",
+        action="store_true",
+        help="要求本机 reference/corpus/papers/text 存在并完整核对",
+    )
 
     verify = actions.add_parser("verify", help="校验计划、清单与当前输入重建一致性")
     verify.add_argument("plan", nargs="?", type=Path, default=DEFAULT_PLAN_OUTPUT)
@@ -3031,6 +3296,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--bank-manifest", type=Path, default=DEFAULT_BANK_MANIFEST
     )
     verify.add_argument("--source-root", type=Path, default=PROJECT_ROOT)
+    verify.add_argument(
+        "--require-local-text",
+        action="store_true",
+        help="要求本机 reference/corpus/papers/text 存在并完整核对",
+    )
     return parser
 
 
@@ -3049,6 +3319,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 bank_manifest_path=args.bank_manifest,
                 source_root=args.source_root,
                 generated_at=args.generated_at,
+                require_local_text=args.require_local_text,
             )
             print(format_build_result(result))
             return 0
@@ -3061,6 +3332,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 label_freeze_root=args.label_freeze_root,
                 bank_manifest_path=args.bank_manifest,
                 source_root=args.source_root,
+                require_local_text=args.require_local_text,
             )
             print(format_verify_result(result))
             return 0 if result["ok"] else 1

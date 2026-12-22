@@ -1085,6 +1085,102 @@ def test_strategy_retriever_paths_feed_corpus_diagnostics() -> None:
     assert retriever.strategy_label == "P1-DR"
 
 
+def test_t14_demo_resolves_relative_source_path_from_project_root(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from myagent import t14_demo
+    from myagent.session import SessionStore
+    from myagent.trace import TraceStore
+
+    project_root = tmp_path / "project-root"
+    source_path = (
+        project_root
+        / "reference"
+        / "corpus"
+        / "papers"
+        / "text"
+        / "selfrag.txt"
+    )
+    source_path.parent.mkdir(parents=True)
+    source_path.write_text("Self-RAG uses reflection tokens.\n", encoding="utf-8")
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.chdir(elsewhere)
+    monkeypatch.setattr(t14_demo, "PROJECT_ROOT", project_root)
+
+    evidence = [
+        {
+            "rank": rank,
+            "score": 1.0,
+            "chunk_id": f"chunk-{rank}",
+            "paper_id": "selfrag",
+            "section": "1 Introduction",
+            "line_start": 1,
+            "line_end": 1,
+            "text": "Self-RAG uses reflection tokens.",
+        }
+        for rank in range(1, 6)
+    ]
+    result = {
+        "status": "ok",
+        "action": "answer",
+        "session_id": "relative-source-check",
+        "turn_id": "turn-1",
+        "message": "Self-RAG 使用哪些反思标记？",
+        "nlu": {"standalone_query": "Self-RAG 使用哪些反思标记？"},
+        "retrieval": {
+            "status": "completed",
+            "strategy": "p1-dr",
+            "strategy_label": "P1-DR",
+            "effective_query": "Self-RAG reflection tokens",
+            "candidate_depth": 20,
+            "final_depth": 5,
+            "candidate_changes": {
+                "candidate_set_preserved": True,
+                "candidate_count": 20,
+                "final_count": 5,
+            },
+            "rerank": {"status": "completed", "scored_pairs": 0},
+            "reranked_candidates": [],
+        },
+        "evidence": evidence,
+        "citations": [
+            {
+                "chunk_id": "chunk-1",
+                "paper_id": "selfrag",
+                "title": "Self-RAG",
+                "section": "1 Introduction",
+                "line_start": 1,
+                "line_end": 1,
+                "source_path": (
+                    "reference/corpus/papers/text/selfrag.txt"
+                ),
+                "source_lines": [
+                    {
+                        "line": 1,
+                        "text": "Self-RAG uses reflection tokens.",
+                    }
+                ],
+            }
+        ],
+        "model_requests": [],
+    }
+    summary = t14_demo._summarize_turn(
+        case_id="relative-source",
+        scenario="相对路径原文核验",
+        mode="toy",
+        result=result,
+        output_dir=tmp_path / "demo",
+        session_store=SessionStore(tmp_path / "sessions"),
+        trace_store=TraceStore(tmp_path / "traces"),
+        expected_papers={"selfrag"},
+    )
+
+    assert summary["checks"]["citations_resolved_to_original_lines"] is True
+    assert summary["all_checks_passed"] is True
+
+
 def test_t14_demo_cli_rejects_unknown_strategy_and_reports_missing_assets(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

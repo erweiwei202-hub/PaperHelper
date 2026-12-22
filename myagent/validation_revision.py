@@ -192,15 +192,30 @@ DEFAULT_FROZEN_V3_MANIFEST = (
     / "retrieval-bank-v3"
     / "val.manifest.json"
 )
-DEFAULT_FIRST_USE_PATH = Path("E:/Myagent/runs/t13/first-use.txt")
-DEFAULT_V1_RUN_ROOT = "E:/Myagent/runs/t13"
-DEFAULT_V2_RUN_ROOT = "E:/Myagent/runs/t13-v2"
-DEFAULT_V3_RUN_ROOT = "E:/Myagent/runs/t13-v3"
-DEFAULT_RERANK_CACHE_ROOT = "E:/Myagent/runs/t13/cache/rerank"
+DEFAULT_FIRST_USE_PATH = PROJECT_ROOT / "runs" / "t13" / "first-use.txt"
+DEFAULT_V1_RUN_ROOT = (PROJECT_ROOT / "runs" / "t13").as_posix()
+DEFAULT_V2_RUN_ROOT = (PROJECT_ROOT / "runs" / "t13-v2").as_posix()
+DEFAULT_V3_RUN_ROOT = (PROJECT_ROOT / "runs" / "t13-v3").as_posix()
+DEFAULT_RERANK_CACHE_ROOT = (
+    PROJECT_ROOT / "runs" / "t13" / "cache" / "rerank"
+).as_posix()
 V1_BLOCKED_FREEZE_ID = (
     "9aac4cd16d3451627785ecff9807db02891f4071e5c8618c354fc9845256f492"
 )
 V1_BLOCKED_AT = "2026-12-22T08:45:23.404087+00:00"
+
+
+def _default_run_paths(project_root: Path) -> dict[str, Any]:
+    root = Path(project_root)
+    return {
+        "first_use_path": root / "runs" / "t13" / "first-use.txt",
+        "v1_run_root": (root / "runs" / "t13").as_posix(),
+        "v2_run_root": (root / "runs" / "t13-v2").as_posix(),
+        "v3_run_root": (root / "runs" / "t13-v3").as_posix(),
+        "rerank_cache_root": (
+            root / "runs" / "t13" / "cache" / "rerank"
+        ).as_posix(),
+    }
 
 
 def _json_bytes(payload: Any) -> bytes:
@@ -856,15 +871,39 @@ def _build_v2_payloads(
     generated_at: str | None = None,
     correction_time: str | None = None,
     first_use_time: str | None = None,
-    first_use_path: Path = DEFAULT_FIRST_USE_PATH,
-    v1_run_root: str = DEFAULT_V1_RUN_ROOT,
-    v2_run_root: str = DEFAULT_V2_RUN_ROOT,
-    rerank_cache_root: str = DEFAULT_RERANK_CACHE_ROOT,
+    first_use_path: Path | None = None,
+    v1_run_root: str | None = None,
+    v2_run_root: str | None = None,
+    rerank_cache_root: str | None = None,
     project_root: Path = PROJECT_ROOT,
+    source_root: Path = PROJECT_ROOT,
+    require_local_text: bool = False,
     verify_source: bool = True,
     source_verify_kwargs: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     project_root = Path(project_root)
+    source_root = Path(source_root)
+    defaults = _default_run_paths(project_root)
+    first_use_path = (
+        Path(first_use_path)
+        if first_use_path is not None
+        else Path(defaults["first_use_path"])
+    )
+    v1_run_root = (
+        str(v1_run_root)
+        if v1_run_root is not None
+        else str(defaults["v1_run_root"])
+    )
+    v2_run_root = (
+        str(v2_run_root)
+        if v2_run_root is not None
+        else str(defaults["v2_run_root"])
+    )
+    rerank_cache_root = (
+        str(rerank_cache_root)
+        if rerank_cache_root is not None
+        else str(defaults["rerank_cache_root"])
+    )
     source_plan_path = Path(source_plan_path)
     if source_manifest_path is None:
         source_manifest_path = source_plan_path.with_name(
@@ -881,6 +920,8 @@ def _build_v2_payloads(
     if verify_source:
         kwargs = dict(source_verify_kwargs or {})
         kwargs.setdefault("manifest_path", source_manifest_path)
+        kwargs.setdefault("source_root", source_root)
+        kwargs.setdefault("require_local_text", require_local_text)
         source_verification = verify_validation_plan(
             source_plan_path, **kwargs
         )
@@ -1046,11 +1087,13 @@ def build_validation_plan_v2(
     generated_at: str | None = None,
     correction_time: str | None = None,
     first_use_time: str | None = None,
-    first_use_path: Path = DEFAULT_FIRST_USE_PATH,
-    v1_run_root: str = DEFAULT_V1_RUN_ROOT,
-    v2_run_root: str = DEFAULT_V2_RUN_ROOT,
-    rerank_cache_root: str = DEFAULT_RERANK_CACHE_ROOT,
+    first_use_path: Path | None = None,
+    v1_run_root: str | None = None,
+    v2_run_root: str | None = None,
+    rerank_cache_root: str | None = None,
     project_root: Path = PROJECT_ROOT,
+    source_root: Path = PROJECT_ROOT,
+    require_local_text: bool = False,
     verify_source: bool = True,
     source_verify_kwargs: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -1077,6 +1120,8 @@ def build_validation_plan_v2(
         v2_run_root=v2_run_root,
         rerank_cache_root=rerank_cache_root,
         project_root=project_root,
+        source_root=source_root,
+        require_local_text=require_local_text,
         verify_source=verify_source,
         source_verify_kwargs=source_verify_kwargs,
     )
@@ -1104,11 +1149,15 @@ def verify_validation_plan_v2(
     *,
     manifest_path: Path | None = None,
     project_root: Path = PROJECT_ROOT,
+    source_root: Path = PROJECT_ROOT,
+    require_local_text: bool = False,
     verify_source: bool = True,
     source_verify_kwargs: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     plan_path = Path(plan_path)
     project_root = Path(project_root)
+    source_root = Path(source_root)
+    default_paths = _default_run_paths(project_root)
     if manifest_path is None:
         manifest_path = plan_path.with_name(
             plan_path.stem + ".manifest.json"
@@ -1235,18 +1284,22 @@ def verify_validation_plan_v2(
                 generated_at=plan.get("generated_at"),
                 correction_time=timeline.get("correction_recorded_at"),
                 first_use_time=timeline.get("first_val_use_at"),
-                first_use_path=project_root / "runs" / "t13" / "first-use.txt",
+                first_use_path=Path(default_paths["first_use_path"]),
                 v1_run_root=str(
-                    rebinding.get("v1_run_root") or DEFAULT_V1_RUN_ROOT
+                    rebinding.get("v1_run_root")
+                    or default_paths["v1_run_root"]
                 ),
                 v2_run_root=str(
-                    rebinding.get("v2_run_root") or DEFAULT_V2_RUN_ROOT
+                    rebinding.get("v2_run_root")
+                    or default_paths["v2_run_root"]
                 ),
                 rerank_cache_root=str(
                     rebinding.get("rerank_cache_dir")
-                    or DEFAULT_RERANK_CACHE_ROOT
+                    or default_paths["rerank_cache_root"]
                 ),
                 project_root=project_root,
+                source_root=source_root,
+                require_local_text=require_local_text,
                 verify_source=verify_source,
                 source_verify_kwargs=source_verify_kwargs,
             )
@@ -1642,16 +1695,45 @@ def _build_v3_payloads(
     generated_at: str | None = None,
     revision_time: str | None = None,
     first_use_time: str | None = None,
-    first_use_path: Path = DEFAULT_FIRST_USE_PATH,
-    v1_run_root: str = DEFAULT_V1_RUN_ROOT,
-    v2_run_root: str = DEFAULT_V2_RUN_ROOT,
-    v3_run_root: str = DEFAULT_V3_RUN_ROOT,
-    rerank_cache_root: str = DEFAULT_RERANK_CACHE_ROOT,
+    first_use_path: Path | None = None,
+    v1_run_root: str | None = None,
+    v2_run_root: str | None = None,
+    v3_run_root: str | None = None,
+    rerank_cache_root: str | None = None,
     project_root: Path = PROJECT_ROOT,
+    source_root: Path = PROJECT_ROOT,
+    require_local_text: bool = False,
     verify_source: bool = True,
     source_verify_kwargs: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     project_root = Path(project_root)
+    source_root = Path(source_root)
+    defaults = _default_run_paths(project_root)
+    first_use_path = (
+        Path(first_use_path)
+        if first_use_path is not None
+        else Path(defaults["first_use_path"])
+    )
+    v1_run_root = (
+        str(v1_run_root)
+        if v1_run_root is not None
+        else str(defaults["v1_run_root"])
+    )
+    v2_run_root = (
+        str(v2_run_root)
+        if v2_run_root is not None
+        else str(defaults["v2_run_root"])
+    )
+    v3_run_root = (
+        str(v3_run_root)
+        if v3_run_root is not None
+        else str(defaults["v3_run_root"])
+    )
+    rerank_cache_root = (
+        str(rerank_cache_root)
+        if rerank_cache_root is not None
+        else str(defaults["rerank_cache_root"])
+    )
     source_plan_v2_path = Path(source_plan_v2_path)
     if source_manifest_v2_path is None:
         source_manifest_v2_path = source_plan_v2_path.with_name(
@@ -1667,10 +1749,14 @@ def _build_v3_payloads(
 
     if verify_source:
         kwargs = dict(source_verify_kwargs or {})
+        kwargs.setdefault("source_root", source_root)
+        kwargs.setdefault("require_local_text", require_local_text)
         source_verification = verify_validation_plan_v2(
             source_plan_v2_path,
             manifest_path=source_manifest_v2_path,
             project_root=project_root,
+            source_root=source_root,
+            require_local_text=require_local_text,
             verify_source=True,
             source_verify_kwargs=kwargs,
         )
@@ -1924,12 +2010,14 @@ def build_validation_plan_v3(
     generated_at: str | None = None,
     revision_time: str | None = None,
     first_use_time: str | None = None,
-    first_use_path: Path = DEFAULT_FIRST_USE_PATH,
-    v1_run_root: str = DEFAULT_V1_RUN_ROOT,
-    v2_run_root: str = DEFAULT_V2_RUN_ROOT,
-    v3_run_root: str = DEFAULT_V3_RUN_ROOT,
-    rerank_cache_root: str = DEFAULT_RERANK_CACHE_ROOT,
+    first_use_path: Path | None = None,
+    v1_run_root: str | None = None,
+    v2_run_root: str | None = None,
+    v3_run_root: str | None = None,
+    rerank_cache_root: str | None = None,
     project_root: Path = PROJECT_ROOT,
+    source_root: Path = PROJECT_ROOT,
+    require_local_text: bool = False,
     verify_source: bool = True,
     source_verify_kwargs: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -1959,6 +2047,8 @@ def build_validation_plan_v3(
         v3_run_root=v3_run_root,
         rerank_cache_root=rerank_cache_root,
         project_root=project_root,
+        source_root=source_root,
+        require_local_text=require_local_text,
         verify_source=verify_source,
         source_verify_kwargs=source_verify_kwargs,
     )
@@ -1993,11 +2083,15 @@ def verify_validation_plan_v3(
     *,
     manifest_path: Path | None = None,
     project_root: Path = PROJECT_ROOT,
+    source_root: Path = PROJECT_ROOT,
+    require_local_text: bool = False,
     verify_source: bool = True,
     source_verify_kwargs: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     plan_path = Path(plan_path)
     project_root = Path(project_root)
+    source_root = Path(source_root)
+    default_paths = _default_run_paths(project_root)
     if manifest_path is None:
         manifest_path = plan_path.with_name(
             plan_path.stem + ".manifest.json"
@@ -2135,24 +2229,26 @@ def verify_validation_plan_v3(
                 generated_at=plan.get("generated_at"),
                 revision_time=timeline.get("revision_recorded_at"),
                 first_use_time=timeline.get("first_val_use_at"),
-                first_use_path=project_root
-                / "runs"
-                / "t13"
-                / "first-use.txt",
+                first_use_path=Path(default_paths["first_use_path"]),
                 v1_run_root=str(
-                    rebinding.get("v1_run_root") or DEFAULT_V1_RUN_ROOT
+                    rebinding.get("v1_run_root")
+                    or default_paths["v1_run_root"]
                 ),
                 v2_run_root=str(
-                    rebinding.get("v2_run_root") or DEFAULT_V2_RUN_ROOT
+                    rebinding.get("v2_run_root")
+                    or default_paths["v2_run_root"]
                 ),
                 v3_run_root=str(
-                    rebinding.get("v3_run_root") or DEFAULT_V3_RUN_ROOT
+                    rebinding.get("v3_run_root")
+                    or default_paths["v3_run_root"]
                 ),
                 rerank_cache_root=str(
                     rebinding.get("rerank_cache_dir")
-                    or DEFAULT_RERANK_CACHE_ROOT
+                    or default_paths["rerank_cache_root"]
                 ),
                 project_root=project_root,
+                source_root=source_root,
+                require_local_text=require_local_text,
                 verify_source=verify_source,
                 source_verify_kwargs=source_verify_kwargs,
             )

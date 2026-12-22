@@ -51,6 +51,23 @@ FREEZE_REPORT_VERSION = "label-freeze-quality-report-v1"
 RESCORE_REPORT_VERSION = "label-freeze-rescore-v1"
 EXPECTED_RULE_VERSION = "evidence-review-v1"
 SOURCE_PROFILES = {"pilot", "formal"}
+_FORMAL_DEV_SELECTION_REASON = (
+    "本次冻结只覆盖当前正式划分的统一标注；默认检索路径、参数与"
+    "提示词仍需 T12 决策，独立验证需 T13 单独建池、冻结并运行。"
+)
+_FORMAL_VAL_SELECTION_REASON = (
+    "本次冻结覆盖独立验证集（VAL）的统一标注；只用于按已冻结配置和"
+    "实验卡重算 T13 结果，不得用验证集成绩回头调整默认路径、参数或提示词。"
+)
+_FORMAL_DEV_FOURTH_LIMITATION = (
+    "正式开发集结果不构成独立验证；T12 选择与 T13 验证须分别记录。"
+)
+_FORMAL_VAL_FOURTH_LIMITATION = (
+    "本冻结覆盖独立验证集；若题面、证据映射或标注随后修订，"
+    "必须保留旧版并另建版本，不能据此宣称完全未触碰验证集。"
+)
+_FORMAL_VAL_LEGACY_SELECTION_REASON = _FORMAL_DEV_SELECTION_REASON
+_FORMAL_VAL_LEGACY_FOURTH_LIMITATION = _FORMAL_DEV_FOURTH_LIMITATION
 FINAL_REVIEW_STATUSES = {"supported", "reviewed_no_support"}
 BLOCKING_REVIEW_STATUSES = {
     "pending": "待审",
@@ -2418,8 +2435,9 @@ def build_frozen_annotation(
             "annotation_scope": split,
             "formal_selection_ready": False,
             "formal_selection_reason": (
-                "本次冻结只覆盖当前正式划分的统一标注；默认检索路径、参数与"
-                "提示词仍需 T12 决策，独立验证需 T13 单独建池、冻结并运行。"
+                _FORMAL_VAL_SELECTION_REASON
+                if split == "val"
+                else _FORMAL_DEV_SELECTION_REASON
             ),
             "user_confirmed_case_pairs": summary[
                 "user_confirmed_case_pairs"
@@ -2439,7 +2457,11 @@ def build_frozen_annotation(
             "本冻结只覆盖当前正式划分的已复核题块对，不代表独立人工盲审真值。",
             "判断仅依据块内可见正文；截断内容不跨块补全。",
             "人工抽查与独立人工盲审均为 0，人机一致率记为无样本。",
-            "正式开发集结果不构成独立验证；T12 选择与 T13 验证须分别记录。",
+            (
+                _FORMAL_VAL_FOURTH_LIMITATION
+                if split == "val"
+                else _FORMAL_DEV_FOURTH_LIMITATION
+            ),
         ]
     else:
         acceptance = {
@@ -3069,8 +3091,38 @@ def read_frozen_timestamp(output_root: Path) -> str | None:
     return None
 
 
+def _formal_val_legacy_report(
+    report: Mapping[str, Any],
+) -> dict[str, Any] | None:
+    if (
+        report.get("source_profile") != "formal"
+        or report.get("split") != "val"
+    ):
+        return None
+    acceptance = report.get("acceptance")
+    limitations = report.get("limitations")
+    if (
+        not isinstance(acceptance, Mapping)
+        or acceptance.get("formal_selection_reason")
+        != _FORMAL_VAL_SELECTION_REASON
+        or not isinstance(limitations, list)
+        or len(limitations) != 4
+        or limitations[3] != _FORMAL_VAL_FOURTH_LIMITATION
+    ):
+        return None
+    legacy = copy.deepcopy(dict(report))
+    legacy["acceptance"]["formal_selection_reason"] = (
+        _FORMAL_VAL_LEGACY_SELECTION_REASON
+    )
+    legacy["limitations"][3] = _FORMAL_VAL_LEGACY_FOURTH_LIMITATION
+    return legacy
+
+
 def verify_frozen_artifacts(
-    result: Mapping[str, Any], *, output_root: Path
+    result: Mapping[str, Any],
+    *,
+    output_root: Path,
+    allow_legacy_split_wording: bool = False,
 ) -> dict[str, Any]:
     """核对不可变冻结产物、清单摘要与当前输入重建结果。"""
     output_root = Path(output_root)
@@ -3327,11 +3379,46 @@ def verify_frozen_artifacts(
 
     existing_report = _read_json_object(report_path, "冻结质量报告")
     existing_annotation = _read_json_object(annotation_path, "冻结标注")
+    existing_report_sha = _canonical_sha256(existing_report)
+    rebuilt_report_sha = _canonical_sha256(quality_report)
+    report_matches = existing_report_sha == rebuilt_report_sha
+    markdown_text = markdown_path.read_text(encoding="utf-8")
+    existing_markdown = markdown_text.replace("\r\n", "\n")
+    rebuilt_markdown = render_freeze_markdown(quality_report).replace(
+        "\r\n", "\n"
+    )
+    markdown_matches = existing_markdown == rebuilt_markdown
+    legacy_wording_applied = False
+    if allow_legacy_split_wording and not (
+        report_matches and markdown_matches
+    ):
+        legacy_report = _formal_val_legacy_report(quality_report)
+        if legacy_report is not None:
+            legacy_report_matches = (
+                existing_report_sha == _canonical_sha256(legacy_report)
+            )
+            legacy_markdown_matches = (
+                existing_markdown
+                == render_freeze_markdown(legacy_report).replace(
+                    "\r\n", "\n"
+                )
+            )
+            if legacy_report_matches and legacy_markdown_matches:
+                report_matches = True
+                markdown_matches = True
+                legacy_wording_applied = True
+    report_explanation = "已有质量报告与当前输入按同一冻结时间重建的结果一致"
+    markdown_explanation = "已有 Markdown 报告与重建渲染结果一致"
+    if legacy_wording_applied:
+        suffix = (
+            "（按 --allow-legacy-split-wording 精确匹配已知正式验证集旧文案）"
+        )
+        report_explanation += suffix
+        markdown_explanation += suffix
     add_check(
         "quality_report_matches_rebuild",
-        _canonical_sha256(existing_report)
-        == _canonical_sha256(quality_report),
-        "已有质量报告与当前输入按同一冻结时间重建的结果一致",
+        report_matches,
+        report_explanation,
         expected=quality_report.get("freeze_id"),
         actual=existing_report.get("freeze_id"),
     )
@@ -3343,12 +3430,10 @@ def verify_frozen_artifacts(
         expected=quality_report.get("annotation_sha256"),
         actual=_canonical_sha256(existing_annotation),
     )
-    markdown_text = markdown_path.read_text(encoding="utf-8")
     add_check(
         "markdown_matches_render",
-        markdown_text.replace("\r\n", "\n")
-        == render_freeze_markdown(quality_report).replace("\r\n", "\n"),
-        "已有 Markdown 报告与重建渲染结果一致",
+        markdown_matches,
+        markdown_explanation,
     )
     existing_sources = existing_report.get("source_versions") or {}
     rebuilt_sources = quality_report.get("source_versions") or {}
