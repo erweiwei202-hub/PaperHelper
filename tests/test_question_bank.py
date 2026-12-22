@@ -127,6 +127,34 @@ def test_freeze_is_immutable_and_round_trips(tmp_path):
         load_frozen_split("test-v1", "dev", frozen_root=frozen_root)
 
 
+def test_question_cli_freeze_uses_custom_report_root(tmp_path, capsys):
+    from myagent.cli import main
+
+    frozen_root = tmp_path / "frozen"
+    report_root = tmp_path / "reports"
+    code = main(
+        [
+            "questions",
+            "freeze",
+            "--split",
+            "val",
+            "--version",
+            "cli-v2",
+            "--question-root",
+            str(PROJECT_ROOT / "data" / "retrieval" / "val-v2"),
+            "--frozen-root",
+            str(frozen_root),
+            "--report-root",
+            str(report_root),
+        ]
+    )
+    assert code == 0
+    assert (frozen_root / "cli-v2" / "val.jsonl").is_file()
+    assert (frozen_root / "cli-v2" / "val.manifest.json").is_file()
+    assert (report_root / "val-quality.json").is_file()
+    assert "已冻结 cli-v2/val" in capsys.readouterr().out
+
+
 def test_question_cli_validates_split():
     result = subprocess.run(
         [

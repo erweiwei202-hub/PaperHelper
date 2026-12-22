@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p1-dense-rerank-875d72536bba",
+  "run_version": "875d72536bbac96062ecd283dc9e5d87cc9d153e926cb205c8b1398a9dc72819",
+  "protocol": "P1",
+  "method": "dense_rerank",
+  "base_method": "dense",
+  "rerank_enabled": true,
+  "source_run": {
+    "run_id": "p1-dense-929fb9aaa276",
+    "run_version": "929fb9aaa276fbff4f441cebbecdddf73eccd4fb1e402b1d2c5b8772f1bd0cc5",
+    "summary_path": "E:\\Myagent\\runs\\t13-v3\\retrieval\\p1-d\\p1-dense-929fb9aaa276\\summary.json",
+    "summary_sha256": "e7fbab550204034cc5a50116b014768486baef331e461956de01f149051cf874"
+  },
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "cache": {
+    "mode": "fill",
+    "identity": {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+      "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+      "precision": "int8",
+      "files": {
+        "config.json": {
+          "size": 848,
+          "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+        },
+        "quantize_config.json": {
+          "size": 310,
+          "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+        },
+        "special_tokens_map.json": {
+          "size": 964,
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        "tokenizer.json": {
+          "size": 17082900,
+          "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+        },
+        "tokenizer_config.json": {
+          "size": 1203,
+          "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+        },
+        "onnx/model_int8.onnx": {
+          "size": 570727094,
+          "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+        }
+      },
+      "max_length": 1024,
+      "batch_size": 1,
+      "input_format": "xlm-roberta-query-sep-sep-document-v1",
+      "truncation": "document-tail-first-then-query-tail-v1",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "1.0.0",
+      "inputs": [
+        "input_ids",
+        "attention_mask"
+      ],
+      "score_semantics": "raw logits; higher is more relevant"
+    }
+  },
+  "warmup": {
+    "pairs": 1,
+    "elapsed_ms": 32.6266,
+    "input_tokens": 12,
+    "score": -2.125643730163574
+  },
+  "runtime": {
+    "hardware": {
+      "platform": "Windows-10-10.0.17763-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+      "logical_cpus": 8,
+      "total_memory_bytes": 8386080768
+    },
+    "peak_working_set_bytes": 1212391424,
+    "peak_working_set_error": null,
+    "online_elapsed_ms": {
+      "sample_size": 60,
+      "total_ms": 6709.094499999998,
+      "p50_ms": 31.8947,
+      "p95_ms": 43.50054999999999
+    }
+  },
+  "index_size_bytes": 11896583,
+  "build_elapsed_ms": null,
+  "rewrite": null,
+  "planned": 60,
+  "planned_question_ids": [
+    "VAL-001",
+    "VAL-002",
+    "VAL-003",
+    "VAL-004",
+    "VAL-005",
+    "VAL-006",
+    "VAL-007",
+    "VAL-008",
+    "VAL-009",
+    "VAL-010",
+    "VAL-011",
+    "VAL-012",
+    "VAL-013",
+    "VAL-014",
+    "VAL-015",
+    "VAL-016",
+    "VAL-017",
+    "VAL-018",
+    "VAL-019",
+    "VAL-020",
+    "VAL-021",
+    "VAL-022",
+    "VAL-023",
+    "VAL-024",
+    "VAL-025",
+    "VAL-026",
+    "VAL-027",
+    "VAL-028",
+    "VAL-029",
+    "VAL-030",
+    "VAL-031",
+    "VAL-032",
+    "VAL-033",
+    "VAL-034",
+    "VAL-035",
+    "VAL-036",
+    "VAL-037",
+    "VAL-038",
+    "VAL-039",
+    "VAL-040",
+    "VAL-041",
+    "VAL-042",
+    "VAL-043",
+    "VAL-044",
+    "VAL-045",
+    "VAL-046",
+    "VAL-047",
+    "VAL-048",
+    "VAL-049",
+    "VAL-050",
+    "VAL-051",
+    "VAL-052",
+    "VAL-053",
+    "VAL-054",
+    "VAL-055",
+    "VAL-056",
+    "VAL-057",
+    "VAL-058",
+    "VAL-059",
+    "VAL-060"
+  ],
+  "completed": 60,
+  "empty": 0,
+  "failed": 0,
+  "pending": 0,
+  "processed_this_run": 60,
+  "reused_this_run": 0,
+  "questions": [
+    {
+      "question_id": "VAL-001",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-001.json"
+    },
+    {
+      "question_id": "VAL-002",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-002.json"
+    },
+    {
+      "question_id": "VAL-003",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-003.json"
+    },
+    {
+      "question_id": "VAL-004",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-004.json"
+    },
+    {
+      "question_id": "VAL-005",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-005.json"
+    },
+    {
+      "question_id": "VAL-006",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-006.json"
+    },
+    {
+      "question_id": "VAL-007",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-007.json"
+    },
+    {
+      "question_id": "VAL-008",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-008.json"
+    },
+    {
+      "question_id": "VAL-009",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-009.json"
+    },
+    {
+      "question_id": "VAL-010",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-010.json"
+    },
+    {
+      "question_id": "VAL-011",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-011.json"
+    },
+    {
+      "question_id": "VAL-012",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-012.json"
+    },
+    {
+      "question_id": "VAL-013",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-013.json"
+    },
+    {
+      "question_id": "VAL-014",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-014.json"
+    },
+    {
+      "question_id": "VAL-015",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-015.json"
+    },
+    {
+      "question_id": "VAL-016",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-016.json"
+    },
+    {
+      "question_id": "VAL-017",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-017.json"
+    },
+    {
+      "question_id": "VAL-018",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-018.json"
+    },
+    {
+      "question_id": "VAL-019",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-019.json"
+    },
+    {
+      "question_id": "VAL-020",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-020.json"
+    },
+    {
+      "question_id": "VAL-021",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-021.json"
+    },
+    {
+      "question_id": "VAL-022",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-022.json"
+    },
+    {
+      "question_id": "VAL-023",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-023.json"
+    },
+    {
+      "question_id": "VAL-024",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-024.json"
+    },
+    {
+      "question_id": "VAL-025",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-025.json"
+    },
+    {
+      "question_id": "VAL-026",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-026.json"
+    },
+    {
+      "question_id": "VAL-027",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-027.json"
+    },
+    {
+      "question_id": "VAL-028",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-028.json"
+    },
+    {
+      "question_id": "VAL-029",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-029.json"
+    },
+    {
+      "question_id": "VAL-030",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-030.json"
+    },
+    {
+      "question_id": "VAL-031",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-031.json"
+    },
+    {
+      "question_id": "VAL-032",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-032.json"
+    },
+    {
+      "question_id": "VAL-033",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-033.json"
+    },
+    {
+      "question_id": "VAL-034",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-034.json"
+    },
+    {
+      "question_id": "VAL-035",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-035.json"
+    },
+    {
+      "question_id": "VAL-036",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-036.json"
+    },
+    {
+      "question_id": "VAL-037",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-037.json"
+    },
+    {
+      "question_id": "VAL-038",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-038.json"
+    },
+    {
+      "question_id": "VAL-039",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-039.json"
+    },
+    {
+      "question_id": "VAL-040",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-040.json"
+    },
+    {
+      "question_id": "VAL-041",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-041.json"
+    },
+    {
+      "question_id": "VAL-042",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-042.json"
+    },
+    {
+      "question_id": "VAL-043",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-043.json"
+    },
+    {
+      "question_id": "VAL-044",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-044.json"
+    },
+    {
+      "question_id": "VAL-045",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-045.json"
+    },
+    {
+      "question_id": "VAL-046",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-046.json"
+    },
+    {
+      "question_id": "VAL-047",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-047.json"
+    },
+    {
+      "question_id": "VAL-048",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-048.json"
+    },
+    {
+      "question_id": "VAL-049",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-049.json"
+    },
+    {
+      "question_id": "VAL-050",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-050.json"
+    },
+    {
+      "question_id": "VAL-051",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-051.json"
+    },
+    {
+      "question_id": "VAL-052",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-052.json"
+    },
+    {
+      "question_id": "VAL-053",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-053.json"
+    },
+    {
+      "question_id": "VAL-054",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-054.json"
+    },
+    {
+      "question_id": "VAL-055",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-055.json"
+    },
+    {
+      "question_id": "VAL-056",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-056.json"
+    },
+    {
+      "question_id": "VAL-057",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-057.json"
+    },
+    {
+      "question_id": "VAL-058",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-058.json"
+    },
+    {
+      "question_id": "VAL-059",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-059.json"
+    },
+    {
+      "question_id": "VAL-060",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba\\questions\\VAL-060.json"
+    }
+  ]
+}

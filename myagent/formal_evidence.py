@@ -28,7 +28,7 @@ from myagent.scoring_report import (
 SCHEMA_VERSION = 1
 PACKAGE_VERSION = "formal-evidence-v1"
 MANIFEST_NAME = "manifest.json"
-EXPECTED_CONFIG_LABELS = (
+DEV_CONFIG_LABELS = (
     "P1-B",
     "P1-BR",
     "P1-D",
@@ -42,9 +42,40 @@ EXPECTED_CONFIG_LABELS = (
     "P2-H",
     "P2-HR",
 )
+VALIDATION_CONFIG_LABELS = ("P1-B", "P1-DR", "P2-H", "P2-HR")
+VALIDATION_SUPPORT_CONFIG_LABELS = ("P1-D",)
+EXPECTED_CONFIG_LABELS = DEV_CONFIG_LABELS
+STAGE_PROFILES = {
+    "dev": {
+        "report_stage": "dev",
+        "question_prefix": "DEV-",
+        "expected_config_labels": DEV_CONFIG_LABELS,
+        "support_config_labels": (),
+    },
+    "validation": {
+        "report_stage": "validation",
+        "question_prefix": "VAL-",
+        "expected_config_labels": VALIDATION_CONFIG_LABELS,
+        "support_config_labels": VALIDATION_SUPPORT_CONFIG_LABELS,
+    },
+}
 BASE_METHODS = ("bm25", "dense", "hybrid")
 SUCCESS_STATUSES = {"completed", "completed_empty"}
 REMOVED_BODY_FIELDS = ("text", "snippet")
+
+
+def _normalize_stage(stage: str | None) -> str:
+    normalized = str(stage or "dev").strip().lower()
+    if normalized == "val":
+        normalized = "validation"
+    if normalized not in STAGE_PROFILES:
+        raise ValueError(f"不支持的正式证据阶段：{stage!r}")
+    return normalized
+
+
+def _stage_profile(stage: str | None) -> tuple[str, dict[str, Any]]:
+    normalized = _normalize_stage(stage)
+    return normalized, STAGE_PROFILES[normalized]
 
 
 def _json_bytes(payload: Any) -> bytes:
@@ -264,12 +295,17 @@ def inspect_formal_runs(
     *,
     question_root: Path,
     rewrite_run_dir: Path,
+    stage: str = "dev",
 ) -> dict[str, Any]:
-    """核对 12 配置、题目覆盖、P2 快照与重排来源；失败时给出可读错误。"""
+    """核对阶段配置、题目覆盖、P2 快照与重排来源；失败时给出可读错误。"""
+    normalized_stage, profile = _stage_profile(stage)
+    expected_labels = tuple(profile["expected_config_labels"])
+    support_labels = tuple(profile["support_config_labels"])
+    approved_labels = set(expected_labels) | set(support_labels)
     run_paths = [Path(path) for path in run_dirs]
     errors: list[str] = []
     warnings: list[str] = []
-    records: list[dict[str, Any]] = []
+    all_records: list[dict[str, Any]] = []
     seen_run_ids: set[str] = set()
     for run_path in run_paths:
         try:
@@ -281,33 +317,65 @@ def inspect_formal_runs(
             errors.append(f"运行 ID 重复：{record['run_id']}")
             continue
         seen_run_ids.add(record["run_id"])
-        records.append(record)
+        all_records.append(record)
 
-    labels = Counter(str(record["config_label"]) for record in records)
+    labels = Counter(str(record["config_label"]) for record in all_records)
     label_issues = [
         f"{label}（{labels.get(label, 0)} 个）"
-        for label in EXPECTED_CONFIG_LABELS
+        for label in expected_labels
         if labels.get(label, 0) != 1
     ]
-    unexpected = sorted(set(labels) - set(EXPECTED_CONFIG_LABELS))
+    support_issues = [
+        f"{label}（{labels.get(label, 0)} 个）"
+        for label in support_labels
+        if labels.get(label, 0) != 1
+    ]
+    unexpected = sorted(set(labels) - approved_labels)
     if label_issues:
         errors.append(
-            "配置未达到十二组且每组唯一：" + "、".join(label_issues)
+            f"配置未达到 {len(expected_labels)} 组且每组唯一："
+            + "、".join(label_issues)
+        )
+    if support_issues:
+        errors.append(
+            f"支持运行未达到 {len(support_labels)} 组且每组唯一："
+            + "、".join(support_issues)
         )
     if unexpected:
         errors.append("出现未批准配置：" + "、".join(unexpected))
 
+    records = [
+        record
+        for record in all_records
+        if record["config_label"] in set(expected_labels)
+    ]
+    support_records = [
+        record
+        for record in all_records
+        if record["config_label"] in set(support_labels)
+    ]
     planned_sets = {
         tuple(sorted(record["planned_question_ids"]))
-        for record in records
+        for record in all_records
     }
     if len(planned_sets) > 1:
-        errors.append("十二个配置的计划题号集合不一致")
+        errors.append("各运行的计划题号集合不一致")
     question_ids = (
         list(next(iter(planned_sets)))
         if planned_sets
         else []
     )
+    question_prefix = str(profile["question_prefix"])
+    wrong_prefix = sorted(
+        question_id
+        for question_id in question_ids
+        if not question_id.startswith(question_prefix)
+    )
+    if wrong_prefix:
+        errors.append(
+            f"题号前缀不符合 {normalized_stage} 阶段（{question_prefix}）："
+            + "、".join(wrong_prefix[:10])
+        )
     catalog: dict[str, dict[str, Any]] = {}
     if question_ids:
         try:
@@ -321,10 +389,10 @@ def inspect_formal_runs(
         rewrite = None
         errors.append(str(error))
 
-    records_by_id = {record["run_id"]: record for record in records}
+    records_by_id = {record["run_id"]: record for record in all_records}
     results_by_run: dict[str, dict[str, dict[str, Any]]] = {}
     result_paths: dict[tuple[str, str], Path] = {}
-    for record in records:
+    for record in all_records:
         run_id = record["run_id"]
         run_dir: Path = record["run_dir"]
         summary = record["summary"]
@@ -430,7 +498,7 @@ def inspect_formal_runs(
         results_by_run[run_id] = result_map
 
     # P1 查询必须是题目原独立问句；P2 必须共用固定改写快照。
-    for record in records:
+    for record in all_records:
         run_id = record["run_id"]
         for question_id in record["planned_question_ids"]:
             payload = results_by_run.get(run_id, {}).get(question_id)
@@ -486,7 +554,7 @@ def inspect_formal_runs(
 
     # 重排来源与候选不变量。
     rerank_source_checks = 0
-    for record in records:
+    for record in all_records:
         if not record["rerank_enabled"]:
             continue
         run_id = record["run_id"]
@@ -505,7 +573,7 @@ def inspect_formal_runs(
         source_record = records_by_id.get(source_run_id)
         if source_record is None:
             errors.append(
-                f"重排运行 {run_id} 的来源运行不在本次十二配置中："
+                f"重排运行 {run_id} 的来源运行不在本次阶段运行中："
                 f"{source_run_id or '<empty>'}"
             )
             continue
@@ -574,42 +642,47 @@ def inspect_formal_runs(
                 )
             rerank_source_checks += 1
 
-    # 配对检查：每个直接配置都应有对应的重排配置。
-    direct_labels = {
-        record["config_label"]
-        for record in records
-        if not record["rerank_enabled"]
-    }
-    for label in EXPECTED_CONFIG_LABELS:
-        if label.endswith("R"):
-            direct_label = label[:-1]
-            if label in labels and direct_label not in direct_labels:
-                errors.append(
-                    f"重排配置 {label} 缺少直接检索配置 {direct_label}"
-                )
+    # 配对检查：每个重排配置都应有对应的直接检索来源。
+    all_labels = {record["config_label"] for record in all_records}
+    for label in expected_labels:
+        if not label.endswith("R"):
+            continue
+        direct_label = label[:-1]
+        if label in labels and direct_label not in all_labels:
+            errors.append(
+                f"重排配置 {label} 缺少直接检索配置 {direct_label}"
+            )
 
     question_ids_sorted = sorted(question_ids)
+    config_order = expected_labels + support_labels
+
+    def record_sort_key(item: Mapping[str, Any]) -> tuple[int, str]:
+        label = str(item["config_label"])
+        return (
+            config_order.index(label)
+            if label in config_order
+            else len(config_order),
+            str(item["run_id"]),
+        )
+
     return {
         "ok": not errors,
         "errors": errors,
         "warnings": warnings,
+        "stage": normalized_stage,
         "question_root": Path(question_root),
         "question_ids": question_ids_sorted,
         "catalog": catalog,
         "rewrite": rewrite,
-        "records": sorted(
-            records,
-            key=lambda item: (
-                EXPECTED_CONFIG_LABELS.index(item["config_label"])
-                if item["config_label"] in EXPECTED_CONFIG_LABELS
-                else len(EXPECTED_CONFIG_LABELS),
-                item["run_id"],
-            ),
-        ),
+        "records": sorted(records, key=record_sort_key),
+        "support_records": sorted(support_records, key=record_sort_key),
         "results_by_run": results_by_run,
         "result_paths": result_paths,
         "rerank_source_checks": rerank_source_checks,
         "config_count": len(records),
+        "expected_config_count": len(expected_labels),
+        "support_count": len(support_records),
+        "expected_support_count": len(support_labels),
     }
 
 
@@ -618,20 +691,35 @@ def preflight_formal_evidence(
     *,
     question_root: Path,
     rewrite_run_dir: Path,
+    stage: str = "dev",
 ) -> dict[str, Any]:
     return inspect_formal_runs(
         run_dirs,
         question_root=question_root,
         rewrite_run_dir=rewrite_run_dir,
+        stage=stage,
     )
 
 
 def format_preflight(preflight: Mapping[str, Any]) -> str:
     question_ids = list(preflight.get("question_ids") or [])
+    expected_configs = int(
+        preflight.get("expected_config_count")
+        or preflight.get("config_count")
+        or 0
+    )
+    support_text = ""
+    expected_support = int(preflight.get("expected_support_count") or 0)
+    if expected_support:
+        support_text = (
+            f"，支持运行 {preflight.get('support_count', 0)}/"
+            f"{expected_support}"
+        )
     lines = [
         (
             f"正式证据预检：{'通过' if preflight.get('ok') else '失败'}；"
-            f"配置 {preflight.get('config_count', 0)}/12；"
+            f"配置 {preflight.get('config_count', 0)}/{expected_configs}"
+            f"{support_text}；"
             f"题目 {len(question_ids)} 道"
         )
     ]
@@ -643,6 +731,16 @@ def format_preflight(preflight: Mapping[str, Any]) -> str:
         counts = record.get("status_counts") or {}
         lines.append(
             f"- {record.get('config_label')} "
+            f"{record.get('run_id')}："
+            f"计划 {len(record.get('planned_question_ids') or [])}，"
+            f"完成 {counts.get('completed', 0)}，"
+            f"空 {counts.get('completed_empty', 0)}，"
+            f"失败 {sum(value for key, value in counts.items() if key not in SUCCESS_STATUSES)}"
+        )
+    for record in preflight.get("support_records") or []:
+        counts = record.get("status_counts") or {}
+        lines.append(
+            f"- 支持运行 {record.get('config_label')} "
             f"{record.get('run_id')}："
             f"计划 {len(record.get('planned_question_ids') or [])}，"
             f"完成 {counts.get('completed', 0)}，"
@@ -729,7 +827,9 @@ def build_formal_evidence_package(
     stage: str = "dev",
     overwrite: bool = False,
 ) -> dict[str, Any]:
-    """把十二配置运行、题目、P2 快照、标注与评分归档为不可变证据包。"""
+    """把阶段配置运行、题目、P2 快照、标注与评分归档为不可变证据包。"""
+    normalized_stage, profile = _stage_profile(stage)
+    report_stage = str(profile["report_stage"])
     output_dir = Path(output_dir)
     approvals_record: dict[str, Any] | None = None
     approvals_files: dict[str, bytes] = {}
@@ -757,6 +857,7 @@ def build_formal_evidence_package(
         run_dirs,
         question_root=question_root,
         rewrite_run_dir=rewrite_run_dir,
+        stage=normalized_stage,
     )
     if not preflight["ok"]:
         raise ValueError(
@@ -764,6 +865,7 @@ def build_formal_evidence_package(
         )
     question_ids = list(preflight["question_ids"])
     records = list(preflight["records"])
+    support_records = list(preflight["support_records"])
     rewrite = preflight["rewrite"]
     assert rewrite is not None
     annotation_bytes, annotation_payload = _load_annotation_payload(
@@ -798,9 +900,8 @@ def build_formal_evidence_package(
     if attempts_path.is_file():
         rewrite_files[rewrite_attempts_rel] = attempts_path.read_bytes()
 
-    run_records: list[dict[str, Any]] = []
     run_files: dict[str, bytes] = {}
-    for record in records:
+    def archive_run_record(record: Mapping[str, Any]) -> dict[str, Any]:
         run_id = str(record["run_id"])
         base = f"runs/retrieval/{run_id}"
         run_files[f"{base}/summary.json"] = Path(
@@ -826,30 +927,35 @@ def build_formal_evidence_package(
             relative = f"{base}/questions/{question_id}.json"
             run_files[relative] = _json_bytes(compacted)
             result_files[question_id] = relative
-        run_records.append(
-            {
-                "run_id": run_id,
-                "run_version": record["run_version"],
-                "config_label": record["config_label"],
-                "protocol": record["protocol"],
-                "method": record["method"],
-                "base_method": record["base_method"],
-                "rerank_enabled": record["rerank_enabled"],
-                "summary": f"{base}/summary.json",
-                "attempts": (
-                    attempts_rel if attempts.is_file() else None
-                ),
-                "question_ids": question_ids,
-                "result_files": result_files,
-                "source_run_id": (
-                    (record["summary"].get("source_run") or {}).get(
-                        "run_id"
-                    )
-                    if record["rerank_enabled"]
-                    else None
-                ),
-            }
-        )
+        return {
+            "run_id": run_id,
+            "run_version": record["run_version"],
+            "config_label": record["config_label"],
+            "protocol": record["protocol"],
+            "method": record["method"],
+            "base_method": record["base_method"],
+            "rerank_enabled": record["rerank_enabled"],
+            "summary": f"{base}/summary.json",
+            "attempts": (
+                attempts_rel if attempts.is_file() else None
+            ),
+            "question_ids": question_ids,
+            "result_files": result_files,
+            "source_run_id": (
+                (record["summary"].get("source_run") or {}).get(
+                    "run_id"
+                )
+                if record["rerank_enabled"]
+                else None
+            ),
+        }
+
+    run_records = [
+        archive_run_record(record) for record in records
+    ]
+    support_run_records = [
+        archive_run_record(record) for record in support_records
+    ]
 
     review_metadata: dict[str, Any] = {
         "pool_included": False,
@@ -903,7 +1009,7 @@ def build_formal_evidence_package(
         package_run_dirs,
         question_root=output_dir / "questions",
         annotations=output_dir / "review" / "annotation.json",
-        stage=stage,
+        stage=report_stage,
     )
     report_id = str(report["report_id"])
     report_rel = f"reports/report-{report_id[:16]}"
@@ -953,11 +1059,13 @@ def build_formal_evidence_package(
     manifest = {
         "schema_version": SCHEMA_VERSION,
         "package_version": PACKAGE_VERSION,
-        "stage": stage,
+        "stage": report_stage,
         "question_count": len(question_ids),
         "question_ids": question_ids,
         "run_count": len(run_records),
         "runs": run_records,
+        "support_run_count": len(support_run_records),
+        "support_runs": support_run_records,
         "rewrite_run_ids": [rewrite_run_id],
         "rewrites": [
             {
@@ -976,6 +1084,13 @@ def build_formal_evidence_package(
         "approvals": approvals_record,
         "preflight": {
             "config_count": preflight["config_count"],
+            "expected_config_count": preflight[
+                "expected_config_count"
+            ],
+            "support_count": preflight["support_count"],
+            "expected_support_count": preflight[
+                "expected_support_count"
+            ],
             "question_count": len(question_ids),
             "rerank_source_checks": preflight[
                 "rerank_source_checks"
@@ -1056,7 +1171,11 @@ def _rebuild_selection_report(
         run_dirs,
         question_root=package_dir / "questions",
         annotations=package_dir / annotation_rel,
-        stage=str(manifest.get("stage") or "dev"),
+        stage=str(
+            _stage_profile(manifest.get("stage") or "dev")[1][
+                "report_stage"
+            ]
+        ),
     )
 
 
@@ -1106,20 +1225,57 @@ def verify_formal_evidence(
 
     question_count = int(manifest.get("question_count") or 0)
     run_count = int(manifest.get("run_count") or 0)
+    normalized_stage, profile = _stage_profile(
+        manifest.get("stage") or "dev"
+    )
+    expected_labels = set(profile["expected_config_labels"])
+    support_labels = set(profile["support_config_labels"])
     labels = {
         str(run.get("config_label"))
         for run in manifest.get("runs", [])
         if isinstance(run, Mapping)
     }
+    support_runs = manifest.get("support_runs") or []
+    support_labels_seen = {
+        str(run.get("config_label"))
+        for run in support_runs
+        if isinstance(run, Mapping)
+    }
     if question_count < 1:
         errors.append("清单题目数量无效")
-    if run_count != 12:
-        errors.append(f"清单运行数量应为 12，实际 {run_count}")
-    if labels != set(EXPECTED_CONFIG_LABELS):
-        errors.append("清单未覆盖十二个批准配置")
+    if run_count != len(expected_labels):
+        errors.append(
+            f"清单计分运行数量应为 {len(expected_labels)}，实际 {run_count}"
+        )
+    if labels != expected_labels:
+        errors.append(
+            f"清单未覆盖 {normalized_stage} 阶段的全部批准配置"
+        )
+    if support_labels:
+        if support_labels_seen != support_labels:
+            errors.append(
+                f"清单支持运行应为 {sorted(support_labels)}，"
+                f"实际 {sorted(support_labels_seen)}"
+            )
+    elif support_runs or int(manifest.get("support_run_count") or 0):
+        errors.append("开发集证据包不应包含支持运行")
+    question_ids = list(manifest.get("question_ids") or [])
+    question_prefix = str(profile["question_prefix"])
+    wrong_prefix = sorted(
+        question_id
+        for question_id in question_ids
+        if not str(question_id).startswith(question_prefix)
+    )
+    if wrong_prefix:
+        errors.append(
+            f"清单题号前缀不符合 {normalized_stage} 阶段："
+            + "、".join(wrong_prefix[:10])
+        )
 
     # 检查运行结果和候选池未泄漏正文。
-    for run in manifest.get("runs", []):
+    for run in list(manifest.get("runs", [])) + list(support_runs):
+        if not isinstance(run, Mapping):
+            continue
         for relative in (run.get("result_files") or {}).values():
             path = package_dir / str(relative)
             if not path.is_file():
@@ -1159,6 +1315,16 @@ def verify_formal_evidence(
                     "逐题评分记录数不一致：期望 "
                     f"{expected_records}，实际 "
                     f"{len(report.get('question_results') or [])}"
+                )
+            if str(report.get("stage") or "") != normalized_stage:
+                errors.append(
+                    f"重放报告阶段应为 {normalized_stage}，"
+                    f"实际 {report.get('stage')}"
+                )
+            if len(report.get("configs") or []) != run_count:
+                errors.append(
+                    f"重放报告配置数应为 {run_count}，"
+                    f"实际 {len(report.get('configs') or [])}"
                 )
             for config in report.get("configs") or []:
                 if int(config.get("planned") or 0) != question_count:
@@ -1201,6 +1367,7 @@ def verify_formal_evidence(
         ),
         "question_count": question_count,
         "run_count": run_count,
+        "support_run_count": len(support_runs),
         "errors": errors,
     }
 
@@ -1235,9 +1402,17 @@ def format_formal_verification(
             f"题目 {verification.get('question_count')} 道，"
             f"配置 {verification.get('run_count')} 组"
         ),
-        f"期望报告 ID：{verification.get('expected_report_id')}",
-        f"重放报告 ID：{verification.get('actual_report_id')}",
     ]
+    if int(verification.get("support_run_count") or 0):
+        lines.append(
+            f"支持运行 {verification.get('support_run_count')} 组"
+        )
+    lines.extend(
+        [
+            f"期望报告 ID：{verification.get('expected_report_id')}",
+            f"重放报告 ID：{verification.get('actual_report_id')}",
+        ]
+    )
     for error in verification.get("errors", []):
         lines.append(f"错误：{error}")
     return "\n".join(lines)
@@ -1251,13 +1426,14 @@ def build_parser() -> argparse.ArgumentParser:
     actions = parser.add_subparsers(dest="action", required=True)
 
     preflight = actions.add_parser(
-        "preflight", help="核对十二配置、题目覆盖、改写快照与重排来源"
+        "preflight", help="核对阶段配置、题目覆盖、改写快照与重排来源"
     )
     preflight.add_argument("--question-root", type=Path, required=True)
     preflight.add_argument("--rewrite-run-dir", type=Path, required=True)
     preflight.add_argument(
         "--run", dest="run_dirs", action="append", type=Path, required=True
     )
+    preflight.add_argument("--stage", default="dev")
 
     build = actions.add_parser(
         "build", help="生成正式开发/验证集证据包并自检"
@@ -1281,7 +1457,7 @@ def build_parser() -> argparse.ArgumentParser:
     replay.add_argument("package_dir", type=Path)
 
     analyze = actions.add_parser(
-        "analyze", help="仅凭证据包生成四张实验卡的确定性分析汇总"
+        "analyze", help="仅凭证据包生成确定性分析汇总"
     )
     analyze.add_argument("package_dir", type=Path)
     analyze.add_argument("--output", type=Path, default=None)
@@ -1297,6 +1473,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.run_dirs,
                 question_root=args.question_root,
                 rewrite_run_dir=args.rewrite_run_dir,
+                stage=args.stage,
             )
             if not result["ok"]:
                 print(format_preflight(result))
@@ -1338,9 +1515,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return 0
         if args.action == "analyze":
-            from myagent.formal_analysis import build_formal_analysis
+            manifest = load_formal_manifest(args.package_dir)
+            normalized_stage = _normalize_stage(
+                manifest.get("stage") or "dev"
+            )
+            if normalized_stage == "validation":
+                from myagent.validation_analysis import (
+                    build_validation_analysis,
+                )
 
-            analysis = build_formal_analysis(args.package_dir)
+                analysis = build_validation_analysis(args.package_dir)
+                label = "验证集分析"
+            else:
+                from myagent.formal_analysis import build_formal_analysis
+
+                analysis = build_formal_analysis(args.package_dir)
+                label = "卡片分析"
             text = (
                 json.dumps(analysis, ensure_ascii=False, indent=2) + "\n"
             )
@@ -1350,7 +1540,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     text, encoding="utf-8", newline="\n"
                 )
                 print(
-                    f"卡片分析：{args.output}；"
+                    f"{label}：{args.output}；"
                     f"报告 {analysis.get('report_id')}"
                 )
             else:

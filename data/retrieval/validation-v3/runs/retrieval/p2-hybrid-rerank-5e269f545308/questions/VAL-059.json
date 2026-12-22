@@ -1,0 +1,6059 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-5e269f545308",
+  "run_version": "5e269f54530872cd5624e80265d61e5a9e1cc5faa2190c50a8c4232a04bee180",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "VAL-059",
+  "split": "val",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\val-v3\\val\\VAL-059.json",
+  "query": "How do Toolformer and LongMemEval screen the search history of valid tools for calling or building, respectively?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+    "chunk_config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "metadata_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-a78eac206c65/questions/VAL-059.json",
+    "sha256": "0debbaff769a641a7c53d9304f77b2cfbacb5aa5c17e4888e97901a0d0c06bb5",
+    "run_id": "p2-rewrite-a78eac206c65",
+    "run_version": "a78eac206c650021efa39ecfd30db95d95a5661d645e630eea64afe527e474cb",
+    "question_id": "VAL-059",
+    "question_version": 1,
+    "visible_input_sha256": "c11a245870939b8b278ab49ec308986eb994916c1022c1660d49d8771e71beac",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 432,
+      "line_end": 451,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03057889822595705,
+      "fusion_score": 0.03057889822595705,
+      "ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.5815362334251404,
+        "bm25": 15.066645222416852
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.066645222416852,
+          "raw_bm25": -15.066645222416852
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 416,
+      "line_end": 438,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "30bf42b40fd4e9a88a37495079960bd46c36dafc9c423852f3a6f13343d3d994",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.02964426877470356,
+      "fusion_score": 0.02964426877470356,
+      "ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5763492584228516,
+        "bm25": 14.521618783295462
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.521618783295462,
+          "raw_bm25": -14.521618783295462
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "6 Limitations",
+      "section_heading_line": 878,
+      "line_start": 882,
+      "line_end": 891,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.029206349206349208,
+      "fusion_score": 0.029206349206349208,
+      "ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954180359840393,
+        "bm25": 13.20760929050199
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.20760929050199,
+          "raw_bm25": -13.20760929050199
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.026709401709401708,
+      "fusion_score": 0.026709401709401708,
+      "ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.01282051282051282
+      },
+      "channel_raw_scores": {
+        "dense": 0.5733404159545898,
+        "bm25": 12.671983521416216
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.671983521416216,
+          "raw_bm25": -12.671983521416216
+        }
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 40,
+      "line_start": 70,
+      "line_end": 81,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6073067784309387,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l813-827:c29600-30600:6c2268f32bdc",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 813,
+      "line_end": 827,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "6c2268f32bdc302b87a60acf821a1a9bb9c2035d585e360fb3eb886fcebacf8b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.78136429692657
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.78136429692657,
+          "raw_bm25": -16.78136429692657
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l598-619:c22400-23400:42b3260ff7ad",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 598,
+      "line_end": 619,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "42b3260ff7ad55394b2b1ab0a6026572ebfadecc46e7fc1f6d9f02358ed8214d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.107662793532493
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.107662793532493,
+          "raw_bm25": -15.107662793532493
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 549,
+      "line_end": 585,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975872278213501,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:3-4-longmemeval-represents-a-significant-challenge:l749-762:c25600-26600:f897effe0da5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "3.4 LONGMEMEVAL REPRESENTS A SIGNIFICANT CHALLENGE",
+      "section_heading_line": 740,
+      "line_start": 749,
+      "line_end": 762,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "f897effe0da5c201e86eab8c8768225bfb1f4cb9e5d6bf0d8e1062f6e8b1583d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.699715734905803
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.699715734905803,
+          "raw_bm25": -14.699715734905803
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Abstract",
+      "section_heading_line": 11,
+      "line_start": 21,
+      "line_end": 35,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5951056480407715,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1407,
+      "line_start": 1409,
+      "line_end": 1420,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5875951051712036,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:2-3-solution-path-annotation:l704-716:c21600-22600:594028cfcc65",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "2.3 SOLUTION PATH ANNOTATION",
+      "section_heading_line": 676,
+      "line_start": 704,
+      "line_end": 716,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "594028cfcc652e2ae7b41fa744add1f0c5e933e85aea91d8cea18eca7590c85d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.609050877581113
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.609050877581113,
+          "raw_bm25": -14.609050877581113
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:5-related-work:l850-862:c32000-33000:354f6204c765",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "5 Related Work",
+      "section_heading_line": 844,
+      "line_start": 850,
+      "line_end": 862,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "354f6204c7656d066ac42cd51f0d5e85a93b97ffb141fe2354a2c165e23c6aa6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5827357769012451,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 732,
+      "line_end": 751,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "2381716bfc43e76997780cc1206911166ad9f28f9e6937e37404c2c5ca91a272",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.582391619682312,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 889,
+      "line_end": 906,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.465890156669946
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.465890156669946,
+          "raw_bm25": -14.465890156669946
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2155,
+      "line_end": 2183,
+      "char_start": 76800,
+      "char_end": 77800,
+      "text_sha256": "bf4160e30f5c5ab355ab9621407b61ce83b318c736b7b184fbf7efe616efe9f1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.3910302294244
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.3910302294244,
+          "raw_bm25": -14.3910302294244
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.4 Scaling Laws",
+      "section_heading_line": 818,
+      "line_start": 825,
+      "line_end": 839,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.13210822650879
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.13210822650879,
+          "raw_bm25": -14.13210822650879
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 24,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "4f953a4cb4c1511e0e03d6a1dfc7cda881164c95801b5621996b8dfdfa291259",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5746259093284607,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:5-1-agent-design:l746-765:c28000-29000:723a3ba2b2c6",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "5.1 Agent Design",
+      "section_heading_line": 730,
+      "line_start": 746,
+      "line_end": 765,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "723a3ba2b2c69feb6b04a66e0a4a6211346957d15287f759f1015e91c9ad812f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.914085408154946
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.914085408154946,
+          "raw_bm25": -13.914085408154946
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l520-530:c20800-21800:34fc5a9bcfff",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 520,
+      "line_end": 530,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "34fc5a9bcfffdf13a5c2dfce7e5ad12a7d829c48d893e13424f661b9b051f462",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5743428468704224,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 432,
+      "line_end": 451,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03057889822595705,
+      "fusion_score": 0.03057889822595705,
+      "ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.5815362334251404,
+        "bm25": 15.066645222416852
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.066645222416852,
+          "raw_bm25": -15.066645222416852
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 416,
+      "line_end": 438,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "30bf42b40fd4e9a88a37495079960bd46c36dafc9c423852f3a6f13343d3d994",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.02964426877470356,
+      "fusion_score": 0.02964426877470356,
+      "ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5763492584228516,
+        "bm25": 14.521618783295462
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.521618783295462,
+          "raw_bm25": -14.521618783295462
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "6 Limitations",
+      "section_heading_line": 878,
+      "line_start": 882,
+      "line_end": 891,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.029206349206349208,
+      "fusion_score": 0.029206349206349208,
+      "ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954180359840393,
+        "bm25": 13.20760929050199
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.20760929050199,
+          "raw_bm25": -13.20760929050199
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.026709401709401708,
+      "fusion_score": 0.026709401709401708,
+      "ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.01282051282051282
+      },
+      "channel_raw_scores": {
+        "dense": 0.5733404159545898,
+        "bm25": 12.671983521416216
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.671983521416216,
+          "raw_bm25": -12.671983521416216
+        }
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 40,
+      "line_start": 70,
+      "line_end": 81,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6073067784309387,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 432,
+        "line_end": 451,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.03057889822595705,
+        "fusion_score": 0.03057889822595705,
+        "ranks": {
+          "dense": 8,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.5815362334251404,
+          "bm25": 15.066645222416852
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.066645222416852,
+            "raw_bm25": -15.066645222416852
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 416,
+        "line_end": 438,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "30bf42b40fd4e9a88a37495079960bd46c36dafc9c423852f3a6f13343d3d994",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.02964426877470356,
+        "fusion_score": 0.02964426877470356,
+        "ranks": {
+          "dense": 9,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.5763492584228516,
+          "bm25": 14.521618783295462
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.521618783295462,
+            "raw_bm25": -14.521618783295462
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "6 Limitations",
+        "section_heading_line": 878,
+        "line_start": 882,
+        "line_end": 891,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.029206349206349208,
+        "fusion_score": 0.029206349206349208,
+        "ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": 0.5954180359840393,
+          "bm25": 13.20760929050199
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.20760929050199,
+            "raw_bm25": -13.20760929050199
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 897,
+        "line_end": 922,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.026709401709401708,
+        "fusion_score": 0.026709401709401708,
+        "ranks": {
+          "dense": 12,
+          "bm25": 18
+        },
+        "source_ranks": {
+          "dense": 12,
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": 0.5733404159545898,
+          "bm25": 12.671983521416216
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.671983521416216,
+            "raw_bm25": -12.671983521416216
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 70,
+        "line_end": 81,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6073067784309387,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l813-827:c29600-30600:6c2268f32bdc",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 813,
+        "line_end": 827,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "6c2268f32bdc302b87a60acf821a1a9bb9c2035d585e360fb3eb886fcebacf8b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.78136429692657
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.78136429692657,
+            "raw_bm25": -16.78136429692657
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l598-619:c22400-23400:42b3260ff7ad",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 598,
+        "line_end": 619,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "42b3260ff7ad55394b2b1ab0a6026572ebfadecc46e7fc1f6d9f02358ed8214d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.107662793532493
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.107662793532493,
+            "raw_bm25": -15.107662793532493
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 549,
+        "line_end": 585,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5975872278213501,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:3-4-longmemeval-represents-a-significant-challenge:l749-762:c25600-26600:f897effe0da5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.4 LONGMEMEVAL REPRESENTS A SIGNIFICANT CHALLENGE",
+        "section_heading_line": 740,
+        "line_start": 749,
+        "line_end": 762,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "f897effe0da5c201e86eab8c8768225bfb1f4cb9e5d6bf0d8e1062f6e8b1583d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.699715734905803
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.699715734905803,
+            "raw_bm25": -14.699715734905803
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Abstract",
+        "section_heading_line": 11,
+        "line_start": 21,
+        "line_end": 35,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5951056480407715,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1407,
+        "line_start": 1409,
+        "line_end": 1420,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5875951051712036,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:2-3-solution-path-annotation:l704-716:c21600-22600:594028cfcc65",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "2.3 SOLUTION PATH ANNOTATION",
+        "section_heading_line": 676,
+        "line_start": 704,
+        "line_end": 716,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "594028cfcc652e2ae7b41fa744add1f0c5e933e85aea91d8cea18eca7590c85d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.609050877581113
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.609050877581113,
+            "raw_bm25": -14.609050877581113
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:5-related-work:l850-862:c32000-33000:354f6204c765",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "5 Related Work",
+        "section_heading_line": 844,
+        "line_start": 850,
+        "line_end": 862,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "354f6204c7656d066ac42cd51f0d5e85a93b97ffb141fe2354a2c165e23c6aa6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5827357769012451,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 732,
+        "line_end": 751,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "2381716bfc43e76997780cc1206911166ad9f28f9e6937e37404c2c5ca91a272",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.582391619682312,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 889,
+        "line_end": 906,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.465890156669946
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.465890156669946,
+            "raw_bm25": -14.465890156669946
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2155,
+        "line_end": 2183,
+        "char_start": 76800,
+        "char_end": 77800,
+        "text_sha256": "bf4160e30f5c5ab355ab9621407b61ce83b318c736b7b184fbf7efe616efe9f1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.3910302294244
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.3910302294244,
+            "raw_bm25": -14.3910302294244
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.4 Scaling Laws",
+        "section_heading_line": 818,
+        "line_start": 825,
+        "line_end": 839,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.13210822650879
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.13210822650879,
+            "raw_bm25": -14.13210822650879
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 24,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "4f953a4cb4c1511e0e03d6a1dfc7cda881164c95801b5621996b8dfdfa291259",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5746259093284607,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:5-1-agent-design:l746-765:c28000-29000:723a3ba2b2c6",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "5.1 Agent Design",
+        "section_heading_line": 730,
+        "line_start": 746,
+        "line_end": 765,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "723a3ba2b2c69feb6b04a66e0a4a6211346957d15287f759f1015e91c9ad812f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.914085408154946
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.914085408154946,
+            "raw_bm25": -13.914085408154946
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l520-530:c20800-21800:34fc5a9bcfff",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 520,
+        "line_end": 530,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "34fc5a9bcfffdf13a5c2dfce7e5ad12a7d829c48d893e13424f661b9b051f462",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5743428468704224,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 432,
+        "line_end": 451,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.03057889822595705,
+        "fusion_score": 0.03057889822595705,
+        "ranks": {
+          "dense": 8,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.5815362334251404,
+          "bm25": 15.066645222416852
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.066645222416852,
+            "raw_bm25": -15.066645222416852
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 416,
+        "line_end": 438,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "30bf42b40fd4e9a88a37495079960bd46c36dafc9c423852f3a6f13343d3d994",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.02964426877470356,
+        "fusion_score": 0.02964426877470356,
+        "ranks": {
+          "dense": 9,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.5763492584228516,
+          "bm25": 14.521618783295462
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.521618783295462,
+            "raw_bm25": -14.521618783295462
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "6 Limitations",
+        "section_heading_line": 878,
+        "line_start": 882,
+        "line_end": 891,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.029206349206349208,
+        "fusion_score": 0.029206349206349208,
+        "ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": 0.5954180359840393,
+          "bm25": 13.20760929050199
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.20760929050199,
+            "raw_bm25": -13.20760929050199
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 897,
+        "line_end": 922,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.026709401709401708,
+        "fusion_score": 0.026709401709401708,
+        "ranks": {
+          "dense": 12,
+          "bm25": 18
+        },
+        "source_ranks": {
+          "dense": 12,
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": 0.5733404159545898,
+          "bm25": 12.671983521416216
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.671983521416216,
+            "raw_bm25": -12.671983521416216
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 70,
+        "line_end": 81,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6073067784309387,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l813-827:c29600-30600:6c2268f32bdc",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 813,
+        "line_end": 827,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "6c2268f32bdc302b87a60acf821a1a9bb9c2035d585e360fb3eb886fcebacf8b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.78136429692657
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.78136429692657,
+            "raw_bm25": -16.78136429692657
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l598-619:c22400-23400:42b3260ff7ad",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 598,
+        "line_end": 619,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "42b3260ff7ad55394b2b1ab0a6026572ebfadecc46e7fc1f6d9f02358ed8214d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.107662793532493
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.107662793532493,
+            "raw_bm25": -15.107662793532493
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 549,
+        "line_end": 585,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5975872278213501,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:3-4-longmemeval-represents-a-significant-challenge:l749-762:c25600-26600:f897effe0da5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.4 LONGMEMEVAL REPRESENTS A SIGNIFICANT CHALLENGE",
+        "section_heading_line": 740,
+        "line_start": 749,
+        "line_end": 762,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "f897effe0da5c201e86eab8c8768225bfb1f4cb9e5d6bf0d8e1062f6e8b1583d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.699715734905803
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.699715734905803,
+            "raw_bm25": -14.699715734905803
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Abstract",
+        "section_heading_line": 11,
+        "line_start": 21,
+        "line_end": 35,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5951056480407715,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1407,
+        "line_start": 1409,
+        "line_end": 1420,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5875951051712036,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:2-3-solution-path-annotation:l704-716:c21600-22600:594028cfcc65",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "2.3 SOLUTION PATH ANNOTATION",
+        "section_heading_line": 676,
+        "line_start": 704,
+        "line_end": 716,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "594028cfcc652e2ae7b41fa744add1f0c5e933e85aea91d8cea18eca7590c85d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.609050877581113
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.609050877581113,
+            "raw_bm25": -14.609050877581113
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:5-related-work:l850-862:c32000-33000:354f6204c765",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "5 Related Work",
+        "section_heading_line": 844,
+        "line_start": 850,
+        "line_end": 862,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "354f6204c7656d066ac42cd51f0d5e85a93b97ffb141fe2354a2c165e23c6aa6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5827357769012451,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 732,
+        "line_end": 751,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "2381716bfc43e76997780cc1206911166ad9f28f9e6937e37404c2c5ca91a272",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.582391619682312,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 889,
+        "line_end": 906,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.465890156669946
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.465890156669946,
+            "raw_bm25": -14.465890156669946
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2155,
+        "line_end": 2183,
+        "char_start": 76800,
+        "char_end": 77800,
+        "text_sha256": "bf4160e30f5c5ab355ab9621407b61ce83b318c736b7b184fbf7efe616efe9f1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.3910302294244
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.3910302294244,
+            "raw_bm25": -14.3910302294244
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.4 Scaling Laws",
+        "section_heading_line": 818,
+        "line_start": 825,
+        "line_end": 839,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.13210822650879
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.13210822650879,
+            "raw_bm25": -14.13210822650879
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 24,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "4f953a4cb4c1511e0e03d6a1dfc7cda881164c95801b5621996b8dfdfa291259",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5746259093284607,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:5-1-agent-design:l746-765:c28000-29000:723a3ba2b2c6",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "5.1 Agent Design",
+        "section_heading_line": 730,
+        "line_start": 746,
+        "line_end": 765,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "723a3ba2b2c69feb6b04a66e0a4a6211346957d15287f759f1015e91c9ad812f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.914085408154946
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.914085408154946,
+            "raw_bm25": -13.914085408154946
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l520-530:c20800-21800:34fc5a9bcfff",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 520,
+        "line_end": 530,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "34fc5a9bcfffdf13a5c2dfce7e5ad12a7d829c48d893e13424f661b9b051f462",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5743428468704224,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 27,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "1b3818fc0c62ec923fb34e20c4effb5184fb023061bbe42c0dfe323977fbc23b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.62973826232572
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.62973826232572,
+            "raw_bm25": -13.62973826232572
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+        "section_heading_line": 436,
+        "line_start": 520,
+        "line_end": 585,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "9d0086251ae963cf4518d99b481436af82eff72a9f74b9e753acaead9487e021",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.59644082025001
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.59644082025001,
+            "raw_bm25": -13.59644082025001
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:6-conclusion:l1418-1437:c43200-44200:ad19b8c93325",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1407,
+        "line_start": 1418,
+        "line_end": 1437,
+        "char_start": 43200,
+        "char_end": 44200,
+        "text_sha256": "ad19b8c93325404d8b52b8aa7074cd151bb3e053355acf4f165605dfd08af437",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5703259706497192,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:5-related-work:l860-872:c32800-33800:a35f8dd02448",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "5 Related Work",
+        "section_heading_line": 844,
+        "line_start": 860,
+        "line_end": 872,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "a35f8dd02448b0b93844e3c607459868db2a03f11438d608062dc0a8544dda7d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.55625530517895
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.55625530517895,
+            "raw_bm25": -13.55625530517895
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:unknown:l29-46:c1600-2600:bf5f25420c27",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 29,
+        "line_end": 46,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "bf5f25420c2733ed57d50c0551061f46341a20a3f76f89567c10888ff7409c9d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5703166723251343,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:2-4-action-space:l327-339:c15200-16200:ff0b3322b7ff",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2.4 ACTION SPACE",
+        "section_heading_line": 324,
+        "line_start": 327,
+        "line_end": 339,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "ff0b3322b7ff2a315d6d5cf112069ea556c75a796b12328a8ed80f19779301eb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.371587011131085
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.371587011131085,
+            "raw_bm25": -13.371587011131085
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:1-introduction:l79-91:c4800-5800:505b664e8b04",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 79,
+        "line_end": 91,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "505b664e8b048781b847f00eb3656ba69f8e63fa377c36224fd98e9674d3ab27",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5693866014480591,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:2-related-work:l339-386:c11200-12200:b34420d3b6d5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 339,
+        "line_end": 386,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "b34420d3b6d54c9ba4e611bf3db7deacfcdb78da7686bde6e07ca436a2d8a31a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.99810747605898
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.99810747605898,
+            "raw_bm25": -12.99810747605898
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1231,
+        "line_end": 1245,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5676511526107788,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:6-conclusion:l1435-1448:c44000-45000:1985c5bc47cd",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1407,
+        "line_start": 1435,
+        "line_end": 1448,
+        "char_start": 44000,
+        "char_end": 45000,
+        "text_sha256": "1985c5bc47cd1ab2ae34f8ba585fd07e0e2f57f78a113f9a2c6fa1cab9e60602",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.831895030734472
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.831895030734472,
+            "raw_bm25": -12.831895030734472
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l561-668:c24000-25000:2b58ba99cbab",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 561,
+        "line_end": 668,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "2b58ba99cbab3d2c42980e7e9c91989e34b4503aea62d1cfbbec8c216ebf0eaf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5670554637908936,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 709,
+        "line_end": 794,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "9e776d01b07c4dbc603ecbb5a21c55e6104f427d427cac4d5725c248a863aa26",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5668797492980957,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:2-related-work:l384-397:c12000-13000:1d42408bb8b8",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 384,
+        "line_end": 397,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "1d42408bb8b8dc5c2a55f0908def7c37f595eadfc6080b8c3c41fdfb7829228c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.599083378366226
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.599083378366226,
+            "raw_bm25": -12.599083378366226
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l449-512:c19200-20200:0d6eb5f1036a",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 449,
+        "line_end": 512,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "0d6eb5f1036aa8ca9d195b2dcfb487595213e69d54fe629de783d42beaf3130a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5641634464263916,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l5411-5435:c148800-149800:df38670bb46f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 5411,
+        "line_end": 5435,
+        "char_start": 148800,
+        "char_end": 149800,
+        "text_sha256": "df38670bb46fde510d32de44989c3a22bbb77b83c975ae288ac6770cd6ae1df2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.527057425913389
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.527057425913389,
+            "raw_bm25": -12.527057425913389
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l632-692:c24800-25800:98d7ad6e98bb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 632,
+        "line_end": 692,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "98d7ad6e98bb8bd89511ff9221ba5bb7614f466b0d6f9137847efd357c8b6f48",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5637416839599609,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 27,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "1b3818fc0c62ec923fb34e20c4effb5184fb023061bbe42c0dfe323977fbc23b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.62973826232572
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.62973826232572,
+            "raw_bm25": -13.62973826232572
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+        "section_heading_line": 436,
+        "line_start": 520,
+        "line_end": 585,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "9d0086251ae963cf4518d99b481436af82eff72a9f74b9e753acaead9487e021",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.59644082025001
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.59644082025001,
+            "raw_bm25": -13.59644082025001
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:6-conclusion:l1418-1437:c43200-44200:ad19b8c93325",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1407,
+        "line_start": 1418,
+        "line_end": 1437,
+        "char_start": 43200,
+        "char_end": 44200,
+        "text_sha256": "ad19b8c93325404d8b52b8aa7074cd151bb3e053355acf4f165605dfd08af437",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5703259706497192,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:5-related-work:l860-872:c32800-33800:a35f8dd02448",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "5 Related Work",
+        "section_heading_line": 844,
+        "line_start": 860,
+        "line_end": 872,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "a35f8dd02448b0b93844e3c607459868db2a03f11438d608062dc0a8544dda7d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.55625530517895
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.55625530517895,
+            "raw_bm25": -13.55625530517895
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:unknown:l29-46:c1600-2600:bf5f25420c27",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 29,
+        "line_end": 46,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "bf5f25420c2733ed57d50c0551061f46341a20a3f76f89567c10888ff7409c9d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5703166723251343,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:2-4-action-space:l327-339:c15200-16200:ff0b3322b7ff",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2.4 ACTION SPACE",
+        "section_heading_line": 324,
+        "line_start": 327,
+        "line_end": 339,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "ff0b3322b7ff2a315d6d5cf112069ea556c75a796b12328a8ed80f19779301eb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.371587011131085
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.371587011131085,
+            "raw_bm25": -13.371587011131085
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:1-introduction:l79-91:c4800-5800:505b664e8b04",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 79,
+        "line_end": 91,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "505b664e8b048781b847f00eb3656ba69f8e63fa377c36224fd98e9674d3ab27",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5693866014480591,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:2-related-work:l339-386:c11200-12200:b34420d3b6d5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 339,
+        "line_end": 386,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "b34420d3b6d54c9ba4e611bf3db7deacfcdb78da7686bde6e07ca436a2d8a31a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.99810747605898
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.99810747605898,
+            "raw_bm25": -12.99810747605898
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1231,
+        "line_end": 1245,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5676511526107788,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:6-conclusion:l1435-1448:c44000-45000:1985c5bc47cd",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1407,
+        "line_start": 1435,
+        "line_end": 1448,
+        "char_start": 44000,
+        "char_end": 45000,
+        "text_sha256": "1985c5bc47cd1ab2ae34f8ba585fd07e0e2f57f78a113f9a2c6fa1cab9e60602",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.831895030734472
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.831895030734472,
+            "raw_bm25": -12.831895030734472
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l561-668:c24000-25000:2b58ba99cbab",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 561,
+        "line_end": 668,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "2b58ba99cbab3d2c42980e7e9c91989e34b4503aea62d1cfbbec8c216ebf0eaf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5670554637908936,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 709,
+        "line_end": 794,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "9e776d01b07c4dbc603ecbb5a21c55e6104f427d427cac4d5725c248a863aa26",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5668797492980957,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:2-related-work:l384-397:c12000-13000:1d42408bb8b8",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 384,
+        "line_end": 397,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "1d42408bb8b8dc5c2a55f0908def7c37f595eadfc6080b8c3c41fdfb7829228c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.599083378366226
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.599083378366226,
+            "raw_bm25": -12.599083378366226
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l449-512:c19200-20200:0d6eb5f1036a",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 449,
+        "line_end": 512,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "0d6eb5f1036aa8ca9d195b2dcfb487595213e69d54fe629de783d42beaf3130a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5641634464263916,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l5411-5435:c148800-149800:df38670bb46f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 5411,
+        "line_end": 5435,
+        "char_start": 148800,
+        "char_end": 149800,
+        "text_sha256": "df38670bb46fde510d32de44989c3a22bbb77b83c975ae288ac6770cd6ae1df2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.527057425913389
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.527057425913389,
+            "raw_bm25": -12.527057425913389
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l632-692:c24800-25800:98d7ad6e98bb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 632,
+        "line_end": 692,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "98d7ad6e98bb8bd89511ff9221ba5bb7614f466b0d6f9137847efd357c8b6f48",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5637416839599609,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 33.6494
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 174.5569
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "how",
+      "do",
+      "toolformer",
+      "and",
+      "longmemeval",
+      "screen",
+      "the",
+      "search",
+      "history",
+      "of",
+      "valid",
+      "tools",
+      "for",
+      "calling",
+      "or",
+      "building",
+      "respectively"
+    ],
+    "fts_query": "\"how\" OR \"do\" OR \"toolformer\" OR \"and\" OR \"longmemeval\" OR \"screen\" OR \"the\" OR \"search\" OR \"history\" OR \"of\" OR \"valid\" OR \"tools\" OR \"for\" OR \"calling\" OR \"or\" OR \"building\" OR \"respectively\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.11509999603731558,
+    "query_encode_ms": 32.62189999804832,
+    "dense_search_ms": 0.821399997221306,
+    "total_query_ms": 208.2271,
+    "bm25_search_ms": 174.5569,
+    "fusion_ms": 0.144,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 2.7324
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1342.7327999961562,
+    "index_load_ms": 53.000100000645034,
+    "model_load_ms": 3301.6746000066632,
+    "total_load_ms": 4698.741399995924
+  },
+  "elapsed_ms": 211.32870000000003,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-7f7797ca9210",
+  "source_run_version": "7f7797ca9210638344380710d35c79aff8016734a80baa1f5ded06d0a49d8828",
+  "source_result_sha256": "9be89907eb4e6140d06f70e3f9a7774888a9fedd3f477ed8817a154ac5571374",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.026709401709401708,
+      "fusion_score": 0.026709401709401708,
+      "ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.01282051282051282
+      },
+      "channel_raw_scores": {
+        "dense": 0.5733404159545898,
+        "bm25": 12.671983521416216
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.671983521416216,
+          "raw_bm25": -12.671983521416216
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 4,
+      "rerank_score": -0.7175774574279785,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 889,
+      "line_end": 906,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.465890156669946
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.465890156669946,
+          "raw_bm25": -14.465890156669946
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -1.152580976486206,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "6 Limitations",
+      "section_heading_line": 878,
+      "line_start": 882,
+      "line_end": 891,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.029206349206349208,
+      "fusion_score": 0.029206349206349208,
+      "ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954180359840393,
+        "bm25": 13.20760929050199
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.20760929050199,
+          "raw_bm25": -13.20760929050199
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 3,
+      "rerank_score": -1.6129870414733887,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.4 Scaling Laws",
+      "section_heading_line": 818,
+      "line_start": 825,
+      "line_end": 839,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.13210822650879
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.13210822650879,
+          "raw_bm25": -14.13210822650879
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -2.3975532054901123,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 549,
+      "line_end": 585,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975872278213501,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 8,
+      "rerank_score": -2.7580583095550537,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l520-530:c20800-21800:34fc5a9bcfff",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 520,
+      "line_end": 530,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "34fc5a9bcfffdf13a5c2dfce7e5ad12a7d829c48d893e13424f661b9b051f462",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5743428468704224,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11,
+      "original_rank": 20,
+      "rerank_score": -2.8830485343933105,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Abstract",
+      "section_heading_line": 11,
+      "line_start": 21,
+      "line_end": 35,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5951056480407715,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 10,
+      "rerank_score": -2.9972918033599854,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 416,
+      "line_end": 438,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "30bf42b40fd4e9a88a37495079960bd46c36dafc9c423852f3a6f13343d3d994",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.02964426877470356,
+      "fusion_score": 0.02964426877470356,
+      "ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5763492584228516,
+        "bm25": 14.521618783295462
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.521618783295462,
+          "raw_bm25": -14.521618783295462
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 2,
+      "rerank_score": -3.013828992843628,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:5-related-work:l850-862:c32000-33000:354f6204c765",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "5 Related Work",
+      "section_heading_line": 844,
+      "line_start": 850,
+      "line_end": 862,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "354f6204c7656d066ac42cd51f0d5e85a93b97ffb141fe2354a2c165e23c6aa6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5827357769012451,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 13,
+      "rerank_score": -3.069206476211548,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 432,
+      "line_end": 451,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03057889822595705,
+      "fusion_score": 0.03057889822595705,
+      "ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.5815362334251404,
+        "bm25": 15.066645222416852
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.066645222416852,
+          "raw_bm25": -15.066645222416852
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 1,
+      "rerank_score": -3.0742554664611816,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1407,
+      "line_start": 1409,
+      "line_end": 1420,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5875951051712036,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 11,
+      "rerank_score": -3.1268677711486816,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:3-4-longmemeval-represents-a-significant-challenge:l749-762:c25600-26600:f897effe0da5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "3.4 LONGMEMEVAL REPRESENTS A SIGNIFICANT CHALLENGE",
+      "section_heading_line": 740,
+      "line_start": 749,
+      "line_end": 762,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "f897effe0da5c201e86eab8c8768225bfb1f4cb9e5d6bf0d8e1062f6e8b1583d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.699715734905803
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.699715734905803,
+          "raw_bm25": -14.699715734905803
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 9,
+      "rerank_score": -3.1462044715881348,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 24,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "4f953a4cb4c1511e0e03d6a1dfc7cda881164c95801b5621996b8dfdfa291259",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5746259093284607,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 18,
+      "rerank_score": -3.1568667888641357,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 40,
+      "line_start": 70,
+      "line_end": 81,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6073067784309387,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 5,
+      "rerank_score": -3.264833688735962,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 732,
+      "line_end": 751,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "2381716bfc43e76997780cc1206911166ad9f28f9e6937e37404c2c5ca91a272",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.582391619682312,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 14,
+      "rerank_score": -3.417205810546875,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2155,
+      "line_end": 2183,
+      "char_start": 76800,
+      "char_end": 77800,
+      "text_sha256": "bf4160e30f5c5ab355ab9621407b61ce83b318c736b7b184fbf7efe616efe9f1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.3910302294244
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.3910302294244,
+          "raw_bm25": -14.3910302294244
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 16,
+      "rerank_score": -5.169742584228516,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l813-827:c29600-30600:6c2268f32bdc",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 813,
+      "line_end": 827,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "6c2268f32bdc302b87a60acf821a1a9bb9c2035d585e360fb3eb886fcebacf8b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.78136429692657
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.78136429692657,
+          "raw_bm25": -16.78136429692657
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 6,
+      "rerank_score": -5.790292739868164,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:5-1-agent-design:l746-765:c28000-29000:723a3ba2b2c6",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "5.1 Agent Design",
+      "section_heading_line": 730,
+      "line_start": 746,
+      "line_end": 765,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "723a3ba2b2c69feb6b04a66e0a4a6211346957d15287f759f1015e91c9ad812f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.914085408154946
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.914085408154946,
+          "raw_bm25": -13.914085408154946
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 19,
+      "rerank_score": -5.909699440002441,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:5-1-analysis-of-aci-design:l598-619:c22400-23400:42b3260ff7ad",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "5.1 Analysis of ACI Design",
+      "section_heading_line": 445,
+      "line_start": 598,
+      "line_end": 619,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "42b3260ff7ad55394b2b1ab0a6026572ebfadecc46e7fc1f6d9f02358ed8214d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.107662793532493
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.107662793532493,
+          "raw_bm25": -15.107662793532493
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 7,
+      "rerank_score": -6.715498447418213,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:2-3-solution-path-annotation:l704-716:c21600-22600:594028cfcc65",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "2.3 SOLUTION PATH ANNOTATION",
+      "section_heading_line": 676,
+      "line_start": 704,
+      "line_end": 716,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "594028cfcc652e2ae7b41fa744add1f0c5e933e85aea91d8cea18eca7590c85d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.609050877581113
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.609050877581113,
+          "raw_bm25": -14.609050877581113
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 12,
+      "rerank_score": -8.449533462524414,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.026709401709401708,
+      "fusion_score": 0.026709401709401708,
+      "ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.01282051282051282
+      },
+      "channel_raw_scores": {
+        "dense": 0.5733404159545898,
+        "bm25": 12.671983521416216
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.671983521416216,
+          "raw_bm25": -12.671983521416216
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 4,
+      "rerank_score": -0.7175774574279785,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 889,
+      "line_end": 906,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.465890156669946
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.465890156669946,
+          "raw_bm25": -14.465890156669946
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -1.152580976486206,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "6 Limitations",
+      "section_heading_line": 878,
+      "line_start": 882,
+      "line_end": 891,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.029206349206349208,
+      "fusion_score": 0.029206349206349208,
+      "ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954180359840393,
+        "bm25": 13.20760929050199
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.20760929050199,
+          "raw_bm25": -13.20760929050199
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 3,
+      "rerank_score": -1.6129870414733887,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.4 Scaling Laws",
+      "section_heading_line": 818,
+      "line_start": 825,
+      "line_end": 839,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.13210822650879
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.13210822650879,
+          "raw_bm25": -14.13210822650879
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -2.3975532054901123,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 549,
+      "line_end": 585,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975872278213501,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 8,
+      "rerank_score": -2.7580583095550537,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.026709401709401708,
+      "fusion_score": 0.026709401709401708,
+      "ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 18
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.01282051282051282
+      },
+      "channel_raw_scores": {
+        "dense": 0.5733404159545898,
+        "bm25": 12.671983521416216
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.671983521416216,
+          "raw_bm25": -12.671983521416216
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 4,
+      "rerank_score": -0.7175774574279785,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 889,
+      "line_end": 906,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.465890156669946
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.465890156669946,
+          "raw_bm25": -14.465890156669946
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -1.152580976486206,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "6 Limitations",
+      "section_heading_line": 878,
+      "line_start": 882,
+      "line_end": 891,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.029206349206349208,
+      "fusion_score": 0.029206349206349208,
+      "ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954180359840393,
+        "bm25": 13.20760929050199
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.20760929050199,
+          "raw_bm25": -13.20760929050199
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 3,
+      "rerank_score": -1.6129870414733887,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.4 Scaling Laws",
+      "section_heading_line": 818,
+      "line_start": 825,
+      "line_end": 839,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.13210822650879
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.13210822650879,
+          "raw_bm25": -14.13210822650879
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -2.3975532054901123,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 549,
+      "line_end": 585,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975872278213501,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 8,
+      "rerank_score": -2.7580583095550537,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 2.7324,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+      "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+      "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "toolformer:unknown:l813-827:c29600-30600:6c2268f32bdc",
+      "sweagent:5-1-analysis-of-aci-design:l598-619:c22400-23400:42b3260ff7ad",
+      "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "longmemeval:3-4-longmemeval-represents-a-significant-challenge:l749-762:c25600-26600:f897effe0da5",
+      "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "toolllm:2-3-solution-path-annotation:l704-716:c21600-22600:594028cfcc65",
+      "toolformer:5-related-work:l850-862:c32000-33000:354f6204c765",
+      "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+      "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+      "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+      "workarena:5-1-agent-design:l746-765:c28000-29000:723a3ba2b2c6",
+      "toolformer:4-2-downstream-tasks:l520-530:c20800-21800:34fc5a9bcfff"
+    ],
+    "reranked_candidate_ids": [
+      "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+      "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "toolformer:4-2-downstream-tasks:l520-530:c20800-21800:34fc5a9bcfff",
+      "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+      "toolformer:5-related-work:l850-862:c32000-33000:354f6204c765",
+      "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "longmemeval:3-4-longmemeval-represents-a-significant-challenge:l749-762:c25600-26600:f897effe0da5",
+      "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+      "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+      "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+      "toolformer:unknown:l813-827:c29600-30600:6c2268f32bdc",
+      "workarena:5-1-agent-design:l746-765:c28000-29000:723a3ba2b2c6",
+      "sweagent:5-1-analysis-of-aci-design:l598-619:c22400-23400:42b3260ff7ad",
+      "toolllm:2-3-solution-path-annotation:l704-716:c21600-22600:594028cfcc65"
+    ],
+    "candidate_snapshot_sha256": "d14cba9f47f376f2175139c87b46d5dcbd7cab82d61361143de971b4015ae905"
+  }
+}

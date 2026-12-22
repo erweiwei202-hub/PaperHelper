@@ -1,0 +1,93 @@
+{
+  "id": "VAL-051",
+  "split": "val",
+  "type": "cross_paper",
+  "question": "AgentBench 和 ToolLLM 各自如何组织大量任务或工具组合的构建？",
+  "standalone_query": "AgentBench 和 ToolLLM 各自如何组织大量任务或工具组合的构建？",
+  "paper_ids": [
+    "agentbench",
+    "toolllm"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": true,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "AgentBench 提出了将 LLM 作为智能体进行评估的概念，并提供了一个包含 8 个不同环境、分为 3 种类型的综合基准，用于标准化评估。",
+    "F2": "ToolLLM 利用 RapidAPI 的层级信息，从同一类别或集合中随机选择 2-5 个工具，并从每个工具中最多采样 3 个 API 来生成指令。"
+  },
+  "evidence": [
+    {
+      "paper_id": "agentbench",
+      "start_line": 416,
+      "end_line": 417,
+      "quote": "We introduce the concept of evaluating LLMs as agents and present AGENTBENCH, a compre-\nhensive benchmark to standardize the evaluation. It defines eight distinct environments of 3 types",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "agentbench:1-introduction:l410-422:c10400-11400:74b866a90eda"
+      ]
+    },
+    {
+      "paper_id": "toolllm",
+      "start_line": 662,
+      "end_line": 664,
+      "quote": "we randomly select 2-5 tools from\nthe same category / collection and sample at most 3 APIs from each tool to generate the instruc-\ntions",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "toolllm:2-2-instruction-generation:l655-666:c18400-19400:d15728635ccd"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

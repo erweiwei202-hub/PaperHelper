@@ -1,0 +1,60 @@
+{
+  "id": "VAL-017",
+  "split": "val",
+  "type": "mechanism",
+  "question": "那个让语言模型自监督学习调用外部 API 的方法 如何筛选出真正有用的 API 调用？",
+  "standalone_query": "那个让语言模型自监督学习调用外部 API 的方法 如何筛选出真正有用的 API 调用？",
+  "paper_ids": [
+    "toolformer"
+  ],
+  "paper_hint": "implicit",
+  "evidence_scope": "single",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "Toolformer 通过比较损失来判断：只有当同时提供 API 调用及其结果时。",
+    "F2": "模型预测后续 token 的损失比不做调用或只提供调用输入时至少降低 τf，才保留该调用。"
+  },
+  "evidence": [
+    {
+      "paper_id": "toolformer",
+      "start_line": 262,
+      "end_line": 267,
+      "quote": "Given a filtering threshold τf, we thus only keep API calls for which L−\n\ni −L+\n\ni ≥τf\nholds, i.e., adding the API call and its result reduces the loss by at least τf",
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "toolformer:2-approach:l248-271:c10400-11400:a0571c519d6f"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_drafted_from_current_corpus",
+    "locator_note": "历史 R100 只用于定位候选段落；本记录的摘录、行号、要点、块映射与判例均按当前语料重建。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_all_evidence",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    }
+  ]
+}

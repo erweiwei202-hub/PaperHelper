@@ -1,0 +1,6055 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-5e269f545308",
+  "run_version": "5e269f54530872cd5624e80265d61e5a9e1cc5faa2190c50a8c4232a04bee180",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "VAL-053",
+  "split": "val",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\val-v3\\val\\VAL-053.json",
+  "query": "What scenes are the WorkArena and DS-Agent respectively, and what types of mission validation or case reasoning are highlighted?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+    "chunk_config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "metadata_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-a78eac206c65/questions/VAL-053.json",
+    "sha256": "19d16f112587b3f0161777dd22956736a78447f5bc0e660f70d2d88add15acb5",
+    "run_id": "p2-rewrite-a78eac206c65",
+    "run_version": "a78eac206c650021efa39ecfd30db95d95a5661d645e630eea64afe527e474cb",
+    "question_id": "VAL-053",
+    "question_version": 1,
+    "visible_input_sha256": "adf1034d97285757c643052176ce760878d3df2a4df6d4d311aa42779ad180de",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:3-1-development-stage-automatic-iteration-pipeline:l422-514:c14400-15400:ecaed41e5ec1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "3.1 Development Stage: Automatic Iteration Pipeline",
+      "section_heading_line": 370,
+      "line_start": 422,
+      "line_end": 514,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "ecaed41e5ec14ea7b1b67e6036c180c8adcf039c016e4895f3372727b072d385",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02946912242686891,
+      "fusion_score": 0.02946912242686891,
+      "ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5546767711639404,
+        "bm25": 13.924225226437047
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.924225226437047,
+          "raw_bm25": -13.924225226437047
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 968,
+      "line_end": 989,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "ec632a860f2ce2666221df66c9f1845ef36bcc3f2d3481af2ea23f2be44bd184",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02938045560996381,
+      "fusion_score": 0.02938045560996381,
+      "ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5426005125045776,
+        "bm25": 18.437085973552445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.437085973552445,
+          "raw_bm25": -18.437085973552445
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:3-1-workarena-tasks:l297-334:c12000-13000:00b002d31903",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "3.1 WorkArena Tasks",
+      "section_heading_line": 276,
+      "line_start": 297,
+      "line_end": 334,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "00b002d31903606b920c4cfd30d0c9984e7665b86b3cdee20421e17fcb15e2b9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.0288981288981289,
+      "fusion_score": 0.0288981288981289,
+      "ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5447263717651367,
+        "bm25": 15.591987889524624
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.591987889524624,
+          "raw_bm25": -15.591987889524624
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:3-2-deployment-stage-learning-from-past-cases:l658-688:c21600-22600:1e766658a054",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "3.2 Deployment Stage: Learning from Past Cases",
+      "section_heading_line": 646,
+      "line_start": 658,
+      "line_end": 688,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "1e766658a0543befdac8c62ca9bade29a279e5f1cb4a7ba22d2183c5ced4e02e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02803921568627451,
+      "fusion_score": 0.02803921568627451,
+      "ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.5496877431869507,
+        "bm25": 13.543910180079223
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.543910180079223,
+          "raw_bm25": -13.543910180079223
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2737-2747:c74400-75400:295169da1d62",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2737,
+      "line_end": 2747,
+      "char_start": 74400,
+      "char_end": 75400,
+      "text_sha256": "295169da1d62b8205ce3a8f067d4433d95e73a8b9f3160b473de6fe6ea81a69a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5653247833251953,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4168,
+      "line_end": 4198,
+      "char_start": 120000,
+      "char_end": 121000,
+      "text_sha256": "24c202bdf2f128ae2c3b1716e426e209d36099feba94b913a844b9e3b752f677",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.24476173501475
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.24476173501475,
+          "raw_bm25": -16.24476173501475
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l1600-1624:c39200-40200:11b7bca823b1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1600,
+      "line_end": 1624,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "11b7bca823b10239eab46b822eff85ca6454e489b3d023996bfa02970a7567ed",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5651626586914062,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "1 Introduction",
+      "section_heading_line": 31,
+      "line_start": 139,
+      "line_end": 156,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5602031946182251,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l448-472:c17600-18600:004ac3e93af6",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 448,
+      "line_end": 472,
+      "char_start": 17600,
+      "char_end": 18600,
+      "text_sha256": "004ac3e93af6c1aee168eba7e35695e2aadb10b2368cb107d63aeca1e29c8397",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.996106245431788
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.996106245431788,
+          "raw_bm25": -15.996106245431788
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:4-3-1-main-results:l1315-1491:c33600-34600:6479b46514f2",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "4.3.1 MAIN RESULTS",
+      "section_heading_line": 1262,
+      "line_start": 1315,
+      "line_end": 1491,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "6479b46514f2329961b5f22c2e7d0a531c2cb69e5ca99fcf8e94ec167116b31c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.895292154574179
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.895292154574179,
+          "raw_bm25": -15.895292154574179
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1187,
+      "line_end": 1212,
+      "char_start": 41600,
+      "char_end": 42600,
+      "text_sha256": "fd71b6d79a0c5686328e29f397a420ca6b5a523e920633b3538f8639a53c9788",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5558962821960449,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:1-introduction:l138-157:c6400-7400:6601f2ce2cfd",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "1 Introduction",
+      "section_heading_line": 56,
+      "line_start": 138,
+      "line_end": 157,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "6601f2ce2cfd61fc39261589d34d6ad781cac518f20e2700147d19da9112913b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5543844699859619,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2745-2760:c75200-76200:b8fa4043a105",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2745,
+      "line_end": 2760,
+      "char_start": 75200,
+      "char_end": 76200,
+      "text_sha256": "b8fa4043a105dcbf7b4ca28577cb08fa09236e4e9a918c54e92546b42a41e064",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.22293745524495
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.22293745524495,
+          "raw_bm25": -15.22293745524495
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:1-introduction:l123-142:c5600-6600:8164ccd5cb1a",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "1 Introduction",
+      "section_heading_line": 56,
+      "line_start": 123,
+      "line_end": 142,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "8164ccd5cb1ab3f5898806dc3cd319dfc1d45e2fe32e330e6f5592ad070a5577",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5507728457450867,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l717-798:c24000-25000:93142c20d5bc",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 717,
+      "line_end": 798,
+      "char_start": 24000,
+      "char_end": 25000,
+      "text_sha256": "93142c20d5bcd6333611fa5dce8911cbeb2a257b6d0546e8cfaff9fb5ce5e718",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.158660966098218
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.158660966098218,
+          "raw_bm25": -15.158660966098218
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2495-2519:c63200-64200:489929784317",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2495,
+      "line_end": 2519,
+      "char_start": 63200,
+      "char_end": 64200,
+      "text_sha256": "4899297843175d6daeb884a104dd9dfe2321f14cf621bef695603f77e60552ee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.758362316104872
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.758362316104872,
+          "raw_bm25": -14.758362316104872
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:4-2-1-main-results:l909-928:c25600-26600:a55712915e0a",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "4.2.1 MAIN RESULTS",
+      "section_heading_line": 726,
+      "line_start": 909,
+      "line_end": 928,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "a55712915e0a2f8d26eaae12f07b3714962d876633dfc0a68910b5946b7e12e3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.614889653222445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.614889653222445,
+          "raw_bm25": -14.614889653222445
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "References",
+      "section_heading_line": 1327,
+      "line_start": 1617,
+      "line_end": 1640,
+      "char_start": 56000,
+      "char_end": 57000,
+      "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5489202737808228,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l3593-3608:c100800-101800:84aaadde6dd7",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 3593,
+      "line_end": 3608,
+      "char_start": 100800,
+      "char_end": 101800,
+      "text_sha256": "84aaadde6dd7b604679b4085bb4f757eb3902e6b986e7c2848a4ab72d8c53992",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.405554270883211
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.405554270883211,
+          "raw_bm25": -14.405554270883211
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l640-663:c20800-21800:9f6ae36cf35a",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 640,
+      "line_end": 663,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "9f6ae36cf35a21fbb209152a1017456ea53ebd6d360ed279f606e3f4ca4d6e6a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5471128225326538,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:3-1-development-stage-automatic-iteration-pipeline:l422-514:c14400-15400:ecaed41e5ec1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "3.1 Development Stage: Automatic Iteration Pipeline",
+      "section_heading_line": 370,
+      "line_start": 422,
+      "line_end": 514,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "ecaed41e5ec14ea7b1b67e6036c180c8adcf039c016e4895f3372727b072d385",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02946912242686891,
+      "fusion_score": 0.02946912242686891,
+      "ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5546767711639404,
+        "bm25": 13.924225226437047
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.924225226437047,
+          "raw_bm25": -13.924225226437047
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 968,
+      "line_end": 989,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "ec632a860f2ce2666221df66c9f1845ef36bcc3f2d3481af2ea23f2be44bd184",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02938045560996381,
+      "fusion_score": 0.02938045560996381,
+      "ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5426005125045776,
+        "bm25": 18.437085973552445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.437085973552445,
+          "raw_bm25": -18.437085973552445
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:3-1-workarena-tasks:l297-334:c12000-13000:00b002d31903",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "3.1 WorkArena Tasks",
+      "section_heading_line": 276,
+      "line_start": 297,
+      "line_end": 334,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "00b002d31903606b920c4cfd30d0c9984e7665b86b3cdee20421e17fcb15e2b9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.0288981288981289,
+      "fusion_score": 0.0288981288981289,
+      "ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5447263717651367,
+        "bm25": 15.591987889524624
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.591987889524624,
+          "raw_bm25": -15.591987889524624
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:3-2-deployment-stage-learning-from-past-cases:l658-688:c21600-22600:1e766658a054",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "3.2 Deployment Stage: Learning from Past Cases",
+      "section_heading_line": 646,
+      "line_start": 658,
+      "line_end": 688,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "1e766658a0543befdac8c62ca9bade29a279e5f1cb4a7ba22d2183c5ced4e02e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02803921568627451,
+      "fusion_score": 0.02803921568627451,
+      "ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.5496877431869507,
+        "bm25": 13.543910180079223
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.543910180079223,
+          "raw_bm25": -13.543910180079223
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2737-2747:c74400-75400:295169da1d62",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2737,
+      "line_end": 2747,
+      "char_start": 74400,
+      "char_end": 75400,
+      "text_sha256": "295169da1d62b8205ce3a8f067d4433d95e73a8b9f3160b473de6fe6ea81a69a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5653247833251953,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:3-1-development-stage-automatic-iteration-pipeline:l422-514:c14400-15400:ecaed41e5ec1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "3.1 Development Stage: Automatic Iteration Pipeline",
+        "section_heading_line": 370,
+        "line_start": 422,
+        "line_end": 514,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "ecaed41e5ec14ea7b1b67e6036c180c8adcf039c016e4895f3372727b072d385",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.02946912242686891,
+        "fusion_score": 0.02946912242686891,
+        "ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5546767711639404,
+          "bm25": 13.924225226437047
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.924225226437047,
+            "raw_bm25": -13.924225226437047
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 968,
+        "line_end": 989,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "ec632a860f2ce2666221df66c9f1845ef36bcc3f2d3481af2ea23f2be44bd184",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.02938045560996381,
+        "fusion_score": 0.02938045560996381,
+        "ranks": {
+          "dense": 17,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 17,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.5426005125045776,
+          "bm25": 18.437085973552445
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.437085973552445,
+            "raw_bm25": -18.437085973552445
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:3-1-workarena-tasks:l297-334:c12000-13000:00b002d31903",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "3.1 WorkArena Tasks",
+        "section_heading_line": 276,
+        "line_start": 297,
+        "line_end": 334,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "00b002d31903606b920c4cfd30d0c9984e7665b86b3cdee20421e17fcb15e2b9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0288981288981289,
+        "fusion_score": 0.0288981288981289,
+        "ranks": {
+          "dense": 14,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.5447263717651367,
+          "bm25": 15.591987889524624
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.591987889524624,
+            "raw_bm25": -15.591987889524624
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:3-2-deployment-stage-learning-from-past-cases:l658-688:c21600-22600:1e766658a054",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "3.2 Deployment Stage: Learning from Past Cases",
+        "section_heading_line": 646,
+        "line_start": 658,
+        "line_end": 688,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "1e766658a0543befdac8c62ca9bade29a279e5f1cb4a7ba22d2183c5ced4e02e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.02803921568627451,
+        "fusion_score": 0.02803921568627451,
+        "ranks": {
+          "dense": 8,
+          "bm25": 15
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": 0.5496877431869507,
+          "bm25": 13.543910180079223
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.543910180079223,
+            "raw_bm25": -13.543910180079223
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l2737-2747:c74400-75400:295169da1d62",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2737,
+        "line_end": 2747,
+        "char_start": 74400,
+        "char_end": 75400,
+        "text_sha256": "295169da1d62b8205ce3a8f067d4433d95e73a8b9f3160b473de6fe6ea81a69a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5653247833251953,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4168,
+        "line_end": 4198,
+        "char_start": 120000,
+        "char_end": 121000,
+        "text_sha256": "24c202bdf2f128ae2c3b1716e426e209d36099feba94b913a844b9e3b752f677",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.24476173501475
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.24476173501475,
+            "raw_bm25": -16.24476173501475
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:unknown:l1600-1624:c39200-40200:11b7bca823b1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1600,
+        "line_end": 1624,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "11b7bca823b10239eab46b822eff85ca6454e489b3d023996bfa02970a7567ed",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5651626586914062,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 139,
+        "line_end": 156,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5602031946182251,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l448-472:c17600-18600:004ac3e93af6",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 448,
+        "line_end": 472,
+        "char_start": 17600,
+        "char_end": 18600,
+        "text_sha256": "004ac3e93af6c1aee168eba7e35695e2aadb10b2368cb107d63aeca1e29c8397",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.996106245431788
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.996106245431788,
+            "raw_bm25": -15.996106245431788
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:4-3-1-main-results:l1315-1491:c33600-34600:6479b46514f2",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "4.3.1 MAIN RESULTS",
+        "section_heading_line": 1262,
+        "line_start": 1315,
+        "line_end": 1491,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "6479b46514f2329961b5f22c2e7d0a531c2cb69e5ca99fcf8e94ec167116b31c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.895292154574179
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.895292154574179,
+            "raw_bm25": -15.895292154574179
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1187,
+        "line_end": 1212,
+        "char_start": 41600,
+        "char_end": 42600,
+        "text_sha256": "fd71b6d79a0c5686328e29f397a420ca6b5a523e920633b3538f8639a53c9788",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5558962821960449,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:1-introduction:l138-157:c6400-7400:6601f2ce2cfd",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "1 Introduction",
+        "section_heading_line": 56,
+        "line_start": 138,
+        "line_end": 157,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "6601f2ce2cfd61fc39261589d34d6ad781cac518f20e2700147d19da9112913b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5543844699859619,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l2745-2760:c75200-76200:b8fa4043a105",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2745,
+        "line_end": 2760,
+        "char_start": 75200,
+        "char_end": 76200,
+        "text_sha256": "b8fa4043a105dcbf7b4ca28577cb08fa09236e4e9a918c54e92546b42a41e064",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.22293745524495
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.22293745524495,
+            "raw_bm25": -15.22293745524495
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:1-introduction:l123-142:c5600-6600:8164ccd5cb1a",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "1 Introduction",
+        "section_heading_line": 56,
+        "line_start": 123,
+        "line_end": 142,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "8164ccd5cb1ab3f5898806dc3cd319dfc1d45e2fe32e330e6f5592ad070a5577",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5507728457450867,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:unknown:l717-798:c24000-25000:93142c20d5bc",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 717,
+        "line_end": 798,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "93142c20d5bcd6333611fa5dce8911cbeb2a257b6d0546e8cfaff9fb5ce5e718",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.158660966098218
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.158660966098218,
+            "raw_bm25": -15.158660966098218
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l2495-2519:c63200-64200:489929784317",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2495,
+        "line_end": 2519,
+        "char_start": 63200,
+        "char_end": 64200,
+        "text_sha256": "4899297843175d6daeb884a104dd9dfe2321f14cf621bef695603f77e60552ee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.758362316104872
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.758362316104872,
+            "raw_bm25": -14.758362316104872
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:4-2-1-main-results:l909-928:c25600-26600:a55712915e0a",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "4.2.1 MAIN RESULTS",
+        "section_heading_line": 726,
+        "line_start": 909,
+        "line_end": 928,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "a55712915e0a2f8d26eaae12f07b3714962d876633dfc0a68910b5946b7e12e3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.614889653222445
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.614889653222445,
+            "raw_bm25": -14.614889653222445
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "References",
+        "section_heading_line": 1327,
+        "line_start": 1617,
+        "line_end": 1640,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5489202737808228,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l3593-3608:c100800-101800:84aaadde6dd7",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 3593,
+        "line_end": 3608,
+        "char_start": 100800,
+        "char_end": 101800,
+        "text_sha256": "84aaadde6dd7b604679b4085bb4f757eb3902e6b986e7c2848a4ab72d8c53992",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.405554270883211
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.405554270883211,
+            "raw_bm25": -14.405554270883211
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:unknown:l640-663:c20800-21800:9f6ae36cf35a",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 640,
+        "line_end": 663,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "9f6ae36cf35a21fbb209152a1017456ea53ebd6d360ed279f606e3f4ca4d6e6a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5471128225326538,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:3-1-development-stage-automatic-iteration-pipeline:l422-514:c14400-15400:ecaed41e5ec1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "3.1 Development Stage: Automatic Iteration Pipeline",
+        "section_heading_line": 370,
+        "line_start": 422,
+        "line_end": 514,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "ecaed41e5ec14ea7b1b67e6036c180c8adcf039c016e4895f3372727b072d385",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.02946912242686891,
+        "fusion_score": 0.02946912242686891,
+        "ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5546767711639404,
+          "bm25": 13.924225226437047
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.924225226437047,
+            "raw_bm25": -13.924225226437047
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 968,
+        "line_end": 989,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "ec632a860f2ce2666221df66c9f1845ef36bcc3f2d3481af2ea23f2be44bd184",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.02938045560996381,
+        "fusion_score": 0.02938045560996381,
+        "ranks": {
+          "dense": 17,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 17,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.5426005125045776,
+          "bm25": 18.437085973552445
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.437085973552445,
+            "raw_bm25": -18.437085973552445
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:3-1-workarena-tasks:l297-334:c12000-13000:00b002d31903",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "3.1 WorkArena Tasks",
+        "section_heading_line": 276,
+        "line_start": 297,
+        "line_end": 334,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "00b002d31903606b920c4cfd30d0c9984e7665b86b3cdee20421e17fcb15e2b9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0288981288981289,
+        "fusion_score": 0.0288981288981289,
+        "ranks": {
+          "dense": 14,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.5447263717651367,
+          "bm25": 15.591987889524624
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.591987889524624,
+            "raw_bm25": -15.591987889524624
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:3-2-deployment-stage-learning-from-past-cases:l658-688:c21600-22600:1e766658a054",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "3.2 Deployment Stage: Learning from Past Cases",
+        "section_heading_line": 646,
+        "line_start": 658,
+        "line_end": 688,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "1e766658a0543befdac8c62ca9bade29a279e5f1cb4a7ba22d2183c5ced4e02e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.02803921568627451,
+        "fusion_score": 0.02803921568627451,
+        "ranks": {
+          "dense": 8,
+          "bm25": 15
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": 0.5496877431869507,
+          "bm25": 13.543910180079223
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.543910180079223,
+            "raw_bm25": -13.543910180079223
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l2737-2747:c74400-75400:295169da1d62",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2737,
+        "line_end": 2747,
+        "char_start": 74400,
+        "char_end": 75400,
+        "text_sha256": "295169da1d62b8205ce3a8f067d4433d95e73a8b9f3160b473de6fe6ea81a69a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5653247833251953,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4168,
+        "line_end": 4198,
+        "char_start": 120000,
+        "char_end": 121000,
+        "text_sha256": "24c202bdf2f128ae2c3b1716e426e209d36099feba94b913a844b9e3b752f677",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.24476173501475
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.24476173501475,
+            "raw_bm25": -16.24476173501475
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:unknown:l1600-1624:c39200-40200:11b7bca823b1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1600,
+        "line_end": 1624,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "11b7bca823b10239eab46b822eff85ca6454e489b3d023996bfa02970a7567ed",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5651626586914062,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 139,
+        "line_end": 156,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5602031946182251,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l448-472:c17600-18600:004ac3e93af6",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 448,
+        "line_end": 472,
+        "char_start": 17600,
+        "char_end": 18600,
+        "text_sha256": "004ac3e93af6c1aee168eba7e35695e2aadb10b2368cb107d63aeca1e29c8397",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.996106245431788
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.996106245431788,
+            "raw_bm25": -15.996106245431788
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:4-3-1-main-results:l1315-1491:c33600-34600:6479b46514f2",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "4.3.1 MAIN RESULTS",
+        "section_heading_line": 1262,
+        "line_start": 1315,
+        "line_end": 1491,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "6479b46514f2329961b5f22c2e7d0a531c2cb69e5ca99fcf8e94ec167116b31c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.895292154574179
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.895292154574179,
+            "raw_bm25": -15.895292154574179
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1187,
+        "line_end": 1212,
+        "char_start": 41600,
+        "char_end": 42600,
+        "text_sha256": "fd71b6d79a0c5686328e29f397a420ca6b5a523e920633b3538f8639a53c9788",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5558962821960449,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:1-introduction:l138-157:c6400-7400:6601f2ce2cfd",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "1 Introduction",
+        "section_heading_line": 56,
+        "line_start": 138,
+        "line_end": 157,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "6601f2ce2cfd61fc39261589d34d6ad781cac518f20e2700147d19da9112913b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5543844699859619,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l2745-2760:c75200-76200:b8fa4043a105",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2745,
+        "line_end": 2760,
+        "char_start": 75200,
+        "char_end": 76200,
+        "text_sha256": "b8fa4043a105dcbf7b4ca28577cb08fa09236e4e9a918c54e92546b42a41e064",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.22293745524495
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.22293745524495,
+            "raw_bm25": -15.22293745524495
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:1-introduction:l123-142:c5600-6600:8164ccd5cb1a",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "1 Introduction",
+        "section_heading_line": 56,
+        "line_start": 123,
+        "line_end": 142,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "8164ccd5cb1ab3f5898806dc3cd319dfc1d45e2fe32e330e6f5592ad070a5577",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5507728457450867,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:unknown:l717-798:c24000-25000:93142c20d5bc",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 717,
+        "line_end": 798,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "93142c20d5bcd6333611fa5dce8911cbeb2a257b6d0546e8cfaff9fb5ce5e718",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.158660966098218
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.158660966098218,
+            "raw_bm25": -15.158660966098218
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l2495-2519:c63200-64200:489929784317",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2495,
+        "line_end": 2519,
+        "char_start": 63200,
+        "char_end": 64200,
+        "text_sha256": "4899297843175d6daeb884a104dd9dfe2321f14cf621bef695603f77e60552ee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.758362316104872
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.758362316104872,
+            "raw_bm25": -14.758362316104872
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:4-2-1-main-results:l909-928:c25600-26600:a55712915e0a",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "4.2.1 MAIN RESULTS",
+        "section_heading_line": 726,
+        "line_start": 909,
+        "line_end": 928,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "a55712915e0a2f8d26eaae12f07b3714962d876633dfc0a68910b5946b7e12e3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.614889653222445
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.614889653222445,
+            "raw_bm25": -14.614889653222445
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "References",
+        "section_heading_line": 1327,
+        "line_start": 1617,
+        "line_end": 1640,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5489202737808228,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:appendix:l3593-3608:c100800-101800:84aaadde6dd7",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 3593,
+        "line_end": 3608,
+        "char_start": 100800,
+        "char_end": 101800,
+        "text_sha256": "84aaadde6dd7b604679b4085bb4f757eb3902e6b986e7c2848a4ab72d8c53992",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.405554270883211
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.405554270883211,
+            "raw_bm25": -14.405554270883211
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "dsagent:unknown:l640-663:c20800-21800:9f6ae36cf35a",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 640,
+        "line_end": 663,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "9f6ae36cf35a21fbb209152a1017456ea53ebd6d360ed279f606e3f4ca4d6e6a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5471128225326538,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:4-3-2-further-analyses:l1522-1540:c35200-36200:19aa70f51481",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "4.3.2 FURTHER ANALYSES",
+        "section_heading_line": 1517,
+        "line_start": 1522,
+        "line_end": 1540,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "19aa70f5148135bd07d0c5138f4238544e2d5bb9b22f6f5bb508733c67db03ac",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5470458269119263,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l3950-3975:c112000-113000:8277f7dda3f1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 3950,
+        "line_end": 3975,
+        "char_start": 112000,
+        "char_end": 113000,
+        "text_sha256": "8277f7dda3f14b072993c8aedcc96b981bff51eb6a45c86ad420ca4a2affc7b9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5462647676467896,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l4218-4254:c121600-122600:c222511f7084",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4218,
+        "line_end": 4254,
+        "char_start": 121600,
+        "char_end": 122600,
+        "text_sha256": "c222511f70842c6eecd721390bbf5a0cb0cbb1cd5240d8a85b271f4e5050916f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.714086295526148
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.714086295526148,
+            "raw_bm25": -13.714086295526148
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:unknown:l2021-2042:c53600-54600:1125699bfee7",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2021,
+        "line_end": 2042,
+        "char_start": 53600,
+        "char_end": 54600,
+        "text_sha256": "1125699bfee7dfc988c31808a3ddc222b40d84286e6615601987765a22886b5a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.637880035399784
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.637880035399784,
+            "raw_bm25": -13.637880035399784
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 201,
+        "line_end": 224,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "879a8aebec8001cc0a62e2f5d9db5d691179e55139580e5c46af83f09db996a4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5447526574134827,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l3127-3162:c87200-88200:ee8a16698790",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 3127,
+        "line_end": 3162,
+        "char_start": 87200,
+        "char_end": 88200,
+        "text_sha256": "ee8a16698790dc0f4343364cf3324a11bd9d4fd8e7a6198f939e6cb6bf9344a9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.633532848954138
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.633532848954138,
+            "raw_bm25": -13.633532848954138
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:4-3-1-main-results:l1284-1303:c32000-33000:6a0ddaf7f7a8",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "4.3.1 MAIN RESULTS",
+        "section_heading_line": 1262,
+        "line_start": 1284,
+        "line_end": 1303,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "6a0ddaf7f7a8c899e05035ad26d5da5bcb4bf997dc24b4ddf9e1d1e023223fb6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5443567037582397,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2104-2127:c56800-57800:6d8388f78eff",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2104,
+        "line_end": 2127,
+        "char_start": 56800,
+        "char_end": 57800,
+        "text_sha256": "6d8388f78efff4870995bc48d993b139b64d20ca05c13f672d388adacae10990",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5437418818473816,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2855-2873:c79200-80200:9f16c28b3529",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2855,
+        "line_end": 2873,
+        "char_start": 79200,
+        "char_end": 80200,
+        "text_sha256": "9f16c28b3529455501aca1bd9c569bcdc67df3a08f521797163e965066b71544",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.392799082148175
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.392799082148175,
+            "raw_bm25": -13.392799082148175
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:unknown:l1-25:c0-1000:b80b7549f4bc",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 25,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "b80b7549f4bc6d73b3200f523da6a9b6137569bd18e63fd82c1b4f4f335ed690",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.384221262201724
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.384221262201724,
+            "raw_bm25": -13.384221262201724
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4242,
+        "line_end": 4277,
+        "char_start": 122400,
+        "char_end": 123400,
+        "text_sha256": "26734b17de66095bcdf3856e95836be475ca9d9753b0ef17c71426deb1a6cbac",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.190803325071172
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.190803325071172,
+            "raw_bm25": -13.190803325071172
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:unknown:l1489-1525:c34400-35400:43182d89948d",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1489,
+        "line_end": 1525,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "43182d89948dfbca98779e54e6d59bb3f00782597beaf83f443a388ded412a37",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5423095226287842,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2935-2972:c81600-82600:1aa8f2bb795a",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2935,
+        "line_end": 2972,
+        "char_start": 81600,
+        "char_end": 82600,
+        "text_sha256": "1aa8f2bb795acfed1c205d2298008acf881e50c165e5dba3c2951b7743f60c6d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.101970903378426
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.101970903378426,
+            "raw_bm25": -13.101970903378426
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:unknown:l1585-1607:c38400-39400:9b0ff8ae303e",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1585,
+        "line_end": 1607,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "9b0ff8ae303e3d9fc350b7e0bcf6b6570f80f4fb523ac14efadb17c244738e52",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5421011447906494,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:3-1-development-stage-automatic-iteration-pipeline:l573-604:c18400-19400:9d2fcfc40f3d",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "3.1 Development Stage: Automatic Iteration Pipeline",
+        "section_heading_line": 370,
+        "line_start": 573,
+        "line_end": 604,
+        "char_start": 18400,
+        "char_end": 19400,
+        "text_sha256": "9d2fcfc40f3d1a98a51c61c920f0adf2c3deba1005f9e9348027df1bd14a0cb3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5418782830238342,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2090-2110:c56000-57000:98df65c9dc42",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2090,
+        "line_end": 2110,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "98df65c9dc422ae8dca894a702ac9ab7a63c2303ef9fab9ac79a3d82b2a98057",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.032786591671998
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.032786591671998,
+            "raw_bm25": -13.032786591671998
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:4-3-2-further-analyses:l1522-1540:c35200-36200:19aa70f51481",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "4.3.2 FURTHER ANALYSES",
+        "section_heading_line": 1517,
+        "line_start": 1522,
+        "line_end": 1540,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "19aa70f5148135bd07d0c5138f4238544e2d5bb9b22f6f5bb508733c67db03ac",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5470458269119263,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l3950-3975:c112000-113000:8277f7dda3f1",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 3950,
+        "line_end": 3975,
+        "char_start": 112000,
+        "char_end": 113000,
+        "text_sha256": "8277f7dda3f14b072993c8aedcc96b981bff51eb6a45c86ad420ca4a2affc7b9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5462647676467896,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l4218-4254:c121600-122600:c222511f7084",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4218,
+        "line_end": 4254,
+        "char_start": 121600,
+        "char_end": 122600,
+        "text_sha256": "c222511f70842c6eecd721390bbf5a0cb0cbb1cd5240d8a85b271f4e5050916f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.714086295526148
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.714086295526148,
+            "raw_bm25": -13.714086295526148
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:unknown:l2021-2042:c53600-54600:1125699bfee7",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2021,
+        "line_end": 2042,
+        "char_start": 53600,
+        "char_end": 54600,
+        "text_sha256": "1125699bfee7dfc988c31808a3ddc222b40d84286e6615601987765a22886b5a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.637880035399784
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.637880035399784,
+            "raw_bm25": -13.637880035399784
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 201,
+        "line_end": 224,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "879a8aebec8001cc0a62e2f5d9db5d691179e55139580e5c46af83f09db996a4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5447526574134827,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l3127-3162:c87200-88200:ee8a16698790",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 3127,
+        "line_end": 3162,
+        "char_start": 87200,
+        "char_end": 88200,
+        "text_sha256": "ee8a16698790dc0f4343364cf3324a11bd9d4fd8e7a6198f939e6cb6bf9344a9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.633532848954138
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.633532848954138,
+            "raw_bm25": -13.633532848954138
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:4-3-1-main-results:l1284-1303:c32000-33000:6a0ddaf7f7a8",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "4.3.1 MAIN RESULTS",
+        "section_heading_line": 1262,
+        "line_start": 1284,
+        "line_end": 1303,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "6a0ddaf7f7a8c899e05035ad26d5da5bcb4bf997dc24b4ddf9e1d1e023223fb6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5443567037582397,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2104-2127:c56800-57800:6d8388f78eff",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2104,
+        "line_end": 2127,
+        "char_start": 56800,
+        "char_end": 57800,
+        "text_sha256": "6d8388f78efff4870995bc48d993b139b64d20ca05c13f672d388adacae10990",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5437418818473816,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2855-2873:c79200-80200:9f16c28b3529",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2855,
+        "line_end": 2873,
+        "char_start": 79200,
+        "char_end": 80200,
+        "text_sha256": "9f16c28b3529455501aca1bd9c569bcdc67df3a08f521797163e965066b71544",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.392799082148175
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.392799082148175,
+            "raw_bm25": -13.392799082148175
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:unknown:l1-25:c0-1000:b80b7549f4bc",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 25,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "b80b7549f4bc6d73b3200f523da6a9b6137569bd18e63fd82c1b4f4f335ed690",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.384221262201724
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.384221262201724,
+            "raw_bm25": -13.384221262201724
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l4242-4277:c122400-123400:26734b17de66",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4242,
+        "line_end": 4277,
+        "char_start": 122400,
+        "char_end": 123400,
+        "text_sha256": "26734b17de66095bcdf3856e95836be475ca9d9753b0ef17c71426deb1a6cbac",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.190803325071172
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.190803325071172,
+            "raw_bm25": -13.190803325071172
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:unknown:l1489-1525:c34400-35400:43182d89948d",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1489,
+        "line_end": 1525,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "43182d89948dfbca98779e54e6d59bb3f00782597beaf83f443a388ded412a37",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5423095226287842,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2935-2972:c81600-82600:1aa8f2bb795a",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2935,
+        "line_end": 2972,
+        "char_start": 81600,
+        "char_end": 82600,
+        "text_sha256": "1aa8f2bb795acfed1c205d2298008acf881e50c165e5dba3c2951b7743f60c6d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.101970903378426
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.101970903378426,
+            "raw_bm25": -13.101970903378426
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:unknown:l1585-1607:c38400-39400:9b0ff8ae303e",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1585,
+        "line_end": 1607,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "9b0ff8ae303e3d9fc350b7e0bcf6b6570f80f4fb523ac14efadb17c244738e52",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5421011447906494,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:3-1-development-stage-automatic-iteration-pipeline:l573-604:c18400-19400:9d2fcfc40f3d",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "3.1 Development Stage: Automatic Iteration Pipeline",
+        "section_heading_line": 370,
+        "line_start": 573,
+        "line_end": 604,
+        "char_start": 18400,
+        "char_end": 19400,
+        "text_sha256": "9d2fcfc40f3d1a98a51c61c920f0adf2c3deba1005f9e9348027df1bd14a0cb3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5418782830238342,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2090-2110:c56000-57000:98df65c9dc42",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2090,
+        "line_end": 2110,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "98df65c9dc422ae8dca894a702ac9ab7a63c2303ef9fab9ac79a3d82b2a98057",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.032786591671998
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.032786591671998,
+            "raw_bm25": -13.032786591671998
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 37.2509
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 185.2055
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "scenes",
+      "are",
+      "the",
+      "workarena",
+      "and",
+      "ds",
+      "agent",
+      "respectively",
+      "types",
+      "of",
+      "mission",
+      "validation",
+      "or",
+      "case",
+      "reasoning",
+      "highlighted"
+    ],
+    "fts_query": "\"what\" OR \"scenes\" OR \"are\" OR \"the\" OR \"workarena\" OR \"and\" OR \"ds\" OR \"agent\" OR \"respectively\" OR \"types\" OR \"of\" OR \"mission\" OR \"validation\" OR \"or\" OR \"case\" OR \"reasoning\" OR \"highlighted\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.15210000128718093,
+    "query_encode_ms": 35.66639999917243,
+    "dense_search_ms": 1.336100001935847,
+    "total_query_ms": 222.4804,
+    "bm25_search_ms": 185.2055,
+    "fusion_ms": 0.122,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.804
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1342.7327999961562,
+    "index_load_ms": 53.000100000645034,
+    "model_load_ms": 3301.6746000066632,
+    "total_load_ms": 4698.741399995924
+  },
+  "elapsed_ms": 224.6485,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-7f7797ca9210",
+  "source_run_version": "7f7797ca9210638344380710d35c79aff8016734a80baa1f5ded06d0a49d8828",
+  "source_result_sha256": "30ef02040d07d5d1cc16970bbd47c5f461336516f56d60dd1d7771f3533a253a",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l1600-1624:c39200-40200:11b7bca823b1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1600,
+      "line_end": 1624,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "11b7bca823b10239eab46b822eff85ca6454e489b3d023996bfa02970a7567ed",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5651626586914062,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 7,
+      "rerank_score": -0.6385334730148315,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:4-2-1-main-results:l909-928:c25600-26600:a55712915e0a",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "4.2.1 MAIN RESULTS",
+      "section_heading_line": 726,
+      "line_start": 909,
+      "line_end": 928,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "a55712915e0a2f8d26eaae12f07b3714962d876633dfc0a68910b5946b7e12e3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.614889653222445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.614889653222445,
+          "raw_bm25": -14.614889653222445
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -1.110655426979065,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 968,
+      "line_end": 989,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "ec632a860f2ce2666221df66c9f1845ef36bcc3f2d3481af2ea23f2be44bd184",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02938045560996381,
+      "fusion_score": 0.02938045560996381,
+      "ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5426005125045776,
+        "bm25": 18.437085973552445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.437085973552445,
+          "raw_bm25": -18.437085973552445
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 2,
+      "rerank_score": -1.2002301216125488,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l717-798:c24000-25000:93142c20d5bc",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 717,
+      "line_end": 798,
+      "char_start": 24000,
+      "char_end": 25000,
+      "text_sha256": "93142c20d5bcd6333611fa5dce8911cbeb2a257b6d0546e8cfaff9fb5ce5e718",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.158660966098218
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.158660966098218,
+          "raw_bm25": -15.158660966098218
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -1.3379881381988525,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2745-2760:c75200-76200:b8fa4043a105",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2745,
+      "line_end": 2760,
+      "char_start": 75200,
+      "char_end": 76200,
+      "text_sha256": "b8fa4043a105dcbf7b4ca28577cb08fa09236e4e9a918c54e92546b42a41e064",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.22293745524495
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.22293745524495,
+          "raw_bm25": -15.22293745524495
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 13,
+      "rerank_score": -2.080112934112549,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:3-1-development-stage-automatic-iteration-pipeline:l422-514:c14400-15400:ecaed41e5ec1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "3.1 Development Stage: Automatic Iteration Pipeline",
+      "section_heading_line": 370,
+      "line_start": 422,
+      "line_end": 514,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "ecaed41e5ec14ea7b1b67e6036c180c8adcf039c016e4895f3372727b072d385",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02946912242686891,
+      "fusion_score": 0.02946912242686891,
+      "ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5546767711639404,
+        "bm25": 13.924225226437047
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.924225226437047,
+          "raw_bm25": -13.924225226437047
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 1,
+      "rerank_score": -2.139101982116699,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:4-3-1-main-results:l1315-1491:c33600-34600:6479b46514f2",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "4.3.1 MAIN RESULTS",
+      "section_heading_line": 1262,
+      "line_start": 1315,
+      "line_end": 1491,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "6479b46514f2329961b5f22c2e7d0a531c2cb69e5ca99fcf8e94ec167116b31c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.895292154574179
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.895292154574179,
+          "raw_bm25": -15.895292154574179
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 10,
+      "rerank_score": -2.162616729736328,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:3-2-deployment-stage-learning-from-past-cases:l658-688:c21600-22600:1e766658a054",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "3.2 Deployment Stage: Learning from Past Cases",
+      "section_heading_line": 646,
+      "line_start": 658,
+      "line_end": 688,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "1e766658a0543befdac8c62ca9bade29a279e5f1cb4a7ba22d2183c5ced4e02e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02803921568627451,
+      "fusion_score": 0.02803921568627451,
+      "ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.5496877431869507,
+        "bm25": 13.543910180079223
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.543910180079223,
+          "raw_bm25": -13.543910180079223
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 4,
+      "rerank_score": -2.249176263809204,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l3593-3608:c100800-101800:84aaadde6dd7",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 3593,
+      "line_end": 3608,
+      "char_start": 100800,
+      "char_end": 101800,
+      "text_sha256": "84aaadde6dd7b604679b4085bb4f757eb3902e6b986e7c2848a4ab72d8c53992",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.405554270883211
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.405554270883211,
+          "raw_bm25": -14.405554270883211
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 19,
+      "rerank_score": -2.347195863723755,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "1 Introduction",
+      "section_heading_line": 31,
+      "line_start": 139,
+      "line_end": 156,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5602031946182251,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 8,
+      "rerank_score": -2.9454264640808105,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l448-472:c17600-18600:004ac3e93af6",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 448,
+      "line_end": 472,
+      "char_start": 17600,
+      "char_end": 18600,
+      "text_sha256": "004ac3e93af6c1aee168eba7e35695e2aadb10b2368cb107d63aeca1e29c8397",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.996106245431788
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.996106245431788,
+          "raw_bm25": -15.996106245431788
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 9,
+      "rerank_score": -2.9500675201416016,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1187,
+      "line_end": 1212,
+      "char_start": 41600,
+      "char_end": 42600,
+      "text_sha256": "fd71b6d79a0c5686328e29f397a420ca6b5a523e920633b3538f8639a53c9788",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5558962821960449,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 11,
+      "rerank_score": -3.006465435028076,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2495-2519:c63200-64200:489929784317",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2495,
+      "line_end": 2519,
+      "char_start": 63200,
+      "char_end": 64200,
+      "text_sha256": "4899297843175d6daeb884a104dd9dfe2321f14cf621bef695603f77e60552ee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.758362316104872
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.758362316104872,
+          "raw_bm25": -14.758362316104872
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 16,
+      "rerank_score": -3.0197622776031494,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 4168,
+      "line_end": 4198,
+      "char_start": 120000,
+      "char_end": 121000,
+      "text_sha256": "24c202bdf2f128ae2c3b1716e426e209d36099feba94b913a844b9e3b752f677",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.24476173501475
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.24476173501475,
+          "raw_bm25": -16.24476173501475
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 6,
+      "rerank_score": -3.0221493244171143,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:3-1-workarena-tasks:l297-334:c12000-13000:00b002d31903",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "3.1 WorkArena Tasks",
+      "section_heading_line": 276,
+      "line_start": 297,
+      "line_end": 334,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "00b002d31903606b920c4cfd30d0c9984e7665b86b3cdee20421e17fcb15e2b9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.0288981288981289,
+      "fusion_score": 0.0288981288981289,
+      "ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5447263717651367,
+        "bm25": 15.591987889524624
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.591987889524624,
+          "raw_bm25": -15.591987889524624
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 3,
+      "rerank_score": -3.100733995437622,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2737-2747:c74400-75400:295169da1d62",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2737,
+      "line_end": 2747,
+      "char_start": 74400,
+      "char_end": 75400,
+      "text_sha256": "295169da1d62b8205ce3a8f067d4433d95e73a8b9f3160b473de6fe6ea81a69a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5653247833251953,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 5,
+      "rerank_score": -3.141186475753784,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l640-663:c20800-21800:9f6ae36cf35a",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 640,
+      "line_end": 663,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "9f6ae36cf35a21fbb209152a1017456ea53ebd6d360ed279f606e3f4ca4d6e6a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5471128225326538,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": -3.39436936378479,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:1-introduction:l138-157:c6400-7400:6601f2ce2cfd",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "1 Introduction",
+      "section_heading_line": 56,
+      "line_start": 138,
+      "line_end": 157,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "6601f2ce2cfd61fc39261589d34d6ad781cac518f20e2700147d19da9112913b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5543844699859619,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -3.6495330333709717,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:1-introduction:l123-142:c5600-6600:8164ccd5cb1a",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "1 Introduction",
+      "section_heading_line": 56,
+      "line_start": 123,
+      "line_end": 142,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "8164ccd5cb1ab3f5898806dc3cd319dfc1d45e2fe32e330e6f5592ad070a5577",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5507728457450867,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 14,
+      "rerank_score": -3.660609006881714,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "References",
+      "section_heading_line": 1327,
+      "line_start": 1617,
+      "line_end": 1640,
+      "char_start": 56000,
+      "char_end": 57000,
+      "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5489202737808228,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 18,
+      "rerank_score": -4.598633289337158,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l1600-1624:c39200-40200:11b7bca823b1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1600,
+      "line_end": 1624,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "11b7bca823b10239eab46b822eff85ca6454e489b3d023996bfa02970a7567ed",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5651626586914062,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 7,
+      "rerank_score": -0.6385334730148315,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:4-2-1-main-results:l909-928:c25600-26600:a55712915e0a",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "4.2.1 MAIN RESULTS",
+      "section_heading_line": 726,
+      "line_start": 909,
+      "line_end": 928,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "a55712915e0a2f8d26eaae12f07b3714962d876633dfc0a68910b5946b7e12e3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.614889653222445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.614889653222445,
+          "raw_bm25": -14.614889653222445
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -1.110655426979065,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 968,
+      "line_end": 989,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "ec632a860f2ce2666221df66c9f1845ef36bcc3f2d3481af2ea23f2be44bd184",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02938045560996381,
+      "fusion_score": 0.02938045560996381,
+      "ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5426005125045776,
+        "bm25": 18.437085973552445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.437085973552445,
+          "raw_bm25": -18.437085973552445
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 2,
+      "rerank_score": -1.2002301216125488,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l717-798:c24000-25000:93142c20d5bc",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 717,
+      "line_end": 798,
+      "char_start": 24000,
+      "char_end": 25000,
+      "text_sha256": "93142c20d5bcd6333611fa5dce8911cbeb2a257b6d0546e8cfaff9fb5ce5e718",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.158660966098218
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.158660966098218,
+          "raw_bm25": -15.158660966098218
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -1.3379881381988525,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2745-2760:c75200-76200:b8fa4043a105",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2745,
+      "line_end": 2760,
+      "char_start": 75200,
+      "char_end": 76200,
+      "text_sha256": "b8fa4043a105dcbf7b4ca28577cb08fa09236e4e9a918c54e92546b42a41e064",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.22293745524495
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.22293745524495,
+          "raw_bm25": -15.22293745524495
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 13,
+      "rerank_score": -2.080112934112549,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l1600-1624:c39200-40200:11b7bca823b1",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1600,
+      "line_end": 1624,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "11b7bca823b10239eab46b822eff85ca6454e489b3d023996bfa02970a7567ed",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5651626586914062,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 7,
+      "rerank_score": -0.6385334730148315,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:4-2-1-main-results:l909-928:c25600-26600:a55712915e0a",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "4.2.1 MAIN RESULTS",
+      "section_heading_line": 726,
+      "line_start": 909,
+      "line_end": 928,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "a55712915e0a2f8d26eaae12f07b3714962d876633dfc0a68910b5946b7e12e3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.614889653222445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.614889653222445,
+          "raw_bm25": -14.614889653222445
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -1.110655426979065,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 968,
+      "line_end": 989,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "ec632a860f2ce2666221df66c9f1845ef36bcc3f2d3481af2ea23f2be44bd184",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.02938045560996381,
+      "fusion_score": 0.02938045560996381,
+      "ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5426005125045776,
+        "bm25": 18.437085973552445
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.437085973552445,
+          "raw_bm25": -18.437085973552445
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 2,
+      "rerank_score": -1.2002301216125488,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:unknown:l717-798:c24000-25000:93142c20d5bc",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 717,
+      "line_end": 798,
+      "char_start": 24000,
+      "char_end": 25000,
+      "text_sha256": "93142c20d5bcd6333611fa5dce8911cbeb2a257b6d0546e8cfaff9fb5ce5e718",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.158660966098218
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.158660966098218,
+          "raw_bm25": -15.158660966098218
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -1.3379881381988525,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "dsagent:appendix:l2745-2760:c75200-76200:b8fa4043a105",
+      "paper_id": "dsagent",
+      "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+      "section": "Appendix",
+      "section_heading_line": 2027,
+      "line_start": 2745,
+      "line_end": 2760,
+      "char_start": 75200,
+      "char_end": 76200,
+      "text_sha256": "b8fa4043a105dcbf7b4ca28577cb08fa09236e4e9a918c54e92546b42a41e064",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/dsagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 15.22293745524495
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.22293745524495,
+          "raw_bm25": -15.22293745524495
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 13,
+      "rerank_score": -2.080112934112549,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.804,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "dsagent:3-1-development-stage-automatic-iteration-pipeline:l422-514:c14400-15400:ecaed41e5ec1",
+      "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+      "workarena:3-1-workarena-tasks:l297-334:c12000-13000:00b002d31903",
+      "dsagent:3-2-deployment-stage-learning-from-past-cases:l658-688:c21600-22600:1e766658a054",
+      "dsagent:appendix:l2737-2747:c74400-75400:295169da1d62",
+      "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+      "dsagent:unknown:l1600-1624:c39200-40200:11b7bca823b1",
+      "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "workarena:unknown:l448-472:c17600-18600:004ac3e93af6",
+      "dsagent:4-3-1-main-results:l1315-1491:c33600-34600:6479b46514f2",
+      "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+      "dsagent:1-introduction:l138-157:c6400-7400:6601f2ce2cfd",
+      "dsagent:appendix:l2745-2760:c75200-76200:b8fa4043a105",
+      "dsagent:1-introduction:l123-142:c5600-6600:8164ccd5cb1a",
+      "dsagent:unknown:l717-798:c24000-25000:93142c20d5bc",
+      "dsagent:appendix:l2495-2519:c63200-64200:489929784317",
+      "dsagent:4-2-1-main-results:l909-928:c25600-26600:a55712915e0a",
+      "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+      "dsagent:appendix:l3593-3608:c100800-101800:84aaadde6dd7",
+      "dsagent:unknown:l640-663:c20800-21800:9f6ae36cf35a"
+    ],
+    "reranked_candidate_ids": [
+      "dsagent:unknown:l1600-1624:c39200-40200:11b7bca823b1",
+      "dsagent:4-2-1-main-results:l909-928:c25600-26600:a55712915e0a",
+      "dsagent:unknown:l968-989:c28000-29000:ec632a860f2c",
+      "dsagent:unknown:l717-798:c24000-25000:93142c20d5bc",
+      "dsagent:appendix:l2745-2760:c75200-76200:b8fa4043a105",
+      "dsagent:3-1-development-stage-automatic-iteration-pipeline:l422-514:c14400-15400:ecaed41e5ec1",
+      "dsagent:4-3-1-main-results:l1315-1491:c33600-34600:6479b46514f2",
+      "dsagent:3-2-deployment-stage-learning-from-past-cases:l658-688:c21600-22600:1e766658a054",
+      "dsagent:appendix:l3593-3608:c100800-101800:84aaadde6dd7",
+      "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "workarena:unknown:l448-472:c17600-18600:004ac3e93af6",
+      "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+      "dsagent:appendix:l2495-2519:c63200-64200:489929784317",
+      "dsagent:appendix:l4168-4198:c120000-121000:24c202bdf2f1",
+      "workarena:3-1-workarena-tasks:l297-334:c12000-13000:00b002d31903",
+      "dsagent:appendix:l2737-2747:c74400-75400:295169da1d62",
+      "dsagent:unknown:l640-663:c20800-21800:9f6ae36cf35a",
+      "dsagent:1-introduction:l138-157:c6400-7400:6601f2ce2cfd",
+      "dsagent:1-introduction:l123-142:c5600-6600:8164ccd5cb1a",
+      "workarena:references:l1617-1640:c56000-57000:9deb73082d49"
+    ],
+    "candidate_snapshot_sha256": "1c176f0ade5e03fb7ca5950da77e09bf40a498ae6f9daf957f49532e913b79c3"
+  }
+}

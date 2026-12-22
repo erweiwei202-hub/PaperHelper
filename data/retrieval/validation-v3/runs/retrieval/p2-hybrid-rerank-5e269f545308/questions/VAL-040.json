@@ -1,0 +1,5998 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-5e269f545308",
+  "run_version": "5e269f54530872cd5624e80265d61e5a9e1cc5faa2190c50a8c4232a04bee180",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "VAL-040",
+  "split": "val",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\val-v3\\val\\VAL-040.json",
+  "query": "How does the extended time perception query proposed by LongMemEval improve the search effect?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+    "chunk_config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "metadata_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-a78eac206c65/questions/VAL-040.json",
+    "sha256": "837634ea11b82cc1f6c0fa70d63bdcd19db176a68dd75e77949fdaf4a3cfd42f",
+    "run_id": "p2-rewrite-a78eac206c65",
+    "run_version": "a78eac206c650021efa39ecfd30db95d95a5661d645e630eea64afe527e474cb",
+    "question_id": "VAL-040",
+    "question_version": 1,
+    "visible_input_sha256": "0dcc24d721147e2b36fe1aa3e6169ec7411f81f4c94e48367a56de022c34a7e8",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Abstract",
+      "section_heading_line": 11,
+      "line_start": 21,
+      "line_end": 35,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6642806529998779,
+        "bm25": 16.725523929736806
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.725523929736806,
+          "raw_bm25": -16.725523929736806
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1407,
+      "line_start": 1409,
+      "line_end": 1420,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6488026976585388,
+        "bm25": 17.15672111997612
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.15672111997612,
+          "raw_bm25": -17.15672111997612
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1231,
+      "line_end": 1245,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03200204813108039,
+      "fusion_score": 0.03200204813108039,
+      "ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6571912169456482,
+        "bm25": 15.300646171968655
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.300646171968655,
+          "raw_bm25": -15.300646171968655
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 40,
+      "line_start": 70,
+      "line_end": 81,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.028125,
+      "fusion_score": 0.028125,
+      "ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0125
+      },
+      "channel_raw_scores": {
+        "dense": 0.6282186508178711,
+        "bm25": 9.08751961526575
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.08751961526575,
+          "raw_bm25": -9.08751961526575
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2518,
+      "line_end": 2551,
+      "char_start": 94400,
+      "char_end": 95400,
+      "text_sha256": "07bedb330b618df725c45123d81fe24eedef9b220616acdd04b5c1109bd7c8e6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.02758751902587519,
+      "fusion_score": 0.02758751902587519,
+      "ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5874513387680054,
+        "bm25": 10.806129316345347
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.806129316345347,
+          "raw_bm25": -10.806129316345347
+        }
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:4-2-long-term-memory-system-design-choices:l883-945:c31200-32200:49200473d914",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "4.2 LONG-TERM MEMORY SYSTEM: DESIGN CHOICES",
+      "section_heading_line": 855,
+      "line_start": 883,
+      "line_end": 945,
+      "char_start": 31200,
+      "char_end": 32200,
+      "text_sha256": "49200473d9140840854000711ce6a81ab9af82728852e6b2ab74202636e2c2d4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.813342247747398
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.813342247747398,
+          "raw_bm25": -12.813342247747398
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "anytool:1-introduction:l213-235:c6400-7400:fbb14b026c6f",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "1 Introduction",
+      "section_heading_line": 34,
+      "line_start": 213,
+      "line_end": 235,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "fbb14b026c6fcfa5156199cbf6de2e5d95e4e5b9e8f83f1f9b6dcf56b6763462",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.519651773743105
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.519651773743105,
+          "raw_bm25": -12.519651773743105
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1253-1317:c39200-40200:a583fe190797",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "5.4 QUERY: TIME-AWARE QUERY EXPANSION IMPROVES TEMPORAL REASONING",
+      "section_heading_line": 1241,
+      "line_start": 1253,
+      "line_end": 1317,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "a583fe19079773c112c04baf5e457a3163a6c228f1e1722606421bb9218a355f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6069409847259521,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l101-120:c6400-7400:00eaa83d6e9f",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 101,
+      "line_end": 120,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "00eaa83d6e9f37511a2ed5cccdedb72fc42a9465518cb7a038166c786db7a1a9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.622087852097977
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.622087852097977,
+          "raw_bm25": -11.622087852097977
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 432,
+      "line_end": 451,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6053965091705322,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1395-1411:c41600-42600:d9dab82eb74b",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1395,
+      "line_end": 1411,
+      "char_start": 41600,
+      "char_end": 42600,
+      "text_sha256": "d9dab82eb74b6483479ca0a305da87f120684b88e78d2a68dc52bcf6b9cf89eb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6032166481018066,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l2380-2399:c96000-97000:ed3db3d122f0",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 2380,
+      "line_end": 2399,
+      "char_start": 96000,
+      "char_end": 97000,
+      "text_sha256": "ed3db3d122f03ec16885bff875276475e29d23e3ca80ce8af15178315451281b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.49538116308055
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.49538116308055,
+          "raw_bm25": -11.49538116308055
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:2-related-work:l384-397:c12000-13000:1d42408bb8b8",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "2 RELATED WORK",
+      "section_heading_line": 117,
+      "line_start": 384,
+      "line_end": 397,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "1d42408bb8b8dc5c2a55f0908def7c37f595eadfc6080b8c3c41fdfb7829228c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6019498705863953,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:2-the-agent-computer-interface:l188-201:c9600-10600:8a566359a4da",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "2 The Agent-Computer Interface",
+      "section_heading_line": 115,
+      "line_start": 188,
+      "line_end": 201,
+      "char_start": 9600,
+      "char_end": 10600,
+      "text_sha256": "8a566359a4dacb85a686aa4b3be375563de44cb06d997e864f0a9e39b0d0d7ff",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.203950641303926
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.203950641303926,
+          "raw_bm25": -11.203950641303926
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l603-615:c21600-22600:b1cd0206276b",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+      "section_heading_line": 436,
+      "line_start": 603,
+      "line_end": 615,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "b1cd0206276bb4c6b28228d7ac837d7697747a12ed018f86629517e4cb2b4e20",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.060416791139321
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.060416791139321,
+          "raw_bm25": -11.060416791139321
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 732,
+      "line_end": 751,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "2381716bfc43e76997780cc1206911166ad9f28f9e6937e37404c2c5ca91a272",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.598844587802887,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1384-1397:c40800-41800:1e0529cca3fd",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1384,
+      "line_end": 1397,
+      "char_start": 40800,
+      "char_end": 41800,
+      "text_sha256": "1e0529cca3fd5ce97cf4202e612eebc2db8b140a5a5d67dbd463dd18c9a715e8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5967143774032593,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:5-2-analysis:l1056-1070:c36000-37000:0ff4a43f12c9",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "5.2 ANALYSIS",
+      "section_heading_line": 1033,
+      "line_start": 1056,
+      "line_end": 1070,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "0ff4a43f12c9e8550874afb41a6464192e98e2d938dd67cea5d7d2186caf019f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.867991360773846
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.867991360773846,
+          "raw_bm25": -10.867991360773846
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 24,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "4f953a4cb4c1511e0e03d6a1dfc7cda881164c95801b5621996b8dfdfa291259",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5908639430999756,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2156-2188:c84000-85000:8c931893c8d2",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2156,
+      "line_end": 2188,
+      "char_start": 84000,
+      "char_end": 85000,
+      "text_sha256": "8c931893c8d209989f0fb4bcb0f5046b7d1389c0b19fa67881e8653583f59ed0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "bm25": 11
+      },
+      "source_ranks": {
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.846124399261376
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.846124399261376,
+          "raw_bm25": -10.846124399261376
+        }
+      },
+      "best_channel_rank": 11
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Abstract",
+      "section_heading_line": 11,
+      "line_start": 21,
+      "line_end": 35,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6642806529998779,
+        "bm25": 16.725523929736806
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.725523929736806,
+          "raw_bm25": -16.725523929736806
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1407,
+      "line_start": 1409,
+      "line_end": 1420,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6488026976585388,
+        "bm25": 17.15672111997612
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.15672111997612,
+          "raw_bm25": -17.15672111997612
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1231,
+      "line_end": 1245,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03200204813108039,
+      "fusion_score": 0.03200204813108039,
+      "ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6571912169456482,
+        "bm25": 15.300646171968655
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.300646171968655,
+          "raw_bm25": -15.300646171968655
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 40,
+      "line_start": 70,
+      "line_end": 81,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.028125,
+      "fusion_score": 0.028125,
+      "ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0125
+      },
+      "channel_raw_scores": {
+        "dense": 0.6282186508178711,
+        "bm25": 9.08751961526575
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.08751961526575,
+          "raw_bm25": -9.08751961526575
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2518,
+      "line_end": 2551,
+      "char_start": 94400,
+      "char_end": 95400,
+      "text_sha256": "07bedb330b618df725c45123d81fe24eedef9b220616acdd04b5c1109bd7c8e6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.02758751902587519,
+      "fusion_score": 0.02758751902587519,
+      "ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5874513387680054,
+        "bm25": 10.806129316345347
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.806129316345347,
+          "raw_bm25": -10.806129316345347
+        }
+      },
+      "best_channel_rank": 12
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Abstract",
+        "section_heading_line": 11,
+        "line_start": 21,
+        "line_end": 35,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.03252247488101534,
+        "fusion_score": 0.03252247488101534,
+        "ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.6642806529998779,
+          "bm25": 16.725523929736806
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.725523929736806,
+            "raw_bm25": -16.725523929736806
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1407,
+        "line_start": 1409,
+        "line_end": 1420,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.032266458495966696,
+        "fusion_score": 0.032266458495966696,
+        "ranks": {
+          "dense": 3,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6488026976585388,
+          "bm25": 17.15672111997612
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.15672111997612,
+            "raw_bm25": -17.15672111997612
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1231,
+        "line_end": 1245,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.03200204813108039,
+        "fusion_score": 0.03200204813108039,
+        "ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.6571912169456482,
+          "bm25": 15.300646171968655
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.300646171968655,
+            "raw_bm25": -15.300646171968655
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 70,
+        "line_end": 81,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.028125,
+        "fusion_score": 0.028125,
+        "ranks": {
+          "dense": 4,
+          "bm25": 20
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": 0.6282186508178711,
+          "bm25": 9.08751961526575
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.08751961526575,
+            "raw_bm25": -9.08751961526575
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2518,
+        "line_end": 2551,
+        "char_start": 94400,
+        "char_end": 95400,
+        "text_sha256": "07bedb330b618df725c45123d81fe24eedef9b220616acdd04b5c1109bd7c8e6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.02758751902587519,
+        "fusion_score": 0.02758751902587519,
+        "ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.5874513387680054,
+          "bm25": 10.806129316345347
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.806129316345347,
+            "raw_bm25": -10.806129316345347
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:4-2-long-term-memory-system-design-choices:l883-945:c31200-32200:49200473d914",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "4.2 LONG-TERM MEMORY SYSTEM: DESIGN CHOICES",
+        "section_heading_line": 855,
+        "line_start": 883,
+        "line_end": 945,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "49200473d9140840854000711ce6a81ab9af82728852e6b2ab74202636e2c2d4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.813342247747398
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.813342247747398,
+            "raw_bm25": -12.813342247747398
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:1-introduction:l213-235:c6400-7400:fbb14b026c6f",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "1 Introduction",
+        "section_heading_line": 34,
+        "line_start": 213,
+        "line_end": 235,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "fbb14b026c6fcfa5156199cbf6de2e5d95e4e5b9e8f83f1f9b6dcf56b6763462",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.519651773743105
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.519651773743105,
+            "raw_bm25": -12.519651773743105
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1253-1317:c39200-40200:a583fe190797",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "5.4 QUERY: TIME-AWARE QUERY EXPANSION IMPROVES TEMPORAL REASONING",
+        "section_heading_line": 1241,
+        "line_start": 1253,
+        "line_end": 1317,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "a583fe19079773c112c04baf5e457a3163a6c228f1e1722606421bb9218a355f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6069409847259521,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l101-120:c6400-7400:00eaa83d6e9f",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 101,
+        "line_end": 120,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "00eaa83d6e9f37511a2ed5cccdedb72fc42a9465518cb7a038166c786db7a1a9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.622087852097977
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.622087852097977,
+            "raw_bm25": -11.622087852097977
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 432,
+        "line_end": 451,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6053965091705322,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1395-1411:c41600-42600:d9dab82eb74b",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1395,
+        "line_end": 1411,
+        "char_start": 41600,
+        "char_end": 42600,
+        "text_sha256": "d9dab82eb74b6483479ca0a305da87f120684b88e78d2a68dc52bcf6b9cf89eb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6032166481018066,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l2380-2399:c96000-97000:ed3db3d122f0",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 2380,
+        "line_end": 2399,
+        "char_start": 96000,
+        "char_end": 97000,
+        "text_sha256": "ed3db3d122f03ec16885bff875276475e29d23e3ca80ce8af15178315451281b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.49538116308055
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.49538116308055,
+            "raw_bm25": -11.49538116308055
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:2-related-work:l384-397:c12000-13000:1d42408bb8b8",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 384,
+        "line_end": 397,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "1d42408bb8b8dc5c2a55f0908def7c37f595eadfc6080b8c3c41fdfb7829228c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6019498705863953,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:2-the-agent-computer-interface:l188-201:c9600-10600:8a566359a4da",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "2 The Agent-Computer Interface",
+        "section_heading_line": 115,
+        "line_start": 188,
+        "line_end": 201,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "8a566359a4dacb85a686aa4b3be375563de44cb06d997e864f0a9e39b0d0d7ff",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.203950641303926
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.203950641303926,
+            "raw_bm25": -11.203950641303926
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l603-615:c21600-22600:b1cd0206276b",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+        "section_heading_line": 436,
+        "line_start": 603,
+        "line_end": 615,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "b1cd0206276bb4c6b28228d7ac837d7697747a12ed018f86629517e4cb2b4e20",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.060416791139321
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.060416791139321,
+            "raw_bm25": -11.060416791139321
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 732,
+        "line_end": 751,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "2381716bfc43e76997780cc1206911166ad9f28f9e6937e37404c2c5ca91a272",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.598844587802887,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1384-1397:c40800-41800:1e0529cca3fd",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1384,
+        "line_end": 1397,
+        "char_start": 40800,
+        "char_end": 41800,
+        "text_sha256": "1e0529cca3fd5ce97cf4202e612eebc2db8b140a5a5d67dbd463dd18c9a715e8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5967143774032593,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:5-2-analysis:l1056-1070:c36000-37000:0ff4a43f12c9",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "5.2 ANALYSIS",
+        "section_heading_line": 1033,
+        "line_start": 1056,
+        "line_end": 1070,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "0ff4a43f12c9e8550874afb41a6464192e98e2d938dd67cea5d7d2186caf019f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.867991360773846
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.867991360773846,
+            "raw_bm25": -10.867991360773846
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 24,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "4f953a4cb4c1511e0e03d6a1dfc7cda881164c95801b5621996b8dfdfa291259",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5908639430999756,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l2156-2188:c84000-85000:8c931893c8d2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2156,
+        "line_end": 2188,
+        "char_start": 84000,
+        "char_end": 85000,
+        "text_sha256": "8c931893c8d209989f0fb4bcb0f5046b7d1389c0b19fa67881e8653583f59ed0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.846124399261376
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.846124399261376,
+            "raw_bm25": -10.846124399261376
+          }
+        },
+        "best_channel_rank": 11
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Abstract",
+        "section_heading_line": 11,
+        "line_start": 21,
+        "line_end": 35,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.03252247488101534,
+        "fusion_score": 0.03252247488101534,
+        "ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.6642806529998779,
+          "bm25": 16.725523929736806
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.725523929736806,
+            "raw_bm25": -16.725523929736806
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1407,
+        "line_start": 1409,
+        "line_end": 1420,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.032266458495966696,
+        "fusion_score": 0.032266458495966696,
+        "ranks": {
+          "dense": 3,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6488026976585388,
+          "bm25": 17.15672111997612
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.15672111997612,
+            "raw_bm25": -17.15672111997612
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1231,
+        "line_end": 1245,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.03200204813108039,
+        "fusion_score": 0.03200204813108039,
+        "ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.6571912169456482,
+          "bm25": 15.300646171968655
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.300646171968655,
+            "raw_bm25": -15.300646171968655
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 70,
+        "line_end": 81,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.028125,
+        "fusion_score": 0.028125,
+        "ranks": {
+          "dense": 4,
+          "bm25": 20
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": 0.6282186508178711,
+          "bm25": 9.08751961526575
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.08751961526575,
+            "raw_bm25": -9.08751961526575
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2518,
+        "line_end": 2551,
+        "char_start": 94400,
+        "char_end": 95400,
+        "text_sha256": "07bedb330b618df725c45123d81fe24eedef9b220616acdd04b5c1109bd7c8e6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.02758751902587519,
+        "fusion_score": 0.02758751902587519,
+        "ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.5874513387680054,
+          "bm25": 10.806129316345347
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.806129316345347,
+            "raw_bm25": -10.806129316345347
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:4-2-long-term-memory-system-design-choices:l883-945:c31200-32200:49200473d914",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "4.2 LONG-TERM MEMORY SYSTEM: DESIGN CHOICES",
+        "section_heading_line": 855,
+        "line_start": 883,
+        "line_end": 945,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "49200473d9140840854000711ce6a81ab9af82728852e6b2ab74202636e2c2d4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.813342247747398
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.813342247747398,
+            "raw_bm25": -12.813342247747398
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:1-introduction:l213-235:c6400-7400:fbb14b026c6f",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "1 Introduction",
+        "section_heading_line": 34,
+        "line_start": 213,
+        "line_end": 235,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "fbb14b026c6fcfa5156199cbf6de2e5d95e4e5b9e8f83f1f9b6dcf56b6763462",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.519651773743105
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.519651773743105,
+            "raw_bm25": -12.519651773743105
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1253-1317:c39200-40200:a583fe190797",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "5.4 QUERY: TIME-AWARE QUERY EXPANSION IMPROVES TEMPORAL REASONING",
+        "section_heading_line": 1241,
+        "line_start": 1253,
+        "line_end": 1317,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "a583fe19079773c112c04baf5e457a3163a6c228f1e1722606421bb9218a355f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6069409847259521,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l101-120:c6400-7400:00eaa83d6e9f",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 101,
+        "line_end": 120,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "00eaa83d6e9f37511a2ed5cccdedb72fc42a9465518cb7a038166c786db7a1a9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.622087852097977
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.622087852097977,
+            "raw_bm25": -11.622087852097977
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 432,
+        "line_end": 451,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6053965091705322,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1395-1411:c41600-42600:d9dab82eb74b",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1395,
+        "line_end": 1411,
+        "char_start": 41600,
+        "char_end": 42600,
+        "text_sha256": "d9dab82eb74b6483479ca0a305da87f120684b88e78d2a68dc52bcf6b9cf89eb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6032166481018066,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l2380-2399:c96000-97000:ed3db3d122f0",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 2380,
+        "line_end": 2399,
+        "char_start": 96000,
+        "char_end": 97000,
+        "text_sha256": "ed3db3d122f03ec16885bff875276475e29d23e3ca80ce8af15178315451281b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.49538116308055
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.49538116308055,
+            "raw_bm25": -11.49538116308055
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:2-related-work:l384-397:c12000-13000:1d42408bb8b8",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 384,
+        "line_end": 397,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "1d42408bb8b8dc5c2a55f0908def7c37f595eadfc6080b8c3c41fdfb7829228c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6019498705863953,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:2-the-agent-computer-interface:l188-201:c9600-10600:8a566359a4da",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "2 The Agent-Computer Interface",
+        "section_heading_line": 115,
+        "line_start": 188,
+        "line_end": 201,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "8a566359a4dacb85a686aa4b3be375563de44cb06d997e864f0a9e39b0d0d7ff",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.203950641303926
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.203950641303926,
+            "raw_bm25": -11.203950641303926
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l603-615:c21600-22600:b1cd0206276b",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+        "section_heading_line": 436,
+        "line_start": 603,
+        "line_end": 615,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "b1cd0206276bb4c6b28228d7ac837d7697747a12ed018f86629517e4cb2b4e20",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.060416791139321
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.060416791139321,
+            "raw_bm25": -11.060416791139321
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 732,
+        "line_end": 751,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "2381716bfc43e76997780cc1206911166ad9f28f9e6937e37404c2c5ca91a272",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.598844587802887,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1384-1397:c40800-41800:1e0529cca3fd",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1384,
+        "line_end": 1397,
+        "char_start": 40800,
+        "char_end": 41800,
+        "text_sha256": "1e0529cca3fd5ce97cf4202e612eebc2db8b140a5a5d67dbd463dd18c9a715e8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5967143774032593,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:5-2-analysis:l1056-1070:c36000-37000:0ff4a43f12c9",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "5.2 ANALYSIS",
+        "section_heading_line": 1033,
+        "line_start": 1056,
+        "line_end": 1070,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "0ff4a43f12c9e8550874afb41a6464192e98e2d938dd67cea5d7d2186caf019f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.867991360773846
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.867991360773846,
+            "raw_bm25": -10.867991360773846
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 24,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "4f953a4cb4c1511e0e03d6a1dfc7cda881164c95801b5621996b8dfdfa291259",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5908639430999756,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l2156-2188:c84000-85000:8c931893c8d2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2156,
+        "line_end": 2188,
+        "char_start": 84000,
+        "char_end": 85000,
+        "text_sha256": "8c931893c8d209989f0fb4bcb0f5046b7d1389c0b19fa67881e8653583f59ed0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.846124399261376
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.846124399261376,
+            "raw_bm25": -10.846124399261376
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:1-introduction:l89-104:c5600-6600:bd658d97d506",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 89,
+        "line_end": 104,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "bd658d97d506af1ebafdb2ac37bf9877c7b75d6960c34df92466602ba37151b3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5894568562507629,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l1009-1027:c36000-37000:f22bc3aa2cae",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1009,
+        "line_end": 1027,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "f22bc3aa2cae6985d241e9e31e2d6f563c540480fd27c54ff228410723dc31df",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.276490985267968
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.276490985267968,
+            "raw_bm25": -10.276490985267968
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:3-4-longmemeval-represents-a-significant-challenge:l749-762:c25600-26600:f897effe0da5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.4 LONGMEMEVAL REPRESENTS A SIGNIFICANT CHALLENGE",
+        "section_heading_line": 740,
+        "line_start": 749,
+        "line_end": 762,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "f897effe0da5c201e86eab8c8768225bfb1f4cb9e5d6bf0d8e1062f6e8b1583d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5747253894805908,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:references:l1224-1242:c44800-45800:9792caf18aec",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1224,
+        "line_end": 1242,
+        "char_start": 44800,
+        "char_end": 45800,
+        "text_sha256": "9792caf18aecdb0f8f79a0d6d6951572a9e64388c7900b7da8615ca7230af6e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.749360886231361
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.749360886231361,
+            "raw_bm25": -9.749360886231361
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:2-related-work:l403-417:c13600-14600:08fb9f67ae8b",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 403,
+        "line_end": 417,
+        "char_start": 13600,
+        "char_end": 14600,
+        "text_sha256": "08fb9f67ae8b48ab8ff8e12da95b88d3ba5abc8d7c1d2b97be8c91812193f4a4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5708414316177368,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 532,
+        "line_end": 610,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.596711264214424
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.596711264214424,
+            "raw_bm25": -9.596711264214424
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1786-1807:c65600-66600:8d215d3f3e19",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1786,
+        "line_end": 1807,
+        "char_start": 65600,
+        "char_end": 66600,
+        "text_sha256": "8d215d3f3e198b6f9e9a61fbd3f3625523cd535f9a1eae98e007c2bc55bdb596",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.497768675227771
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.497768675227771,
+            "raw_bm25": -9.497768675227771
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "longbench:unknown:l978-1006:c23200-24200:41a4027b90a9",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 978,
+        "line_end": 1006,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "41a4027b90a939f3163fa9057d15ab9b862b2fe3b27d39ba36db831d53156375",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5677229762077332,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1926-1957:c68800-69800:cb966afd8ccd",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1926,
+        "line_end": 1957,
+        "char_start": 68800,
+        "char_end": 69800,
+        "text_sha256": "cb966afd8ccdfa171d9e37697ceb8bf9786209896fff21788dc6c186edc4ac55",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.455820571358712
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.455820571358712,
+            "raw_bm25": -9.455820571358712
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l1018-1040:c32800-33800:62d8805883e9",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1018,
+        "line_end": 1040,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "62d8805883e952387d839dbc5d47ba31206131072cc5707848935eaf1dc9eb2d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5673567056655884,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l33-48:c1600-2600:640321ee7a5f",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 33,
+        "line_end": 48,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "640321ee7a5f3144b8d1d76c37c1f42e74add7fe1101845b4fbb459f5fd27bda",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.566711962223053,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 416,
+        "line_end": 438,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "30bf42b40fd4e9a88a37495079960bd46c36dafc9c423852f3a6f13343d3d994",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.446931757588068
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.446931757588068,
+            "raw_bm25": -9.446931757588068
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1243-1256:c38400-39400:4f02ff6c3a95",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "5.4 QUERY: TIME-AWARE QUERY EXPANSION IMPROVES TEMPORAL REASONING",
+        "section_heading_line": 1241,
+        "line_start": 1243,
+        "line_end": 1256,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "4f02ff6c3a95dfd336e45d83b874f8e184eccf79ade34d186f0024be75d682a1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5656739473342896,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:references:l2939-2954:c100800-101800:1275343f955c",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2939,
+        "line_end": 2954,
+        "char_start": 100800,
+        "char_end": 101800,
+        "text_sha256": "1275343f955c2376b27d09944ef6002ab6eecee575d52de670d51acdc020daba",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.33664030529406
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.33664030529406,
+            "raw_bm25": -9.33664030529406
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "longbench:4-experiments:l1130-1150:c28000-29000:1aa8ef48e7f9",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "4 Experiments",
+        "section_heading_line": 990,
+        "line_start": 1130,
+        "line_end": 1150,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "1aa8ef48e7f9176e3f826b9625819c73714492d7396954d200fa1abac2a0f1ed",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5645169615745544,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:1-introduction:l89-104:c5600-6600:bd658d97d506",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 89,
+        "line_end": 104,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "bd658d97d506af1ebafdb2ac37bf9877c7b75d6960c34df92466602ba37151b3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5894568562507629,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l1009-1027:c36000-37000:f22bc3aa2cae",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1009,
+        "line_end": 1027,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "f22bc3aa2cae6985d241e9e31e2d6f563c540480fd27c54ff228410723dc31df",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.276490985267968
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.276490985267968,
+            "raw_bm25": -10.276490985267968
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:3-4-longmemeval-represents-a-significant-challenge:l749-762:c25600-26600:f897effe0da5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.4 LONGMEMEVAL REPRESENTS A SIGNIFICANT CHALLENGE",
+        "section_heading_line": 740,
+        "line_start": 749,
+        "line_end": 762,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "f897effe0da5c201e86eab8c8768225bfb1f4cb9e5d6bf0d8e1062f6e8b1583d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5747253894805908,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:references:l1224-1242:c44800-45800:9792caf18aec",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1224,
+        "line_end": 1242,
+        "char_start": 44800,
+        "char_end": 45800,
+        "text_sha256": "9792caf18aecdb0f8f79a0d6d6951572a9e64388c7900b7da8615ca7230af6e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.749360886231361
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.749360886231361,
+            "raw_bm25": -9.749360886231361
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:2-related-work:l403-417:c13600-14600:08fb9f67ae8b",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 403,
+        "line_end": 417,
+        "char_start": 13600,
+        "char_end": 14600,
+        "text_sha256": "08fb9f67ae8b48ab8ff8e12da95b88d3ba5abc8d7c1d2b97be8c91812193f4a4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5708414316177368,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 532,
+        "line_end": 610,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.596711264214424
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.596711264214424,
+            "raw_bm25": -9.596711264214424
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1786-1807:c65600-66600:8d215d3f3e19",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1786,
+        "line_end": 1807,
+        "char_start": 65600,
+        "char_end": 66600,
+        "text_sha256": "8d215d3f3e198b6f9e9a61fbd3f3625523cd535f9a1eae98e007c2bc55bdb596",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.497768675227771
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.497768675227771,
+            "raw_bm25": -9.497768675227771
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "longbench:unknown:l978-1006:c23200-24200:41a4027b90a9",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 978,
+        "line_end": 1006,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "41a4027b90a939f3163fa9057d15ab9b862b2fe3b27d39ba36db831d53156375",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5677229762077332,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1926-1957:c68800-69800:cb966afd8ccd",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1926,
+        "line_end": 1957,
+        "char_start": 68800,
+        "char_end": 69800,
+        "text_sha256": "cb966afd8ccdfa171d9e37697ceb8bf9786209896fff21788dc6c186edc4ac55",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.455820571358712
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.455820571358712,
+            "raw_bm25": -9.455820571358712
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l1018-1040:c32800-33800:62d8805883e9",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1018,
+        "line_end": 1040,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "62d8805883e952387d839dbc5d47ba31206131072cc5707848935eaf1dc9eb2d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5673567056655884,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l33-48:c1600-2600:640321ee7a5f",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 33,
+        "line_end": 48,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "640321ee7a5f3144b8d1d76c37c1f42e74add7fe1101845b4fbb459f5fd27bda",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.566711962223053,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:unknown:l416-438:c14400-15400:30bf42b40fd4",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 416,
+        "line_end": 438,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "30bf42b40fd4e9a88a37495079960bd46c36dafc9c423852f3a6f13343d3d994",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.446931757588068
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.446931757588068,
+            "raw_bm25": -9.446931757588068
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1243-1256:c38400-39400:4f02ff6c3a95",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "5.4 QUERY: TIME-AWARE QUERY EXPANSION IMPROVES TEMPORAL REASONING",
+        "section_heading_line": 1241,
+        "line_start": 1243,
+        "line_end": 1256,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "4f02ff6c3a95dfd336e45d83b874f8e184eccf79ade34d186f0024be75d682a1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5656739473342896,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:references:l2939-2954:c100800-101800:1275343f955c",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2939,
+        "line_end": 2954,
+        "char_start": 100800,
+        "char_end": 101800,
+        "text_sha256": "1275343f955c2376b27d09944ef6002ab6eecee575d52de670d51acdc020daba",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.33664030529406
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.33664030529406,
+            "raw_bm25": -9.33664030529406
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "longbench:4-experiments:l1130-1150:c28000-29000:1aa8ef48e7f9",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "4 Experiments",
+        "section_heading_line": 990,
+        "line_start": 1130,
+        "line_end": 1150,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "1aa8ef48e7f9176e3f826b9625819c73714492d7396954d200fa1abac2a0f1ed",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5645169615745544,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 32.1801
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 177.7283
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "how",
+      "does",
+      "the",
+      "extended",
+      "time",
+      "perception",
+      "query",
+      "proposed",
+      "by",
+      "longmemeval",
+      "improve",
+      "search",
+      "effect"
+    ],
+    "fts_query": "\"how\" OR \"does\" OR \"the\" OR \"extended\" OR \"time\" OR \"perception\" OR \"query\" OR \"proposed\" OR \"by\" OR \"longmemeval\" OR \"improve\" OR \"search\" OR \"effect\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.12959999730810523,
+    "query_encode_ms": 31.17760000168346,
+    "dense_search_ms": 0.7828999951016158,
+    "total_query_ms": 209.9366,
+    "bm25_search_ms": 177.7283,
+    "fusion_ms": 0.122,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 2.4668
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1342.7327999961562,
+    "index_load_ms": 53.000100000645034,
+    "model_load_ms": 3301.6746000066632,
+    "total_load_ms": 4698.741399995924
+  },
+  "elapsed_ms": 212.7569,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-7f7797ca9210",
+  "source_run_version": "7f7797ca9210638344380710d35c79aff8016734a80baa1f5ded06d0a49d8828",
+  "source_result_sha256": "5750db0a7555b66228a50f6ec48acec9dde62de1b257c43b3e7b6d420f9c66dc",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Abstract",
+      "section_heading_line": 11,
+      "line_start": 21,
+      "line_end": 35,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6642806529998779,
+        "bm25": 16.725523929736806
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.725523929736806,
+          "raw_bm25": -16.725523929736806
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 1.6875927448272705,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1407,
+      "line_start": 1409,
+      "line_end": 1420,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6488026976585388,
+        "bm25": 17.15672111997612
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.15672111997612,
+          "raw_bm25": -17.15672111997612
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 2,
+      "rerank_score": 1.0793731212615967,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1231,
+      "line_end": 1245,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03200204813108039,
+      "fusion_score": 0.03200204813108039,
+      "ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6571912169456482,
+        "bm25": 15.300646171968655
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.300646171968655,
+          "raw_bm25": -15.300646171968655
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 3,
+      "rerank_score": 0.1906287670135498,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1253-1317:c39200-40200:a583fe190797",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "5.4 QUERY: TIME-AWARE QUERY EXPANSION IMPROVES TEMPORAL REASONING",
+      "section_heading_line": 1241,
+      "line_start": 1253,
+      "line_end": 1317,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "a583fe19079773c112c04baf5e457a3163a6c228f1e1722606421bb9218a355f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6069409847259521,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 8,
+      "rerank_score": -0.42439335584640503,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2518,
+      "line_end": 2551,
+      "char_start": 94400,
+      "char_end": 95400,
+      "text_sha256": "07bedb330b618df725c45123d81fe24eedef9b220616acdd04b5c1109bd7c8e6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.02758751902587519,
+      "fusion_score": 0.02758751902587519,
+      "ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5874513387680054,
+        "bm25": 10.806129316345347
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.806129316345347,
+          "raw_bm25": -10.806129316345347
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 5,
+      "rerank_score": -0.4570312201976776,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1384-1397:c40800-41800:1e0529cca3fd",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1384,
+      "line_end": 1397,
+      "char_start": 40800,
+      "char_end": 41800,
+      "text_sha256": "1e0529cca3fd5ce97cf4202e612eebc2db8b140a5a5d67dbd463dd18c9a715e8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5967143774032593,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 17,
+      "rerank_score": -1.8050897121429443,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 24,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "4f953a4cb4c1511e0e03d6a1dfc7cda881164c95801b5621996b8dfdfa291259",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5908639430999756,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11,
+      "original_rank": 19,
+      "rerank_score": -2.0785088539123535,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l101-120:c6400-7400:00eaa83d6e9f",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 101,
+      "line_end": 120,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "00eaa83d6e9f37511a2ed5cccdedb72fc42a9465518cb7a038166c786db7a1a9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.622087852097977
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.622087852097977,
+          "raw_bm25": -11.622087852097977
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 9,
+      "rerank_score": -2.386993646621704,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 432,
+      "line_end": 451,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "75f05de7ed7a740aad5615d58a2402a0cdc5c465bcc891a7d4b055b7f7d95c64",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6053965091705322,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 10,
+      "rerank_score": -2.392490863800049,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1395-1411:c41600-42600:d9dab82eb74b",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1395,
+      "line_end": 1411,
+      "char_start": 41600,
+      "char_end": 42600,
+      "text_sha256": "d9dab82eb74b6483479ca0a305da87f120684b88e78d2a68dc52bcf6b9cf89eb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6032166481018066,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 11,
+      "rerank_score": -2.44085955619812,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:2-related-work:l384-397:c12000-13000:1d42408bb8b8",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "2 RELATED WORK",
+      "section_heading_line": 117,
+      "line_start": 384,
+      "line_end": 397,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "1d42408bb8b8dc5c2a55f0908def7c37f595eadfc6080b8c3c41fdfb7829228c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6019498705863953,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 13,
+      "rerank_score": -2.595640182495117,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l603-615:c21600-22600:b1cd0206276b",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+      "section_heading_line": 436,
+      "line_start": 603,
+      "line_end": 615,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "b1cd0206276bb4c6b28228d7ac837d7697747a12ed018f86629517e4cb2b4e20",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.060416791139321
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.060416791139321,
+          "raw_bm25": -11.060416791139321
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 15,
+      "rerank_score": -2.6539623737335205,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 40,
+      "line_start": 70,
+      "line_end": 81,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "8596f5ad7a1008ee5ea8787e40f602d7030f0fa39ca2d01caba149ee0a59dbc0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.028125,
+      "fusion_score": 0.028125,
+      "ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 20
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0125
+      },
+      "channel_raw_scores": {
+        "dense": 0.6282186508178711,
+        "bm25": 9.08751961526575
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.08751961526575,
+          "raw_bm25": -9.08751961526575
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 4,
+      "rerank_score": -2.7451469898223877,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 732,
+      "line_end": 751,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "2381716bfc43e76997780cc1206911166ad9f28f9e6937e37404c2c5ca91a272",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.598844587802887,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 16,
+      "rerank_score": -2.754257917404175,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:4-2-long-term-memory-system-design-choices:l883-945:c31200-32200:49200473d914",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "4.2 LONG-TERM MEMORY SYSTEM: DESIGN CHOICES",
+      "section_heading_line": 855,
+      "line_start": 883,
+      "line_end": 945,
+      "char_start": 31200,
+      "char_end": 32200,
+      "text_sha256": "49200473d9140840854000711ce6a81ab9af82728852e6b2ab74202636e2c2d4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.813342247747398
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.813342247747398,
+          "raw_bm25": -12.813342247747398
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 6,
+      "rerank_score": -5.336788654327393,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:5-2-analysis:l1056-1070:c36000-37000:0ff4a43f12c9",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "5.2 ANALYSIS",
+      "section_heading_line": 1033,
+      "line_start": 1056,
+      "line_end": 1070,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "0ff4a43f12c9e8550874afb41a6464192e98e2d938dd67cea5d7d2186caf019f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.867991360773846
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.867991360773846,
+          "raw_bm25": -10.867991360773846
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 18,
+      "rerank_score": -5.899903774261475,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "anytool:1-introduction:l213-235:c6400-7400:fbb14b026c6f",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "1 Introduction",
+      "section_heading_line": 34,
+      "line_start": 213,
+      "line_end": 235,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "fbb14b026c6fcfa5156199cbf6de2e5d95e4e5b9e8f83f1f9b6dcf56b6763462",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.519651773743105
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.519651773743105,
+          "raw_bm25": -12.519651773743105
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 7,
+      "rerank_score": -5.93865442276001,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l2380-2399:c96000-97000:ed3db3d122f0",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 2380,
+      "line_end": 2399,
+      "char_start": 96000,
+      "char_end": 97000,
+      "text_sha256": "ed3db3d122f03ec16885bff875276475e29d23e3ca80ce8af15178315451281b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.49538116308055
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.49538116308055,
+          "raw_bm25": -11.49538116308055
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 12,
+      "rerank_score": -6.629615306854248,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:2-the-agent-computer-interface:l188-201:c9600-10600:8a566359a4da",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "2 The Agent-Computer Interface",
+      "section_heading_line": 115,
+      "line_start": 188,
+      "line_end": 201,
+      "char_start": 9600,
+      "char_end": 10600,
+      "text_sha256": "8a566359a4dacb85a686aa4b3be375563de44cb06d997e864f0a9e39b0d0d7ff",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.203950641303926
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.203950641303926,
+          "raw_bm25": -11.203950641303926
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 14,
+      "rerank_score": -6.823681831359863,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2156-2188:c84000-85000:8c931893c8d2",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2156,
+      "line_end": 2188,
+      "char_start": 84000,
+      "char_end": 85000,
+      "text_sha256": "8c931893c8d209989f0fb4bcb0f5046b7d1389c0b19fa67881e8653583f59ed0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "bm25": 11
+      },
+      "source_ranks": {
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.846124399261376
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.846124399261376,
+          "raw_bm25": -10.846124399261376
+        }
+      },
+      "best_channel_rank": 11,
+      "original_rank": 20,
+      "rerank_score": -10.810873985290527,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Abstract",
+      "section_heading_line": 11,
+      "line_start": 21,
+      "line_end": 35,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6642806529998779,
+        "bm25": 16.725523929736806
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.725523929736806,
+          "raw_bm25": -16.725523929736806
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 1.6875927448272705,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1407,
+      "line_start": 1409,
+      "line_end": 1420,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6488026976585388,
+        "bm25": 17.15672111997612
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.15672111997612,
+          "raw_bm25": -17.15672111997612
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 2,
+      "rerank_score": 1.0793731212615967,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1231,
+      "line_end": 1245,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03200204813108039,
+      "fusion_score": 0.03200204813108039,
+      "ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6571912169456482,
+        "bm25": 15.300646171968655
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.300646171968655,
+          "raw_bm25": -15.300646171968655
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 3,
+      "rerank_score": 0.1906287670135498,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1253-1317:c39200-40200:a583fe190797",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "5.4 QUERY: TIME-AWARE QUERY EXPANSION IMPROVES TEMPORAL REASONING",
+      "section_heading_line": 1241,
+      "line_start": 1253,
+      "line_end": 1317,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "a583fe19079773c112c04baf5e457a3163a6c228f1e1722606421bb9218a355f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6069409847259521,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 8,
+      "rerank_score": -0.42439335584640503,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2518,
+      "line_end": 2551,
+      "char_start": 94400,
+      "char_end": 95400,
+      "text_sha256": "07bedb330b618df725c45123d81fe24eedef9b220616acdd04b5c1109bd7c8e6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.02758751902587519,
+      "fusion_score": 0.02758751902587519,
+      "ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5874513387680054,
+        "bm25": 10.806129316345347
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.806129316345347,
+          "raw_bm25": -10.806129316345347
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 5,
+      "rerank_score": -0.4570312201976776,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Abstract",
+      "section_heading_line": 11,
+      "line_start": 21,
+      "line_end": 35,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9a464f1ebfcf1cb6869b8e703f6948a920a3c274dd1a289e6cb40400c92a3070",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6642806529998779,
+        "bm25": 16.725523929736806
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.725523929736806,
+          "raw_bm25": -16.725523929736806
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 1.6875927448272705,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1407,
+      "line_start": 1409,
+      "line_end": 1420,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "9fe4eea6b7f5b9009aa8304598a70bd42def53f8a2a519249abf37ed69f8cf2c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6488026976585388,
+        "bm25": 17.15672111997612
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.15672111997612,
+          "raw_bm25": -17.15672111997612
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 2,
+      "rerank_score": 1.0793731212615967,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1231,
+      "line_end": 1245,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "44fb2f056db0c9973af3f6552aa4675e7d66bb91cc4625dde44dcbf31b8b0774",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.03200204813108039,
+      "fusion_score": 0.03200204813108039,
+      "ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6571912169456482,
+        "bm25": 15.300646171968655
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.300646171968655,
+          "raw_bm25": -15.300646171968655
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 3,
+      "rerank_score": 0.1906287670135498,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1253-1317:c39200-40200:a583fe190797",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "5.4 QUERY: TIME-AWARE QUERY EXPANSION IMPROVES TEMPORAL REASONING",
+      "section_heading_line": 1241,
+      "line_start": 1253,
+      "line_end": 1317,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "a583fe19079773c112c04baf5e457a3163a6c228f1e1722606421bb9218a355f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6069409847259521,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 8,
+      "rerank_score": -0.42439335584640503,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2518,
+      "line_end": 2551,
+      "char_start": 94400,
+      "char_end": 95400,
+      "text_sha256": "07bedb330b618df725c45123d81fe24eedef9b220616acdd04b5c1109bd7c8e6",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.02758751902587519,
+      "fusion_score": 0.02758751902587519,
+      "ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5874513387680054,
+        "bm25": 10.806129316345347
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.806129316345347,
+          "raw_bm25": -10.806129316345347
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 5,
+      "rerank_score": -0.4570312201976776,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 2.4668,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+      "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+      "longmemeval:4-2-long-term-memory-system-design-choices:l883-945:c31200-32200:49200473d914",
+      "anytool:1-introduction:l213-235:c6400-7400:fbb14b026c6f",
+      "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1253-1317:c39200-40200:a583fe190797",
+      "longmemeval:unknown:l101-120:c6400-7400:00eaa83d6e9f",
+      "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "longmemeval:unknown:l1395-1411:c41600-42600:d9dab82eb74b",
+      "selfrag:appendix:l2380-2399:c96000-97000:ed3db3d122f0",
+      "longmemeval:2-related-work:l384-397:c12000-13000:1d42408bb8b8",
+      "sweagent:2-the-agent-computer-interface:l188-201:c9600-10600:8a566359a4da",
+      "longmemeval:3-2-longmemeval-benchmark-curation:l603-615:c21600-22600:b1cd0206276b",
+      "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+      "longmemeval:unknown:l1384-1397:c40800-41800:1e0529cca3fd",
+      "selfrag:5-2-analysis:l1056-1070:c36000-37000:0ff4a43f12c9",
+      "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+      "sweagent:appendix:l2156-2188:c84000-85000:8c931893c8d2"
+    ],
+    "reranked_candidate_ids": [
+      "longmemeval:abstract:l21-35:c800-1800:9a464f1ebfcf",
+      "longmemeval:6-conclusion:l1409-1420:c42400-43400:9fe4eea6b7f5",
+      "longmemeval:unknown:l1231-1245:c37600-38600:44fb2f056db0",
+      "longmemeval:5-4-query-time-aware-query-expansion-improves-temporal-reasoning:l1253-1317:c39200-40200:a583fe190797",
+      "longmemeval:references:l2518-2551:c94400-95400:07bedb330b61",
+      "longmemeval:unknown:l1384-1397:c40800-41800:1e0529cca3fd",
+      "longmemeval:unknown:l1-24:c0-1000:4f953a4cb4c1",
+      "longmemeval:unknown:l101-120:c6400-7400:00eaa83d6e9f",
+      "longmemeval:unknown:l432-451:c15200-16200:75f05de7ed7a",
+      "longmemeval:unknown:l1395-1411:c41600-42600:d9dab82eb74b",
+      "longmemeval:2-related-work:l384-397:c12000-13000:1d42408bb8b8",
+      "longmemeval:3-2-longmemeval-benchmark-curation:l603-615:c21600-22600:b1cd0206276b",
+      "longmemeval:1-introduction:l70-81:c4000-5000:8596f5ad7a10",
+      "longmemeval:unknown:l732-751:c24800-25800:2381716bfc43",
+      "longmemeval:4-2-long-term-memory-system-design-choices:l883-945:c31200-32200:49200473d914",
+      "selfrag:5-2-analysis:l1056-1070:c36000-37000:0ff4a43f12c9",
+      "anytool:1-introduction:l213-235:c6400-7400:fbb14b026c6f",
+      "selfrag:appendix:l2380-2399:c96000-97000:ed3db3d122f0",
+      "sweagent:2-the-agent-computer-interface:l188-201:c9600-10600:8a566359a4da",
+      "sweagent:appendix:l2156-2188:c84000-85000:8c931893c8d2"
+    ],
+    "candidate_snapshot_sha256": "2b1a7e303eecc991159af06cad7c45a127e858d640d7aaba2684487b0e5054b6"
+  }
+}

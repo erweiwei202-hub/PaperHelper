@@ -1,0 +1,5716 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-5e269f545308",
+  "run_version": "5e269f54530872cd5624e80265d61e5a9e1cc5faa2190c50a8c4232a04bee180",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "VAL-033",
+  "split": "val",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\val-v3\\val\\VAL-033.json",
+  "query": "How does the LATS perform on WebShop compared to the training based on intensive learning?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+    "chunk_config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "metadata_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-a78eac206c65/questions/VAL-033.json",
+    "sha256": "8b37f062a7e9aedf0a37b3420cce0132b712401799803f9f97ec74eea4a57974",
+    "run_id": "p2-rewrite-a78eac206c65",
+    "run_version": "a78eac206c650021efa39ecfd30db95d95a5661d645e630eea64afe527e474cb",
+    "question_id": "VAL-033",
+    "question_version": 1,
+    "visible_input_sha256": "8071b6d4814207c5e5771e9042d78c48907463f0c7ea536276cd2839c0c747ee",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 903,
+      "line_end": 924,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6741704344749451,
+        "bm25": 14.982463548721757
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.982463548721757,
+          "raw_bm25": -14.982463548721757
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 860,
+      "line_end": 910,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "d541c8ab100c9ac44b7d6d6ea27d430f5d758638f7e3e4395464b75366ff8826",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6319647431373596,
+        "bm25": 16.564544914629717
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.564544914629717,
+          "raw_bm25": -16.564544914629717
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 43,
+      "line_start": 126,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "b561adbc829d87a9247ad37a3a139df0bd541397f419ab254cdde50c00ad693e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032018442622950824,
+      "fusion_score": 0.032018442622950824,
+      "ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.598548173904419,
+        "bm25": 19.319578746030917
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.319578746030917,
+          "raw_bm25": -19.319578746030917
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 920,
+      "line_end": 940,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03076923076923077,
+      "fusion_score": 0.03076923076923077,
+      "ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5773254036903381,
+        "bm25": 14.272223051036079
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.272223051036079,
+          "raw_bm25": -14.272223051036079
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l767-786:c30400-31400:fc6d6fc1f8b9",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 767,
+      "line_end": 786,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "fc6d6fc1f8b9e829188d0dc0973606a41d1eda0cd260d9326021788055dbf3c9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.030330882352941176,
+      "fusion_score": 0.030330882352941176,
+      "ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5537374019622803,
+        "bm25": 14.412771584107167
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.412771584107167,
+          "raw_bm25": -14.412771584107167
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 2048,
+      "line_end": 2093,
+      "char_start": 73600,
+      "char_end": 74600,
+      "text_sha256": "14bd9738c157e5dd558a1963ef3d0b93526d2deb02552088516a2e1f34eae77f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.029206349206349208,
+      "fusion_score": 0.029206349206349208,
+      "ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.615077018737793,
+        "bm25": 10.73869574939867
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.73869574939867,
+          "raw_bm25": -10.73869574939867
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l22-49:c800-1800:5e9708d96e19",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 22,
+      "line_end": 49,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "5e9708d96e192c6d2d49ab42a7e754685d516afd32afd1ac77a03f2dab6c9785",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.028438886647841874,
+      "fusion_score": 0.028438886647841874,
+      "ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.5563492774963379,
+        "bm25": 10.940900251654949
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.940900251654949,
+          "raw_bm25": -10.940900251654949
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1691,
+      "line_end": 1717,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.02819138376017471,
+      "fusion_score": 0.02819138376017471,
+      "ranks": {
+        "dense": 13,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.5438587069511414,
+        "bm25": 11.785989243796582
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.785989243796582,
+          "raw_bm25": -11.785989243796582
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l782-800:c31200-32200:aa8122a9ac53",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 782,
+      "line_end": 800,
+      "char_start": 31200,
+      "char_end": 32200,
+      "text_sha256": "aa8122a9ac5336e2ccc030f0db4b7bda0f7150caffc7c305f3febabd26de7326",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.027417840375586856,
+      "fusion_score": 0.027417840375586856,
+      "ranks": {
+        "dense": 15,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5411786437034607,
+        "bm25": 11.351696333751027
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.351696333751027,
+          "raw_bm25": -11.351696333751027
+        }
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.858151854808838
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.858151854808838,
+          "raw_bm25": -13.858151854808838
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 2032,
+      "line_end": 2053,
+      "char_start": 72800,
+      "char_end": 73800,
+      "text_sha256": "c80dd800d9efd9eb26737e5284f175504da97b2c539118a746af1662717b861c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5748072862625122,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1752-1770:c64000-65000:f3dba3e63a88",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1752,
+      "line_end": 1770,
+      "char_start": 64000,
+      "char_end": 65000,
+      "text_sha256": "f3dba3e63a8880e9ae00385550e915f8a024ca9e2c454d37e129d8c4a4d5de3a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.076036112736876
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.076036112736876,
+          "raw_bm25": -13.076036112736876
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "lats:1-introduction:l111-129:c4800-5800:1f36fef44390",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 43,
+      "line_start": 111,
+      "line_end": 129,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "1f36fef44390e6145eff384dc6cf1bba2b329f22bf75f841014d02da7ee48b93",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.86383610242312
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.86383610242312,
+          "raw_bm25": -11.86383610242312
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-4-ablation-study-and-additional-analysis:l1053-1115:c40000-41000:77dad702c668",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.4 Ablation Study and Additional Analysis",
+      "section_heading_line": 940,
+      "line_start": 1053,
+      "line_end": 1115,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "77dad702c66839cff84038baf4f0456c673706043c1da0d11dc6eb4e487d4cca",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5518458485603333,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 237,
+      "line_end": 250,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "debcd4c12237ed6beea227dc58e8087f8093941e606fcd09cddc639fcb7ef43b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.647503148395424
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.647503148395424,
+          "raw_bm25": -11.647503148395424
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1232-1298:c45600-46600:a822edfdba57",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1232,
+      "line_end": 1298,
+      "char_start": 45600,
+      "char_end": 46600,
+      "text_sha256": "a822edfdba57ceb54765178be4b46e5a3d8f8d276f3f4e92795207ece33c0a57",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5471428036689758,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:1-introduction:l291-305:c8800-9800:a85e06b02823",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 44,
+      "line_start": 291,
+      "line_end": 305,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "a85e06b02823a4371ef7ed0d8aef340fbcbc1de1e430dd03433c8733c7a23d99",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.544489860534668,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l2923-2937:c85600-86600:0725313898f7",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2923,
+      "line_end": 2937,
+      "char_start": 85600,
+      "char_end": 86600,
+      "text_sha256": "0725313898f718984a22fc7c5808229411d77bd5a14e8cfffd6189ae954df8fa",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5438995957374573,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l800-815:c28800-29800:54006bc42b5e",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 800,
+      "line_end": 815,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "54006bc42b5ec472f1d7dc75b43ab30517e60c74bb2c13b05a292ab273e45fda",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.306906923793283
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.306906923793283,
+          "raw_bm25": -11.306906923793283
+        }
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1593-1648:c61600-62600:2bad4a189bb8",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1593,
+      "line_end": 1648,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "2bad4a189bb82b08985315808d679d37484c44b7423eeb2cccf72307bbf936af",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.0136986301369863,
+      "fusion_score": 0.0136986301369863,
+      "ranks": {
+        "bm25": 13
+      },
+      "source_ranks": {
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.093739156106311
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.093739156106311,
+          "raw_bm25": -11.093739156106311
+        }
+      },
+      "best_channel_rank": 13
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 903,
+      "line_end": 924,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6741704344749451,
+        "bm25": 14.982463548721757
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.982463548721757,
+          "raw_bm25": -14.982463548721757
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 860,
+      "line_end": 910,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "d541c8ab100c9ac44b7d6d6ea27d430f5d758638f7e3e4395464b75366ff8826",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6319647431373596,
+        "bm25": 16.564544914629717
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.564544914629717,
+          "raw_bm25": -16.564544914629717
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 43,
+      "line_start": 126,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "b561adbc829d87a9247ad37a3a139df0bd541397f419ab254cdde50c00ad693e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032018442622950824,
+      "fusion_score": 0.032018442622950824,
+      "ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.598548173904419,
+        "bm25": 19.319578746030917
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.319578746030917,
+          "raw_bm25": -19.319578746030917
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 920,
+      "line_end": 940,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03076923076923077,
+      "fusion_score": 0.03076923076923077,
+      "ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5773254036903381,
+        "bm25": 14.272223051036079
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.272223051036079,
+          "raw_bm25": -14.272223051036079
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l767-786:c30400-31400:fc6d6fc1f8b9",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 767,
+      "line_end": 786,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "fc6d6fc1f8b9e829188d0dc0973606a41d1eda0cd260d9326021788055dbf3c9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.030330882352941176,
+      "fusion_score": 0.030330882352941176,
+      "ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5537374019622803,
+        "bm25": 14.412771584107167
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.412771584107167,
+          "raw_bm25": -14.412771584107167
+        }
+      },
+      "best_channel_rank": 4
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 903,
+        "line_end": 924,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.032266458495966696,
+        "fusion_score": 0.032266458495966696,
+        "ranks": {
+          "dense": 1,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.6741704344749451,
+          "bm25": 14.982463548721757
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.982463548721757,
+            "raw_bm25": -14.982463548721757
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 860,
+        "line_end": 910,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "d541c8ab100c9ac44b7d6d6ea27d430f5d758638f7e3e4395464b75366ff8826",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.03225806451612903,
+        "fusion_score": 0.03225806451612903,
+        "ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.6319647431373596,
+          "bm25": 16.564544914629717
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.564544914629717,
+            "raw_bm25": -16.564544914629717
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "1 Introduction",
+        "section_heading_line": 43,
+        "line_start": 126,
+        "line_end": 144,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "b561adbc829d87a9247ad37a3a139df0bd541397f419ab254cdde50c00ad693e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.032018442622950824,
+        "fusion_score": 0.032018442622950824,
+        "ranks": {
+          "dense": 4,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.598548173904419,
+          "bm25": 19.319578746030917
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 19.319578746030917,
+            "raw_bm25": -19.319578746030917
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 920,
+        "line_end": 940,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.03076923076923077,
+        "fusion_score": 0.03076923076923077,
+        "ranks": {
+          "dense": 5,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.5773254036903381,
+          "bm25": 14.272223051036079
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.272223051036079,
+            "raw_bm25": -14.272223051036079
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-1-hotpotqa:l767-786:c30400-31400:fc6d6fc1f8b9",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.1 HotPotQA",
+        "section_heading_line": 691,
+        "line_start": 767,
+        "line_end": 786,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "fc6d6fc1f8b9e829188d0dc0973606a41d1eda0cd260d9326021788055dbf3c9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.030330882352941176,
+        "fusion_score": 0.030330882352941176,
+        "ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5537374019622803,
+          "bm25": 14.412771584107167
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.412771584107167,
+            "raw_bm25": -14.412771584107167
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2048,
+        "line_end": 2093,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "14bd9738c157e5dd558a1963ef3d0b93526d2deb02552088516a2e1f34eae77f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.029206349206349208,
+        "fusion_score": 0.029206349206349208,
+        "ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": 0.615077018737793,
+          "bm25": 10.73869574939867
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.73869574939867,
+            "raw_bm25": -10.73869574939867
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "lats:unknown:l22-49:c800-1800:5e9708d96e19",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 22,
+        "line_end": 49,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "5e9708d96e192c6d2d49ab42a7e754685d516afd32afd1ac77a03f2dab6c9785",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.028438886647841874,
+        "fusion_score": 0.028438886647841874,
+        "ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.5563492774963379,
+          "bm25": 10.940900251654949
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.940900251654949,
+            "raw_bm25": -10.940900251654949
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1691,
+        "line_end": 1717,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.02819138376017471,
+        "fusion_score": 0.02819138376017471,
+        "ranks": {
+          "dense": 13,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.5438587069511414,
+          "bm25": 11.785989243796582
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.785989243796582,
+            "raw_bm25": -11.785989243796582
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-1-hotpotqa:l782-800:c31200-32200:aa8122a9ac53",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.1 HotPotQA",
+        "section_heading_line": 691,
+        "line_start": 782,
+        "line_end": 800,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "aa8122a9ac5336e2ccc030f0db4b7bda0f7150caffc7c305f3febabd26de7326",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.027417840375586856,
+        "fusion_score": 0.027417840375586856,
+        "ranks": {
+          "dense": 15,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5411786437034607,
+          "bm25": 11.351696333751027
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.351696333751027,
+            "raw_bm25": -11.351696333751027
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "6 Conclusion",
+        "section_heading_line": 1140,
+        "line_start": 1146,
+        "line_end": 1165,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.858151854808838
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.858151854808838,
+            "raw_bm25": -13.858151854808838
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2032,
+        "line_end": 2053,
+        "char_start": 72800,
+        "char_end": 73800,
+        "text_sha256": "c80dd800d9efd9eb26737e5284f175504da97b2c539118a746af1662717b861c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5748072862625122,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1752-1770:c64000-65000:f3dba3e63a88",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1752,
+        "line_end": 1770,
+        "char_start": 64000,
+        "char_end": 65000,
+        "text_sha256": "f3dba3e63a8880e9ae00385550e915f8a024ca9e2c454d37e129d8c4a4d5de3a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.076036112736876
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.076036112736876,
+            "raw_bm25": -13.076036112736876
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "lats:1-introduction:l111-129:c4800-5800:1f36fef44390",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "1 Introduction",
+        "section_heading_line": 43,
+        "line_start": 111,
+        "line_end": 129,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "1f36fef44390e6145eff384dc6cf1bba2b329f22bf75f841014d02da7ee48b93",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.86383610242312
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.86383610242312,
+            "raw_bm25": -11.86383610242312
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-4-ablation-study-and-additional-analysis:l1053-1115:c40000-41000:77dad702c668",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.4 Ablation Study and Additional Analysis",
+        "section_heading_line": 940,
+        "line_start": 1053,
+        "line_end": 1115,
+        "char_start": 40000,
+        "char_end": 41000,
+        "text_sha256": "77dad702c66839cff84038baf4f0456c673706043c1da0d11dc6eb4e487d4cca",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5518458485603333,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 237,
+        "line_end": 250,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "debcd4c12237ed6beea227dc58e8087f8093941e606fcd09cddc639fcb7ef43b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.647503148395424
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.647503148395424,
+            "raw_bm25": -11.647503148395424
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:references:l1232-1298:c45600-46600:a822edfdba57",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1232,
+        "line_end": 1298,
+        "char_start": 45600,
+        "char_end": 46600,
+        "text_sha256": "a822edfdba57ceb54765178be4b46e5a3d8f8d276f3f4e92795207ece33c0a57",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5471428036689758,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:1-introduction:l291-305:c8800-9800:a85e06b02823",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 291,
+        "line_end": 305,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "a85e06b02823a4371ef7ed0d8aef340fbcbc1de1e430dd03433c8733c7a23d99",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.544489860534668,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2923-2937:c85600-86600:0725313898f7",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2923,
+        "line_end": 2937,
+        "char_start": 85600,
+        "char_end": 86600,
+        "text_sha256": "0725313898f718984a22fc7c5808229411d77bd5a14e8cfffd6189ae954df8fa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5438995957374573,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l800-815:c28800-29800:54006bc42b5e",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 800,
+        "line_end": 815,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "54006bc42b5ec472f1d7dc75b43ab30517e60c74bb2c13b05a292ab273e45fda",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.306906923793283
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.306906923793283,
+            "raw_bm25": -11.306906923793283
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l1593-1648:c61600-62600:2bad4a189bb8",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1593,
+        "line_end": 1648,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "2bad4a189bb82b08985315808d679d37484c44b7423eeb2cccf72307bbf936af",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.093739156106311
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.093739156106311,
+            "raw_bm25": -11.093739156106311
+          }
+        },
+        "best_channel_rank": 13
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 903,
+        "line_end": 924,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.032266458495966696,
+        "fusion_score": 0.032266458495966696,
+        "ranks": {
+          "dense": 1,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.6741704344749451,
+          "bm25": 14.982463548721757
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.982463548721757,
+            "raw_bm25": -14.982463548721757
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 860,
+        "line_end": 910,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "d541c8ab100c9ac44b7d6d6ea27d430f5d758638f7e3e4395464b75366ff8826",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.03225806451612903,
+        "fusion_score": 0.03225806451612903,
+        "ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.6319647431373596,
+          "bm25": 16.564544914629717
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.564544914629717,
+            "raw_bm25": -16.564544914629717
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "1 Introduction",
+        "section_heading_line": 43,
+        "line_start": 126,
+        "line_end": 144,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "b561adbc829d87a9247ad37a3a139df0bd541397f419ab254cdde50c00ad693e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.032018442622950824,
+        "fusion_score": 0.032018442622950824,
+        "ranks": {
+          "dense": 4,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.598548173904419,
+          "bm25": 19.319578746030917
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 19.319578746030917,
+            "raw_bm25": -19.319578746030917
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 920,
+        "line_end": 940,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.03076923076923077,
+        "fusion_score": 0.03076923076923077,
+        "ranks": {
+          "dense": 5,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.5773254036903381,
+          "bm25": 14.272223051036079
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.272223051036079,
+            "raw_bm25": -14.272223051036079
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-1-hotpotqa:l767-786:c30400-31400:fc6d6fc1f8b9",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.1 HotPotQA",
+        "section_heading_line": 691,
+        "line_start": 767,
+        "line_end": 786,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "fc6d6fc1f8b9e829188d0dc0973606a41d1eda0cd260d9326021788055dbf3c9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.030330882352941176,
+        "fusion_score": 0.030330882352941176,
+        "ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5537374019622803,
+          "bm25": 14.412771584107167
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.412771584107167,
+            "raw_bm25": -14.412771584107167
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2048,
+        "line_end": 2093,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "14bd9738c157e5dd558a1963ef3d0b93526d2deb02552088516a2e1f34eae77f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.029206349206349208,
+        "fusion_score": 0.029206349206349208,
+        "ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": 0.615077018737793,
+          "bm25": 10.73869574939867
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.73869574939867,
+            "raw_bm25": -10.73869574939867
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "lats:unknown:l22-49:c800-1800:5e9708d96e19",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 22,
+        "line_end": 49,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "5e9708d96e192c6d2d49ab42a7e754685d516afd32afd1ac77a03f2dab6c9785",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.028438886647841874,
+        "fusion_score": 0.028438886647841874,
+        "ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.5563492774963379,
+          "bm25": 10.940900251654949
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.940900251654949,
+            "raw_bm25": -10.940900251654949
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1691,
+        "line_end": 1717,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.02819138376017471,
+        "fusion_score": 0.02819138376017471,
+        "ranks": {
+          "dense": 13,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.5438587069511414,
+          "bm25": 11.785989243796582
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.785989243796582,
+            "raw_bm25": -11.785989243796582
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-1-hotpotqa:l782-800:c31200-32200:aa8122a9ac53",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.1 HotPotQA",
+        "section_heading_line": 691,
+        "line_start": 782,
+        "line_end": 800,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "aa8122a9ac5336e2ccc030f0db4b7bda0f7150caffc7c305f3febabd26de7326",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.027417840375586856,
+        "fusion_score": 0.027417840375586856,
+        "ranks": {
+          "dense": 15,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5411786437034607,
+          "bm25": 11.351696333751027
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.351696333751027,
+            "raw_bm25": -11.351696333751027
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "6 Conclusion",
+        "section_heading_line": 1140,
+        "line_start": 1146,
+        "line_end": 1165,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.858151854808838
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.858151854808838,
+            "raw_bm25": -13.858151854808838
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2032,
+        "line_end": 2053,
+        "char_start": 72800,
+        "char_end": 73800,
+        "text_sha256": "c80dd800d9efd9eb26737e5284f175504da97b2c539118a746af1662717b861c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5748072862625122,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1752-1770:c64000-65000:f3dba3e63a88",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1752,
+        "line_end": 1770,
+        "char_start": 64000,
+        "char_end": 65000,
+        "text_sha256": "f3dba3e63a8880e9ae00385550e915f8a024ca9e2c454d37e129d8c4a4d5de3a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.076036112736876
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.076036112736876,
+            "raw_bm25": -13.076036112736876
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "lats:1-introduction:l111-129:c4800-5800:1f36fef44390",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "1 Introduction",
+        "section_heading_line": 43,
+        "line_start": 111,
+        "line_end": 129,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "1f36fef44390e6145eff384dc6cf1bba2b329f22bf75f841014d02da7ee48b93",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.86383610242312
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.86383610242312,
+            "raw_bm25": -11.86383610242312
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-4-ablation-study-and-additional-analysis:l1053-1115:c40000-41000:77dad702c668",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.4 Ablation Study and Additional Analysis",
+        "section_heading_line": 940,
+        "line_start": 1053,
+        "line_end": 1115,
+        "char_start": 40000,
+        "char_end": 41000,
+        "text_sha256": "77dad702c66839cff84038baf4f0456c673706043c1da0d11dc6eb4e487d4cca",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5518458485603333,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 237,
+        "line_end": 250,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "debcd4c12237ed6beea227dc58e8087f8093941e606fcd09cddc639fcb7ef43b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.647503148395424
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.647503148395424,
+            "raw_bm25": -11.647503148395424
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:references:l1232-1298:c45600-46600:a822edfdba57",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1232,
+        "line_end": 1298,
+        "char_start": 45600,
+        "char_end": 46600,
+        "text_sha256": "a822edfdba57ceb54765178be4b46e5a3d8f8d276f3f4e92795207ece33c0a57",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5471428036689758,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:1-introduction:l291-305:c8800-9800:a85e06b02823",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 291,
+        "line_end": 305,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "a85e06b02823a4371ef7ed0d8aef340fbcbc1de1e430dd03433c8733c7a23d99",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.544489860534668,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2923-2937:c85600-86600:0725313898f7",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2923,
+        "line_end": 2937,
+        "char_start": 85600,
+        "char_end": 86600,
+        "text_sha256": "0725313898f718984a22fc7c5808229411d77bd5a14e8cfffd6189ae954df8fa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5438995957374573,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l800-815:c28800-29800:54006bc42b5e",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 800,
+        "line_end": 815,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "54006bc42b5ec472f1d7dc75b43ab30517e60c74bb2c13b05a292ab273e45fda",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.306906923793283
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.306906923793283,
+            "raw_bm25": -11.306906923793283
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l1593-1648:c61600-62600:2bad4a189bb8",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1593,
+        "line_end": 1648,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "2bad4a189bb82b08985315808d679d37484c44b7423eeb2cccf72307bbf936af",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.093739156106311
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.093739156106311,
+            "raw_bm25": -11.093739156106311
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:1-introduction:l260-293:c8000-9000:9c19db68ffa0",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 260,
+        "line_end": 293,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9c19db68ffa0c1c504e2928a5cfd519ed1739514c4d71288b8ea5ad2f5e22fbc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5431420803070068,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "lats:5-2-programming:l845-864:c33600-34600:8c352d21c1a7",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.2 Programming",
+        "section_heading_line": 826,
+        "line_start": 845,
+        "line_end": 864,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "8c352d21c1a7b193caa60944ffd84a96b1364bad6101c66aa65030c468895f5f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5402852296829224,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 238,
+        "line_end": 254,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.624885593169136
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.624885593169136,
+            "raw_bm25": -10.624885593169136
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:3-1-environments:l719-735:c23200-24200:3ef1709a990a",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "3.1 Environments",
+        "section_heading_line": 609,
+        "line_start": 719,
+        "line_end": 735,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "3ef1709a990a9e4218d327c0d1a5c174f6a1eda29a6fcbba78021945776436e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.539161741733551,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2495-2519:c63200-64200:489929784317",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2495,
+        "line_end": 2519,
+        "char_start": 63200,
+        "char_end": 64200,
+        "text_sha256": "4899297843175d6daeb884a104dd9dfe2321f14cf621bef695603f77e60552ee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.606634443212432
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.606634443212432,
+            "raw_bm25": -10.606634443212432
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l813-827:c29600-30600:6c2268f32bdc",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 813,
+        "line_end": 827,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "6c2268f32bdc302b87a60acf821a1a9bb9c2035d585e360fb3eb886fcebacf8b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.507885861109518
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.507885861109518,
+            "raw_bm25": -10.507885861109518
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l930-955:c33600-34600:44bba81689cc",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 930,
+        "line_end": 955,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "44bba81689cc1648bbd45ffada3d8efbb4b33fa7ef41590eaf4bc848e220f1f7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5366944074630737,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:4-3-analytical-evaluation-in-agentboard:l1642-1658:c39200-40200:61d8b372d18a",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "4.3 Analytical Evaluation in AGENTBOARD",
+        "section_heading_line": 1486,
+        "line_start": 1642,
+        "line_end": 1658,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "61d8b372d18ae46200b9e8b504dedf8fba5b49094d7fb62412688a1bff09239b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5356612205505371,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:references:l1206-1226:c44000-45000:1f4819b86c8f",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1206,
+        "line_end": 1226,
+        "char_start": 44000,
+        "char_end": 45000,
+        "text_sha256": "1f4819b86c8f700a105e1a906b8dc22b240a99afd2ff53e436ba9557c6acf00a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.4815059955879
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.4815059955879,
+            "raw_bm25": -10.4815059955879
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "lats:4-2-lats:l535-556:c22400-23400:f742ce57cb20",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "4.2 LATS",
+        "section_heading_line": 484,
+        "line_start": 535,
+        "line_end": 556,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "f742ce57cb2033d50bfff2eb5d73dbdb7e654b8b5d33597e821cd7807a4d952b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.351393479011369
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.351393479011369,
+            "raw_bm25": -10.351393479011369
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l2014-2037:c72000-73000:b2da1bea992c",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2014,
+        "line_end": 2037,
+        "char_start": 72000,
+        "char_end": 73000,
+        "text_sha256": "b2da1bea992cdba9ff52e6895d5d31ad298bd846582bc67f4c0a297a470c8c60",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5345926880836487,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:1-introduction:l260-293:c8000-9000:9c19db68ffa0",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 260,
+        "line_end": 293,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9c19db68ffa0c1c504e2928a5cfd519ed1739514c4d71288b8ea5ad2f5e22fbc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5431420803070068,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "lats:5-2-programming:l845-864:c33600-34600:8c352d21c1a7",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.2 Programming",
+        "section_heading_line": 826,
+        "line_start": 845,
+        "line_end": 864,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "8c352d21c1a7b193caa60944ffd84a96b1364bad6101c66aa65030c468895f5f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5402852296829224,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 238,
+        "line_end": 254,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.624885593169136
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.624885593169136,
+            "raw_bm25": -10.624885593169136
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:3-1-environments:l719-735:c23200-24200:3ef1709a990a",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "3.1 Environments",
+        "section_heading_line": 609,
+        "line_start": 719,
+        "line_end": 735,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "3ef1709a990a9e4218d327c0d1a5c174f6a1eda29a6fcbba78021945776436e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.539161741733551,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l2495-2519:c63200-64200:489929784317",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 2495,
+        "line_end": 2519,
+        "char_start": 63200,
+        "char_end": 64200,
+        "text_sha256": "4899297843175d6daeb884a104dd9dfe2321f14cf621bef695603f77e60552ee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.606634443212432
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.606634443212432,
+            "raw_bm25": -10.606634443212432
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l813-827:c29600-30600:6c2268f32bdc",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 813,
+        "line_end": 827,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "6c2268f32bdc302b87a60acf821a1a9bb9c2035d585e360fb3eb886fcebacf8b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.507885861109518
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.507885861109518,
+            "raw_bm25": -10.507885861109518
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l930-955:c33600-34600:44bba81689cc",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 930,
+        "line_end": 955,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "44bba81689cc1648bbd45ffada3d8efbb4b33fa7ef41590eaf4bc848e220f1f7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5366944074630737,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:4-3-analytical-evaluation-in-agentboard:l1642-1658:c39200-40200:61d8b372d18a",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "4.3 Analytical Evaluation in AGENTBOARD",
+        "section_heading_line": 1486,
+        "line_start": 1642,
+        "line_end": 1658,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "61d8b372d18ae46200b9e8b504dedf8fba5b49094d7fb62412688a1bff09239b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5356612205505371,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:references:l1206-1226:c44000-45000:1f4819b86c8f",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1206,
+        "line_end": 1226,
+        "char_start": 44000,
+        "char_end": 45000,
+        "text_sha256": "1f4819b86c8f700a105e1a906b8dc22b240a99afd2ff53e436ba9557c6acf00a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.4815059955879
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.4815059955879,
+            "raw_bm25": -10.4815059955879
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "lats:4-2-lats:l535-556:c22400-23400:f742ce57cb20",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "4.2 LATS",
+        "section_heading_line": 484,
+        "line_start": 535,
+        "line_end": 556,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "f742ce57cb2033d50bfff2eb5d73dbdb7e654b8b5d33597e821cd7807a4d952b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.351393479011369
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.351393479011369,
+            "raw_bm25": -10.351393479011369
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l2014-2037:c72000-73000:b2da1bea992c",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2014,
+        "line_end": 2037,
+        "char_start": 72000,
+        "char_end": 73000,
+        "text_sha256": "b2da1bea992cdba9ff52e6895d5d31ad298bd846582bc67f4c0a297a470c8c60",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5345926880836487,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 27.3852
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 174.4949
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "how",
+      "does",
+      "the",
+      "lats",
+      "perform",
+      "on",
+      "webshop",
+      "compared",
+      "to",
+      "training",
+      "based",
+      "intensive",
+      "learning"
+    ],
+    "fts_query": "\"how\" OR \"does\" OR \"the\" OR \"lats\" OR \"perform\" OR \"on\" OR \"webshop\" OR \"compared\" OR \"to\" OR \"training\" OR \"based\" OR \"intensive\" OR \"learning\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.14630000077886507,
+    "query_encode_ms": 26.3115000052494,
+    "dense_search_ms": 0.8325000017066486,
+    "total_query_ms": 201.9005,
+    "bm25_search_ms": 174.4949,
+    "fusion_ms": 0.1139,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 2.0951
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1342.7327999961562,
+    "index_load_ms": 53.000100000645034,
+    "model_load_ms": 3301.6746000066632,
+    "total_load_ms": 4698.741399995924
+  },
+  "elapsed_ms": 204.3519,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-7f7797ca9210",
+  "source_run_version": "7f7797ca9210638344380710d35c79aff8016734a80baa1f5ded06d0a49d8828",
+  "source_result_sha256": "ab22a6a58580f1238b0081c30e42160be9d9098e3175ee579b177d118857640f",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 903,
+      "line_end": 924,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6741704344749451,
+        "bm25": 14.982463548721757
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.982463548721757,
+          "raw_bm25": -14.982463548721757
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 2.8000071048736572,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 860,
+      "line_end": 910,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "d541c8ab100c9ac44b7d6d6ea27d430f5d758638f7e3e4395464b75366ff8826",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6319647431373596,
+        "bm25": 16.564544914629717
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.564544914629717,
+          "raw_bm25": -16.564544914629717
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": 2.0972092151641846,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 43,
+      "line_start": 126,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "b561adbc829d87a9247ad37a3a139df0bd541397f419ab254cdde50c00ad693e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032018442622950824,
+      "fusion_score": 0.032018442622950824,
+      "ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.598548173904419,
+        "bm25": 19.319578746030917
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.319578746030917,
+          "raw_bm25": -19.319578746030917
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 3,
+      "rerank_score": 0.9962349534034729,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 920,
+      "line_end": 940,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03076923076923077,
+      "fusion_score": 0.03076923076923077,
+      "ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5773254036903381,
+        "bm25": 14.272223051036079
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.272223051036079,
+          "raw_bm25": -14.272223051036079
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 4,
+      "rerank_score": 0.7423112988471985,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l22-49:c800-1800:5e9708d96e19",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 22,
+      "line_end": 49,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "5e9708d96e192c6d2d49ab42a7e754685d516afd32afd1ac77a03f2dab6c9785",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.028438886647841874,
+      "fusion_score": 0.028438886647841874,
+      "ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.5563492774963379,
+        "bm25": 10.940900251654949
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.940900251654949,
+          "raw_bm25": -10.940900251654949
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 7,
+      "rerank_score": -0.05401454120874405,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1691,
+      "line_end": 1717,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.02819138376017471,
+      "fusion_score": 0.02819138376017471,
+      "ranks": {
+        "dense": 13,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.5438587069511414,
+        "bm25": 11.785989243796582
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.785989243796582,
+          "raw_bm25": -11.785989243796582
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 8,
+      "rerank_score": -0.26994356513023376,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 2048,
+      "line_end": 2093,
+      "char_start": 73600,
+      "char_end": 74600,
+      "text_sha256": "14bd9738c157e5dd558a1963ef3d0b93526d2deb02552088516a2e1f34eae77f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.029206349206349208,
+      "fusion_score": 0.029206349206349208,
+      "ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 15
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.013333333333333334
+      },
+      "channel_raw_scores": {
+        "dense": 0.615077018737793,
+        "bm25": 10.73869574939867
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.73869574939867,
+          "raw_bm25": -10.73869574939867
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 6,
+      "rerank_score": -1.6181070804595947,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.858151854808838
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.858151854808838,
+          "raw_bm25": -13.858151854808838
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 10,
+      "rerank_score": -1.8388465642929077,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1752-1770:c64000-65000:f3dba3e63a88",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1752,
+      "line_end": 1770,
+      "char_start": 64000,
+      "char_end": 65000,
+      "text_sha256": "f3dba3e63a8880e9ae00385550e915f8a024ca9e2c454d37e129d8c4a4d5de3a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.076036112736876
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.076036112736876,
+          "raw_bm25": -13.076036112736876
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 12,
+      "rerank_score": -1.8870137929916382,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-4-ablation-study-and-additional-analysis:l1053-1115:c40000-41000:77dad702c668",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.4 Ablation Study and Additional Analysis",
+      "section_heading_line": 940,
+      "line_start": 1053,
+      "line_end": 1115,
+      "char_start": 40000,
+      "char_end": 41000,
+      "text_sha256": "77dad702c66839cff84038baf4f0456c673706043c1da0d11dc6eb4e487d4cca",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5518458485603333,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 14,
+      "rerank_score": -2.1521565914154053,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l767-786:c30400-31400:fc6d6fc1f8b9",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 767,
+      "line_end": 786,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "fc6d6fc1f8b9e829188d0dc0973606a41d1eda0cd260d9326021788055dbf3c9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.030330882352941176,
+      "fusion_score": 0.030330882352941176,
+      "ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5537374019622803,
+        "bm25": 14.412771584107167
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.412771584107167,
+          "raw_bm25": -14.412771584107167
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 5,
+      "rerank_score": -2.2919609546661377,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1232-1298:c45600-46600:a822edfdba57",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1232,
+      "line_end": 1298,
+      "char_start": 45600,
+      "char_end": 46600,
+      "text_sha256": "a822edfdba57ceb54765178be4b46e5a3d8f8d276f3f4e92795207ece33c0a57",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5471428036689758,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 16,
+      "rerank_score": -2.479990243911743,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l782-800:c31200-32200:aa8122a9ac53",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 782,
+      "line_end": 800,
+      "char_start": 31200,
+      "char_end": 32200,
+      "text_sha256": "aa8122a9ac5336e2ccc030f0db4b7bda0f7150caffc7c305f3febabd26de7326",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.027417840375586856,
+      "fusion_score": 0.027417840375586856,
+      "ranks": {
+        "dense": 15,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5411786437034607,
+        "bm25": 11.351696333751027
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.351696333751027,
+          "raw_bm25": -11.351696333751027
+        }
+      },
+      "best_channel_rank": 11,
+      "original_rank": 9,
+      "rerank_score": -2.5386276245117188,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l2923-2937:c85600-86600:0725313898f7",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2923,
+      "line_end": 2937,
+      "char_start": 85600,
+      "char_end": 86600,
+      "text_sha256": "0725313898f718984a22fc7c5808229411d77bd5a14e8cfffd6189ae954df8fa",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5438995957374573,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12,
+      "original_rank": 18,
+      "rerank_score": -2.941230297088623,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "lats:1-introduction:l111-129:c4800-5800:1f36fef44390",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 43,
+      "line_start": 111,
+      "line_end": 129,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "1f36fef44390e6145eff384dc6cf1bba2b329f22bf75f841014d02da7ee48b93",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.86383610242312
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.86383610242312,
+          "raw_bm25": -11.86383610242312
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 13,
+      "rerank_score": -3.2077555656433105,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 2032,
+      "line_end": 2053,
+      "char_start": 72800,
+      "char_end": 73800,
+      "text_sha256": "c80dd800d9efd9eb26737e5284f175504da97b2c539118a746af1662717b861c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5748072862625122,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 11,
+      "rerank_score": -3.7659335136413574,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1593-1648:c61600-62600:2bad4a189bb8",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1593,
+      "line_end": 1648,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "2bad4a189bb82b08985315808d679d37484c44b7423eeb2cccf72307bbf936af",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.0136986301369863,
+      "fusion_score": 0.0136986301369863,
+      "ranks": {
+        "bm25": 13
+      },
+      "source_ranks": {
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.093739156106311
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.093739156106311,
+          "raw_bm25": -11.093739156106311
+        }
+      },
+      "best_channel_rank": 13,
+      "original_rank": 20,
+      "rerank_score": -7.18587589263916,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l800-815:c28800-29800:54006bc42b5e",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 800,
+      "line_end": 815,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "54006bc42b5ec472f1d7dc75b43ab30517e60c74bb2c13b05a292ab273e45fda",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.306906923793283
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.306906923793283,
+          "raw_bm25": -11.306906923793283
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 19,
+      "rerank_score": -7.199940204620361,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 237,
+      "line_end": 250,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "debcd4c12237ed6beea227dc58e8087f8093941e606fcd09cddc639fcb7ef43b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.647503148395424
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.647503148395424,
+          "raw_bm25": -11.647503148395424
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 15,
+      "rerank_score": -7.6619720458984375,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:1-introduction:l291-305:c8800-9800:a85e06b02823",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 44,
+      "line_start": 291,
+      "line_end": 305,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "a85e06b02823a4371ef7ed0d8aef340fbcbc1de1e430dd03433c8733c7a23d99",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.544489860534668,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11,
+      "original_rank": 17,
+      "rerank_score": -10.301586151123047,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 903,
+      "line_end": 924,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6741704344749451,
+        "bm25": 14.982463548721757
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.982463548721757,
+          "raw_bm25": -14.982463548721757
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 2.8000071048736572,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 860,
+      "line_end": 910,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "d541c8ab100c9ac44b7d6d6ea27d430f5d758638f7e3e4395464b75366ff8826",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6319647431373596,
+        "bm25": 16.564544914629717
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.564544914629717,
+          "raw_bm25": -16.564544914629717
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": 2.0972092151641846,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 43,
+      "line_start": 126,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "b561adbc829d87a9247ad37a3a139df0bd541397f419ab254cdde50c00ad693e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032018442622950824,
+      "fusion_score": 0.032018442622950824,
+      "ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.598548173904419,
+        "bm25": 19.319578746030917
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.319578746030917,
+          "raw_bm25": -19.319578746030917
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 3,
+      "rerank_score": 0.9962349534034729,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 920,
+      "line_end": 940,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03076923076923077,
+      "fusion_score": 0.03076923076923077,
+      "ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5773254036903381,
+        "bm25": 14.272223051036079
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.272223051036079,
+          "raw_bm25": -14.272223051036079
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 4,
+      "rerank_score": 0.7423112988471985,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l22-49:c800-1800:5e9708d96e19",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 22,
+      "line_end": 49,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "5e9708d96e192c6d2d49ab42a7e754685d516afd32afd1ac77a03f2dab6c9785",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.028438886647841874,
+      "fusion_score": 0.028438886647841874,
+      "ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.5563492774963379,
+        "bm25": 10.940900251654949
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.940900251654949,
+          "raw_bm25": -10.940900251654949
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 7,
+      "rerank_score": -0.05401454120874405,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 903,
+      "line_end": 924,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032266458495966696,
+      "fusion_score": 0.032266458495966696,
+      "ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6741704344749451,
+        "bm25": 14.982463548721757
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.982463548721757,
+          "raw_bm25": -14.982463548721757
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 2.8000071048736572,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 860,
+      "line_end": 910,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "d541c8ab100c9ac44b7d6d6ea27d430f5d758638f7e3e4395464b75366ff8826",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.6319647431373596,
+        "bm25": 16.564544914629717
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.564544914629717,
+          "raw_bm25": -16.564544914629717
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": 2.0972092151641846,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 43,
+      "line_start": 126,
+      "line_end": 144,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "b561adbc829d87a9247ad37a3a139df0bd541397f419ab254cdde50c00ad693e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.032018442622950824,
+      "fusion_score": 0.032018442622950824,
+      "ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.598548173904419,
+        "bm25": 19.319578746030917
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.319578746030917,
+          "raw_bm25": -19.319578746030917
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 3,
+      "rerank_score": 0.9962349534034729,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 920,
+      "line_end": 940,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.03076923076923077,
+      "fusion_score": 0.03076923076923077,
+      "ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5773254036903381,
+        "bm25": 14.272223051036079
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.272223051036079,
+          "raw_bm25": -14.272223051036079
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 4,
+      "rerank_score": 0.7423112988471985,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "lats:unknown:l22-49:c800-1800:5e9708d96e19",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 22,
+      "line_end": 49,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "5e9708d96e192c6d2d49ab42a7e754685d516afd32afd1ac77a03f2dab6c9785",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.028438886647841874,
+      "fusion_score": 0.028438886647841874,
+      "ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.5563492774963379,
+        "bm25": 10.940900251654949
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.940900251654949,
+          "raw_bm25": -10.940900251654949
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 7,
+      "rerank_score": -0.05401454120874405,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 2.0951,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "lats:unknown:l903-924:c35200-36200:5ba631543303",
+      "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+      "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+      "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+      "lats:5-1-hotpotqa:l767-786:c30400-31400:fc6d6fc1f8b9",
+      "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+      "lats:unknown:l22-49:c800-1800:5e9708d96e19",
+      "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+      "lats:5-1-hotpotqa:l782-800:c31200-32200:aa8122a9ac53",
+      "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+      "lats:references:l1752-1770:c64000-65000:f3dba3e63a88",
+      "lats:1-introduction:l111-129:c4800-5800:1f36fef44390",
+      "lats:5-4-ablation-study-and-additional-analysis:l1053-1115:c40000-41000:77dad702c668",
+      "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+      "reflexion:references:l1232-1298:c45600-46600:a822edfdba57",
+      "toolllm:1-introduction:l291-305:c8800-9800:a85e06b02823",
+      "agentboard:appendix:l2923-2937:c85600-86600:0725313898f7",
+      "toolformer:unknown:l800-815:c28800-29800:54006bc42b5e",
+      "selfrag:appendix:l1593-1648:c61600-62600:2bad4a189bb8"
+    ],
+    "reranked_candidate_ids": [
+      "lats:unknown:l903-924:c35200-36200:5ba631543303",
+      "lats:unknown:l860-910:c34400-35400:d541c8ab100c",
+      "lats:1-introduction:l126-144:c5600-6600:b561adbc829d",
+      "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+      "lats:unknown:l22-49:c800-1800:5e9708d96e19",
+      "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+      "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+      "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "lats:references:l1752-1770:c64000-65000:f3dba3e63a88",
+      "lats:5-4-ablation-study-and-additional-analysis:l1053-1115:c40000-41000:77dad702c668",
+      "lats:5-1-hotpotqa:l767-786:c30400-31400:fc6d6fc1f8b9",
+      "reflexion:references:l1232-1298:c45600-46600:a822edfdba57",
+      "lats:5-1-hotpotqa:l782-800:c31200-32200:aa8122a9ac53",
+      "agentboard:appendix:l2923-2937:c85600-86600:0725313898f7",
+      "lats:1-introduction:l111-129:c4800-5800:1f36fef44390",
+      "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+      "selfrag:appendix:l1593-1648:c61600-62600:2bad4a189bb8",
+      "toolformer:unknown:l800-815:c28800-29800:54006bc42b5e",
+      "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+      "toolllm:1-introduction:l291-305:c8800-9800:a85e06b02823"
+    ],
+    "candidate_snapshot_sha256": "2265021a40394e5b0c7bb25511a66325c0214237301007bf60567bec02d58aa6"
+  }
+}
