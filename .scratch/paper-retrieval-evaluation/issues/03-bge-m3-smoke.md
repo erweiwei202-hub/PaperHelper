@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-human
+**Status:** completed
 
 - [x] 以 DEV-001、英文支持段落及干扰段落演示一次查询。核对 BGE-M3 的 CPU INT8 ONNX 权重、分词器、实际输出和池化方式，记录版本与截断情况。
 - [x] 查询与文档均得到有限、非零的 1,024 维稠密向量，L2 归一化后用 FAISS IndexFlatIP 检索。对照直接余弦计算核实分数、名次及块 ID。

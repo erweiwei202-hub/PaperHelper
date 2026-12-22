@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: completed
 
 # 中文论文问答的混合检索、重排与证据要点评测
 

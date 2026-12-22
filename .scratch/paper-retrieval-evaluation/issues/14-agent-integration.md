@@ -4,7 +4,7 @@
 
 **Blocked by:** 13 60 道独立验证集实验
 
-**Status:** ready-for-human
+**Status:** completed
 
 **当前结果（2026-12-22）：** T14 已完成并交付，等待用户验收。问答 CLI 默认使用 T13 v3 验证第一的 `P1-DR`（Dense 前 20 → 固定 BGE 重排 → 前 5），保留 `P1-B`、`P1-D`、`P2-H`、`P2-HR` 显式策略与旧 `search` 四模式。`myagent.t14_demo` 的单篇、追问、跨篇、空结果 4/4 场景和 5/5 失败提示通过：检索/重排为真实 BGE-M3/FAISS/`bge-reranker-v2-m3`，NLU/Generate 为固定离线响应（不调用真实 LLM，不代表生成质量）。全套 `pytest -q` 为 356 passed（159.73 秒，0 failed、0 skipped）。详见 [T14 最终实验报告](../../../docs/T14最终实验报告.md)。
 

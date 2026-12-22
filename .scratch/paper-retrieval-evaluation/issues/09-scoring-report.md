@@ -4,7 +4,7 @@
 
 **Blocked by:** 08 候选证据池与盲审
 
-**Status:** ready-for-human
+**Status:** completed
 
 - [x] 逐题按要点并集计算 Facet Recall@20、Facet Recall@5 与 Complete Evidence Hit@5。报告 First Complete Rank 的观察深度、已覆盖分布与未覆盖数，按题等权汇总。
 - [x] 用同题统一已审池及单块相关性线性增益计算 nDCG@5。双要点手算例中，互补块从第 6 移到第 2 后，前五覆盖从 1/2 变为 1，nDCG 约从 0.197 变为 0.321。
