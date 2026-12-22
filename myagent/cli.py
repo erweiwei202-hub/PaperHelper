@@ -1869,6 +1869,153 @@ def build_parser() -> ArgumentParser:
     )
     formal_analyze.add_argument("package_dir", type=Path)
     formal_analyze.add_argument("--output", type=Path, default=None)
+
+    validation_plan_command = commands.add_parser(
+        "validation-plan",
+        help="构建和校验 T12 检索选型分析与 T13 独立验证冻结计划",
+    )
+    validation_actions = validation_plan_command.add_subparsers(
+        dest="validation_action", required=True
+    )
+    validation_default_plan = (
+        PROJECT_ROOT / "data" / "retrieval" / "validation-plan-v1.json"
+    )
+    validation_default_manifest = (
+        validation_default_plan.with_name(
+            validation_default_plan.stem + ".manifest.json"
+        )
+    )
+    validation_build = validation_actions.add_parser(
+        "build", help="按已核实的 T11 与冻结标注生成不可变选型分析和验证计划"
+    )
+    validation_build.add_argument(
+        "--output",
+        type=Path,
+        default=validation_default_plan,
+        help="验证冻结计划输出路径",
+    )
+    validation_build.add_argument(
+        "--manifest-output",
+        type=Path,
+        default=validation_default_manifest,
+        help="验证冻结计划清单输出路径",
+    )
+    validation_build.add_argument(
+        "--selection-output",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "reports"
+            / "t12-selection-analysis-v1.json"
+        ),
+        help="T12 选型分析输出路径",
+    )
+    validation_build.add_argument(
+        "--formal-package",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval" / "formal-dev-v1",
+        help="T11 正式开发集证据包目录",
+    )
+    validation_build.add_argument(
+        "--t11-analysis",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "reports"
+            / "t11-formal-card-analysis-bdc8768dc6657e57.json"
+        ),
+        help="T11 四卡确定性分析 JSON",
+    )
+    validation_build.add_argument(
+        "--label-freeze-root",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "label-freeze-formal-dev-v2"
+        ),
+        help="开发集冻结标注根目录",
+    )
+    validation_build.add_argument(
+        "--bank-manifest",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval" / "bank_manifest.json",
+        help="冻结题库清单",
+    )
+    validation_build.add_argument(
+        "--source-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="语料与配置根目录",
+    )
+    validation_build.add_argument(
+        "--generated-at",
+        default=None,
+        help="可选：显式指定生成时间；默认沿用已有计划时间或当前 UTC 时间",
+    )
+
+    validation_verify = validation_actions.add_parser(
+        "verify", help="核对计划字节、摘要、计划 ID、清单与当前输入重建一致性"
+    )
+    validation_verify.add_argument(
+        "plan",
+        nargs="?",
+        type=Path,
+        default=validation_default_plan,
+        help="验证冻结计划路径",
+    )
+    validation_verify.add_argument(
+        "--manifest",
+        type=Path,
+        default=None,
+        help="可选：验证冻结计划清单路径",
+    )
+    validation_verify.add_argument(
+        "--formal-package",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval" / "formal-dev-v1",
+        help="T11 正式开发集证据包目录",
+    )
+    validation_verify.add_argument(
+        "--t11-analysis",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "reports"
+            / "t11-formal-card-analysis-bdc8768dc6657e57.json"
+        ),
+        help="T11 四卡确定性分析 JSON",
+    )
+    validation_verify.add_argument(
+        "--label-freeze-root",
+        type=Path,
+        default=(
+            PROJECT_ROOT
+            / "data"
+            / "retrieval"
+            / "label-freeze-formal-dev-v2"
+        ),
+        help="开发集冻结标注根目录",
+    )
+    validation_verify.add_argument(
+        "--bank-manifest",
+        type=Path,
+        default=PROJECT_ROOT / "data" / "retrieval" / "bank_manifest.json",
+        help="冻结题库清单",
+    )
+    validation_verify.add_argument(
+        "--source-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="语料与配置根目录",
+    )
     return parser
 
 
@@ -1958,6 +2105,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_pilot_evidence(args, parser)
     if args.command == "formal-evidence":
         return _run_formal_evidence(args, parser)
+    if args.command == "validation-plan":
+        return _run_validation_plan(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -3836,4 +3985,48 @@ def _run_formal_evidence(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
         return 2
     parser.error(f"未知 formal-evidence 操作：{args.formal_action}")
+    return 2
+
+
+def _run_validation_plan(
+    args: Namespace, parser: ArgumentParser
+) -> int:
+    from myagent.validation_plan import (
+        build_validation_plan,
+        format_build_result,
+        format_verify_result,
+        verify_validation_plan,
+    )
+
+    try:
+        if args.validation_action == "build":
+            result = build_validation_plan(
+                output_path=args.output,
+                manifest_path=args.manifest_output,
+                selection_output=args.selection_output,
+                formal_package=args.formal_package,
+                t11_analysis_path=args.t11_analysis,
+                label_freeze_root=args.label_freeze_root,
+                bank_manifest_path=args.bank_manifest,
+                source_root=args.source_root,
+                generated_at=args.generated_at,
+            )
+            print(format_build_result(result))
+            return 0
+        if args.validation_action == "verify":
+            result = verify_validation_plan(
+                args.plan,
+                manifest_path=args.manifest,
+                formal_package=args.formal_package,
+                t11_analysis_path=args.t11_analysis,
+                label_freeze_root=args.label_freeze_root,
+                bank_manifest_path=args.bank_manifest,
+                source_root=args.source_root,
+            )
+            print(format_verify_result(result))
+            return 0 if result["ok"] else 1
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+        return 2
+    parser.error(f"未知 validation-plan 操作：{args.validation_action}")
     return 2
