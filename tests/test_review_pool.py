@@ -153,6 +153,37 @@ def test_build_pool_deduplicates_repeated_runs_and_keeps_initial_positives(
     assert pairs["D"]["text"] == "delta text"
 
 
+def test_build_pool_prefers_direct_split_dirs_over_nested_copies(
+    tmp_path: Path,
+) -> None:
+    from myagent.review_pool import build_candidate_pool
+
+    runs, questions, chunks = build_fixture(tmp_path)
+    nested_copy = (
+        questions
+        / "pilot-evidence"
+        / "questions"
+        / "dev"
+        / "DEV-001.json"
+    )
+    write_json(
+        nested_copy,
+        json.loads(
+            (questions / "dev" / "DEV-001.json").read_text(encoding="utf-8")
+        ),
+    )
+
+    pool = build_candidate_pool(
+        run_dirs=runs,
+        question_root=questions,
+        output_root=tmp_path / "review-nested",
+        chunks=chunks,
+    )
+
+    assert sorted(pool["questions"]) == ["DEV-001"]
+    assert pool["questions"]["DEV-001"]["candidate_rows"] == 4
+
+
 def _all_keys(value: object) -> set[str]:
     if isinstance(value, dict):
         keys = set(value)

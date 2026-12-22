@@ -7,6 +7,7 @@ import json
 import os
 import tempfile
 from collections.abc import Mapping, Sequence
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +50,7 @@ SCHEMA_VERSION = 1
 FREEZE_REPORT_VERSION = "label-freeze-quality-report-v1"
 RESCORE_REPORT_VERSION = "label-freeze-rescore-v1"
 EXPECTED_RULE_VERSION = "evidence-review-v1"
+SOURCE_PROFILES = {"pilot", "formal"}
 FINAL_REVIEW_STATUSES = {"supported", "reviewed_no_support"}
 BLOCKING_REVIEW_STATUSES = {
     "pending": "待审",
@@ -425,6 +427,7 @@ def build_frozen_annotation(
     evidence_question_root: Path | None = None,
     evidence_stage: str = "pilot",
     expected_rule_version: str = EXPECTED_RULE_VERSION,
+    source_profile: str = "pilot",
 ) -> dict[str, Any]:
     """核验输入、合并 T15 判例与 T16 复核、生成不可变冻结标注与质量报告。"""
     split = _normalize_split(split)
@@ -433,6 +436,12 @@ def build_frozen_annotation(
         raise ValueError("标注版本号必须大于 0")
     if not str(expected_rule_version).strip():
         raise ValueError("复核规则版本不能为空")
+    profile = str(source_profile).strip().lower()
+    if profile not in SOURCE_PROFILES:
+        raise ValueError(
+            f"未知标注冻结配置：{source_profile}；"
+            f"可选 {sorted(SOURCE_PROFILES)}"
+        )
 
     conflicts: list[dict[str, Any]] = []
     blocked: dict[str, Any] = {
@@ -2307,8 +2316,15 @@ def build_frozen_annotation(
         )
         + 1,
         "reason": (
-            "合并 T15 用户已确认判例与 T16 全量 AI 逐项复核，"
-            "按题号和块 ID 去重；确认判例优先，旧版本保持不变。"
+            (
+                "合并题库初始证据基线与全量 AI 逐项复核，"
+                "按题号和块 ID 去重；旧版本保持不变。"
+            )
+            if profile == "formal"
+            else (
+                "合并 T15 用户已确认判例与 T16 全量 AI 逐项复核，"
+                "按题号和块 ID 去重；确认判例优先，旧版本保持不变。"
+            )
         ),
         "questions": merged_questions,
         "ai_agent_labeling": {
@@ -2354,6 +2370,8 @@ def build_frozen_annotation(
             "ignored_proposals": copy.deepcopy(ignored_proposals),
         },
     }
+    if profile == "formal":
+        annotation_core["label_freeze"]["source_profile"] = profile
     annotation_core["label_freeze"]["freeze_id"] = _canonical_sha256(
         {
             "freeze_version": 1,
@@ -2383,37 +2401,84 @@ def build_frozen_annotation(
         }
     )
 
-    acceptance = {
-        "policy": (
-            "用户选定的 AI 判定流程：AI 负责逐项复核与争议裁决；"
-            "独立人工盲审与随机抽查不作为发布条件。"
-        ),
-        "ai_acceptance": "accepted" if ok else "blocked",
-        "pilot_freeze_accepted": ok,
-        "accepted_for": (
-            ["pilot_annotation_freeze", "pilot_fixed_ranking_rescore"]
-            if ok
-            else []
-        ),
-        "formal_selection_ready": False,
-        "formal_selection_reason": (
-            "本冻结只覆盖试验划分；正式选型需在完整开发集独立建池、复核并冻结，"
-            "且需 T11 实验卡批准。"
-        ),
-        "user_confirmed_case_pairs": summary[
-            "user_confirmed_case_pairs"
-        ],
-        "ai_item_reviewed_pairs": summary["ai_item_reviewed_pairs"],
-        "reused_legacy_screen_pairs": summary[
-            "legacy_reusable_pairs"
-        ],
-        "independent_human_blind_review_pairs": 0,
-        "human_spot_check_pairs": 0,
-        "human_ai_agreement": None,
-        "human_ai_agreement_status": "无样本",
-        "human_review_required_for_release": False,
-        "human_spot_check_required_for_release": False,
-    }
+    if profile == "formal":
+        acceptance = {
+            "policy": (
+                "用户选定的 AI 判定流程：AI 负责逐项复核与争议裁决；"
+                "独立人工盲审与随机抽查不作为发布条件。"
+            ),
+            "ai_acceptance": "accepted" if ok else "blocked",
+            "pilot_freeze_accepted": False,
+            "formal_annotation_freeze_accepted": ok,
+            "accepted_for": (
+                ["formal_annotation_freeze", "formal_fixed_ranking_rescore"]
+                if ok
+                else []
+            ),
+            "annotation_scope": split,
+            "formal_selection_ready": False,
+            "formal_selection_reason": (
+                "本次冻结只覆盖当前正式划分的统一标注；默认检索路径、参数与"
+                "提示词仍需 T12 决策，独立验证需 T13 单独建池、冻结并运行。"
+            ),
+            "user_confirmed_case_pairs": summary[
+                "user_confirmed_case_pairs"
+            ],
+            "ai_item_reviewed_pairs": summary["ai_item_reviewed_pairs"],
+            "reused_legacy_screen_pairs": summary[
+                "legacy_reusable_pairs"
+            ],
+            "independent_human_blind_review_pairs": 0,
+            "human_spot_check_pairs": 0,
+            "human_ai_agreement": None,
+            "human_ai_agreement_status": "无样本",
+            "human_review_required_for_release": False,
+            "human_spot_check_required_for_release": False,
+        }
+        limitations = [
+            "本冻结只覆盖当前正式划分的已复核题块对，不代表独立人工盲审真值。",
+            "判断仅依据块内可见正文；截断内容不跨块补全。",
+            "人工抽查与独立人工盲审均为 0，人机一致率记为无样本。",
+            "正式开发集结果不构成独立验证；T12 选择与 T13 验证须分别记录。",
+        ]
+    else:
+        acceptance = {
+            "policy": (
+                "用户选定的 AI 判定流程：AI 负责逐项复核与争议裁决；"
+                "独立人工盲审与随机抽查不作为发布条件。"
+            ),
+            "ai_acceptance": "accepted" if ok else "blocked",
+            "pilot_freeze_accepted": ok,
+            "accepted_for": (
+                ["pilot_annotation_freeze", "pilot_fixed_ranking_rescore"]
+                if ok
+                else []
+            ),
+            "formal_selection_ready": False,
+            "formal_selection_reason": (
+                "本冻结只覆盖试验划分；正式选型需在完整开发集独立建池、复核并冻结，"
+                "且需 T11 实验卡批准。"
+            ),
+            "user_confirmed_case_pairs": summary[
+                "user_confirmed_case_pairs"
+            ],
+            "ai_item_reviewed_pairs": summary["ai_item_reviewed_pairs"],
+            "reused_legacy_screen_pairs": summary[
+                "legacy_reusable_pairs"
+            ],
+            "independent_human_blind_review_pairs": 0,
+            "human_spot_check_pairs": 0,
+            "human_ai_agreement": None,
+            "human_ai_agreement_status": "无样本",
+            "human_review_required_for_release": False,
+            "human_spot_check_required_for_release": False,
+        }
+        limitations = [
+            "本冻结只覆盖当前划分的已复核题块对，不代表独立人工盲审真值。",
+            "判断仅依据块内可见正文；截断内容不跨块补全。",
+            "人工抽查与独立人工盲审均为 0，人机一致率记为无样本。",
+            "试验池验收与后续正式开发集、验证集运行解耦；正式运行须各自建池并重新冻结。",
+        ]
     quality_report = {
         "schema_version": SCHEMA_VERSION,
         "report_version": FREEZE_REPORT_VERSION,
@@ -2435,18 +2500,15 @@ def build_frozen_annotation(
         "legacy_audit_summary": legacy_summary,
         "confirmed_case_differences": confirmed_differences,
         "ignored_proposals": copy.deepcopy(ignored_proposals),
-        "limitations": [
-            "本冻结只覆盖当前划分的已复核题块对，不代表独立人工盲审真值。",
-            "判断仅依据块内可见正文；截断内容不跨块补全。",
-            "人工抽查与独立人工盲审均为 0，人机一致率记为无样本。",
-            "试验池验收与后续正式开发集、验证集运行解耦；正式运行须各自建池并重新冻结。",
-        ],
+        "limitations": limitations,
         "trace": {
             "rankings_replayed": False,
             "metric_cache_used": False,
             "old_versions_preserved": old_versions_preserved,
         },
     }
+    if profile == "formal":
+        quality_report["source_profile"] = profile
     return {
         "ok": ok,
         "status": status,
@@ -2455,6 +2517,155 @@ def build_frozen_annotation(
         "conflicts": unresolved_conflicts,
         "resolved_conflicts": conflicts_t15_t16,
         "blocked": blocked,
+    }
+
+
+def build_pool_baseline_annotation(
+    pool_root: Path,
+    *,
+    split: str = "dev",
+    annotation_version: int = 1,
+    output_root: Path | None = None,
+    question_root: Path | None = None,
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    """由候选池初始证据映射生成正式流程的基础标注快照。
+
+    该快照只记录候选池的 initial_facets，供逐项 AI 复核作为基础版本；
+    它不代表 AI 逐项复核、用户确认判例或独立人工盲审。
+    """
+    split = _normalize_split(split)
+    annotation_version = int(annotation_version)
+    if annotation_version < 1:
+        raise ValueError("基础标注版本号必须大于 0")
+    pool, pool_path = _load_pool(Path(pool_root))
+    selected = _selected_pool_questions(pool, split)
+    if not selected:
+        raise ValueError(f"候选池中没有 {split} 划分题目")
+    catalog = (
+        load_question_catalog(Path(question_root))
+        if question_root is not None
+        else None
+    )
+    questions: dict[str, dict[str, Any]] = {}
+    pair_count = 0
+    positive_pairs = 0
+    for question_id, question in sorted(selected.items()):
+        snapshot = question.get("question_snapshot")
+        required_facets = set(
+            (snapshot or {}).get("facets") or {}
+        )
+        if catalog is not None:
+            catalog_question = catalog.get(question_id)
+            if catalog_question is None:
+                raise ValueError(
+                    f"题库中找不到题目：{question_id}"
+                )
+            if not isinstance(snapshot, Mapping) or not _question_snapshot_matches(
+                snapshot, catalog_question
+            ):
+                raise ValueError(
+                    f"候选池题目快照与题库不一致：{question_id}"
+                )
+        reviewed_pool: dict[str, list[str]] = {}
+        reviewed_provenance: dict[str, dict[str, Any]] = {}
+        for chunk_id, pair in sorted(
+            (question.get("pairs") or {}).items()
+        ):
+            if not isinstance(pair, Mapping):
+                raise ValueError(
+                    f"候选池题块元数据无效：{question_id}/{chunk_id}"
+                )
+            facets = _sorted_facets(pair.get("initial_facets"))
+            if not set(facets).issubset(required_facets):
+                raise ValueError(
+                    f"初始证据要点超出题目必需要点："
+                    f"{question_id}/{chunk_id}"
+                )
+            reviewed_pool[str(chunk_id)] = facets
+            if facets:
+                positive_pairs += 1
+            reviewed_provenance[str(chunk_id)] = {
+                "initial_screen": {
+                    "facets": copy.deepcopy(facets),
+                    "source": "pool_initial_evidence_mapping",
+                    "initial_positive": bool(
+                        pair.get("initial_positive", bool(facets))
+                    ),
+                    "initial_facets": copy.deepcopy(facets),
+                },
+                "final": {
+                    "facets": copy.deepcopy(facets),
+                    "source": "pool_initial_evidence_mapping",
+                    "rationale": (
+                        "由候选池初始证据映射生成；仅作为 AI 逐项复核的基础版本，"
+                        "不是人工或 AI 逐项复核结论。"
+                    ),
+                    "reviewer_id": "system-pool-initial-baseline",
+                    "human_review_claimed": False,
+                    "independent_human_blind_review": False,
+                },
+                "human_review_claimed": False,
+                "independent_human_blind_review": False,
+            }
+            pair_count += 1
+        questions[question_id] = {
+            "reviewed_pool": reviewed_pool,
+            "reviewed_provenance": reviewed_provenance,
+            "pending": [],
+            "disputed": [],
+        }
+    timestamp = (
+        str(generated_at).strip()
+        if generated_at is not None and str(generated_at).strip()
+        else datetime.now(timezone.utc).isoformat()
+    )
+    payload = {
+        "schema_version": SCHEMA_VERSION,
+        "annotation_version": annotation_version,
+        "version": annotation_version,
+        "pool_version": pool["pool_version"],
+        "split": split,
+        "source_profile": "formal_initial_baseline",
+        "source_pool_path": _relative_path(pool_path),
+        "source_pool_canonical_sha256": _canonical_sha256(pool),
+        "source_pool_file_sha256": _file_sha256(pool_path),
+        "generated_at": timestamp,
+        "description": (
+            "由候选池 initial_facets 生成的初始证据映射基线；"
+            "不是 AI 逐项复核或人工盲审结论。"
+        ),
+        "questions": questions,
+    }
+    target_root = (
+        Path(output_root) if output_root is not None else Path(pool_root)
+    )
+    annotation_path = (
+        target_root
+        / "annotations"
+        / f"review-v{annotation_version:04d}.json"
+    )
+    current_path = target_root / "current_annotations.json"
+    for path in (annotation_path, current_path):
+        allowed, _ = _immutable_json(path, payload)
+        if not allowed:
+            raise ValueError(
+                f"基础标注目标已存在且内容不同：{path}"
+            )
+    _atomic_write_bytes(annotation_path, _json_bytes(payload))
+    _atomic_write_bytes(current_path, _json_bytes(payload))
+    return {
+        "ok": True,
+        "annotation_version": annotation_version,
+        "pool_version": pool["pool_version"],
+        "split": split,
+        "question_count": len(questions),
+        "pair_count": pair_count,
+        "positive_pairs": positive_pairs,
+        "non_positive_pairs": pair_count - positive_pairs,
+        "annotation_path": str(annotation_path),
+        "current_path": str(current_path),
+        "source_pool_canonical_sha256": _canonical_sha256(pool),
     }
 
 
@@ -2672,6 +2883,8 @@ def write_frozen_artifacts(
             "source_versions": quality_report["source_versions"],
             "files": files,
         }
+        if quality_report.get("source_profile") == "formal":
+            manifest["source_profile"] = "formal"
         allowed, state = _immutable_json(manifest_path, manifest)
         if not allowed:
             conflicts.append(
@@ -2737,11 +2950,34 @@ def write_frozen_artifacts(
 def render_freeze_markdown(report: Mapping[str, Any]) -> str:
     summary = report["summary"]
     acceptance = report["acceptance"]
+    profile = str(report.get("source_profile", "pilot"))
+    accepted_label = (
+        "正式标注冻结验收" if profile == "formal" else "试验冻结验收"
+    )
+    accepted_value = (
+        acceptance.get("formal_annotation_freeze_accepted", False)
+        if profile == "formal"
+        else acceptance.get("pilot_freeze_accepted", False)
+    )
+    change_from_base_label = (
+        "AI 相对初始证据基线改判"
+        if profile == "formal"
+        else "AI 相对 v2 改判"
+    )
+    legacy_screen_label = (
+        "旧初筛记录"
+        if profile == "formal"
+        else "任一旧初筛记录（v2 存档）"
+    )
     lines = [
         "# 标注冻结质量报告",
         "",
         f"- 状态：`{report['status']}`",
         f"- 划分：`{report['split']}`",
+    ]
+    if profile == "formal":
+        lines.append(f"- 来源配置：`{profile}`")
+    lines.extend([
         f"- 冻结 ID：`{report['freeze_id']}`",
         f"- 标注版本：v{report['annotation_version']}",
         f"- 候选池版本：`{report['source_versions']['pool_version']}`",
@@ -2758,8 +2994,8 @@ def render_freeze_markdown(report: Mapping[str, Any]) -> str:
         f"| 最终空集 | {summary['empty_pairs']} |",
         f"| AI 逐项复核 | {summary['ai_item_reviewed_pairs']} |",
         f"| 其中 AI 支持 / 无支持 | {summary['ai_supported_pairs']} / {summary['ai_no_support_pairs']} |",
-        f"| AI 相对 v2 改判 | {summary['ai_changed_from_v2_pairs']} |",
-        f"| 任一旧初筛记录（v2 存档） | {summary['legacy_screen_accepted_pairs']} |",
+        f"| {change_from_base_label} | {summary['ai_changed_from_v2_pairs']} |",
+        f"| {legacy_screen_label} | {summary['legacy_screen_accepted_pairs']} |",
         f"| 本次沿用旧逐项/初筛 | {summary['reused_legacy_pairs']} |",
         f"| 用户已确认判例 | {summary['user_confirmed_case_pairs']} |",
         f"| 确认判例与 T16 一致 | {summary['user_confirmed_case_matches_t16']} |",
@@ -2774,13 +3010,13 @@ def render_freeze_markdown(report: Mapping[str, Any]) -> str:
         "",
         f"- 验收策略：{acceptance['policy']}",
         f"- AI 验收：`{acceptance['ai_acceptance']}`",
-        f"- 试验冻结验收：`{acceptance['pilot_freeze_accepted']}`",
+        f"- {accepted_label}：`{accepted_value}`",
         f"- 正式选型可用：`{acceptance['formal_selection_ready']}`（{acceptance['formal_selection_reason']}）",
         f"- 独立人工盲审 {acceptance['independent_human_blind_review_pairs']} 项，人工抽查 {acceptance['human_spot_check_pairs']} 项，人机一致率：{acceptance['human_ai_agreement_status']}。",
         "",
         "## 冲突与限制",
         "",
-    ]
+    ])
     if report.get("conflicts"):
         for conflict in report["conflicts"]:
             lines.append(
@@ -3059,6 +3295,14 @@ def verify_frozen_artifacts(
         actual=manifest.get("annotation_version"),
     )
     add_check(
+        "manifest_source_profile",
+        manifest.get("source_profile", "pilot")
+        == quality_report.get("source_profile", "pilot"),
+        "清单 source_profile 与重建结果一致",
+        expected=quality_report.get("source_profile", "pilot"),
+        actual=manifest.get("source_profile", "pilot"),
+    )
+    add_check(
         "manifest_pool_version",
         manifest.get("pool_version") == annotation.get("pool_version"),
         "清单 pool_version 与重建标注一致",
@@ -3213,6 +3457,28 @@ def format_freeze_result(
     report = result.get("quality_report") or {}
     summary = report.get("summary") or {}
     acceptance = report.get("acceptance") or {}
+    profile = str(report.get("source_profile", "pilot"))
+    change_from_base_label = (
+        "相对初始证据基线改判"
+        if profile == "formal"
+        else "相对 v2 改判"
+    )
+    legacy_screen_label = (
+        "旧初筛"
+        if profile == "formal"
+        else "v2 存档初筛"
+    )
+    acceptance_line = (
+        f"AI 验收 {acceptance.get('ai_acceptance')}；"
+        f"正式标注冻结验收 "
+        f"{acceptance.get('formal_annotation_freeze_accepted')}；"
+        f"正式选型可用 {acceptance.get('formal_selection_ready')}"
+        if profile == "formal"
+        else (
+            f"AI 验收 {acceptance.get('ai_acceptance')}；"
+            f"正式选型可用 {acceptance.get('formal_selection_ready')}"
+        )
+    )
     lines = [
         f"标注冻结：status={result.get('status')} ok={result.get('ok')}",
         f"冻结 ID：{report.get('freeze_id')}",
@@ -3223,14 +3489,14 @@ def format_freeze_result(
         (
             f"最终支持 {summary.get('positive_pairs')}，空集 {summary.get('empty_pairs')}；"
             f"AI 逐项复核 {summary.get('ai_item_reviewed_pairs')}，"
-            f"相对 v2 改判 {summary.get('ai_changed_from_v2_pairs')}"
+            f"{change_from_base_label} {summary.get('ai_changed_from_v2_pairs')}"
         ),
         (
             f"确认判例 {summary.get('user_confirmed_case_pairs')}"
             f"（与 T16 一致 {summary.get('user_confirmed_case_matches_t16')}，"
             f"冲突 {summary.get('user_confirmed_case_conflicts_t16')}）；"
             f"沿用旧初筛 {summary.get('reused_legacy_pairs')}，"
-            f"v2 存档初筛 {summary.get('legacy_screen_accepted_pairs')}"
+            f"{legacy_screen_label} {summary.get('legacy_screen_accepted_pairs')}"
         ),
         (
             f"独立人工盲审 {summary.get('independent_human_blind_review_pairs')}，"
@@ -3248,10 +3514,7 @@ def format_freeze_result(
             f"均在原池 {summary.get('proposals_already_in_pool')}，"
             f"新增候选 {summary.get('proposals_new_candidates')}"
         ),
-        (
-            f"AI 验收 {acceptance.get('ai_acceptance')}；"
-            f"正式选型可用 {acceptance.get('formal_selection_ready')}"
-        ),
+        acceptance_line,
     ]
     conflicts = list(result.get("conflicts") or [])
     if conflicts:

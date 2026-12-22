@@ -1,0 +1,5916 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-a8de85698f03",
+  "run_version": "a8de85698f0326f9f5dd53542205327d96ff5a7e29794bafa56dcc4b16a639da",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-034",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-034.json",
+  "query": "What are the main limitations mentioned in this paper?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-351ff3d9f309/questions/DEV-034.json",
+    "sha256": "bb13b2885b81486e44f609ba0bfdb75b991662e27165c3242171e0b4b9a99068",
+    "run_id": "p2-rewrite-351ff3d9f309",
+    "run_version": "351ff3d9f3098a45105a56f2552bdd9aead75f5792a64b6b2c4d0393274082b5",
+    "question_id": "DEV-034",
+    "question_version": 1,
+    "visible_input_sha256": "4c85a1a689a2ad6b1d9901c57aaa9c1b1499bc021699168b751776e9831fbb90",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12026-12048:c292000-293000:6f02b6df2e83",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12026,
+      "line_end": 12048,
+      "char_start": 292000,
+      "char_end": 293000,
+      "text_sha256": "6f02b6df2e83d62c1a56c6fc4a6500dfe4db60244cd07e91edf1ae1c967b4b44",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.032018442622950824,
+      "fusion_score": 0.032018442622950824,
+      "ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5992481112480164,
+        "bm25": 10.406929381576838
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.406929381576838,
+          "raw_bm25": -10.406929381576838
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12045-12058:c292800-293800:9f31f0c03552",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12045,
+      "line_end": 12058,
+      "char_start": 292800,
+      "char_end": 293800,
+      "text_sha256": "9f31f0c035522353f87753f8b07c47b860203fa4aadbd0519576d7763a9916a0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5798109769821167,
+        "bm25": 10.009519709602797
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.009519709602797,
+          "raw_bm25": -10.009519709602797
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 776,
+      "line_end": 791,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "89f8b069166be20fb0b4f77c59b038cfdba059e7613f4edbee88407050f428ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.02946912242686891,
+      "fusion_score": 0.02946912242686891,
+      "ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5436310768127441,
+        "bm25": 8.965947730642352
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.965947730642352,
+          "raw_bm25": -8.965947730642352
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5379089117050171,
+        "bm25": 8.801907280594776
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.801907280594776,
+          "raw_bm25": -8.801907280594776
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2056,
+      "line_end": 2073,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.028283227848101264,
+      "fusion_score": 0.028283227848101264,
+      "ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.5441129207611084,
+        "bm25": 8.35743498972542
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.35743498972542,
+          "raw_bm25": -8.35743498972542
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l4086-4107:c130400-131400:2cc02b999ea1",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 4086,
+      "line_end": 4107,
+      "char_start": 130400,
+      "char_end": 131400,
+      "text_sha256": "2cc02b999ea13ca00451ce3fe8fc53939d5613f469ac4dade44d3d6be88d4192",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.02786377708978328,
+      "fusion_score": 0.02786377708978328,
+      "ranks": {
+        "dense": 16,
+        "bm25": 8
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": 0.5213304162025452,
+        "bm25": 9.855633475479452
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.855633475479452,
+          "raw_bm25": -9.855633475479452
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2427-2450:c90400-91400:8b564d25b2ce",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2427,
+      "line_end": 2450,
+      "char_start": 90400,
+      "char_end": 91400,
+      "text_sha256": "8b564d25b2ce93950957f4519acb1e3e2e4b1a704585534a36055a414de2f98f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.053721220560364
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.053721220560364,
+          "raw_bm25": -12.053721220560364
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l1899-1924:c65600-66600:2c56af121bc2",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 1899,
+      "line_end": 1924,
+      "char_start": 65600,
+      "char_end": 66600,
+      "text_sha256": "2c56af121bc2e3e79003943329892463b6713fbd9cbbd5c1f198a09bb0302de8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.06484886925072
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.06484886925072,
+          "raw_bm25": -11.06484886925072
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12056,
+      "line_end": 12072,
+      "char_start": 293600,
+      "char_end": 294600,
+      "text_sha256": "d24c8c960ced145c56468f1940f19ee5b6f3ae3145c3ebd4065a51df2206da1e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5525866150856018,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12070-12091:c294400-295400:258a1d9521e0",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12070,
+      "line_end": 12091,
+      "char_start": 294400,
+      "char_end": 295400,
+      "text_sha256": "258a1d9521e0a60629fd552be332615f46270717420ab66162f0259f24521c74",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.427888913590348
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.427888913590348,
+          "raw_bm25": -10.427888913590348
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12013-12029:c291200-292200:8d6e0a18f59c",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12013,
+      "line_end": 12029,
+      "char_start": 291200,
+      "char_end": 292200,
+      "text_sha256": "8d6e0a18f59c7a3caebccf52168080ce74ef3c2383e93acf57d1ff8df7e5cf43",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.301110916931789
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.301110916931789,
+          "raw_bm25": -10.301110916931789
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2444-2462:c91200-92200:830983f90446",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2444,
+      "line_end": 2462,
+      "char_start": 91200,
+      "char_end": 92200,
+      "text_sha256": "830983f90446f8c4442f367bc670ffe88ed863d7d205c5c3a971867aa0fe061a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.074123716784293
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.074123716784293,
+          "raw_bm25": -10.074123716784293
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:6-related-work:l1007-1021:c30400-31400:71540c8a06a2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "6 RELATED WORK",
+      "section_heading_line": 1005,
+      "line_start": 1007,
+      "line_end": 1021,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "71540c8a06a21962ce178f7c178dcc81215177af4d580790788ba2766fb175e3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5382919311523438,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1291,
+      "line_end": 1327,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "b7d6605c36497ccba1877032a5a6800ae004b1b2ddf759d1308cf6a26929a019",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5355192422866821,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2020,
+      "line_end": 2038,
+      "char_start": 79200,
+      "char_end": 80200,
+      "text_sha256": "855ce495360fd09671098c40335adf029c152a42ecf8ce658cd7e65aaedb171f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.804305539149059
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.804305539149059,
+          "raw_bm25": -9.804305539149059
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 151,
+      "line_end": 170,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "aa326b96dab6812a59e9b77f7644bcdcf924c617e1f3bc5660fea133630a2ba1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5327104330062866,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "longbench:unknown:l1615-1640:c36000-37000:71a386f5705b",
+      "paper_id": "longbench",
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1615,
+      "line_end": 1640,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "71a386f5705b019e6ec16e488b157ab36bd64944ffacd5266a602a49b3c7dc61",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longbench.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5283800959587097,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:abstract:l22-40:c800-1800:c6c08c33fdf4",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 22,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c6c08c33fdf4c60fc1b0ac42b8eade1afa1739bbc2197717a69d803a8d3c894b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.299136932335173
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.299136932335173,
+          "raw_bm25": -9.299136932335173
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 917,
+      "line_end": 934,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5271807909011841,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:1-introduction:l507-519:c12800-13800:17ac3594e785",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 470,
+      "line_start": 507,
+      "line_end": 519,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "17ac3594e78536dcfe57c6eaca573128b7883557d24e26d4635ae1ab1b256e16",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.957192820991187
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.957192820991187,
+          "raw_bm25": -8.957192820991187
+        }
+      },
+      "best_channel_rank": 12
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12026-12048:c292000-293000:6f02b6df2e83",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12026,
+      "line_end": 12048,
+      "char_start": 292000,
+      "char_end": 293000,
+      "text_sha256": "6f02b6df2e83d62c1a56c6fc4a6500dfe4db60244cd07e91edf1ae1c967b4b44",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.032018442622950824,
+      "fusion_score": 0.032018442622950824,
+      "ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5992481112480164,
+        "bm25": 10.406929381576838
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.406929381576838,
+          "raw_bm25": -10.406929381576838
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12045-12058:c292800-293800:9f31f0c03552",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12045,
+      "line_end": 12058,
+      "char_start": 292800,
+      "char_end": 293800,
+      "text_sha256": "9f31f0c035522353f87753f8b07c47b860203fa4aadbd0519576d7763a9916a0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5798109769821167,
+        "bm25": 10.009519709602797
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.009519709602797,
+          "raw_bm25": -10.009519709602797
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 776,
+      "line_end": 791,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "89f8b069166be20fb0b4f77c59b038cfdba059e7613f4edbee88407050f428ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.02946912242686891,
+      "fusion_score": 0.02946912242686891,
+      "ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5436310768127441,
+        "bm25": 8.965947730642352
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.965947730642352,
+          "raw_bm25": -8.965947730642352
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5379089117050171,
+        "bm25": 8.801907280594776
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.801907280594776,
+          "raw_bm25": -8.801907280594776
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2056,
+      "line_end": 2073,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.028283227848101264,
+      "fusion_score": 0.028283227848101264,
+      "ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.5441129207611084,
+        "bm25": 8.35743498972542
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.35743498972542,
+          "raw_bm25": -8.35743498972542
+        }
+      },
+      "best_channel_rank": 4
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12026-12048:c292000-293000:6f02b6df2e83",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12026,
+        "line_end": 12048,
+        "char_start": 292000,
+        "char_end": 293000,
+        "text_sha256": "6f02b6df2e83d62c1a56c6fc4a6500dfe4db60244cd07e91edf1ae1c967b4b44",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.032018442622950824,
+        "fusion_score": 0.032018442622950824,
+        "ranks": {
+          "dense": 1,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5992481112480164,
+          "bm25": 10.406929381576838
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.406929381576838,
+            "raw_bm25": -10.406929381576838
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12045-12058:c292800-293800:9f31f0c03552",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12045,
+        "line_end": 12058,
+        "char_start": 292800,
+        "char_end": 293800,
+        "text_sha256": "9f31f0c035522353f87753f8b07c47b860203fa4aadbd0519576d7763a9916a0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.031054405392392875,
+        "fusion_score": 0.031054405392392875,
+        "ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5798109769821167,
+          "bm25": 10.009519709602797
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.009519709602797,
+            "raw_bm25": -10.009519709602797
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 776,
+        "line_end": 791,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "89f8b069166be20fb0b4f77c59b038cfdba059e7613f4edbee88407050f428ef",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.02946912242686891,
+        "fusion_score": 0.02946912242686891,
+        "ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5436310768127441,
+          "bm25": 8.965947730642352
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.965947730642352,
+            "raw_bm25": -8.965947730642352
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "6 Conclusion",
+        "section_heading_line": 1140,
+        "line_start": 1146,
+        "line_end": 1165,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.02862400327131466,
+        "fusion_score": 0.02862400327131466,
+        "ranks": {
+          "dense": 7,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 7,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.5379089117050171,
+          "bm25": 8.801907280594776
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.801907280594776,
+            "raw_bm25": -8.801907280594776
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2056,
+        "line_end": 2073,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.028283227848101264,
+        "fusion_score": 0.028283227848101264,
+        "ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": 0.5441129207611084,
+          "bm25": 8.35743498972542
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.35743498972542,
+            "raw_bm25": -8.35743498972542
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l4086-4107:c130400-131400:2cc02b999ea1",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 4086,
+        "line_end": 4107,
+        "char_start": 130400,
+        "char_end": 131400,
+        "text_sha256": "2cc02b999ea13ca00451ce3fe8fc53939d5613f469ac4dade44d3d6be88d4192",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.02786377708978328,
+        "fusion_score": 0.02786377708978328,
+        "ranks": {
+          "dense": 16,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.5213304162025452,
+          "bm25": 9.855633475479452
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.855633475479452,
+            "raw_bm25": -9.855633475479452
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2427-2450:c90400-91400:8b564d25b2ce",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2427,
+        "line_end": 2450,
+        "char_start": 90400,
+        "char_end": 91400,
+        "text_sha256": "8b564d25b2ce93950957f4519acb1e3e2e4b1a704585534a36055a414de2f98f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.053721220560364
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.053721220560364,
+            "raw_bm25": -12.053721220560364
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l1899-1924:c65600-66600:2c56af121bc2",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 1899,
+        "line_end": 1924,
+        "char_start": 65600,
+        "char_end": 66600,
+        "text_sha256": "2c56af121bc2e3e79003943329892463b6713fbd9cbbd5c1f198a09bb0302de8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.06484886925072
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.06484886925072,
+            "raw_bm25": -11.06484886925072
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12056,
+        "line_end": 12072,
+        "char_start": 293600,
+        "char_end": 294600,
+        "text_sha256": "d24c8c960ced145c56468f1940f19ee5b6f3ae3145c3ebd4065a51df2206da1e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5525866150856018,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12070-12091:c294400-295400:258a1d9521e0",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12070,
+        "line_end": 12091,
+        "char_start": 294400,
+        "char_end": 295400,
+        "text_sha256": "258a1d9521e0a60629fd552be332615f46270717420ab66162f0259f24521c74",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.427888913590348
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.427888913590348,
+            "raw_bm25": -10.427888913590348
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12013-12029:c291200-292200:8d6e0a18f59c",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12013,
+        "line_end": 12029,
+        "char_start": 291200,
+        "char_end": 292200,
+        "text_sha256": "8d6e0a18f59c7a3caebccf52168080ce74ef3c2383e93acf57d1ff8df7e5cf43",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.301110916931789
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.301110916931789,
+            "raw_bm25": -10.301110916931789
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2444-2462:c91200-92200:830983f90446",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2444,
+        "line_end": 2462,
+        "char_start": 91200,
+        "char_end": 92200,
+        "text_sha256": "830983f90446f8c4442f367bc670ffe88ed863d7d205c5c3a971867aa0fe061a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.074123716784293
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.074123716784293,
+            "raw_bm25": -10.074123716784293
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:6-related-work:l1007-1021:c30400-31400:71540c8a06a2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "6 RELATED WORK",
+        "section_heading_line": 1005,
+        "line_start": 1007,
+        "line_end": 1021,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "71540c8a06a21962ce178f7c178dcc81215177af4d580790788ba2766fb175e3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5382919311523438,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1291,
+        "line_end": 1327,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "b7d6605c36497ccba1877032a5a6800ae004b1b2ddf759d1308cf6a26929a019",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5355192422866821,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2020,
+        "line_end": 2038,
+        "char_start": 79200,
+        "char_end": 80200,
+        "text_sha256": "855ce495360fd09671098c40335adf029c152a42ecf8ce658cd7e65aaedb171f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.804305539149059
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.804305539149059,
+            "raw_bm25": -9.804305539149059
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 151,
+        "line_end": 170,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "aa326b96dab6812a59e9b77f7644bcdcf924c617e1f3bc5660fea133630a2ba1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5327104330062866,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "longbench:unknown:l1615-1640:c36000-37000:71a386f5705b",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1615,
+        "line_end": 1640,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "71a386f5705b019e6ec16e488b157ab36bd64944ffacd5266a602a49b3c7dc61",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5283800959587097,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:abstract:l22-40:c800-1800:c6c08c33fdf4",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Abstract",
+        "section_heading_line": 15,
+        "line_start": 22,
+        "line_end": 40,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "c6c08c33fdf4c60fc1b0ac42b8eade1afa1739bbc2197717a69d803a8d3c894b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.299136932335173
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.299136932335173,
+            "raw_bm25": -9.299136932335173
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 917,
+        "line_end": 934,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5271807909011841,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:1-introduction:l507-519:c12800-13800:17ac3594e785",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 507,
+        "line_end": 519,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "17ac3594e78536dcfe57c6eaca573128b7883557d24e26d4635ae1ab1b256e16",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.957192820991187
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.957192820991187,
+            "raw_bm25": -8.957192820991187
+          }
+        },
+        "best_channel_rank": 12
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12026-12048:c292000-293000:6f02b6df2e83",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12026,
+        "line_end": 12048,
+        "char_start": 292000,
+        "char_end": 293000,
+        "text_sha256": "6f02b6df2e83d62c1a56c6fc4a6500dfe4db60244cd07e91edf1ae1c967b4b44",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.032018442622950824,
+        "fusion_score": 0.032018442622950824,
+        "ranks": {
+          "dense": 1,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5992481112480164,
+          "bm25": 10.406929381576838
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.406929381576838,
+            "raw_bm25": -10.406929381576838
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12045-12058:c292800-293800:9f31f0c03552",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12045,
+        "line_end": 12058,
+        "char_start": 292800,
+        "char_end": 293800,
+        "text_sha256": "9f31f0c035522353f87753f8b07c47b860203fa4aadbd0519576d7763a9916a0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.031054405392392875,
+        "fusion_score": 0.031054405392392875,
+        "ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5798109769821167,
+          "bm25": 10.009519709602797
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.009519709602797,
+            "raw_bm25": -10.009519709602797
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 776,
+        "line_end": 791,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "89f8b069166be20fb0b4f77c59b038cfdba059e7613f4edbee88407050f428ef",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.02946912242686891,
+        "fusion_score": 0.02946912242686891,
+        "ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5436310768127441,
+          "bm25": 8.965947730642352
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.965947730642352,
+            "raw_bm25": -8.965947730642352
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "6 Conclusion",
+        "section_heading_line": 1140,
+        "line_start": 1146,
+        "line_end": 1165,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.02862400327131466,
+        "fusion_score": 0.02862400327131466,
+        "ranks": {
+          "dense": 7,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 7,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.5379089117050171,
+          "bm25": 8.801907280594776
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.801907280594776,
+            "raw_bm25": -8.801907280594776
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2056,
+        "line_end": 2073,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.028283227848101264,
+        "fusion_score": 0.028283227848101264,
+        "ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": 0.5441129207611084,
+          "bm25": 8.35743498972542
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.35743498972542,
+            "raw_bm25": -8.35743498972542
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l4086-4107:c130400-131400:2cc02b999ea1",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 4086,
+        "line_end": 4107,
+        "char_start": 130400,
+        "char_end": 131400,
+        "text_sha256": "2cc02b999ea13ca00451ce3fe8fc53939d5613f469ac4dade44d3d6be88d4192",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.02786377708978328,
+        "fusion_score": 0.02786377708978328,
+        "ranks": {
+          "dense": 16,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.5213304162025452,
+          "bm25": 9.855633475479452
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.855633475479452,
+            "raw_bm25": -9.855633475479452
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2427-2450:c90400-91400:8b564d25b2ce",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2427,
+        "line_end": 2450,
+        "char_start": 90400,
+        "char_end": 91400,
+        "text_sha256": "8b564d25b2ce93950957f4519acb1e3e2e4b1a704585534a36055a414de2f98f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.053721220560364
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.053721220560364,
+            "raw_bm25": -12.053721220560364
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l1899-1924:c65600-66600:2c56af121bc2",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 1899,
+        "line_end": 1924,
+        "char_start": 65600,
+        "char_end": 66600,
+        "text_sha256": "2c56af121bc2e3e79003943329892463b6713fbd9cbbd5c1f198a09bb0302de8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.06484886925072
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.06484886925072,
+            "raw_bm25": -11.06484886925072
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12056,
+        "line_end": 12072,
+        "char_start": 293600,
+        "char_end": 294600,
+        "text_sha256": "d24c8c960ced145c56468f1940f19ee5b6f3ae3145c3ebd4065a51df2206da1e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5525866150856018,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12070-12091:c294400-295400:258a1d9521e0",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12070,
+        "line_end": 12091,
+        "char_start": 294400,
+        "char_end": 295400,
+        "text_sha256": "258a1d9521e0a60629fd552be332615f46270717420ab66162f0259f24521c74",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.427888913590348
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.427888913590348,
+            "raw_bm25": -10.427888913590348
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12013-12029:c291200-292200:8d6e0a18f59c",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12013,
+        "line_end": 12029,
+        "char_start": 291200,
+        "char_end": 292200,
+        "text_sha256": "8d6e0a18f59c7a3caebccf52168080ce74ef3c2383e93acf57d1ff8df7e5cf43",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.301110916931789
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.301110916931789,
+            "raw_bm25": -10.301110916931789
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2444-2462:c91200-92200:830983f90446",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2444,
+        "line_end": 2462,
+        "char_start": 91200,
+        "char_end": 92200,
+        "text_sha256": "830983f90446f8c4442f367bc670ffe88ed863d7d205c5c3a971867aa0fe061a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.074123716784293
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.074123716784293,
+            "raw_bm25": -10.074123716784293
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:6-related-work:l1007-1021:c30400-31400:71540c8a06a2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "6 RELATED WORK",
+        "section_heading_line": 1005,
+        "line_start": 1007,
+        "line_end": 1021,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "71540c8a06a21962ce178f7c178dcc81215177af4d580790788ba2766fb175e3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5382919311523438,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1291,
+        "line_end": 1327,
+        "char_start": 39200,
+        "char_end": 40200,
+        "text_sha256": "b7d6605c36497ccba1877032a5a6800ae004b1b2ddf759d1308cf6a26929a019",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5355192422866821,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2020,
+        "line_end": 2038,
+        "char_start": 79200,
+        "char_end": 80200,
+        "text_sha256": "855ce495360fd09671098c40335adf029c152a42ecf8ce658cd7e65aaedb171f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.804305539149059
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.804305539149059,
+            "raw_bm25": -9.804305539149059
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 151,
+        "line_end": 170,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "aa326b96dab6812a59e9b77f7644bcdcf924c617e1f3bc5660fea133630a2ba1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5327104330062866,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "longbench:unknown:l1615-1640:c36000-37000:71a386f5705b",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1615,
+        "line_end": 1640,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "71a386f5705b019e6ec16e488b157ab36bd64944ffacd5266a602a49b3c7dc61",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5283800959587097,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:abstract:l22-40:c800-1800:c6c08c33fdf4",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Abstract",
+        "section_heading_line": 15,
+        "line_start": 22,
+        "line_end": 40,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "c6c08c33fdf4c60fc1b0ac42b8eade1afa1739bbc2197717a69d803a8d3c894b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.299136932335173
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.299136932335173,
+            "raw_bm25": -9.299136932335173
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 917,
+        "line_end": 934,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5271807909011841,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:1-introduction:l507-519:c12800-13800:17ac3594e785",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 507,
+        "line_end": 519,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "17ac3594e78536dcfe57c6eaca573128b7883557d24e26d4635ae1ab1b256e16",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.957192820991187
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.957192820991187,
+            "raw_bm25": -8.957192820991187
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:unknown:l1-21:c0-1000:596fabb6e76e",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 21,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "596fabb6e76e841528eb41307acbd00686f135700118ff1201f5152125061022",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5267773866653442,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:1-introduction:l56-72:c3200-4200:4011ea9a8628",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 56,
+        "line_end": 72,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "4011ea9a8628f089bcfd369b45f979f119d9320571ca77dc074eb607bced4357",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5241920948028564,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l11951-11965:c287200-288200:dd35084570b4",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11951,
+        "line_end": 11965,
+        "char_start": 287200,
+        "char_end": 288200,
+        "text_sha256": "dd35084570b4a00d349101c37ef44be5b7a52dffac78f008ab72a731103512f4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.706297244489228
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.706297244489228,
+            "raw_bm25": -8.706297244489228
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l12232-12246:c304000-305000:815d4353e93c",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12232,
+        "line_end": 12246,
+        "char_start": 304000,
+        "char_end": 305000,
+        "text_sha256": "815d4353e93cd009920ebf19872db35d9af720bac6b1b81512a856f2cf221048",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5241740942001343,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "lats:3-1-problem-setting-and-prompting:l379-399:c15200-16200:6b999dd30e2d",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "3.1 Problem Setting and Prompting",
+        "section_heading_line": 302,
+        "line_start": 379,
+        "line_end": 399,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "6b999dd30e2d81825dd0290fa58c2584466747388eb558cc1eea94fdc34df728",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5223426818847656,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 870,
+        "line_end": 884,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.655334152778416
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.655334152778416,
+            "raw_bm25": -8.655334152778416
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l12088-12105:c295200-296200:f52194d11477",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12088,
+        "line_end": 12105,
+        "char_start": 295200,
+        "char_end": 296200,
+        "text_sha256": "f52194d11477ece08c1b9260bc4c9f32988e98aaaa7e786f813f7f30d671973d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.558268639180762
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.558268639180762,
+            "raw_bm25": -8.558268639180762
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l4094-4128:c148000-149000:e6b62f58aee5",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 4094,
+        "line_end": 4128,
+        "char_start": 148000,
+        "char_end": 149000,
+        "text_sha256": "e6b62f58aee5e14f7e19088860e15815973549d8dfa3cb75302a3da8a49270f5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.542349618588181
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.542349618588181,
+            "raw_bm25": -8.542349618588181
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1767-1789:c64800-65800:7c8d274cae99",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1767,
+        "line_end": 1789,
+        "char_start": 64800,
+        "char_end": 65800,
+        "text_sha256": "7c8d274cae99f7bc32945320c270b59b4456fb14476b5f686d199caa49a722dc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5199260711669922,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1691,
+        "line_end": 1717,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.469687809383759
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.469687809383759,
+            "raw_bm25": -8.469687809383759
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "rap:1-introduction:l85-104:c3200-4200:ce001a96c34a",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "1 Introduction",
+        "section_heading_line": 53,
+        "line_start": 85,
+        "line_end": 104,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "ce001a96c34ab1c8106436117daba79a0202a54ecf8ca4a4710f474ccfe622ae",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5182620286941528,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:1-introduction:l113-130:c4800-5800:b62c839bc7ff",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 113,
+        "line_end": 130,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b62c839bc7ff23c24d92bc051e8bcc68ab326d5c7d10589812d44cc8fa4a8b7b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5179356336593628,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l4038-4076:c146400-147400:00d0b02339c1",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 4038,
+        "line_end": 4076,
+        "char_start": 146400,
+        "char_end": 147400,
+        "text_sha256": "00d0b02339c1873cb7c2eb36780045b62e0eb2fee87a6882b9a1d6b171144165",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.33397343038329
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.33397343038329,
+            "raw_bm25": -8.33397343038329
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l3709-3752:c101600-102600:fd520a59ecbd",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 3709,
+        "line_end": 3752,
+        "char_start": 101600,
+        "char_end": 102600,
+        "text_sha256": "fd520a59ecbdd24f5764dc1646e8696493de2ce7d504d4c70eb8283bdca315b6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5174572467803955,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:unknown:l1-21:c0-1000:596fabb6e76e",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 21,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "596fabb6e76e841528eb41307acbd00686f135700118ff1201f5152125061022",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5267773866653442,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:1-introduction:l56-72:c3200-4200:4011ea9a8628",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 56,
+        "line_end": 72,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "4011ea9a8628f089bcfd369b45f979f119d9320571ca77dc074eb607bced4357",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5241920948028564,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l11951-11965:c287200-288200:dd35084570b4",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11951,
+        "line_end": 11965,
+        "char_start": 287200,
+        "char_end": 288200,
+        "text_sha256": "dd35084570b4a00d349101c37ef44be5b7a52dffac78f008ab72a731103512f4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.706297244489228
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.706297244489228,
+            "raw_bm25": -8.706297244489228
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l12232-12246:c304000-305000:815d4353e93c",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12232,
+        "line_end": 12246,
+        "char_start": 304000,
+        "char_end": 305000,
+        "text_sha256": "815d4353e93cd009920ebf19872db35d9af720bac6b1b81512a856f2cf221048",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5241740942001343,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "lats:3-1-problem-setting-and-prompting:l379-399:c15200-16200:6b999dd30e2d",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "3.1 Problem Setting and Prompting",
+        "section_heading_line": 302,
+        "line_start": 379,
+        "line_end": 399,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "6b999dd30e2d81825dd0290fa58c2584466747388eb558cc1eea94fdc34df728",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5223426818847656,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 870,
+        "line_end": 884,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.655334152778416
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.655334152778416,
+            "raw_bm25": -8.655334152778416
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l12088-12105:c295200-296200:f52194d11477",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12088,
+        "line_end": 12105,
+        "char_start": 295200,
+        "char_end": 296200,
+        "text_sha256": "f52194d11477ece08c1b9260bc4c9f32988e98aaaa7e786f813f7f30d671973d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.558268639180762
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.558268639180762,
+            "raw_bm25": -8.558268639180762
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l4094-4128:c148000-149000:e6b62f58aee5",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 4094,
+        "line_end": 4128,
+        "char_start": 148000,
+        "char_end": 149000,
+        "text_sha256": "e6b62f58aee5e14f7e19088860e15815973549d8dfa3cb75302a3da8a49270f5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.542349618588181
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.542349618588181,
+            "raw_bm25": -8.542349618588181
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1767-1789:c64800-65800:7c8d274cae99",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1767,
+        "line_end": 1789,
+        "char_start": 64800,
+        "char_end": 65800,
+        "text_sha256": "7c8d274cae99f7bc32945320c270b59b4456fb14476b5f686d199caa49a722dc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5199260711669922,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1691,
+        "line_end": 1717,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.469687809383759
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.469687809383759,
+            "raw_bm25": -8.469687809383759
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "rap:1-introduction:l85-104:c3200-4200:ce001a96c34a",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "1 Introduction",
+        "section_heading_line": 53,
+        "line_start": 85,
+        "line_end": 104,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "ce001a96c34ab1c8106436117daba79a0202a54ecf8ca4a4710f474ccfe622ae",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5182620286941528,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:1-introduction:l113-130:c4800-5800:b62c839bc7ff",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 113,
+        "line_end": 130,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b62c839bc7ff23c24d92bc051e8bcc68ab326d5c7d10589812d44cc8fa4a8b7b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5179356336593628,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l4038-4076:c146400-147400:00d0b02339c1",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 4038,
+        "line_end": 4076,
+        "char_start": 146400,
+        "char_end": 147400,
+        "text_sha256": "00d0b02339c1873cb7c2eb36780045b62e0eb2fee87a6882b9a1d6b171144165",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.33397343038329
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.33397343038329,
+            "raw_bm25": -8.33397343038329
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l3709-3752:c101600-102600:fd520a59ecbd",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 3709,
+        "line_end": 3752,
+        "char_start": 101600,
+        "char_end": 102600,
+        "text_sha256": "fd520a59ecbdd24f5764dc1646e8696493de2ce7d504d4c70eb8283bdca315b6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5174572467803955,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 58.8246
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 603.446
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "are",
+      "the",
+      "main",
+      "limitations",
+      "mentioned",
+      "in",
+      "this",
+      "paper"
+    ],
+    "fts_query": "\"what\" OR \"are\" OR \"the\" OR \"main\" OR \"limitations\" OR \"mentioned\" OR \"in\" OR \"this\" OR \"paper\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.4528999998001382,
+    "query_encode_ms": 56.34809999901336,
+    "dense_search_ms": 1.8243000013171695,
+    "total_query_ms": 662.3492,
+    "bm25_search_ms": 603.446,
+    "fusion_ms": 0.3447,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.5186
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 5719.7472999978345,
+    "index_load_ms": 127.99359999917215,
+    "model_load_ms": 9535.231300003943,
+    "total_load_ms": 15386.427700002969
+  },
+  "elapsed_ms": 664.7044,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-a1ac933bdb7c",
+  "source_run_version": "a1ac933bdb7c2eeeb41c58db964c61c3bff99f5db757e410310bff4d96f663d9",
+  "source_result_sha256": "26e20efcb57a0635117699693fede73f28214cc62aa7813998003e5b73f86158",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 776,
+      "line_end": 791,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "89f8b069166be20fb0b4f77c59b038cfdba059e7613f4edbee88407050f428ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.02946912242686891,
+      "fusion_score": 0.02946912242686891,
+      "ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5436310768127441,
+        "bm25": 8.965947730642352
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.965947730642352,
+          "raw_bm25": -8.965947730642352
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 3,
+      "rerank_score": 1.6223386526107788,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:1-introduction:l507-519:c12800-13800:17ac3594e785",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 470,
+      "line_start": 507,
+      "line_end": 519,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "17ac3594e78536dcfe57c6eaca573128b7883557d24e26d4635ae1ab1b256e16",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.957192820991187
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.957192820991187,
+          "raw_bm25": -8.957192820991187
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 20,
+      "rerank_score": 0.9892199039459229,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5379089117050171,
+        "bm25": 8.801907280594776
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.801907280594776,
+          "raw_bm25": -8.801907280594776
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 4,
+      "rerank_score": 0.8227823376655579,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:abstract:l22-40:c800-1800:c6c08c33fdf4",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 22,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c6c08c33fdf4c60fc1b0ac42b8eade1afa1739bbc2197717a69d803a8d3c894b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.299136932335173
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.299136932335173,
+          "raw_bm25": -9.299136932335173
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 18,
+      "rerank_score": 0.36797040700912476,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1291,
+      "line_end": 1327,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "b7d6605c36497ccba1877032a5a6800ae004b1b2ddf759d1308cf6a26929a019",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5355192422866821,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 14,
+      "rerank_score": -0.4726656377315521,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12026-12048:c292000-293000:6f02b6df2e83",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12026,
+      "line_end": 12048,
+      "char_start": 292000,
+      "char_end": 293000,
+      "text_sha256": "6f02b6df2e83d62c1a56c6fc4a6500dfe4db60244cd07e91edf1ae1c967b4b44",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.032018442622950824,
+      "fusion_score": 0.032018442622950824,
+      "ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5992481112480164,
+        "bm25": 10.406929381576838
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.406929381576838,
+          "raw_bm25": -10.406929381576838
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -0.48257699608802795,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12056,
+      "line_end": 12072,
+      "char_start": 293600,
+      "char_end": 294600,
+      "text_sha256": "d24c8c960ced145c56468f1940f19ee5b6f3ae3145c3ebd4065a51df2206da1e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5525866150856018,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 9,
+      "rerank_score": -0.9178264737129211,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l4086-4107:c130400-131400:2cc02b999ea1",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 4086,
+      "line_end": 4107,
+      "char_start": 130400,
+      "char_end": 131400,
+      "text_sha256": "2cc02b999ea13ca00451ce3fe8fc53939d5613f469ac4dade44d3d6be88d4192",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.02786377708978328,
+      "fusion_score": 0.02786377708978328,
+      "ranks": {
+        "dense": 16,
+        "bm25": 8
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": 0.5213304162025452,
+        "bm25": 9.855633475479452
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.855633475479452,
+          "raw_bm25": -9.855633475479452
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 6,
+      "rerank_score": -0.9550835490226746,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12045-12058:c292800-293800:9f31f0c03552",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12045,
+      "line_end": 12058,
+      "char_start": 292800,
+      "char_end": 293800,
+      "text_sha256": "9f31f0c035522353f87753f8b07c47b860203fa4aadbd0519576d7763a9916a0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5798109769821167,
+        "bm25": 10.009519709602797
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.009519709602797,
+          "raw_bm25": -10.009519709602797
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": -1.173948049545288,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 917,
+      "line_end": 934,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5271807909011841,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11,
+      "original_rank": 19,
+      "rerank_score": -1.7354897260665894,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12013-12029:c291200-292200:8d6e0a18f59c",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12013,
+      "line_end": 12029,
+      "char_start": 291200,
+      "char_end": 292200,
+      "text_sha256": "8d6e0a18f59c7a3caebccf52168080ce74ef3c2383e93acf57d1ff8df7e5cf43",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.301110916931789
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.301110916931789,
+          "raw_bm25": -10.301110916931789
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 11,
+      "rerank_score": -1.7368130683898926,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12070-12091:c294400-295400:258a1d9521e0",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12070,
+      "line_end": 12091,
+      "char_start": 294400,
+      "char_end": 295400,
+      "text_sha256": "258a1d9521e0a60629fd552be332615f46270717420ab66162f0259f24521c74",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.427888913590348
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.427888913590348,
+          "raw_bm25": -10.427888913590348
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 10,
+      "rerank_score": -1.8740154504776,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "longbench:unknown:l1615-1640:c36000-37000:71a386f5705b",
+      "paper_id": "longbench",
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1615,
+      "line_end": 1640,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "71a386f5705b019e6ec16e488b157ab36bd64944ffacd5266a602a49b3c7dc61",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longbench.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5283800959587097,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 17,
+      "rerank_score": -2.672333002090454,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:6-related-work:l1007-1021:c30400-31400:71540c8a06a2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "6 RELATED WORK",
+      "section_heading_line": 1005,
+      "line_start": 1007,
+      "line_end": 1021,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "71540c8a06a21962ce178f7c178dcc81215177af4d580790788ba2766fb175e3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5382919311523438,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 13,
+      "rerank_score": -3.2419354915618896,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2056,
+      "line_end": 2073,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.028283227848101264,
+      "fusion_score": 0.028283227848101264,
+      "ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.5441129207611084,
+        "bm25": 8.35743498972542
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.35743498972542,
+          "raw_bm25": -8.35743498972542
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 5,
+      "rerank_score": -3.3193767070770264,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 151,
+      "line_end": 170,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "aa326b96dab6812a59e9b77f7644bcdcf924c617e1f3bc5660fea133630a2ba1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5327104330062866,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 16,
+      "rerank_score": -4.807101249694824,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2020,
+      "line_end": 2038,
+      "char_start": 79200,
+      "char_end": 80200,
+      "text_sha256": "855ce495360fd09671098c40335adf029c152a42ecf8ce658cd7e65aaedb171f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.804305539149059
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.804305539149059,
+          "raw_bm25": -9.804305539149059
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 15,
+      "rerank_score": -5.706066608428955,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l1899-1924:c65600-66600:2c56af121bc2",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 1899,
+      "line_end": 1924,
+      "char_start": 65600,
+      "char_end": 66600,
+      "text_sha256": "2c56af121bc2e3e79003943329892463b6713fbd9cbbd5c1f198a09bb0302de8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.06484886925072
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.06484886925072,
+          "raw_bm25": -11.06484886925072
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 8,
+      "rerank_score": -5.930225372314453,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2444-2462:c91200-92200:830983f90446",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2444,
+      "line_end": 2462,
+      "char_start": 91200,
+      "char_end": 92200,
+      "text_sha256": "830983f90446f8c4442f367bc670ffe88ed863d7d205c5c3a971867aa0fe061a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.074123716784293
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.074123716784293,
+          "raw_bm25": -10.074123716784293
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -6.369507312774658,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l2427-2450:c90400-91400:8b564d25b2ce",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2427,
+      "line_end": 2450,
+      "char_start": 90400,
+      "char_end": 91400,
+      "text_sha256": "8b564d25b2ce93950957f4519acb1e3e2e4b1a704585534a36055a414de2f98f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.053721220560364
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.053721220560364,
+          "raw_bm25": -12.053721220560364
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 7,
+      "rerank_score": -6.544837474822998,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 776,
+      "line_end": 791,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "89f8b069166be20fb0b4f77c59b038cfdba059e7613f4edbee88407050f428ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.02946912242686891,
+      "fusion_score": 0.02946912242686891,
+      "ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5436310768127441,
+        "bm25": 8.965947730642352
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.965947730642352,
+          "raw_bm25": -8.965947730642352
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 3,
+      "rerank_score": 1.6223386526107788,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:1-introduction:l507-519:c12800-13800:17ac3594e785",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 470,
+      "line_start": 507,
+      "line_end": 519,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "17ac3594e78536dcfe57c6eaca573128b7883557d24e26d4635ae1ab1b256e16",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.957192820991187
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.957192820991187,
+          "raw_bm25": -8.957192820991187
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 20,
+      "rerank_score": 0.9892199039459229,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5379089117050171,
+        "bm25": 8.801907280594776
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.801907280594776,
+          "raw_bm25": -8.801907280594776
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 4,
+      "rerank_score": 0.8227823376655579,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:abstract:l22-40:c800-1800:c6c08c33fdf4",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 22,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c6c08c33fdf4c60fc1b0ac42b8eade1afa1739bbc2197717a69d803a8d3c894b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.299136932335173
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.299136932335173,
+          "raw_bm25": -9.299136932335173
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 18,
+      "rerank_score": 0.36797040700912476,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1291,
+      "line_end": 1327,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "b7d6605c36497ccba1877032a5a6800ae004b1b2ddf759d1308cf6a26929a019",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5355192422866821,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 14,
+      "rerank_score": -0.4726656377315521,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 776,
+      "line_end": 791,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "89f8b069166be20fb0b4f77c59b038cfdba059e7613f4edbee88407050f428ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.02946912242686891,
+      "fusion_score": 0.02946912242686891,
+      "ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5436310768127441,
+        "bm25": 8.965947730642352
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.965947730642352,
+          "raw_bm25": -8.965947730642352
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 3,
+      "rerank_score": 1.6223386526107788,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:1-introduction:l507-519:c12800-13800:17ac3594e785",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 470,
+      "line_start": 507,
+      "line_end": 519,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "17ac3594e78536dcfe57c6eaca573128b7883557d24e26d4635ae1ab1b256e16",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.957192820991187
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.957192820991187,
+          "raw_bm25": -8.957192820991187
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 20,
+      "rerank_score": 0.9892199039459229,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5379089117050171,
+        "bm25": 8.801907280594776
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.801907280594776,
+          "raw_bm25": -8.801907280594776
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 4,
+      "rerank_score": 0.8227823376655579,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:abstract:l22-40:c800-1800:c6c08c33fdf4",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "Abstract",
+      "section_heading_line": 15,
+      "line_start": 22,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c6c08c33fdf4c60fc1b0ac42b8eade1afa1739bbc2197717a69d803a8d3c894b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.299136932335173
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.299136932335173,
+          "raw_bm25": -9.299136932335173
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 18,
+      "rerank_score": 0.36797040700912476,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1291,
+      "line_end": 1327,
+      "char_start": 39200,
+      "char_end": 40200,
+      "text_sha256": "b7d6605c36497ccba1877032a5a6800ae004b1b2ddf759d1308cf6a26929a019",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5355192422866821,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 14,
+      "rerank_score": -0.4726656377315521,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.5186,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "sweagent:appendix:l12026-12048:c292000-293000:6f02b6df2e83",
+      "sweagent:appendix:l12045-12058:c292800-293800:9f31f0c03552",
+      "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+      "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "agentboard:appendix:l4086-4107:c130400-131400:2cc02b999ea1",
+      "longmemeval:references:l2427-2450:c90400-91400:8b564d25b2ce",
+      "longmemeval:references:l1899-1924:c65600-66600:2c56af121bc2",
+      "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+      "sweagent:appendix:l12070-12091:c294400-295400:258a1d9521e0",
+      "sweagent:appendix:l12013-12029:c291200-292200:8d6e0a18f59c",
+      "longmemeval:references:l2444-2462:c91200-92200:830983f90446",
+      "swebench:6-related-work:l1007-1021:c30400-31400:71540c8a06a2",
+      "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649",
+      "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+      "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+      "longbench:unknown:l1615-1640:c36000-37000:71a386f5705b",
+      "memorysurvey:abstract:l22-40:c800-1800:c6c08c33fdf4",
+      "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "memorysurvey:1-introduction:l507-519:c12800-13800:17ac3594e785"
+    ],
+    "reranked_candidate_ids": [
+      "selfrefine:unknown:l776-791:c34400-35400:89f8b069166b",
+      "memorysurvey:1-introduction:l507-519:c12800-13800:17ac3594e785",
+      "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "memorysurvey:abstract:l22-40:c800-1800:c6c08c33fdf4",
+      "rap:unknown:l1291-1327:c39200-40200:b7d6605c3649",
+      "sweagent:appendix:l12026-12048:c292000-293000:6f02b6df2e83",
+      "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+      "agentboard:appendix:l4086-4107:c130400-131400:2cc02b999ea1",
+      "sweagent:appendix:l12045-12058:c292800-293800:9f31f0c03552",
+      "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "sweagent:appendix:l12013-12029:c291200-292200:8d6e0a18f59c",
+      "sweagent:appendix:l12070-12091:c294400-295400:258a1d9521e0",
+      "longbench:unknown:l1615-1640:c36000-37000:71a386f5705b",
+      "swebench:6-related-work:l1007-1021:c30400-31400:71540c8a06a2",
+      "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "webarena:unknown:l151-170:c7200-8200:aa326b96dab6",
+      "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+      "longmemeval:references:l1899-1924:c65600-66600:2c56af121bc2",
+      "longmemeval:references:l2444-2462:c91200-92200:830983f90446",
+      "longmemeval:references:l2427-2450:c90400-91400:8b564d25b2ce"
+    ],
+    "candidate_snapshot_sha256": "8963b476c2bd060c13c56f3b0247e7951cbf4d34f95c18b678972734f942fb59"
+  }
+}

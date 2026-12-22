@@ -1570,3 +1570,227 @@ def test_evidence_review_cli_runs_public_flow(tmp_path: Path) -> None:
     )
     assert resumed.returncode == 0, resumed.stderr
     assert "待审 0" in resumed.stdout
+
+
+def test_blind_view_question_ids_filter_exports_disjoint_batches(
+    tmp_path: Path,
+) -> None:
+    from myagent.evidence_review import export_blind_view, initialize_review
+
+    fixture = build_fixture(
+        tmp_path,
+        dev_questions={
+            "DEV-001": make_question(
+                "DEV-001",
+                "dev",
+                {
+                    "A": make_pair("A", "alpha answer supports F1"),
+                    "B": make_pair("B", "beta passage has no target evidence"),
+                },
+            ),
+            "DEV-002": make_question(
+                "DEV-002",
+                "dev",
+                {
+                    "C": make_pair("C", "gamma answer supports F2"),
+                },
+            ),
+        },
+    )
+    output = tmp_path / "review"
+    initialize_review(
+        fixture["pool_root"],
+        output,
+        split="dev",
+        question_root=fixture["question_root"],
+        chunks=fixture["chunks_path"],
+    )
+
+    first = export_blind_view(output, "dev", question_ids=["DEV-001"])
+    second = export_blind_view(output, "dev", question_ids=["DEV-002"])
+    assert [item["question_id"] for item in first["questions"]] == ["DEV-001"]
+    assert [item["question_id"] for item in second["questions"]] == ["DEV-002"]
+    assert len(first["items"]) == 2
+    assert len(second["items"]) == 1
+    first_ids = {item["review_item_id"] for item in first["items"]}
+    second_ids = {item["review_item_id"] for item in second["items"]}
+    assert not (first_ids & second_ids)
+    assert set(first["by_question"]) == {"DEV-001"}
+    assert set(second["by_question"]) == {"DEV-002"}
+    with pytest.raises(ValueError):
+        export_blind_view(output, "dev", question_ids=["DEV-999"])
+
+
+def test_import_dry_run_validates_and_reports_without_writing_state(
+    tmp_path: Path,
+) -> None:
+    from myagent.evidence_review import (
+        export_blind_view,
+        import_review_decisions,
+        initialize_review,
+    )
+
+    fixture = build_fixture(tmp_path)
+    output = tmp_path / "review"
+    initialize_review(
+        fixture["pool_root"],
+        output,
+        split="dev",
+        question_root=fixture["question_root"],
+        chunks=fixture["chunks_path"],
+    )
+    state_path = output / "splits" / "dev" / "review_state.json"
+    before = state_path.read_bytes()
+    view = export_blind_view(output, "dev", question_id="DEV-001")
+    item_a = blind_item(view, "alpha answer")
+    decisions = [
+        decision_from_blind(
+            "DEV-001",
+            item_a,
+            status="supported",
+            facets=["F1"],
+            quotes=[{"facet": "F1", "quote": "alpha answer supports F1"}],
+            rationale="块内 alpha 句直接说明支持 F1。",
+        )
+    ]
+
+    dry = import_review_decisions(output, "dev", decisions, dry_run=True)
+    assert dry["dry_run"] is True
+    assert dry["changed"] == 1
+    assert dry["counts"]["supported_pairs"] == 1
+    assert dry["counts"]["pending_pairs"] == 2
+    assert state_path.read_bytes() == before
+
+    bad = [dict(decisions[0], quotes=[{"facet": "F1", "quote": "not in chunk"}])]
+    with pytest.raises(ValueError):
+        import_review_decisions(output, "dev", bad, dry_run=True)
+    assert state_path.read_bytes() == before
+
+    real = import_review_decisions(output, "dev", decisions)
+    assert real["dry_run"] is False
+    assert real["changed"] == 1
+    assert state_path.read_bytes() != before
+
+
+def test_export_blind_batches_splits_questions_and_writes_format_example(
+    tmp_path: Path,
+) -> None:
+    from myagent.evidence_review import export_blind_batches, initialize_review
+
+    fixture = build_fixture(
+        tmp_path,
+        dev_questions={
+            "DEV-001": make_question(
+                "DEV-001",
+                "dev",
+                {"A": make_pair("A", "alpha answer supports F1")},
+            ),
+            "DEV-002": make_question(
+                "DEV-002",
+                "dev",
+                {
+                    "B": make_pair("B", "beta passage has no evidence"),
+                    "C": make_pair("C", "gamma answer supports F2"),
+                },
+            ),
+        },
+    )
+    output = tmp_path / "review"
+    initialize_review(
+        fixture["pool_root"],
+        output,
+        split="dev",
+        question_root=fixture["question_root"],
+        chunks=fixture["chunks_path"],
+    )
+    batches_dir = tmp_path / "batches"
+    result = export_blind_batches(
+        output, "dev", output_dir=batches_dir, batch_count=2
+    )
+    assert result["batch_count"] == 2
+    assert result["question_count"] == 2
+    assert result["item_count"] == 3
+    first = read_json(batches_dir / "batch-1" / "batch.json")
+    second = read_json(batches_dir / "batch-2" / "batch.json")
+    assert first["question_ids"] == ["DEV-001"]
+    assert second["question_ids"] == ["DEV-002"]
+    assert first["by_question"]["DEV-001"]["items"][0]["text"] == (
+        "alpha answer supports F1"
+    )
+    assert (batches_dir / "batch-1" / "questions" / "DEV-001.json").is_file()
+    assert (batches_dir / "batch-2" / "questions" / "DEV-002.json").is_file()
+    assert (batches_dir / "README.md").is_file()
+    assert "禁止直接导入" in (batches_dir / "README.md").read_text(
+        encoding="utf-8"
+    )
+    example = read_json(batches_dir / "decision-format-example.json")
+    assert example[0]["review_item_id"].startswith("EXAMPLE-")
+    assert {item["status"] for item in example} == {
+        "supported",
+        "reviewed_no_support",
+    }
+    assert not (all_keys(first) & {"chunk_id", "sources", "rank", "score"})
+    with pytest.raises(ValueError):
+        export_blind_batches(
+            output, "dev", output_dir=batches_dir, batch_count=3
+        )
+
+
+def test_report_compares_formal_review_to_source_annotation_baseline(
+    tmp_path: Path,
+) -> None:
+    from myagent.evidence_review import (
+        export_blind_view,
+        import_review_decisions,
+        initialize_review,
+        write_review_report,
+    )
+
+    fixture = build_fixture(
+        tmp_path,
+        annotations={
+            "schema_version": 1,
+            "annotation_version": 1,
+            "pool_version": "pool-v1",
+            "questions": {
+                "DEV-001": {
+                    "reviewed_pool": {"A": [], "B": [], "C": []},
+                    "reviewed_provenance": {},
+                    "pending": [],
+                    "disputed": [],
+                }
+            },
+        },
+    )
+    output = tmp_path / "review"
+    initialize_review(
+        fixture["pool_root"],
+        output,
+        split="dev",
+        question_root=fixture["question_root"],
+        chunks=fixture["chunks_path"],
+    )
+    view = export_blind_view(output, "dev")
+    item = blind_item(view, "alpha answer")
+    decision = decision_from_blind(
+        "DEV-001",
+        item,
+        status="supported",
+        facets=["F1"],
+        quotes=[{"facet": "F1", "quote": "alpha answer supports F1"}],
+        rationale="块内 alpha 句直接支持 F1。",
+    )
+    import_review_decisions(output, "dev", [decision])
+
+    report = write_review_report(output, "dev")
+    assert (
+        report["source_versions"]["change_comparison_source"]
+        == "source_annotation"
+    )
+    assert report["summary"]["changed_from_v2_pairs"] == 1
+    assert report["changed_from_v2"][0]["v2_facets"] == []
+    assert report["changed_from_v2"][0]["t16_facets"] == ["F1"]
+    markdown = (
+        output / "splits" / "dev" / "report.md"
+    ).read_text(encoding="utf-8")
+    assert "相对初始证据基线改判" in markdown

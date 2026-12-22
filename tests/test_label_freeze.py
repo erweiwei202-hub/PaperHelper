@@ -2266,3 +2266,96 @@ def test_real_t18_freeze_and_rescore_acceptance_numbers(
         "DEV-011",
         "DEV-012",
     ]
+
+
+def test_formal_profile_freezes_without_pilot_confirmed_cases(tmp_path):
+    from myagent.label_freeze import (
+        build_frozen_annotation,
+        verify_frozen_artifacts,
+        write_frozen_artifacts,
+    )
+
+    fixture = build_fixture(tmp_path)
+    kwargs = _build_kwargs(fixture)
+    kwargs.update(
+        {
+            "confirmed_cases": None,
+            "confirmed_annotation": None,
+            "source_profile": "formal",
+            "evidence_stage": "dev",
+            "annotation_version": 1,
+        }
+    )
+    frozen = build_frozen_annotation(**kwargs)
+    assert frozen["ok"] is True
+    assert frozen["status"] == "frozen"
+    assert frozen["quality_report"]["source_profile"] == "formal"
+    assert frozen["annotation"]["label_freeze"]["source_profile"] == "formal"
+    acceptance = frozen["quality_report"]["acceptance"]
+    assert acceptance["formal_annotation_freeze_accepted"] is True
+    assert acceptance["pilot_freeze_accepted"] is False
+    assert acceptance["accepted_for"] == [
+        "formal_annotation_freeze",
+        "formal_fixed_ranking_rescore",
+    ]
+    assert acceptance["user_confirmed_case_pairs"] == 0
+    assert frozen["quality_report"]["summary"][
+        "user_confirmed_case_pairs"
+    ] == 0
+
+    output_root = tmp_path / "formal-freeze"
+    written = write_frozen_artifacts(frozen, output_root=output_root)
+    assert written["ok"] is True
+    assert verify_frozen_artifacts(frozen, output_root=output_root)["ok"] is True
+    markdown = (output_root / "quality-report.md").read_text(
+        encoding="utf-8"
+    )
+    assert "来源配置：`formal`" in markdown
+    assert "正式标注冻结验收" in markdown
+
+
+def test_formal_pool_baseline_annotation_uses_initial_facets(tmp_path):
+    from myagent.label_freeze import build_pool_baseline_annotation
+
+    fixture = build_fixture(tmp_path)
+    pool_path = fixture["pool_root"] / "pool" / "pool.json"
+    pool = json.loads(pool_path.read_text(encoding="utf-8"))
+    dev_1 = pool["questions"]["DEV-001"]
+    dev_1["pairs"][DEV_1_C].update(
+        {"initial_positive": True, "initial_facets": ["F1"]}
+    )
+    dev_1["pairs"][DEV_1_D].update(
+        {"initial_positive": True, "initial_facets": ["F1", "F2"]}
+    )
+    dev_1["initial_positive_count"] = 2
+    _write_json(pool_path, pool)
+
+    result = build_pool_baseline_annotation(
+        fixture["pool_root"],
+        split="dev",
+        annotation_version=1,
+        output_root=tmp_path / "formal-baseline",
+        question_root=fixture["question_root"],
+        generated_at="2026-12-22T00:00:00+00:00",
+    )
+    assert result["question_count"] == 2
+    assert result["pair_count"] == 7
+    assert result["positive_pairs"] == 2
+    annotation = json.loads(
+        Path(result["annotation_path"]).read_text(encoding="utf-8")
+    )
+    assert annotation["pool_version"] == POOL_VERSION
+    assert annotation["source_profile"] == "formal_initial_baseline"
+    assert "VAL-001" not in annotation["questions"]
+    dev1 = annotation["questions"]["DEV-001"]
+    assert dev1["reviewed_pool"][DEV_1_A] == []
+    assert dev1["reviewed_pool"][DEV_1_C] == ["F1"]
+    assert dev1["reviewed_pool"][DEV_1_D] == ["F1", "F2"]
+    assert (
+        dev1["reviewed_provenance"][DEV_1_C]["final"]["source"]
+        == "pool_initial_evidence_mapping"
+    )
+    assert (
+        annotation["questions"]["DEV-002"]["reviewed_pool"][DEV_2_X]
+        == []
+    )

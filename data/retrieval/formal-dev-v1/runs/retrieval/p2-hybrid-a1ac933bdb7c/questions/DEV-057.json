@@ -1,0 +1,4587 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-batch-hybrid-v1",
+  "run_id": "p2-hybrid-a1ac933bdb7c",
+  "run_version": "a1ac933bdb7c2eeeb41c58db964c61c3bff99f5db757e410310bff4d96f663d9",
+  "protocol": "P2",
+  "method": "hybrid",
+  "question_id": "DEV-057",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-057.json",
+  "query": "How does Self-Refine and PromptBench differ from the design of the model output improvement and evaluation protocol?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-351ff3d9f309/questions/DEV-057.json",
+    "sha256": "da29c1ebf91a5c185851d751860eb9982654080fb3b1afc596cb142161f81650",
+    "run_id": "p2-rewrite-351ff3d9f309",
+    "run_version": "351ff3d9f3098a45105a56f2552bdd9aead75f5792a64b6b2c4d0393274082b5",
+    "question_id": "DEV-057",
+    "question_version": 1,
+    "visible_input_sha256": "220b32114aa39899d8da6674c4ad6ca1461fa8ca71ad0a8c6d790040c50399c6",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:1-introduction:l195-270:c4000-5000:8019c292b21a",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 195,
+      "line_end": 270,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "8019c292b21a5ec9e275a0ac27df9f868d9d6e74ec3b30554b6e546d7d805137",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.02797339593114241,
+      "fusion_score": 0.02797339593114241,
+      "ranks": {
+        "dense": 11,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5848202705383301,
+        "bm25": 16.034726279099175
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.034726279099175,
+          "raw_bm25": -16.034726279099175
+        }
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l271-360:c8000-9000:9b96866e21ed",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 271,
+      "line_end": 360,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "9b96866e21ed9b500b907e6f415364168bc2b0e2922ee983ad13230a3fa57817",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.027106227106227107,
+      "fusion_score": 0.027106227106227107,
+      "ranks": {
+        "dense": 18,
+        "bm25": 10
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": 0.5722758769989014,
+        "bm25": 16.283286638955456
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.283286638955456,
+          "raw_bm25": -16.283286638955456
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:4-analysis:l616-629:c24800-25800:c9e5267c6f7e",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "4 Analysis",
+      "section_heading_line": 432,
+      "line_start": 616,
+      "line_end": 629,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "c9e5267c6f7eaa94fd91b0a015685e50aa5c54fbf6cd96963d90f0a867e4a0ea",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.026171741361614778,
+      "fusion_score": 0.026171741361614778,
+      "ranks": {
+        "dense": 19,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.5698978304862976,
+        "bm25": 15.61170394059518
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.61170394059518,
+          "raw_bm25": -15.61170394059518
+        }
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:unknown:l380-395:c12000-13000:662516a2364c",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 395,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "662516a2364c64651c3a3536ea0701b60d97476379d9789ce16106e31d843729",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6260679364204407,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:4-analysis:l602-618:c24000-25000:00b22084930e",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "4 Analysis",
+      "section_heading_line": 432,
+      "line_start": 602,
+      "line_end": 618,
+      "char_start": 24000,
+      "char_end": 25000,
+      "text_sha256": "00b22084930ec0450b7bee26ab8da9b1c6fb784072e01ec5846f564fbb963b34",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 21.205973572947784
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 21.205973572947784,
+          "raw_bm25": -21.205973572947784
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:unknown:l390-405:c12800-13800:6895092c1010",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 390,
+      "line_end": 405,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "6895092c1010e7443da7661f195a61e895c7d7992b153173a38f1186e3198bac",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6208422183990479,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:4-analysis:l648-661:c27200-28200:f7bd229e02c4",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "4 Analysis",
+      "section_heading_line": 432,
+      "line_start": 648,
+      "line_end": 661,
+      "char_start": 27200,
+      "char_end": 28200,
+      "text_sha256": "f7bd229e02c48dd603028260140ba5b9e2f26c5710caab181d6ba3f6e3df7e11",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 20.678409620088217
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 20.678409620088217,
+          "raw_bm25": -20.678409620088217
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:unknown:l24-40:c800-1800:e21de1abcccd",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 40,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "e21de1abcccdc14721f66efc20f1488fb620f92c3f384cecfd7217ebf4164e8e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6168736219406128,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1218-1235:c54400-55400:5a87f14ef696",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1218,
+      "line_end": 1235,
+      "char_start": 54400,
+      "char_end": 55400,
+      "text_sha256": "5a87f14ef6968768bfefc10b97d79aca9c57792f8931f852a36eed86a5e3d59f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 18.01295542590472
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.01295542590472,
+          "raw_bm25": -18.01295542590472
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:1-introduction:l265-279:c4800-5800:d7847ecd11be",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 265,
+      "line_end": 279,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "d7847ecd11becf6279e1c54149b38628ca061a6e897050dd647af5f7a90fc856",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6157323122024536,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:5-related-work:l766-778:c33600-34600:2b75df1b6924",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "5 Related work",
+      "section_heading_line": 730,
+      "line_start": 766,
+      "line_end": 778,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "2b75df1b6924712c8218d0a0fb58fcb7504d0302195d6cfca01b9ddbc249b8de",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.519049373247434
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.519049373247434,
+          "raw_bm25": -17.519049373247434
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:unknown:l277-294:c5600-6600:3f9988cbb7ee",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 277,
+      "line_end": 294,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "3f9988cbb7ee3c1994d823cdaae6916f29ca7f5d0eddd83edbcf50af8cfca528",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6101379990577698,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1365-1397:c58400-59400:d26972b48fa9",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1365,
+      "line_end": 1397,
+      "char_start": 58400,
+      "char_end": 59400,
+      "text_sha256": "d26972b48fa9bf128d46b97cbc5252837a50c53d3c19662656889d6cf373993e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.401002241509033
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.401002241509033,
+          "raw_bm25": -17.401002241509033
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:references:l1644-1667:c56800-57800:38d0bfe91c86",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "References",
+      "section_heading_line": 411,
+      "line_start": 1644,
+      "line_end": 1667,
+      "char_start": 56800,
+      "char_end": 57800,
+      "text_sha256": "38d0bfe91c862e318ff6a04a4473c9302e5628bb06184fc72640571670d27559",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6078038215637207,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l1-25:c0-1000:ca65e4a2d57f",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 25,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "ca65e4a2d57f9144b6233ff09c21e474e6eea378682662fe65b4249f8cc69509",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.932475935809364
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.932475935809364,
+          "raw_bm25": -16.932475935809364
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1355-1367:c57600-58600:ac3be9169f95",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1355,
+      "line_end": 1367,
+      "char_start": 57600,
+      "char_end": 58600,
+      "text_sha256": "ac3be9169f951c03ebeade5cfcdaa117eeb6d89dd09521140f6fdbd47c9151da",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.657341898132778
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.657341898132778,
+          "raw_bm25": -16.657341898132778
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1410-1450:c60000-61000:b0624f589c1d",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1410,
+      "line_end": 1450,
+      "char_start": 60000,
+      "char_end": 61000,
+      "text_sha256": "b0624f589c1dfe2cd2005385bf4d47ec36f8bd6e220cd691edc90cef03d05b38",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6075847148895264,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:unknown:l1-26:c0-1000:32f14d9f2543",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 26,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "32f14d9f254331440aef9f12f93b82472d8983c53bf53b50bc57053954fd4cec",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6062059998512268,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:unknown:l274-293:c11200-12200:adcf1a5f8949",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 274,
+      "line_end": 293,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "adcf1a5f8949f559c01d52b3ec85ac2ee01de5bef2980c8ae19cb238e7ab3d60",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.578988269358316
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.578988269358316,
+          "raw_bm25": -16.578988269358316
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:unknown:l367-383:c11200-12200:0d05dc306827",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 367,
+      "line_end": 383,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "0d05dc30682707ca490b8a585065953d8200495a5bda7a3023421dbe647ec98d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5922619700431824,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:1-introduction:l195-270:c4000-5000:8019c292b21a",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 195,
+      "line_end": 270,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "8019c292b21a5ec9e275a0ac27df9f868d9d6e74ec3b30554b6e546d7d805137",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.02797339593114241,
+      "fusion_score": 0.02797339593114241,
+      "ranks": {
+        "dense": 11,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5848202705383301,
+        "bm25": 16.034726279099175
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.034726279099175,
+          "raw_bm25": -16.034726279099175
+        }
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l271-360:c8000-9000:9b96866e21ed",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 271,
+      "line_end": 360,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "9b96866e21ed9b500b907e6f415364168bc2b0e2922ee983ad13230a3fa57817",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.027106227106227107,
+      "fusion_score": 0.027106227106227107,
+      "ranks": {
+        "dense": 18,
+        "bm25": 10
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": 0.5722758769989014,
+        "bm25": 16.283286638955456
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.283286638955456,
+          "raw_bm25": -16.283286638955456
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:4-analysis:l616-629:c24800-25800:c9e5267c6f7e",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "4 Analysis",
+      "section_heading_line": 432,
+      "line_start": 616,
+      "line_end": 629,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "c9e5267c6f7eaa94fd91b0a015685e50aa5c54fbf6cd96963d90f0a867e4a0ea",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.026171741361614778,
+      "fusion_score": 0.026171741361614778,
+      "ranks": {
+        "dense": 19,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.5698978304862976,
+        "bm25": 15.61170394059518
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.61170394059518,
+          "raw_bm25": -15.61170394059518
+        }
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "promptbench:unknown:l380-395:c12000-13000:662516a2364c",
+      "paper_id": "promptbench",
+      "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 395,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "662516a2364c64651c3a3536ea0701b60d97476379d9789ce16106e31d843729",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/promptbench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6260679364204407,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:4-analysis:l602-618:c24000-25000:00b22084930e",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "4 Analysis",
+      "section_heading_line": 432,
+      "line_start": 602,
+      "line_end": 618,
+      "char_start": 24000,
+      "char_end": 25000,
+      "text_sha256": "00b22084930ec0450b7bee26ab8da9b1c6fb784072e01ec5846f564fbb963b34",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 21.205973572947784
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 21.205973572947784,
+          "raw_bm25": -21.205973572947784
+        }
+      },
+      "best_channel_rank": 1
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:1-introduction:l195-270:c4000-5000:8019c292b21a",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 195,
+        "line_end": 270,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "8019c292b21a5ec9e275a0ac27df9f868d9d6e74ec3b30554b6e546d7d805137",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.02797339593114241,
+        "fusion_score": 0.02797339593114241,
+        "ranks": {
+          "dense": 11,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.5848202705383301,
+          "bm25": 16.034726279099175
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.034726279099175,
+            "raw_bm25": -16.034726279099175
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l271-360:c8000-9000:9b96866e21ed",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 271,
+        "line_end": 360,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9b96866e21ed9b500b907e6f415364168bc2b0e2922ee983ad13230a3fa57817",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.027106227106227107,
+        "fusion_score": 0.027106227106227107,
+        "ranks": {
+          "dense": 18,
+          "bm25": 10
+        },
+        "source_ranks": {
+          "dense": 18,
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": 0.5722758769989014,
+          "bm25": 16.283286638955456
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.283286638955456,
+            "raw_bm25": -16.283286638955456
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:4-analysis:l616-629:c24800-25800:c9e5267c6f7e",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "4 Analysis",
+        "section_heading_line": 432,
+        "line_start": 616,
+        "line_end": 629,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "c9e5267c6f7eaa94fd91b0a015685e50aa5c54fbf6cd96963d90f0a867e4a0ea",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.026171741361614778,
+        "fusion_score": 0.026171741361614778,
+        "ranks": {
+          "dense": 19,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.5698978304862976,
+          "bm25": 15.61170394059518
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.61170394059518,
+            "raw_bm25": -15.61170394059518
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l380-395:c12000-13000:662516a2364c",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 380,
+        "line_end": 395,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "662516a2364c64651c3a3536ea0701b60d97476379d9789ce16106e31d843729",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6260679364204407,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:4-analysis:l602-618:c24000-25000:00b22084930e",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "4 Analysis",
+        "section_heading_line": 432,
+        "line_start": 602,
+        "line_end": 618,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "00b22084930ec0450b7bee26ab8da9b1c6fb784072e01ec5846f564fbb963b34",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 21.205973572947784
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 21.205973572947784,
+            "raw_bm25": -21.205973572947784
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l390-405:c12800-13800:6895092c1010",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 390,
+        "line_end": 405,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "6895092c1010e7443da7661f195a61e895c7d7992b153173a38f1186e3198bac",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6208422183990479,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:4-analysis:l648-661:c27200-28200:f7bd229e02c4",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "4 Analysis",
+        "section_heading_line": 432,
+        "line_start": 648,
+        "line_end": 661,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "f7bd229e02c48dd603028260140ba5b9e2f26c5710caab181d6ba3f6e3df7e11",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 20.678409620088217
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 20.678409620088217,
+            "raw_bm25": -20.678409620088217
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l24-40:c800-1800:e21de1abcccd",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 24,
+        "line_end": 40,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "e21de1abcccdc14721f66efc20f1488fb620f92c3f384cecfd7217ebf4164e8e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6168736219406128,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1218-1235:c54400-55400:5a87f14ef696",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1218,
+        "line_end": 1235,
+        "char_start": 54400,
+        "char_end": 55400,
+        "text_sha256": "5a87f14ef6968768bfefc10b97d79aca9c57792f8931f852a36eed86a5e3d59f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 18.01295542590472
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.01295542590472,
+            "raw_bm25": -18.01295542590472
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:1-introduction:l265-279:c4800-5800:d7847ecd11be",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 265,
+        "line_end": 279,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "d7847ecd11becf6279e1c54149b38628ca061a6e897050dd647af5f7a90fc856",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6157323122024536,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:5-related-work:l766-778:c33600-34600:2b75df1b6924",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "5 Related work",
+        "section_heading_line": 730,
+        "line_start": 766,
+        "line_end": 778,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "2b75df1b6924712c8218d0a0fb58fcb7504d0302195d6cfca01b9ddbc249b8de",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.519049373247434
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.519049373247434,
+            "raw_bm25": -17.519049373247434
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l277-294:c5600-6600:3f9988cbb7ee",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 277,
+        "line_end": 294,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "3f9988cbb7ee3c1994d823cdaae6916f29ca7f5d0eddd83edbcf50af8cfca528",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6101379990577698,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1365-1397:c58400-59400:d26972b48fa9",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1365,
+        "line_end": 1397,
+        "char_start": 58400,
+        "char_end": 59400,
+        "text_sha256": "d26972b48fa9bf128d46b97cbc5252837a50c53d3c19662656889d6cf373993e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.401002241509033
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.401002241509033,
+            "raw_bm25": -17.401002241509033
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:references:l1644-1667:c56800-57800:38d0bfe91c86",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 1644,
+        "line_end": 1667,
+        "char_start": 56800,
+        "char_end": 57800,
+        "text_sha256": "38d0bfe91c862e318ff6a04a4473c9302e5628bb06184fc72640571670d27559",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6078038215637207,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:unknown:l1-25:c0-1000:ca65e4a2d57f",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 25,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "ca65e4a2d57f9144b6233ff09c21e474e6eea378682662fe65b4249f8cc69509",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.932475935809364
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.932475935809364,
+            "raw_bm25": -16.932475935809364
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1355-1367:c57600-58600:ac3be9169f95",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1355,
+        "line_end": 1367,
+        "char_start": 57600,
+        "char_end": 58600,
+        "text_sha256": "ac3be9169f951c03ebeade5cfcdaa117eeb6d89dd09521140f6fdbd47c9151da",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.657341898132778
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.657341898132778,
+            "raw_bm25": -16.657341898132778
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1410-1450:c60000-61000:b0624f589c1d",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1410,
+        "line_end": 1450,
+        "char_start": 60000,
+        "char_end": 61000,
+        "text_sha256": "b0624f589c1dfe2cd2005385bf4d47ec36f8bd6e220cd691edc90cef03d05b38",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6075847148895264,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l1-26:c0-1000:32f14d9f2543",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 26,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "32f14d9f254331440aef9f12f93b82472d8983c53bf53b50bc57053954fd4cec",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6062059998512268,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:unknown:l274-293:c11200-12200:adcf1a5f8949",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 274,
+        "line_end": 293,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "adcf1a5f8949f559c01d52b3ec85ac2ee01de5bef2980c8ae19cb238e7ab3d60",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.578988269358316
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.578988269358316,
+            "raw_bm25": -16.578988269358316
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l367-383:c11200-12200:0d05dc306827",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 367,
+        "line_end": 383,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "0d05dc30682707ca490b8a585065953d8200495a5bda7a3023421dbe647ec98d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5922619700431824,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:1-introduction:l195-270:c4000-5000:8019c292b21a",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 195,
+        "line_end": 270,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "8019c292b21a5ec9e275a0ac27df9f868d9d6e74ec3b30554b6e546d7d805137",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.02797339593114241,
+        "fusion_score": 0.02797339593114241,
+        "ranks": {
+          "dense": 11,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.5848202705383301,
+          "bm25": 16.034726279099175
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.034726279099175,
+            "raw_bm25": -16.034726279099175
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l271-360:c8000-9000:9b96866e21ed",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 271,
+        "line_end": 360,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9b96866e21ed9b500b907e6f415364168bc2b0e2922ee983ad13230a3fa57817",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.027106227106227107,
+        "fusion_score": 0.027106227106227107,
+        "ranks": {
+          "dense": 18,
+          "bm25": 10
+        },
+        "source_ranks": {
+          "dense": 18,
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": 0.5722758769989014,
+          "bm25": 16.283286638955456
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.283286638955456,
+            "raw_bm25": -16.283286638955456
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:4-analysis:l616-629:c24800-25800:c9e5267c6f7e",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "4 Analysis",
+        "section_heading_line": 432,
+        "line_start": 616,
+        "line_end": 629,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "c9e5267c6f7eaa94fd91b0a015685e50aa5c54fbf6cd96963d90f0a867e4a0ea",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.026171741361614778,
+        "fusion_score": 0.026171741361614778,
+        "ranks": {
+          "dense": 19,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.5698978304862976,
+          "bm25": 15.61170394059518
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.61170394059518,
+            "raw_bm25": -15.61170394059518
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l380-395:c12000-13000:662516a2364c",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 380,
+        "line_end": 395,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "662516a2364c64651c3a3536ea0701b60d97476379d9789ce16106e31d843729",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6260679364204407,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:4-analysis:l602-618:c24000-25000:00b22084930e",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "4 Analysis",
+        "section_heading_line": 432,
+        "line_start": 602,
+        "line_end": 618,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "00b22084930ec0450b7bee26ab8da9b1c6fb784072e01ec5846f564fbb963b34",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 21.205973572947784
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 21.205973572947784,
+            "raw_bm25": -21.205973572947784
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l390-405:c12800-13800:6895092c1010",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 390,
+        "line_end": 405,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "6895092c1010e7443da7661f195a61e895c7d7992b153173a38f1186e3198bac",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6208422183990479,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:4-analysis:l648-661:c27200-28200:f7bd229e02c4",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "4 Analysis",
+        "section_heading_line": 432,
+        "line_start": 648,
+        "line_end": 661,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "f7bd229e02c48dd603028260140ba5b9e2f26c5710caab181d6ba3f6e3df7e11",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 20.678409620088217
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 20.678409620088217,
+            "raw_bm25": -20.678409620088217
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l24-40:c800-1800:e21de1abcccd",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 24,
+        "line_end": 40,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "e21de1abcccdc14721f66efc20f1488fb620f92c3f384cecfd7217ebf4164e8e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6168736219406128,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1218-1235:c54400-55400:5a87f14ef696",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1218,
+        "line_end": 1235,
+        "char_start": 54400,
+        "char_end": 55400,
+        "text_sha256": "5a87f14ef6968768bfefc10b97d79aca9c57792f8931f852a36eed86a5e3d59f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 18.01295542590472
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.01295542590472,
+            "raw_bm25": -18.01295542590472
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:1-introduction:l265-279:c4800-5800:d7847ecd11be",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 265,
+        "line_end": 279,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "d7847ecd11becf6279e1c54149b38628ca061a6e897050dd647af5f7a90fc856",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6157323122024536,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:5-related-work:l766-778:c33600-34600:2b75df1b6924",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "5 Related work",
+        "section_heading_line": 730,
+        "line_start": 766,
+        "line_end": 778,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "2b75df1b6924712c8218d0a0fb58fcb7504d0302195d6cfca01b9ddbc249b8de",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.519049373247434
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.519049373247434,
+            "raw_bm25": -17.519049373247434
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l277-294:c5600-6600:3f9988cbb7ee",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 277,
+        "line_end": 294,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "3f9988cbb7ee3c1994d823cdaae6916f29ca7f5d0eddd83edbcf50af8cfca528",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6101379990577698,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1365-1397:c58400-59400:d26972b48fa9",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1365,
+        "line_end": 1397,
+        "char_start": 58400,
+        "char_end": 59400,
+        "text_sha256": "d26972b48fa9bf128d46b97cbc5252837a50c53d3c19662656889d6cf373993e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.401002241509033
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.401002241509033,
+            "raw_bm25": -17.401002241509033
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:references:l1644-1667:c56800-57800:38d0bfe91c86",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 1644,
+        "line_end": 1667,
+        "char_start": 56800,
+        "char_end": 57800,
+        "text_sha256": "38d0bfe91c862e318ff6a04a4473c9302e5628bb06184fc72640571670d27559",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6078038215637207,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:unknown:l1-25:c0-1000:ca65e4a2d57f",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 25,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "ca65e4a2d57f9144b6233ff09c21e474e6eea378682662fe65b4249f8cc69509",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.932475935809364
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.932475935809364,
+            "raw_bm25": -16.932475935809364
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1355-1367:c57600-58600:ac3be9169f95",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1355,
+        "line_end": 1367,
+        "char_start": 57600,
+        "char_end": 58600,
+        "text_sha256": "ac3be9169f951c03ebeade5cfcdaa117eeb6d89dd09521140f6fdbd47c9151da",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.657341898132778
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.657341898132778,
+            "raw_bm25": -16.657341898132778
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1410-1450:c60000-61000:b0624f589c1d",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1410,
+        "line_end": 1450,
+        "char_start": 60000,
+        "char_end": 61000,
+        "text_sha256": "b0624f589c1dfe2cd2005385bf4d47ec36f8bd6e220cd691edc90cef03d05b38",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6075847148895264,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l1-26:c0-1000:32f14d9f2543",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 26,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "32f14d9f254331440aef9f12f93b82472d8983c53bf53b50bc57053954fd4cec",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6062059998512268,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:unknown:l274-293:c11200-12200:adcf1a5f8949",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 274,
+        "line_end": 293,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "adcf1a5f8949f559c01d52b3ec85ac2ee01de5bef2980c8ae19cb238e7ab3d60",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.578988269358316
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.578988269358316,
+            "raw_bm25": -16.578988269358316
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "promptbench:unknown:l367-383:c11200-12200:0d05dc306827",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 367,
+        "line_end": 383,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "0d05dc30682707ca490b8a585065953d8200495a5bda7a3023421dbe647ec98d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5922619700431824,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:unknown:l103-117:c5600-6600:30a5dea41d6e",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 103,
+        "line_end": 117,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "30a5dea41d6edf2dc43ef1bfb6e3d2342c1f8e2fb9a0c24bf15619f8b8b953c2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.50141286620724
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.50141286620724,
+            "raw_bm25": -16.50141286620724
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:references:l1425-1468:c54400-55400:36a2a321de38",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 1425,
+        "line_end": 1468,
+        "char_start": 54400,
+        "char_end": 55400,
+        "text_sha256": "36a2a321de385b9163a49c6422c470d9df2483caa1413fd236660f89c9114012",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5922337174415588,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l3207-3225:c110400-111400:77c4bfd296f0",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 3207,
+        "line_end": 3225,
+        "char_start": 110400,
+        "char_end": 111400,
+        "text_sha256": "77c4bfd296f0b9018d99518cbb820ad464d9c8677019643f383d5c928c42737e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.07090259605517
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.07090259605517,
+            "raw_bm25": -16.07090259605517
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:unknown:l23-39:c800-1800:99fe6fe285cb",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 23,
+        "line_end": 39,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "99fe6fe285cbd4de4badf6026869c1d6f41ae713d56f07fcb3f4f9bc2386b9d6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5837520956993103,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:2-iterative-refinement-with-self-refine:l115-164:c6400-7400:2d5676b458c7",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "2 Iterative Refinement with SELF-REFINE",
+        "section_heading_line": 112,
+        "line_start": 115,
+        "line_end": 164,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "2d5676b458c72a482617a2676babc32988f6c27866321cb01e7a8108970b7a43",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.666577352347467
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.666577352347467,
+            "raw_bm25": -15.666577352347467
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l1206-1221:c53600-54600:94f29872fb4a",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1206,
+        "line_end": 1221,
+        "char_start": 53600,
+        "char_end": 54600,
+        "text_sha256": "94f29872fb4a9b12cb881e45d4a4e4d8eee60c3f3a27794bf847f9cb21178f05",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5828101634979248,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:2-1-components:l337-356:c9600-10600:c4d0da9ab666",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "2.1 Components",
+        "section_heading_line": 291,
+        "line_start": 337,
+        "line_end": 356,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "c4d0da9ab6663ab22432422dbc54945bcf6e437c7107ca77b39042450a08d15f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5789493322372437,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:3-1-function-calling:l332-391:c12000-13000:a39c5b50dcf6",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "3.1 Function Calling",
+        "section_heading_line": 304,
+        "line_start": 332,
+        "line_end": 391,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "a39c5b50dcf6ead3789e739eb2817a367c1263f5d9b0f84907a492f0b968d7b8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.601222020196836
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.601222020196836,
+            "raw_bm25": -15.601222020196836
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:unknown:l289-310:c6400-7400:e7f98fdc9a1e",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 289,
+        "line_end": 310,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "e7f98fdc9a1e76c7cadb3a2eb9aac1f0a89cd4042fefb99e3d70dcff78cad901",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.577565610408783,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l1941-1988:c73600-74600:6f5feab9c015",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1941,
+        "line_end": 1988,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "6f5feab9c015659b83c3d95045429b2fdd2d34cf7315ae8f157d6ea98a24bd60",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5754727125167847,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:unknown:l375-392:c15200-16200:0f48400a901c",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 375,
+        "line_end": 392,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "0f48400a901cfece1fb72d03dd920a97337dde3445013b0adaef38141b8881bd",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.38100174424082
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.38100174424082,
+            "raw_bm25": -15.38100174424082
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:references:l984-1057:c36000-37000:c0a2d0b7a86e",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 984,
+        "line_end": 1057,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c0a2d0b7a86e9d4dac15c0ce4a544a205c7dee4d4bb78dec89575d88091ff7e9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5747203826904297,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:1-introduction:l59-86:c3200-4200:b50da40c6f02",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "1 Introduction",
+        "section_heading_line": 37,
+        "line_start": 59,
+        "line_end": 86,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "b50da40c6f02e47844a1396efaa346d0cf0e777efc3c2497b00767ce42d5f543",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.107174005069702
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.107174005069702,
+            "raw_bm25": -15.107174005069702
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:4-analysis:l593-604:c23200-24200:4f1e52616ad1",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "4 Analysis",
+        "section_heading_line": 432,
+        "line_start": 593,
+        "line_end": 604,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "4f1e52616ad15fce22886d8645634859ae3ed19a1f0802fc6fed97b3eb3e4150",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.916690024826607
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.916690024826607,
+            "raw_bm25": -14.916690024826607
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l3196-3210:c109600-110600:3d3c9f262002",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 3196,
+        "line_end": 3210,
+        "char_start": 109600,
+        "char_end": 110600,
+        "text_sha256": "3d3c9f262002a0c91a0ef88924aa9bf3a2a82274d2a55748872821ad3d626ec7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.676181627171694
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.676181627171694,
+            "raw_bm25": -14.676181627171694
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:2-iterative-refinement-with-self-refine:l256-280:c10400-11400:0d6a4ad4bf54",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "2 Iterative Refinement with SELF-REFINE",
+        "section_heading_line": 112,
+        "line_start": 256,
+        "line_end": 280,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "0d6a4ad4bf545568db9ff4cf1458fb0d5dd6911d5663f1234771f989b3588cfb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5696774125099182,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 37,
+        "fusion_rank": 37,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l3361-3386:c117600-118600:239691a1f7fc",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 3361,
+        "line_end": 3386,
+        "char_start": 117600,
+        "char_end": 118600,
+        "text_sha256": "239691a1f7fc3c3bdc9bbb530b75df2f950ce61732706e78be77eb3977f0c35a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.501649438365522
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.501649438365522,
+            "raw_bm25": -14.501649438365522
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:unknown:l103-117:c5600-6600:30a5dea41d6e",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 103,
+        "line_end": 117,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "30a5dea41d6edf2dc43ef1bfb6e3d2342c1f8e2fb9a0c24bf15619f8b8b953c2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.50141286620724
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.50141286620724,
+            "raw_bm25": -16.50141286620724
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:references:l1425-1468:c54400-55400:36a2a321de38",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 1425,
+        "line_end": 1468,
+        "char_start": 54400,
+        "char_end": 55400,
+        "text_sha256": "36a2a321de385b9163a49c6422c470d9df2483caa1413fd236660f89c9114012",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5922337174415588,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l3207-3225:c110400-111400:77c4bfd296f0",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 3207,
+        "line_end": 3225,
+        "char_start": 110400,
+        "char_end": 111400,
+        "text_sha256": "77c4bfd296f0b9018d99518cbb820ad464d9c8677019643f383d5c928c42737e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.07090259605517
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.07090259605517,
+            "raw_bm25": -16.07090259605517
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:unknown:l23-39:c800-1800:99fe6fe285cb",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 23,
+        "line_end": 39,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "99fe6fe285cbd4de4badf6026869c1d6f41ae713d56f07fcb3f4f9bc2386b9d6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5837520956993103,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:2-iterative-refinement-with-self-refine:l115-164:c6400-7400:2d5676b458c7",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "2 Iterative Refinement with SELF-REFINE",
+        "section_heading_line": 112,
+        "line_start": 115,
+        "line_end": 164,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "2d5676b458c72a482617a2676babc32988f6c27866321cb01e7a8108970b7a43",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.666577352347467
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.666577352347467,
+            "raw_bm25": -15.666577352347467
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l1206-1221:c53600-54600:94f29872fb4a",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1206,
+        "line_end": 1221,
+        "char_start": 53600,
+        "char_end": 54600,
+        "text_sha256": "94f29872fb4a9b12cb881e45d4a4e4d8eee60c3f3a27794bf847f9cb21178f05",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5828101634979248,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:2-1-components:l337-356:c9600-10600:c4d0da9ab666",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "2.1 Components",
+        "section_heading_line": 291,
+        "line_start": 337,
+        "line_end": 356,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "c4d0da9ab6663ab22432422dbc54945bcf6e437c7107ca77b39042450a08d15f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5789493322372437,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:3-1-function-calling:l332-391:c12000-13000:a39c5b50dcf6",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "3.1 Function Calling",
+        "section_heading_line": 304,
+        "line_start": 332,
+        "line_end": 391,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "a39c5b50dcf6ead3789e739eb2817a367c1263f5d9b0f84907a492f0b968d7b8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.601222020196836
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.601222020196836,
+            "raw_bm25": -15.601222020196836
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:unknown:l289-310:c6400-7400:e7f98fdc9a1e",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 289,
+        "line_end": 310,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "e7f98fdc9a1e76c7cadb3a2eb9aac1f0a89cd4042fefb99e3d70dcff78cad901",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.577565610408783,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l1941-1988:c73600-74600:6f5feab9c015",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1941,
+        "line_end": 1988,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "6f5feab9c015659b83c3d95045429b2fdd2d34cf7315ae8f157d6ea98a24bd60",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5754727125167847,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:unknown:l375-392:c15200-16200:0f48400a901c",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 375,
+        "line_end": 392,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "0f48400a901cfece1fb72d03dd920a97337dde3445013b0adaef38141b8881bd",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.38100174424082
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.38100174424082,
+            "raw_bm25": -15.38100174424082
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "promptbench:references:l984-1057:c36000-37000:c0a2d0b7a86e",
+        "paper_id": "promptbench",
+        "title": "PromptBench: A Unified Library for Evaluation of Large Language Models",
+        "section": "References",
+        "section_heading_line": 411,
+        "line_start": 984,
+        "line_end": 1057,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c0a2d0b7a86e9d4dac15c0ce4a544a205c7dee4d4bb78dec89575d88091ff7e9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/promptbench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5747203826904297,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:1-introduction:l59-86:c3200-4200:b50da40c6f02",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "1 Introduction",
+        "section_heading_line": 37,
+        "line_start": 59,
+        "line_end": 86,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "b50da40c6f02e47844a1396efaa346d0cf0e777efc3c2497b00767ce42d5f543",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.107174005069702
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.107174005069702,
+            "raw_bm25": -15.107174005069702
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:4-analysis:l593-604:c23200-24200:4f1e52616ad1",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "4 Analysis",
+        "section_heading_line": 432,
+        "line_start": 593,
+        "line_end": 604,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "4f1e52616ad15fce22886d8645634859ae3ed19a1f0802fc6fed97b3eb3e4150",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.916690024826607
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.916690024826607,
+            "raw_bm25": -14.916690024826607
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l3196-3210:c109600-110600:3d3c9f262002",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 3196,
+        "line_end": 3210,
+        "char_start": 109600,
+        "char_end": 110600,
+        "text_sha256": "3d3c9f262002a0c91a0ef88924aa9bf3a2a82274d2a55748872821ad3d626ec7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.676181627171694
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.676181627171694,
+            "raw_bm25": -14.676181627171694
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:2-iterative-refinement-with-self-refine:l256-280:c10400-11400:0d6a4ad4bf54",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "2 Iterative Refinement with SELF-REFINE",
+        "section_heading_line": 112,
+        "line_start": 256,
+        "line_end": 280,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "0d6a4ad4bf545568db9ff4cf1458fb0d5dd6911d5663f1234771f989b3588cfb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5696774125099182,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 37,
+        "fusion_rank": 37,
+        "retained_in_top20": false,
+        "chunk_id": "selfrefine:references:l3361-3386:c117600-118600:239691a1f7fc",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 3361,
+        "line_end": 3386,
+        "char_start": 117600,
+        "char_end": 118600,
+        "text_sha256": "239691a1f7fc3c3bdc9bbb530b75df2f950ce61732706e78be77eb3977f0c35a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.501649438365522
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.501649438365522,
+            "raw_bm25": -14.501649438365522
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 86.0767
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 792.4641
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "how",
+      "does",
+      "self",
+      "refine",
+      "and",
+      "promptbench",
+      "differ",
+      "from",
+      "the",
+      "design",
+      "of",
+      "model",
+      "output",
+      "improvement",
+      "evaluation",
+      "protocol"
+    ],
+    "fts_query": "\"how\" OR \"does\" OR \"self\" OR \"refine\" OR \"and\" OR \"promptbench\" OR \"differ\" OR \"from\" OR \"the\" OR \"design\" OR \"of\" OR \"model\" OR \"output\" OR \"improvement\" OR \"evaluation\" OR \"protocol\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.342100000125356,
+    "query_encode_ms": 82.74189999792725,
+    "dense_search_ms": 2.740399999311194,
+    "total_query_ms": 878.5895,
+    "bm25_search_ms": 792.4641,
+    "fusion_ms": 0.4783
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 5719.7472999978345,
+    "index_load_ms": 127.99359999917215,
+    "model_load_ms": 9535.231300003943,
+    "total_load_ms": 15386.427700002969
+  },
+  "elapsed_ms": 880.3632
+}
