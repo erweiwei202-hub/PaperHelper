@@ -210,8 +210,10 @@ def _validate_question(
     chunks: Sequence[dict[str, Any]],
     corpus_fingerprint: str,
     source_lines: dict[str, list[str]],
+    text_dir: Path = DEFAULT_TEXT_DIR,
 ) -> tuple[list[str], dict[str, Any]]:
     prefix = _split_prefix(split)
+    text_dir = Path(text_dir)
     question_id = str(question.get("id", "<无题号>"))
     errors: list[str] = []
 
@@ -250,7 +252,7 @@ def _validate_question(
         elif paper_to_split[paper_id] != split:
             fail(f"论文 {paper_id} 属于 {paper_to_split[paper_id]}，不能出现在 {split} 划分")
         if paper_id not in source_lines:
-            path = DEFAULT_TEXT_DIR / f"{paper_id}.txt"
+            path = text_dir / f"{paper_id}.txt"
             source_lines[paper_id] = (
                 path.read_text(encoding="utf-8").splitlines()
                 if path.is_file()
@@ -277,7 +279,7 @@ def _validate_question(
     leakage_hits: list[str] = []
     mapped_question: dict[str, set[str]] = {}
     try:
-        mapped_question = map_evidence(question, chunks)
+        mapped_question = map_evidence(question, chunks, text_dir=text_dir)
     except (KeyError, TypeError, ValueError) as error:
         fail(f"原文映射失败：{error}")
 
@@ -322,7 +324,9 @@ def _validate_question(
             "evidence": [item],
         }
         try:
-            single_mapping = map_evidence(single_question, chunks)
+            single_mapping = map_evidence(
+                single_question, chunks, text_dir=text_dir
+            )
         except (KeyError, TypeError, ValueError):
             single_mapping = {}
         stored_mapping = item.get("mapped_chunk_ids")
@@ -431,6 +435,7 @@ def validate_questions(
     chunks: Sequence[dict[str, Any]] | None = None,
     corpus_fingerprint: str | None = None,
     split_path: Path = DEFAULT_SPLIT_PATH,
+    text_dir: Path = DEFAULT_TEXT_DIR,
     expected_count: int | None = EXPECTED_QUESTION_COUNT,
     expected_per_type: int | None = EXPECTED_PER_TYPE,
 ) -> dict[str, Any]:
@@ -466,6 +471,7 @@ def validate_questions(
             chunks=chunks,
             corpus_fingerprint=corpus_fingerprint,
             source_lines=source_lines,
+            text_dir=Path(text_dir),
         )
         errors.extend(question_errors)
         details_by_question.append(details)
@@ -592,9 +598,15 @@ def validate_split(
     *,
     question_root: Path = DEFAULT_QUESTION_ROOT,
     split_path: Path = DEFAULT_SPLIT_PATH,
+    text_dir: Path = DEFAULT_TEXT_DIR,
 ) -> dict[str, Any]:
     questions = load_split_questions(split, question_root=question_root)
-    return validate_questions(split, questions, split_path=split_path)
+    return validate_questions(
+        split,
+        questions,
+        split_path=split_path,
+        text_dir=text_dir,
+    )
 
 
 def freeze_split(
@@ -604,10 +616,15 @@ def freeze_split(
     question_root: Path = DEFAULT_QUESTION_ROOT,
     frozen_root: Path = DEFAULT_FROZEN_ROOT,
     report_root: Path = DEFAULT_REPORT_ROOT,
+    text_dir: Path = DEFAULT_TEXT_DIR,
 ) -> dict[str, Any]:
     """冻结一个划分；同一版本内容变化时拒绝覆盖。"""
     version = _safe_version(version)
-    report = validate_split(split, question_root=question_root)
+    report = validate_split(
+        split,
+        question_root=question_root,
+        text_dir=text_dir,
+    )
     questions = load_split_questions(split, question_root=question_root)
     version_dir = Path(frozen_root) / version
     snapshot_path = version_dir / f"{split}.jsonl"

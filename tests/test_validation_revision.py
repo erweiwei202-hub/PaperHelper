@@ -450,6 +450,47 @@ def test_cli_validation_plan_v2_build_and_verify(
     assert "T13 验证冻结计划 v2 校验：失败" in capsys.readouterr().out
 
 
+def test_validation_revision_run_defaults_follow_project_root(
+    tmp_path, monkeypatch
+):
+    import myagent.validation_revision as revision
+
+    fixture = _v2_fixture(tmp_path, monkeypatch)
+    first_use = tmp_path / "runs" / "t13" / "first-use.txt"
+    first_use.parent.mkdir(parents=True, exist_ok=True)
+    first_use.write_text("2026-12-22T15:23:31.051934+08:00", encoding="utf-8")
+    plan_path = tmp_path / "custom-v2.json"
+    manifest_path = tmp_path / "custom-v2.manifest.json"
+    revision.build_validation_plan_v2(
+        source_plan_path=fixture["source_plan"],
+        source_manifest_path=fixture["source_manifest"],
+        question_root_v1=fixture["v1_root"],
+        question_root_v2=fixture["v2_root"],
+        frozen_bank_v2_manifest_path=fixture["frozen_manifest"],
+        output_path=plan_path,
+        manifest_path=manifest_path,
+        generated_at="2026-12-22T16:30:00+08:00",
+        correction_time="2026-12-22T16:25:00+08:00",
+        project_root=tmp_path,
+        verify_source=False,
+    )
+    plan = _read_json(plan_path)
+    correction = plan["question_correction"]
+    rebinding = correction["execution_rebinding"]
+    assert Path(rebinding["v1_run_root"]) == tmp_path / "runs" / "t13"
+    assert Path(rebinding["v2_run_root"]) == tmp_path / "runs" / "t13-v2"
+    assert Path(rebinding["rerank_cache_dir"]) == (
+        tmp_path / "runs" / "t13" / "cache" / "rerank"
+    )
+    assert correction["trigger"]["first_val_use_at"] == (
+        "2026-12-22T15:23:31.051934+08:00"
+    )
+    default_paths = revision._default_run_paths(tmp_path)
+    assert Path(default_paths["v3_run_root"]) == (
+        tmp_path / "runs" / "t13-v3"
+    )
+
+
 def test_validate_question_revision_v3_accepts_only_approved_val029_split():
     from myagent.validation_revision import (
         EXPECTED_VAL029_NEW_COVERAGE_CASES,

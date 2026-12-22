@@ -20,9 +20,9 @@ def _question(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_current_bank_has_balanced_120_questions():
-    dev = validate_split("dev")
-    val = validate_split("val")
+def test_current_bank_has_balanced_120_questions(bank_text_dir):
+    dev = validate_split("dev", text_dir=bank_text_dir)
+    val = validate_split("val", text_dir=bank_text_dir)
 
     assert dev["question_count"] == val["question_count"] == 60
     assert dev["type_counts"] == val["type_counts"] == {
@@ -55,7 +55,7 @@ def test_dev_loader_reads_only_dev_directory(tmp_path):
         load_split_questions("holdout", question_root=tmp_path)
 
 
-def test_validation_rejects_cross_split_paper_and_bad_quote():
+def test_validation_rejects_cross_split_paper_and_bad_quote(bank_text_dir):
     source = PROJECT_ROOT / "data/retrieval/dev/DEV-001.json"
     question = _question(source)
     question["paper_ids"] = ["agentbench"]
@@ -67,6 +67,7 @@ def test_validation_rejects_cross_split_paper_and_bad_quote():
             [question],
             expected_count=None,
             expected_per_type=None,
+            text_dir=bank_text_dir,
         )
 
     bad_quote = _question(source)
@@ -77,10 +78,13 @@ def test_validation_rejects_cross_split_paper_and_bad_quote():
             [bad_quote],
             expected_count=None,
             expected_per_type=None,
+            text_dir=bank_text_dir,
         )
 
 
-def test_validate_questions_validates_each_question_once(monkeypatch):
+def test_validate_questions_validates_each_question_once(
+    monkeypatch, bank_text_dir
+):
     import myagent.question_bank as question_bank
 
     source = PROJECT_ROOT / "data/retrieval/dev/DEV-001.json"
@@ -100,6 +104,7 @@ def test_validate_questions_validates_each_question_once(monkeypatch):
         [question],
         expected_count=None,
         expected_per_type=None,
+        text_dir=bank_text_dir,
     )
 
     assert calls == 1
@@ -107,9 +112,14 @@ def test_validate_questions_validates_each_question_once(monkeypatch):
     assert result["all_coverage_cases_verified"] is True
 
 
-def test_freeze_is_immutable_and_round_trips(tmp_path):
+def test_freeze_is_immutable_and_round_trips(tmp_path, bank_text_dir):
     frozen_root = tmp_path / "frozen"
-    first = freeze_split("dev", version="test-v1", frozen_root=frozen_root)
+    first = freeze_split(
+        "dev",
+        version="test-v1",
+        frozen_root=frozen_root,
+        text_dir=bank_text_dir,
+    )
     loaded = load_frozen_split("test-v1", "dev", frozen_root=frozen_root)
     original = load_split_questions("dev")
 
@@ -127,7 +137,9 @@ def test_freeze_is_immutable_and_round_trips(tmp_path):
         load_frozen_split("test-v1", "dev", frozen_root=frozen_root)
 
 
-def test_question_cli_freeze_uses_custom_report_root(tmp_path, capsys):
+def test_question_cli_freeze_uses_custom_report_root(
+    tmp_path, capsys, val_v2_text_dir
+):
     from myagent.cli import main
 
     frozen_root = tmp_path / "frozen"
@@ -142,6 +154,8 @@ def test_question_cli_freeze_uses_custom_report_root(tmp_path, capsys):
             "cli-v2",
             "--question-root",
             str(PROJECT_ROOT / "data" / "retrieval" / "val-v2"),
+            "--text-dir",
+            str(val_v2_text_dir),
             "--frozen-root",
             str(frozen_root),
             "--report-root",
@@ -155,7 +169,7 @@ def test_question_cli_freeze_uses_custom_report_root(tmp_path, capsys):
     assert "已冻结 cli-v2/val" in capsys.readouterr().out
 
 
-def test_question_cli_validates_split():
+def test_question_cli_validates_split(bank_text_dir):
     result = subprocess.run(
         [
             sys.executable,
@@ -167,6 +181,8 @@ def test_question_cli_validates_split():
             "validate",
             "--split",
             "val",
+            "--text-dir",
+            str(bank_text_dir),
         ],
         cwd=PROJECT_ROOT,
         capture_output=True,

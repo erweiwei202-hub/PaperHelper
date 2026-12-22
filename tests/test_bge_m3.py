@@ -98,7 +98,9 @@ def test_faiss_ranking_matches_direct_cosine_with_literal_example() -> None:
     assert result["verification"]["max_score_abs_difference"] < 1e-6
 
 
-def test_dev001_smoke_documents_cover_both_facets_and_keep_distractors() -> None:
+def test_dev001_smoke_documents_cover_both_facets_and_keep_distractors(
+    dev001_text_dir,
+) -> None:
     from myagent.bge_smoke import select_smoke_documents
     from myagent.facet_eval import map_evidence
 
@@ -108,8 +110,10 @@ def test_dev001_smoke_documents_cover_both_facets_and_keep_distractors() -> None
         )
     )
     chunks = load_chunk_records()
-    mapped = map_evidence(question, chunks)
-    documents = select_smoke_documents(question, chunks)
+    mapped = map_evidence(question, chunks, text_dir=dev001_text_dir)
+    documents = select_smoke_documents(
+        question, chunks, text_dir=dev001_text_dir
+    )
 
     supports = [item for item in documents if item["role"] == "support"]
     distractors = [item for item in documents if item["role"] == "distractor"]

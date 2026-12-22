@@ -512,6 +512,12 @@ def build_parser() -> ArgumentParser:
         help="题库根目录（只读取所选划分）",
     )
     questions_validate.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录",
+    )
+    questions_validate.add_argument(
         "--report-out", type=Path, default=None, help="可选质量报告输出路径"
     )
     questions_freeze = questions_actions.add_parser(
@@ -528,6 +534,12 @@ def build_parser() -> ArgumentParser:
         type=Path,
         default=Path("data/retrieval"),
         help="题库根目录",
+    )
+    questions_freeze.add_argument(
+        "--text-dir",
+        type=Path,
+        default=DEFAULT_TEXT_DIR,
+        help="论文 TXT 目录",
     )
     questions_freeze.add_argument(
         "--frozen-root",
@@ -1628,6 +1640,11 @@ def build_parser() -> ArgumentParser:
         default=4,
         help="冻结标注版本号",
     )
+    label_freeze_verify.add_argument(
+        "--allow-legacy-split-wording",
+        action="store_true",
+        help="允许精确匹配正式验证集冻结产物中的已知旧文案",
+    )
 
     label_freeze_rescore = label_freeze_actions.add_parser(
         "rescore",
@@ -1949,6 +1966,11 @@ def build_parser() -> ArgumentParser:
         default="dev",
         help="证据阶段：dev 核对十二配置，validation 核对四配置与 P1-D 支持运行",
     )
+    formal_preflight.add_argument(
+        "--allow-non-formal",
+        action="store_true",
+        help="允许用于单元测试或演练的非正式小样本",
+    )
     formal_build = formal_actions.add_parser(
         "build",
         help="生成正式证据包并自检",
@@ -2003,11 +2025,26 @@ def build_parser() -> ArgumentParser:
         action="store_true",
         help="覆盖已存在的非空证据包目录",
     )
+    formal_build.add_argument(
+        "--allow-formal-overwrite",
+        action="store_true",
+        help="显式允许替换已存在的正式证据包",
+    )
+    formal_build.add_argument(
+        "--allow-non-formal",
+        action="store_true",
+        help="允许用于单元测试或演练的非正式小样本",
+    )
     formal_verify = formal_actions.add_parser(
         "verify",
         help="校验证据包文件哈希、全量题数和重放报告 ID",
     )
     formal_verify.add_argument("package_dir", type=Path)
+    formal_verify.add_argument(
+        "--allow-non-formal",
+        action="store_true",
+        help="按非正式小样本校验证据包",
+    )
     formal_replay = formal_actions.add_parser(
         "replay",
         help="仅凭证据包重放统一评分报告",
@@ -2108,6 +2145,11 @@ def build_parser() -> ArgumentParser:
         default=None,
         help="可选：显式指定生成时间；默认沿用已有计划时间或当前 UTC 时间",
     )
+    validation_build.add_argument(
+        "--require-local-text",
+        action="store_true",
+        help="要求本机 reference/corpus/papers/text 存在并完整核对",
+    )
 
     validation_verify = validation_actions.add_parser(
         "verify", help="核对计划字节、摘要、计划 ID、清单与当前输入重建一致性"
@@ -2165,6 +2207,11 @@ def build_parser() -> ArgumentParser:
         type=Path,
         default=PROJECT_ROOT,
         help="语料与配置根目录",
+    )
+    validation_verify.add_argument(
+        "--require-local-text",
+        action="store_true",
+        help="要求本机 reference/corpus/papers/text 存在并完整核对",
     )
 
     validation_build_v2 = validation_actions.add_parser(
@@ -2251,29 +2298,40 @@ def build_parser() -> ArgumentParser:
     validation_build_v2.add_argument(
         "--first-use-path",
         type=Path,
-        default=Path("E:/Myagent/runs/t13/first-use.txt"),
-        help="VAL 首次使用时间记录文件",
+        default=None,
+        help="VAL 首次使用时间记录文件；默认按项目根解析 runs/t13/first-use.txt",
     )
     validation_build_v2.add_argument(
         "--v1-run-root",
-        default="E:/Myagent/runs/t13",
-        help="v1 原始运行根目录",
+        default=None,
+        help="v1 原始运行根目录；默认按项目根解析 runs/t13",
     )
     validation_build_v2.add_argument(
         "--v2-run-root",
-        default="E:/Myagent/runs/t13-v2",
-        help="v2 原始运行根目录",
+        default=None,
+        help="v2 原始运行根目录；默认按项目根解析 runs/t13-v2",
     )
     validation_build_v2.add_argument(
         "--rerank-cache-root",
-        default="E:/Myagent/runs/t13/cache/rerank",
-        help="重排冻结缓存目录",
+        default=None,
+        help="重排冻结缓存目录；默认按项目根解析 runs/t13/cache/rerank",
     )
     validation_build_v2.add_argument(
         "--project-root",
         type=Path,
         default=PROJECT_ROOT,
         help="项目根目录，用于相对路径解析",
+    )
+    validation_build_v2.add_argument(
+        "--source-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="语料与配置根目录，用于 v1 源计划校验",
+    )
+    validation_build_v2.add_argument(
+        "--require-local-text",
+        action="store_true",
+        help="要求本机论文正文存在并完整核对",
     )
     validation_build_v2.add_argument(
         "--skip-source-verify",
@@ -2308,6 +2366,17 @@ def build_parser() -> ArgumentParser:
         type=Path,
         default=PROJECT_ROOT,
         help="项目根目录，用于相对路径解析",
+    )
+    validation_verify_v2.add_argument(
+        "--source-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="语料与配置根目录，用于 v1 源计划校验",
+    )
+    validation_verify_v2.add_argument(
+        "--require-local-text",
+        action="store_true",
+        help="要求本机论文正文存在并完整核对",
     )
     validation_verify_v2.add_argument(
         "--skip-source-verify",
@@ -2418,34 +2487,45 @@ def build_parser() -> ArgumentParser:
     validation_build_v3.add_argument(
         "--first-use-path",
         type=Path,
-        default=Path("E:/Myagent/runs/t13/first-use.txt"),
-        help="VAL 首次使用时间记录文件",
+        default=None,
+        help="VAL 首次使用时间记录文件；默认按项目根解析 runs/t13/first-use.txt",
     )
     validation_build_v3.add_argument(
         "--v1-run-root",
-        default="E:/Myagent/runs/t13",
-        help="v1 原始运行根目录",
+        default=None,
+        help="v1 原始运行根目录；默认按项目根解析 runs/t13",
     )
     validation_build_v3.add_argument(
         "--v2-run-root",
-        default="E:/Myagent/runs/t13-v2",
-        help="v2 原始运行根目录",
+        default=None,
+        help="v2 原始运行根目录；默认按项目根解析 runs/t13-v2",
     )
     validation_build_v3.add_argument(
         "--v3-run-root",
-        default="E:/Myagent/runs/t13-v3",
-        help="v3 原始运行根目录",
+        default=None,
+        help="v3 原始运行根目录；默认按项目根解析 runs/t13-v3",
     )
     validation_build_v3.add_argument(
         "--rerank-cache-root",
-        default="E:/Myagent/runs/t13/cache/rerank",
-        help="重排冻结缓存目录",
+        default=None,
+        help="重排冻结缓存目录；默认按项目根解析 runs/t13/cache/rerank",
     )
     validation_build_v3.add_argument(
         "--project-root",
         type=Path,
         default=PROJECT_ROOT,
         help="项目根目录，用于相对路径解析",
+    )
+    validation_build_v3.add_argument(
+        "--source-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="语料与配置根目录，用于 v2/v1 源计划校验",
+    )
+    validation_build_v3.add_argument(
+        "--require-local-text",
+        action="store_true",
+        help="要求本机论文正文存在并完整核对",
     )
     validation_build_v3.add_argument(
         "--skip-source-verify",
@@ -2480,6 +2560,17 @@ def build_parser() -> ArgumentParser:
         type=Path,
         default=PROJECT_ROOT,
         help="项目根目录，用于相对路径解析",
+    )
+    validation_verify_v3.add_argument(
+        "--source-root",
+        type=Path,
+        default=PROJECT_ROOT,
+        help="语料与配置根目录，用于 v2/v1 源计划校验",
+    )
+    validation_verify_v3.add_argument(
+        "--require-local-text",
+        action="store_true",
+        help="要求本机论文正文存在并完整核对",
     )
     validation_verify_v3.add_argument(
         "--skip-source-verify",
@@ -2771,7 +2862,9 @@ def _run_questions(args: Namespace, parser: ArgumentParser) -> int:
             return 0
         if args.questions_action == "validate":
             report = validate_split(
-                args.split, question_root=args.question_root
+                args.split,
+                question_root=args.question_root,
+                text_dir=args.text_dir,
             )
             if args.report_out is not None:
                 write_json(args.report_out, report)
@@ -2788,10 +2881,13 @@ def _run_questions(args: Namespace, parser: ArgumentParser) -> int:
                 question_root=args.question_root,
                 frozen_root=args.frozen_root,
                 report_root=args.report_root,
+                text_dir=args.text_dir,
             )
             if args.report_out is not None:
                 report = validate_split(
-                    args.split, question_root=args.question_root
+                    args.split,
+                    question_root=args.question_root,
+                    text_dir=args.text_dir,
                 )
                 write_json(
                     args.report_out,
@@ -4326,7 +4422,11 @@ def _run_label_freeze(
             )
             if args.label_freeze_action == "verify":
                 verified = verify_frozen_artifacts(
-                    result, output_root=args.output_root
+                    result,
+                    output_root=args.output_root,
+                    allow_legacy_split_wording=(
+                        args.allow_legacy_split_wording
+                    ),
                 )
                 print(format_freeze_result(result))
                 print(format_verify_result(verified))
@@ -4557,6 +4657,7 @@ def _run_formal_evidence(args: Namespace, parser: ArgumentParser) -> int:
                 question_root=args.question_root,
                 rewrite_run_dir=args.rewrite_run_dir,
                 stage=args.stage,
+                formal=not args.allow_non_formal,
             )
             print(format_preflight(result))
             return 0 if result["ok"] else 1
@@ -4571,6 +4672,8 @@ def _run_formal_evidence(args: Namespace, parser: ArgumentParser) -> int:
                 approvals=args.approvals,
                 stage=args.stage,
                 overwrite=args.overwrite,
+                formal=not args.allow_non_formal,
+                allow_formal_overwrite=args.allow_formal_overwrite,
             )
             print(
                 f"正式证据包：{display_path(Path(built['package_dir']))}"
@@ -4585,7 +4688,10 @@ def _run_formal_evidence(args: Namespace, parser: ArgumentParser) -> int:
             print("证据包自检：通过")
             return 0
         if args.formal_action == "verify":
-            result = verify_formal_evidence(args.package_dir)
+            result = verify_formal_evidence(
+                args.package_dir,
+                formal=not args.allow_non_formal,
+            )
             print(format_formal_verification(result))
             return 0 if result["ok"] else 1
         if args.formal_action == "replay":
@@ -4677,6 +4783,7 @@ def _run_validation_plan(
                 bank_manifest_path=args.bank_manifest,
                 source_root=args.source_root,
                 generated_at=args.generated_at,
+                require_local_text=args.require_local_text,
             )
             print(format_build_result(result))
             return 0
@@ -4689,6 +4796,7 @@ def _run_validation_plan(
                 label_freeze_root=args.label_freeze_root,
                 bank_manifest_path=args.bank_manifest,
                 source_root=args.source_root,
+                require_local_text=args.require_local_text,
             )
             print(format_verify_result(result))
             return 0 if result["ok"] else 1
@@ -4709,6 +4817,8 @@ def _run_validation_plan(
                 v2_run_root=args.v2_run_root,
                 rerank_cache_root=args.rerank_cache_root,
                 project_root=args.project_root,
+                source_root=args.source_root,
+                require_local_text=args.require_local_text,
                 verify_source=not args.skip_source_verify,
             )
             print(format_build_v2_result(result))
@@ -4718,6 +4828,8 @@ def _run_validation_plan(
                 args.plan,
                 manifest_path=args.manifest,
                 project_root=args.project_root,
+                source_root=args.source_root,
+                require_local_text=args.require_local_text,
                 verify_source=not args.skip_source_verify,
             )
             print(format_verify_v2_result(result))
@@ -4742,6 +4854,8 @@ def _run_validation_plan(
                 v3_run_root=args.v3_run_root,
                 rerank_cache_root=args.rerank_cache_root,
                 project_root=args.project_root,
+                source_root=args.source_root,
+                require_local_text=args.require_local_text,
                 verify_source=not args.skip_source_verify,
             )
             print(format_build_v3_result(result))
@@ -4751,6 +4865,8 @@ def _run_validation_plan(
                 args.plan,
                 manifest_path=args.manifest,
                 project_root=args.project_root,
+                source_root=args.source_root,
+                require_local_text=args.require_local_text,
                 verify_source=not args.skip_source_verify,
             )
             print(format_verify_v3_result(result))

@@ -203,6 +203,7 @@ def test_validation_preflight_requires_four_scoring_and_p1_d_support(
         question_root=questions,
         rewrite_run_dir=rewrite,
         stage="validation",
+        formal=False,
     )
     assert preflight["ok"] is True, preflight["errors"]
     assert preflight["stage"] == "validation"
@@ -220,6 +221,7 @@ def test_validation_preflight_requires_four_scoring_and_p1_d_support(
         question_root=questions,
         rewrite_run_dir=rewrite,
         stage="validation",
+        formal=False,
     )
     assert missing_support["ok"] is False
     assert any("P1-D" in error for error in missing_support["errors"])
@@ -244,6 +246,7 @@ def test_validation_evidence_build_verify_and_analysis(tmp_path):
         rewrite_run_dir=rewrite,
         stage="validation",
         overwrite=True,
+        formal=False,
     )
     assert built["verified"] is True
     assert built["question_count"] == 2
@@ -256,7 +259,7 @@ def test_validation_evidence_build_verify_and_analysis(tmp_path):
         run["config_label"] for run in manifest["support_runs"]
     ] == ["P1-D"]
 
-    verification = verify_formal_evidence(package_dir)
+    verification = verify_formal_evidence(package_dir, formal=False)
     assert verification["ok"] is True, verification["errors"]
     assert verification["run_count"] == 4
     assert verification["support_run_count"] == 1
@@ -308,6 +311,7 @@ def test_cli_formal_evidence_validation_analyze_branch(
         rewrite_run_dir=rewrite,
         stage="validation",
         overwrite=True,
+        formal=False,
     )
 
     output = tmp_path / "analysis.json"
@@ -337,9 +341,24 @@ def test_validation_stage_rejects_dev_question_prefix(tmp_path):
         question_root=questions,
         rewrite_run_dir=rewrite,
         stage="validation",
+        formal=False,
     )
     assert preflight["ok"] is False
     assert any(
         "DEV-001" in error and "VAL-" in error
         for error in preflight["errors"]
     )
+
+
+def test_validation_formal_preflight_requires_sixty_questions(tmp_path):
+    from myagent.formal_evidence import inspect_formal_runs
+
+    questions, runs, rewrite = _validation_matrix(tmp_path)
+    preflight = inspect_formal_runs(
+        list(runs.values()),
+        question_root=questions,
+        rewrite_run_dir=rewrite,
+        stage="validation",
+    )
+    assert preflight["ok"] is False
+    assert any("VAL-060" in error for error in preflight["errors"])
