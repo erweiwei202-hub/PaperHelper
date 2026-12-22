@@ -1,0 +1,5555 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-a8de85698f03",
+  "run_version": "a8de85698f0326f9f5dd53542205327d96ff5a7e29794bafa56dcc4b16a639da",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-015",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-015.json",
+  "query": "What is the core contribution of Self-RAG?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-351ff3d9f309/questions/DEV-015.json",
+    "sha256": "9f3cf7b2a2644724e00c85e1f57395f7043be967562857df20901e819753ade6",
+    "run_id": "p2-rewrite-351ff3d9f309",
+    "run_version": "351ff3d9f3098a45105a56f2552bdd9aead75f5792a64b6b2c4d0393274082b5",
+    "question_id": "DEV-015",
+    "question_version": 1,
+    "visible_input_sha256": "769cb148910a1f4bc619c77daad9c23a423e4a3a820b7209f650fc636b72109b",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 238,
+      "line_end": 254,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.031009615384615385,
+      "fusion_score": 0.031009615384615385,
+      "ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.556110680103302,
+        "bm25": 8.757868047612483
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.757868047612483,
+          "raw_bm25": -8.757868047612483
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l172-184:c7200-8200:3bc5408cf815",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 172,
+      "line_end": 184,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "3bc5408cf815e5a509ef3ab4236428d0d8bbaff3de47c41328efe0a9790ed453",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030834914611005692,
+      "fusion_score": 0.030834914611005692,
+      "ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": 0.5748504400253296,
+        "bm25": 8.493860769749682
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.493860769749682,
+          "raw_bm25": -8.493860769749682
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l1019-1038:c33600-34600:17d964094835",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1019,
+      "line_end": 1038,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "17d964094835f1a865e6d8d260e28a622efc26a12956be67e17a739cb5345289",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030330882352941176,
+      "fusion_score": 0.030330882352941176,
+      "ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5325051546096802,
+        "bm25": 9.039077489383002
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.039077489383002,
+          "raw_bm25": -9.039077489383002
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1951-1965:c74400-75400:542e753da885",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1951,
+      "line_end": 1965,
+      "char_start": 74400,
+      "char_end": 75400,
+      "text_sha256": "542e753da885eee3d7764387bd55cfeb43403536359158b30ed1be46a34eb9f3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030158730158730156,
+      "fusion_score": 0.030158730158730156,
+      "ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.527859091758728,
+        "bm25": 9.213663217213787
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.213663217213787,
+          "raw_bm25": -9.213663217213787
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Abstract",
+      "section_heading_line": 13,
+      "line_start": 20,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "a5e6d8fc7831f21f6a82aae7b40253f6da235c1251441023f2f2299fe262fc2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667151212692261,
+        "bm25": 8.36991902806141
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.36991902806141,
+          "raw_bm25": -8.36991902806141
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 250,
+      "line_end": 266,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "7c28ccee0cc97e159bedbdae3543cb2bdd3e775b0f02052b87bc43ee5c7d8430",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029906956136464335,
+      "fusion_score": 0.029906956136464335,
+      "ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.6220543384552002,
+        "bm25": 8.167569683694646
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.167569683694646,
+          "raw_bm25": -8.167569683694646
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1457-1514:c56000-57000:07f1cda5a820",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1457,
+      "line_end": 1514,
+      "char_start": 56000,
+      "char_end": 57000,
+      "text_sha256": "07f1cda5a8207164a3bcaf29ec130a72390d5f4614f487fd82dc1e03f2ab94e4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029236022193768675,
+      "fusion_score": 0.029236022193768675,
+      "ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5268667936325073,
+        "bm25": 8.723431340763621
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.723431340763621,
+          "raw_bm25": -8.723431340763621
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 52,
+      "line_end": 68,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "aa054999da78e136ede4a91b5aad9241e702dca89d9aa4243e7b684fab43bdbe",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.028985507246376812,
+      "fusion_score": 0.028985507246376812,
+      "ranks": {
+        "dense": 9,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.5299364924430847,
+        "bm25": 8.464541220940038
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.464541220940038,
+          "raw_bm25": -8.464541220940038
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 149,
+      "line_end": 166,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "3adc3a63897dff58e9bcd1a6317cf8b04406f0c43a238fe7cf6f8bde78261b45",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5233254432678223,
+        "bm25": 8.694203690297934
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.694203690297934,
+          "raw_bm25": -8.694203690297934
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l468-481:c20800-21800:8e3c43a385fb",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 468,
+      "line_end": 481,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "8e3c43a385fb4b9e9619f295917660246503d1bac9b7912c7eba170a7fbdf6d5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.02667140825035562,
+      "fusion_score": 0.02667140825035562,
+      "ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.013157894736842105
+      },
+      "channel_raw_scores": {
+        "dense": 0.5095862150192261,
+        "bm25": 8.137296457559346
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.137296457559346,
+          "raw_bm25": -8.137296457559346
+        }
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1963-1974:c75200-76200:a695044ff6fa",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1963,
+      "line_end": 1974,
+      "char_start": 75200,
+      "char_end": 76200,
+      "text_sha256": "a695044ff6faade588248a3abc7987b5262b2c6d4d273c02c9c042ec9fe31c25",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.025645240835114255,
+      "fusion_score": 0.025645240835114255,
+      "ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.4993512034416199,
+        "bm25": 7.911556841308628
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.911556841308628,
+          "raw_bm25": -7.911556841308628
+        }
+      },
+      "best_channel_rank": 17
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4340-4381:c129600-130600:476192151cbc",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4340,
+      "line_end": 4381,
+      "char_start": 129600,
+      "char_end": 130600,
+      "text_sha256": "476192151cbc3048938cd715a8ee06dadcd602a14afc0acaa74b378253557fdb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.05494523479115
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.05494523479115,
+          "raw_bm25": -10.05494523479115
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4038,
+      "line_end": 4090,
+      "char_start": 121600,
+      "char_end": 122600,
+      "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.547180351227754
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.547180351227754,
+          "raw_bm25": -9.547180351227754
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l182-211:c8000-9000:65db5efc4c42",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 182,
+      "line_end": 211,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "65db5efc4c42bc5003d0cd6b70cf2006ec062b50a95d8f644dc5e2811547ed39",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5348516702651978,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:6-conclusion:l1089-1106:c38400-39400:0946f8c4d0d0",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1086,
+      "line_start": 1089,
+      "line_end": 1106,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "0946f8c4d0d088ae6eb77fcd68adced125826c2c72ee6149f7814c4969f30a2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5334377884864807,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l1-23:c0-1000:98f90869856e",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 23,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "98f90869856e1aa4e49abe3263eb846a2760fcada705f902ccbd24a01a752381",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5329538583755493,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l9480-9523:c235200-236200:30b75b68f980",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 9480,
+      "line_end": 9523,
+      "char_start": 235200,
+      "char_end": 236200,
+      "text_sha256": "30b75b68f98066eca0e13cb6d03cfb8dc5c7d7773d3d33b9a6f846066f697107",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.428447143631221
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.428447143631221,
+          "raw_bm25": -8.428447143631221
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l43-54:c2400-3400:08b76f6aca88",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 43,
+      "line_end": 54,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "08b76f6aca88d4ab11b984d679d2bfd937284054d2c38c4ebce805d56701f33b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5257809162139893,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l9443-9491:c234400-235400:6646a106928c",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 9443,
+      "line_end": 9491,
+      "char_start": 234400,
+      "char_end": 235400,
+      "text_sha256": "6646a106928c2fd2fde3cba340b4a4fb59bfe5ca3a4422c6504ee2b93d22e10d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.275684403570162
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.275684403570162,
+          "raw_bm25": -8.275684403570162
+        }
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12115-12128:c296800-297800:fdc82a60278e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12115,
+      "line_end": 12128,
+      "char_start": 296800,
+      "char_end": 297800,
+      "text_sha256": "fdc82a60278e07a830af0758f028c62dbc6dcbce88eef4548b231435df53a27e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.0136986301369863,
+      "fusion_score": 0.0136986301369863,
+      "ranks": {
+        "bm25": 13
+      },
+      "source_ranks": {
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.18430689109473
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.18430689109473,
+          "raw_bm25": -8.18430689109473
+        }
+      },
+      "best_channel_rank": 13
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 238,
+      "line_end": 254,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.031009615384615385,
+      "fusion_score": 0.031009615384615385,
+      "ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.556110680103302,
+        "bm25": 8.757868047612483
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.757868047612483,
+          "raw_bm25": -8.757868047612483
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l172-184:c7200-8200:3bc5408cf815",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 172,
+      "line_end": 184,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "3bc5408cf815e5a509ef3ab4236428d0d8bbaff3de47c41328efe0a9790ed453",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030834914611005692,
+      "fusion_score": 0.030834914611005692,
+      "ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": 0.5748504400253296,
+        "bm25": 8.493860769749682
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.493860769749682,
+          "raw_bm25": -8.493860769749682
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l1019-1038:c33600-34600:17d964094835",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1019,
+      "line_end": 1038,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "17d964094835f1a865e6d8d260e28a622efc26a12956be67e17a739cb5345289",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030330882352941176,
+      "fusion_score": 0.030330882352941176,
+      "ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5325051546096802,
+        "bm25": 9.039077489383002
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.039077489383002,
+          "raw_bm25": -9.039077489383002
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1951-1965:c74400-75400:542e753da885",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1951,
+      "line_end": 1965,
+      "char_start": 74400,
+      "char_end": 75400,
+      "text_sha256": "542e753da885eee3d7764387bd55cfeb43403536359158b30ed1be46a34eb9f3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030158730158730156,
+      "fusion_score": 0.030158730158730156,
+      "ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.527859091758728,
+        "bm25": 9.213663217213787
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.213663217213787,
+          "raw_bm25": -9.213663217213787
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Abstract",
+      "section_heading_line": 13,
+      "line_start": 20,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "a5e6d8fc7831f21f6a82aae7b40253f6da235c1251441023f2f2299fe262fc2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667151212692261,
+        "bm25": 8.36991902806141
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.36991902806141,
+          "raw_bm25": -8.36991902806141
+        }
+      },
+      "best_channel_rank": 3
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 238,
+        "line_end": 254,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.031009615384615385,
+        "fusion_score": 0.031009615384615385,
+        "ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.556110680103302,
+          "bm25": 8.757868047612483
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.757868047612483,
+            "raw_bm25": -8.757868047612483
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:1-introduction:l172-184:c7200-8200:3bc5408cf815",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 36,
+        "line_start": 172,
+        "line_end": 184,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "3bc5408cf815e5a509ef3ab4236428d0d8bbaff3de47c41328efe0a9790ed453",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.030834914611005692,
+        "fusion_score": 0.030834914611005692,
+        "ranks": {
+          "dense": 2,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.5748504400253296,
+          "bm25": 8.493860769749682
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.493860769749682,
+            "raw_bm25": -8.493860769749682
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l1019-1038:c33600-34600:17d964094835",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1019,
+        "line_end": 1038,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "17d964094835f1a865e6d8d260e28a622efc26a12956be67e17a739cb5345289",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.030330882352941176,
+        "fusion_score": 0.030330882352941176,
+        "ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5325051546096802,
+          "bm25": 9.039077489383002
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.039077489383002,
+            "raw_bm25": -9.039077489383002
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l1951-1965:c74400-75400:542e753da885",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1951,
+        "line_end": 1965,
+        "char_start": 74400,
+        "char_end": 75400,
+        "text_sha256": "542e753da885eee3d7764387bd55cfeb43403536359158b30ed1be46a34eb9f3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.030158730158730156,
+        "fusion_score": 0.030158730158730156,
+        "ranks": {
+          "dense": 10,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.527859091758728,
+          "bm25": 9.213663217213787
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.213663217213787,
+            "raw_bm25": -9.213663217213787
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Abstract",
+        "section_heading_line": 13,
+        "line_start": 20,
+        "line_end": 33,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "a5e6d8fc7831f21f6a82aae7b40253f6da235c1251441023f2f2299fe262fc2d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.029957522915269395,
+        "fusion_score": 0.029957522915269395,
+        "ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5667151212692261,
+          "bm25": 8.36991902806141
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.36991902806141,
+            "raw_bm25": -8.36991902806141
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 250,
+        "line_end": 266,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "7c28ccee0cc97e159bedbdae3543cb2bdd3e775b0f02052b87bc43ee5c7d8430",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.029906956136464335,
+        "fusion_score": 0.029906956136464335,
+        "ranks": {
+          "dense": 1,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.6220543384552002,
+          "bm25": 8.167569683694646
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.167569683694646,
+            "raw_bm25": -8.167569683694646
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l1457-1514:c56000-57000:07f1cda5a820",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1457,
+        "line_end": 1514,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "07f1cda5a8207164a3bcaf29ec130a72390d5f4614f487fd82dc1e03f2ab94e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.029236022193768675,
+        "fusion_score": 0.029236022193768675,
+        "ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.5268667936325073,
+          "bm25": 8.723431340763621
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.723431340763621,
+            "raw_bm25": -8.723431340763621
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 36,
+        "line_start": 52,
+        "line_end": 68,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "aa054999da78e136ede4a91b5aad9241e702dca89d9aa4243e7b684fab43bdbe",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.028985507246376812,
+        "fusion_score": 0.028985507246376812,
+        "ranks": {
+          "dense": 9,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.5299364924430847,
+          "bm25": 8.464541220940038
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.464541220940038,
+            "raw_bm25": -8.464541220940038
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 36,
+        "line_start": 149,
+        "line_end": 166,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "3adc3a63897dff58e9bcd1a6317cf8b04406f0c43a238fe7cf6f8bde78261b45",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.02862400327131466,
+        "fusion_score": 0.02862400327131466,
+        "ranks": {
+          "dense": 13,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5233254432678223,
+          "bm25": 8.694203690297934
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.694203690297934,
+            "raw_bm25": -8.694203690297934
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l468-481:c20800-21800:8e3c43a385fb",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 468,
+        "line_end": 481,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "8e3c43a385fb4b9e9619f295917660246503d1bac9b7912c7eba170a7fbdf6d5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.02667140825035562,
+        "fusion_score": 0.02667140825035562,
+        "ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.5095862150192261,
+          "bm25": 8.137296457559346
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.137296457559346,
+            "raw_bm25": -8.137296457559346
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l1963-1974:c75200-76200:a695044ff6fa",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1963,
+        "line_end": 1974,
+        "char_start": 75200,
+        "char_end": 76200,
+        "text_sha256": "a695044ff6faade588248a3abc7987b5262b2c6d4d273c02c9c042ec9fe31c25",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.025645240835114255,
+        "fusion_score": 0.025645240835114255,
+        "ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.4993512034416199,
+          "bm25": 7.911556841308628
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.911556841308628,
+            "raw_bm25": -7.911556841308628
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4340-4381:c129600-130600:476192151cbc",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4340,
+        "line_end": 4381,
+        "char_start": 129600,
+        "char_end": 130600,
+        "text_sha256": "476192151cbc3048938cd715a8ee06dadcd602a14afc0acaa74b378253557fdb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.05494523479115
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.05494523479115,
+            "raw_bm25": -10.05494523479115
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4038,
+        "line_end": 4090,
+        "char_start": 121600,
+        "char_end": 122600,
+        "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.547180351227754
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.547180351227754,
+            "raw_bm25": -9.547180351227754
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l182-211:c8000-9000:65db5efc4c42",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 182,
+        "line_end": 211,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "65db5efc4c42bc5003d0cd6b70cf2006ec062b50a95d8f644dc5e2811547ed39",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5348516702651978,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:6-conclusion:l1089-1106:c38400-39400:0946f8c4d0d0",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1086,
+        "line_start": 1089,
+        "line_end": 1106,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "0946f8c4d0d088ae6eb77fcd68adced125826c2c72ee6149f7814c4969f30a2d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5334377884864807,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l1-23:c0-1000:98f90869856e",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 23,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "98f90869856e1aa4e49abe3263eb846a2760fcada705f902ccbd24a01a752381",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5329538583755493,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l9480-9523:c235200-236200:30b75b68f980",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9480,
+        "line_end": 9523,
+        "char_start": 235200,
+        "char_end": 236200,
+        "text_sha256": "30b75b68f98066eca0e13cb6d03cfb8dc5c7d7773d3d33b9a6f846066f697107",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.428447143631221
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.428447143631221,
+            "raw_bm25": -8.428447143631221
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:1-introduction:l43-54:c2400-3400:08b76f6aca88",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 36,
+        "line_start": 43,
+        "line_end": 54,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "08b76f6aca88d4ab11b984d679d2bfd937284054d2c38c4ebce805d56701f33b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5257809162139893,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l9443-9491:c234400-235400:6646a106928c",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9443,
+        "line_end": 9491,
+        "char_start": 234400,
+        "char_end": 235400,
+        "text_sha256": "6646a106928c2fd2fde3cba340b4a4fb59bfe5ca3a4422c6504ee2b93d22e10d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.275684403570162
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.275684403570162,
+            "raw_bm25": -8.275684403570162
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12115-12128:c296800-297800:fdc82a60278e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12115,
+        "line_end": 12128,
+        "char_start": 296800,
+        "char_end": 297800,
+        "text_sha256": "fdc82a60278e07a830af0758f028c62dbc6dcbce88eef4548b231435df53a27e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.18430689109473
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.18430689109473,
+            "raw_bm25": -8.18430689109473
+          }
+        },
+        "best_channel_rank": 13
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 238,
+        "line_end": 254,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.031009615384615385,
+        "fusion_score": 0.031009615384615385,
+        "ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.556110680103302,
+          "bm25": 8.757868047612483
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.757868047612483,
+            "raw_bm25": -8.757868047612483
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:1-introduction:l172-184:c7200-8200:3bc5408cf815",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 36,
+        "line_start": 172,
+        "line_end": 184,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "3bc5408cf815e5a509ef3ab4236428d0d8bbaff3de47c41328efe0a9790ed453",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.030834914611005692,
+        "fusion_score": 0.030834914611005692,
+        "ranks": {
+          "dense": 2,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.5748504400253296,
+          "bm25": 8.493860769749682
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.493860769749682,
+            "raw_bm25": -8.493860769749682
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l1019-1038:c33600-34600:17d964094835",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1019,
+        "line_end": 1038,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "17d964094835f1a865e6d8d260e28a622efc26a12956be67e17a739cb5345289",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.030330882352941176,
+        "fusion_score": 0.030330882352941176,
+        "ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5325051546096802,
+          "bm25": 9.039077489383002
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.039077489383002,
+            "raw_bm25": -9.039077489383002
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l1951-1965:c74400-75400:542e753da885",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1951,
+        "line_end": 1965,
+        "char_start": 74400,
+        "char_end": 75400,
+        "text_sha256": "542e753da885eee3d7764387bd55cfeb43403536359158b30ed1be46a34eb9f3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.030158730158730156,
+        "fusion_score": 0.030158730158730156,
+        "ranks": {
+          "dense": 10,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.527859091758728,
+          "bm25": 9.213663217213787
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.213663217213787,
+            "raw_bm25": -9.213663217213787
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Abstract",
+        "section_heading_line": 13,
+        "line_start": 20,
+        "line_end": 33,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "a5e6d8fc7831f21f6a82aae7b40253f6da235c1251441023f2f2299fe262fc2d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.029957522915269395,
+        "fusion_score": 0.029957522915269395,
+        "ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5667151212692261,
+          "bm25": 8.36991902806141
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.36991902806141,
+            "raw_bm25": -8.36991902806141
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 250,
+        "line_end": 266,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "7c28ccee0cc97e159bedbdae3543cb2bdd3e775b0f02052b87bc43ee5c7d8430",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.029906956136464335,
+        "fusion_score": 0.029906956136464335,
+        "ranks": {
+          "dense": 1,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.6220543384552002,
+          "bm25": 8.167569683694646
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.167569683694646,
+            "raw_bm25": -8.167569683694646
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l1457-1514:c56000-57000:07f1cda5a820",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1457,
+        "line_end": 1514,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "07f1cda5a8207164a3bcaf29ec130a72390d5f4614f487fd82dc1e03f2ab94e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.029236022193768675,
+        "fusion_score": 0.029236022193768675,
+        "ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.5268667936325073,
+          "bm25": 8.723431340763621
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.723431340763621,
+            "raw_bm25": -8.723431340763621
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 36,
+        "line_start": 52,
+        "line_end": 68,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "aa054999da78e136ede4a91b5aad9241e702dca89d9aa4243e7b684fab43bdbe",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.028985507246376812,
+        "fusion_score": 0.028985507246376812,
+        "ranks": {
+          "dense": 9,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.5299364924430847,
+          "bm25": 8.464541220940038
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.464541220940038,
+            "raw_bm25": -8.464541220940038
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 36,
+        "line_start": 149,
+        "line_end": 166,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "3adc3a63897dff58e9bcd1a6317cf8b04406f0c43a238fe7cf6f8bde78261b45",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.02862400327131466,
+        "fusion_score": 0.02862400327131466,
+        "ranks": {
+          "dense": 13,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5233254432678223,
+          "bm25": 8.694203690297934
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.694203690297934,
+            "raw_bm25": -8.694203690297934
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l468-481:c20800-21800:8e3c43a385fb",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 468,
+        "line_end": 481,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "8e3c43a385fb4b9e9619f295917660246503d1bac9b7912c7eba170a7fbdf6d5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.02667140825035562,
+        "fusion_score": 0.02667140825035562,
+        "ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.5095862150192261,
+          "bm25": 8.137296457559346
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.137296457559346,
+            "raw_bm25": -8.137296457559346
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:appendix:l1963-1974:c75200-76200:a695044ff6fa",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1963,
+        "line_end": 1974,
+        "char_start": 75200,
+        "char_end": 76200,
+        "text_sha256": "a695044ff6faade588248a3abc7987b5262b2c6d4d273c02c9c042ec9fe31c25",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.025645240835114255,
+        "fusion_score": 0.025645240835114255,
+        "ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.4993512034416199,
+          "bm25": 7.911556841308628
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.911556841308628,
+            "raw_bm25": -7.911556841308628
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4340-4381:c129600-130600:476192151cbc",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4340,
+        "line_end": 4381,
+        "char_start": 129600,
+        "char_end": 130600,
+        "text_sha256": "476192151cbc3048938cd715a8ee06dadcd602a14afc0acaa74b378253557fdb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.05494523479115
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.05494523479115,
+            "raw_bm25": -10.05494523479115
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4038,
+        "line_end": 4090,
+        "char_start": 121600,
+        "char_end": 122600,
+        "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.547180351227754
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.547180351227754,
+            "raw_bm25": -9.547180351227754
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l182-211:c8000-9000:65db5efc4c42",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 182,
+        "line_end": 211,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "65db5efc4c42bc5003d0cd6b70cf2006ec062b50a95d8f644dc5e2811547ed39",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5348516702651978,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:6-conclusion:l1089-1106:c38400-39400:0946f8c4d0d0",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "6 CONCLUSION",
+        "section_heading_line": 1086,
+        "line_start": 1089,
+        "line_end": 1106,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "0946f8c4d0d088ae6eb77fcd68adced125826c2c72ee6149f7814c4969f30a2d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5334377884864807,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:unknown:l1-23:c0-1000:98f90869856e",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 23,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "98f90869856e1aa4e49abe3263eb846a2760fcada705f902ccbd24a01a752381",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5329538583755493,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l9480-9523:c235200-236200:30b75b68f980",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9480,
+        "line_end": 9523,
+        "char_start": 235200,
+        "char_end": 236200,
+        "text_sha256": "30b75b68f98066eca0e13cb6d03cfb8dc5c7d7773d3d33b9a6f846066f697107",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.428447143631221
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.428447143631221,
+            "raw_bm25": -8.428447143631221
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:1-introduction:l43-54:c2400-3400:08b76f6aca88",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 36,
+        "line_start": 43,
+        "line_end": 54,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "08b76f6aca88d4ab11b984d679d2bfd937284054d2c38c4ebce805d56701f33b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5257809162139893,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l9443-9491:c234400-235400:6646a106928c",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9443,
+        "line_end": 9491,
+        "char_start": 234400,
+        "char_end": 235400,
+        "text_sha256": "6646a106928c2fd2fde3cba340b4a4fb59bfe5ca3a4422c6504ee2b93d22e10d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.275684403570162
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.275684403570162,
+            "raw_bm25": -8.275684403570162
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12115-12128:c296800-297800:fdc82a60278e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12115,
+        "line_end": 12128,
+        "char_start": 296800,
+        "char_end": 297800,
+        "text_sha256": "fdc82a60278e07a830af0758f028c62dbc6dcbce88eef4548b231435df53a27e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.18430689109473
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.18430689109473,
+            "raw_bm25": -8.18430689109473
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:unknown:l30-45:c1600-2600:24a68ccd52ff",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 30,
+        "line_end": 45,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "24a68ccd52ff280501e013a9fbe6f2f28843ea79cd7230665222b53700eead69",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5056194067001343,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l12125-12147:c297600-298600:1f9db3c2b4b2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12125,
+        "line_end": 12147,
+        "char_start": 297600,
+        "char_end": 298600,
+        "text_sha256": "1f9db3c2b4b28f1c2c0b432570749c6e4110704e9f4b6d8ca2530f84e7152b28",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.149881458000825
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.149881458000825,
+            "raw_bm25": -8.149881458000825
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:3-1-problem-formalization-and-overview:l273-303:c12800-13800:ed58d9168166",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+        "section_heading_line": 262,
+        "line_start": 273,
+        "line_end": 303,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "ed58d9168166d3f9592947d3b6b3abc3f505170c5a03da280c950fa29dbdee72",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5038378238677979,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:references:l1645-1656:c52000-53000:4178d993b8c9",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1645,
+        "line_end": 1656,
+        "char_start": 52000,
+        "char_end": 53000,
+        "text_sha256": "4178d993b8c9273c1a660d6ed2596eec701d0fa23ffb41e7e9d11d8ee7c44479",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5008409023284912,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l1522-1537:c57600-58600:c8c151cc0ff7",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1522,
+        "line_end": 1537,
+        "char_start": 57600,
+        "char_end": 58600,
+        "text_sha256": "c8c151cc0ff7eef8e42284afc1347c42e0496eacd8d235f6915522185f6eb0d0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.49998459219932556,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l1932-1953:c73600-74600:41b0739048d3",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1932,
+        "line_end": 1953,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "41b0739048d36e8a33a2489681ea811e6a8e6021f451355a1558f1d195385a0d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.8908709716821015
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.8908709716821015,
+            "raw_bm25": -7.8908709716821015
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:5-2-analysis:l1056-1070:c36000-37000:0ff4a43f12c9",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "5.2 ANALYSIS",
+        "section_heading_line": 1033,
+        "line_start": 1056,
+        "line_end": 1070,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "0ff4a43f12c9e8550874afb41a6464192e98e2d938dd67cea5d7d2186caf019f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.653023991344869
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.653023991344869,
+            "raw_bm25": -7.653023991344869
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:4-1-tasks-and-datasets:l546-558:c24000-25000:41db4dfc1158",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "4.1 TASKS AND DATASETS",
+        "section_heading_line": 544,
+        "line_start": 546,
+        "line_end": 558,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "41db4dfc11589b4be6b79ad4515c74c529e62891c978fd134d25b3cbdbbb5f28",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.49800124764442444,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l1646-1679:c62400-63400:02dd2586f6d3",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1646,
+        "line_end": 1679,
+        "char_start": 62400,
+        "char_end": 63400,
+        "text_sha256": "02dd2586f6d37df95c1c27f0580dee917fb10251cec29ca4fa297b193de2c7f8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.650806586963789
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.650806586963789,
+            "raw_bm25": -7.650806586963789
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:unknown:l30-45:c1600-2600:24a68ccd52ff",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 30,
+        "line_end": 45,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "24a68ccd52ff280501e013a9fbe6f2f28843ea79cd7230665222b53700eead69",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5056194067001343,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l12125-12147:c297600-298600:1f9db3c2b4b2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12125,
+        "line_end": 12147,
+        "char_start": 297600,
+        "char_end": 298600,
+        "text_sha256": "1f9db3c2b4b28f1c2c0b432570749c6e4110704e9f4b6d8ca2530f84e7152b28",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.149881458000825
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.149881458000825,
+            "raw_bm25": -8.149881458000825
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:3-1-problem-formalization-and-overview:l273-303:c12800-13800:ed58d9168166",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+        "section_heading_line": 262,
+        "line_start": 273,
+        "line_end": 303,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "ed58d9168166d3f9592947d3b6b3abc3f505170c5a03da280c950fa29dbdee72",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5038378238677979,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:references:l1645-1656:c52000-53000:4178d993b8c9",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1645,
+        "line_end": 1656,
+        "char_start": 52000,
+        "char_end": 53000,
+        "text_sha256": "4178d993b8c9273c1a660d6ed2596eec701d0fa23ffb41e7e9d11d8ee7c44479",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5008409023284912,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l1522-1537:c57600-58600:c8c151cc0ff7",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1522,
+        "line_end": 1537,
+        "char_start": 57600,
+        "char_end": 58600,
+        "text_sha256": "c8c151cc0ff7eef8e42284afc1347c42e0496eacd8d235f6915522185f6eb0d0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.49998459219932556,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l1932-1953:c73600-74600:41b0739048d3",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1932,
+        "line_end": 1953,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "41b0739048d36e8a33a2489681ea811e6a8e6021f451355a1558f1d195385a0d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.8908709716821015
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.8908709716821015,
+            "raw_bm25": -7.8908709716821015
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:5-2-analysis:l1056-1070:c36000-37000:0ff4a43f12c9",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "5.2 ANALYSIS",
+        "section_heading_line": 1033,
+        "line_start": 1056,
+        "line_end": 1070,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "0ff4a43f12c9e8550874afb41a6464192e98e2d938dd67cea5d7d2186caf019f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.653023991344869
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.653023991344869,
+            "raw_bm25": -7.653023991344869
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:4-1-tasks-and-datasets:l546-558:c24000-25000:41db4dfc1158",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "4.1 TASKS AND DATASETS",
+        "section_heading_line": 544,
+        "line_start": 546,
+        "line_end": 558,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "41db4dfc11589b4be6b79ad4515c74c529e62891c978fd134d25b3cbdbbb5f28",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.49800124764442444,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l1646-1679:c62400-63400:02dd2586f6d3",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1646,
+        "line_end": 1679,
+        "char_start": 62400,
+        "char_end": 63400,
+        "text_sha256": "02dd2586f6d37df95c1c27f0580dee917fb10251cec29ca4fa297b193de2c7f8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.650806586963789
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.650806586963789,
+            "raw_bm25": -7.650806586963789
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 94.7455
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 647.9512
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "is",
+      "the",
+      "core",
+      "contribution",
+      "of",
+      "self",
+      "rag"
+    ],
+    "fts_query": "\"what\" OR \"is\" OR \"the\" OR \"core\" OR \"contribution\" OR \"of\" OR \"self\" OR \"rag\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.11020000238204375,
+    "query_encode_ms": 91.70929999527289,
+    "dense_search_ms": 2.506199998606462,
+    "total_query_ms": 742.7445,
+    "bm25_search_ms": 647.9512,
+    "fusion_ms": 0.3874,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.1494
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 5719.7472999978345,
+    "index_load_ms": 127.99359999917215,
+    "model_load_ms": 9535.231300003943,
+    "total_load_ms": 15386.427700002969
+  },
+  "elapsed_ms": 745.0561,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-a1ac933bdb7c",
+  "source_run_version": "a1ac933bdb7c2eeeb41c58db964c61c3bff99f5db757e410310bff4d96f663d9",
+  "source_result_sha256": "b5e036240e26c074dd7efd8427bed21bbe0d6d0cfe72d6c68de8671070455a2a",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 250,
+      "line_end": 266,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "7c28ccee0cc97e159bedbdae3543cb2bdd3e775b0f02052b87bc43ee5c7d8430",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029906956136464335,
+      "fusion_score": 0.029906956136464335,
+      "ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.6220543384552002,
+        "bm25": 8.167569683694646
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.167569683694646,
+          "raw_bm25": -8.167569683694646
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 6,
+      "rerank_score": 0.4320142865180969,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Abstract",
+      "section_heading_line": 13,
+      "line_start": 20,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "a5e6d8fc7831f21f6a82aae7b40253f6da235c1251441023f2f2299fe262fc2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667151212692261,
+        "bm25": 8.36991902806141
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.36991902806141,
+          "raw_bm25": -8.36991902806141
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": 0.035361990332603455,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 149,
+      "line_end": 166,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "3adc3a63897dff58e9bcd1a6317cf8b04406f0c43a238fe7cf6f8bde78261b45",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5233254432678223,
+        "bm25": 8.694203690297934
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.694203690297934,
+          "raw_bm25": -8.694203690297934
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 9,
+      "rerank_score": -0.27191564440727234,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 238,
+      "line_end": 254,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.031009615384615385,
+      "fusion_score": 0.031009615384615385,
+      "ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.556110680103302,
+        "bm25": 8.757868047612483
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.757868047612483,
+          "raw_bm25": -8.757868047612483
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 1,
+      "rerank_score": -0.3027935326099396,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:6-conclusion:l1089-1106:c38400-39400:0946f8c4d0d0",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1086,
+      "line_start": 1089,
+      "line_end": 1106,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "0946f8c4d0d088ae6eb77fcd68adced125826c2c72ee6149f7814c4969f30a2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5334377884864807,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 15,
+      "rerank_score": -0.7755453586578369,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l172-184:c7200-8200:3bc5408cf815",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 172,
+      "line_end": 184,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "3bc5408cf815e5a509ef3ab4236428d0d8bbaff3de47c41328efe0a9790ed453",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030834914611005692,
+      "fusion_score": 0.030834914611005692,
+      "ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": 0.5748504400253296,
+        "bm25": 8.493860769749682
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.493860769749682,
+          "raw_bm25": -8.493860769749682
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": -0.807260274887085,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l43-54:c2400-3400:08b76f6aca88",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 43,
+      "line_end": 54,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "08b76f6aca88d4ab11b984d679d2bfd937284054d2c38c4ebce805d56701f33b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5257809162139893,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12,
+      "original_rank": 18,
+      "rerank_score": -0.8194036483764648,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l1-23:c0-1000:98f90869856e",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 23,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "98f90869856e1aa4e49abe3263eb846a2760fcada705f902ccbd24a01a752381",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5329538583755493,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 16,
+      "rerank_score": -0.9729301333427429,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1457-1514:c56000-57000:07f1cda5a820",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1457,
+      "line_end": 1514,
+      "char_start": 56000,
+      "char_end": 57000,
+      "text_sha256": "07f1cda5a8207164a3bcaf29ec130a72390d5f4614f487fd82dc1e03f2ab94e4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029236022193768675,
+      "fusion_score": 0.029236022193768675,
+      "ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5268667936325073,
+        "bm25": 8.723431340763621
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.723431340763621,
+          "raw_bm25": -8.723431340763621
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 7,
+      "rerank_score": -1.0671864748001099,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 52,
+      "line_end": 68,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "aa054999da78e136ede4a91b5aad9241e702dca89d9aa4243e7b684fab43bdbe",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.028985507246376812,
+      "fusion_score": 0.028985507246376812,
+      "ranks": {
+        "dense": 9,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.5299364924430847,
+        "bm25": 8.464541220940038
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.464541220940038,
+          "raw_bm25": -8.464541220940038
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 8,
+      "rerank_score": -1.1499096155166626,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l468-481:c20800-21800:8e3c43a385fb",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 468,
+      "line_end": 481,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "8e3c43a385fb4b9e9619f295917660246503d1bac9b7912c7eba170a7fbdf6d5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.02667140825035562,
+      "fusion_score": 0.02667140825035562,
+      "ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 16
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.013157894736842105
+      },
+      "channel_raw_scores": {
+        "dense": 0.5095862150192261,
+        "bm25": 8.137296457559346
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.137296457559346,
+          "raw_bm25": -8.137296457559346
+        }
+      },
+      "best_channel_rank": 14,
+      "original_rank": 10,
+      "rerank_score": -1.1830604076385498,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l182-211:c8000-9000:65db5efc4c42",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 182,
+      "line_end": 211,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "65db5efc4c42bc5003d0cd6b70cf2006ec062b50a95d8f644dc5e2811547ed39",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5348516702651978,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 14,
+      "rerank_score": -1.4812288284301758,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l1019-1038:c33600-34600:17d964094835",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1019,
+      "line_end": 1038,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "17d964094835f1a865e6d8d260e28a622efc26a12956be67e17a739cb5345289",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030330882352941176,
+      "fusion_score": 0.030330882352941176,
+      "ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5325051546096802,
+        "bm25": 9.039077489383002
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.039077489383002,
+          "raw_bm25": -9.039077489383002
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 3,
+      "rerank_score": -2.071558952331543,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1951-1965:c74400-75400:542e753da885",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1951,
+      "line_end": 1965,
+      "char_start": 74400,
+      "char_end": 75400,
+      "text_sha256": "542e753da885eee3d7764387bd55cfeb43403536359158b30ed1be46a34eb9f3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.030158730158730156,
+      "fusion_score": 0.030158730158730156,
+      "ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.527859091758728,
+        "bm25": 9.213663217213787
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.213663217213787,
+          "raw_bm25": -9.213663217213787
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 4,
+      "rerank_score": -2.8364696502685547,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:appendix:l1963-1974:c75200-76200:a695044ff6fa",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Appendix",
+      "section_heading_line": 1450,
+      "line_start": 1963,
+      "line_end": 1974,
+      "char_start": 75200,
+      "char_end": 76200,
+      "text_sha256": "a695044ff6faade588248a3abc7987b5262b2c6d4d273c02c9c042ec9fe31c25",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.025645240835114255,
+      "fusion_score": 0.025645240835114255,
+      "ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.4993512034416199,
+        "bm25": 7.911556841308628
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.911556841308628,
+          "raw_bm25": -7.911556841308628
+        }
+      },
+      "best_channel_rank": 17,
+      "original_rank": 11,
+      "rerank_score": -3.264766216278076,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4038,
+      "line_end": 4090,
+      "char_start": 121600,
+      "char_end": 122600,
+      "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.547180351227754
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.547180351227754,
+          "raw_bm25": -9.547180351227754
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 13,
+      "rerank_score": -7.874666213989258,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12115-12128:c296800-297800:fdc82a60278e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12115,
+      "line_end": 12128,
+      "char_start": 296800,
+      "char_end": 297800,
+      "text_sha256": "fdc82a60278e07a830af0758f028c62dbc6dcbce88eef4548b231435df53a27e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.0136986301369863,
+      "fusion_score": 0.0136986301369863,
+      "ranks": {
+        "bm25": 13
+      },
+      "source_ranks": {
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.18430689109473
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.18430689109473,
+          "raw_bm25": -8.18430689109473
+        }
+      },
+      "best_channel_rank": 13,
+      "original_rank": 20,
+      "rerank_score": -7.974122524261475,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4340-4381:c129600-130600:476192151cbc",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4340,
+      "line_end": 4381,
+      "char_start": 129600,
+      "char_end": 130600,
+      "text_sha256": "476192151cbc3048938cd715a8ee06dadcd602a14afc0acaa74b378253557fdb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.05494523479115
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.05494523479115,
+          "raw_bm25": -10.05494523479115
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 12,
+      "rerank_score": -8.249604225158691,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l9480-9523:c235200-236200:30b75b68f980",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 9480,
+      "line_end": 9523,
+      "char_start": 235200,
+      "char_end": 236200,
+      "text_sha256": "30b75b68f98066eca0e13cb6d03cfb8dc5c7d7773d3d33b9a6f846066f697107",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.428447143631221
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.428447143631221,
+          "raw_bm25": -8.428447143631221
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 17,
+      "rerank_score": -10.811506271362305,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l9443-9491:c234400-235400:6646a106928c",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 9443,
+      "line_end": 9491,
+      "char_start": 234400,
+      "char_end": 235400,
+      "text_sha256": "6646a106928c2fd2fde3cba340b4a4fb59bfe5ca3a4422c6504ee2b93d22e10d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.275684403570162
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.275684403570162,
+          "raw_bm25": -8.275684403570162
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 19,
+      "rerank_score": -10.850602149963379,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 250,
+      "line_end": 266,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "7c28ccee0cc97e159bedbdae3543cb2bdd3e775b0f02052b87bc43ee5c7d8430",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029906956136464335,
+      "fusion_score": 0.029906956136464335,
+      "ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.6220543384552002,
+        "bm25": 8.167569683694646
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.167569683694646,
+          "raw_bm25": -8.167569683694646
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 6,
+      "rerank_score": 0.4320142865180969,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Abstract",
+      "section_heading_line": 13,
+      "line_start": 20,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "a5e6d8fc7831f21f6a82aae7b40253f6da235c1251441023f2f2299fe262fc2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667151212692261,
+        "bm25": 8.36991902806141
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.36991902806141,
+          "raw_bm25": -8.36991902806141
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": 0.035361990332603455,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 149,
+      "line_end": 166,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "3adc3a63897dff58e9bcd1a6317cf8b04406f0c43a238fe7cf6f8bde78261b45",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5233254432678223,
+        "bm25": 8.694203690297934
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.694203690297934,
+          "raw_bm25": -8.694203690297934
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 9,
+      "rerank_score": -0.27191564440727234,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 238,
+      "line_end": 254,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.031009615384615385,
+      "fusion_score": 0.031009615384615385,
+      "ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.556110680103302,
+        "bm25": 8.757868047612483
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.757868047612483,
+          "raw_bm25": -8.757868047612483
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 1,
+      "rerank_score": -0.3027935326099396,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:6-conclusion:l1089-1106:c38400-39400:0946f8c4d0d0",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1086,
+      "line_start": 1089,
+      "line_end": 1106,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "0946f8c4d0d088ae6eb77fcd68adced125826c2c72ee6149f7814c4969f30a2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5334377884864807,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 15,
+      "rerank_score": -0.7755453586578369,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 250,
+      "line_end": 266,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "7c28ccee0cc97e159bedbdae3543cb2bdd3e775b0f02052b87bc43ee5c7d8430",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029906956136464335,
+      "fusion_score": 0.029906956136464335,
+      "ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.6220543384552002,
+        "bm25": 8.167569683694646
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.167569683694646,
+          "raw_bm25": -8.167569683694646
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 6,
+      "rerank_score": 0.4320142865180969,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Abstract",
+      "section_heading_line": 13,
+      "line_start": 20,
+      "line_end": 33,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "a5e6d8fc7831f21f6a82aae7b40253f6da235c1251441023f2f2299fe262fc2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667151212692261,
+        "bm25": 8.36991902806141
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.36991902806141,
+          "raw_bm25": -8.36991902806141
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": 0.035361990332603455,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 36,
+      "line_start": 149,
+      "line_end": 166,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "3adc3a63897dff58e9bcd1a6317cf8b04406f0c43a238fe7cf6f8bde78261b45",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.02862400327131466,
+      "fusion_score": 0.02862400327131466,
+      "ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5233254432678223,
+        "bm25": 8.694203690297934
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.694203690297934,
+          "raw_bm25": -8.694203690297934
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 9,
+      "rerank_score": -0.27191564440727234,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 238,
+      "line_end": 254,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "f014798e002547ba4f4dee23f85ca11d4b58df0147f667f76874854e8412e21c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.031009615384615385,
+      "fusion_score": 0.031009615384615385,
+      "ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.556110680103302,
+        "bm25": 8.757868047612483
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.757868047612483,
+          "raw_bm25": -8.757868047612483
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 1,
+      "rerank_score": -0.3027935326099396,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:6-conclusion:l1089-1106:c38400-39400:0946f8c4d0d0",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "6 CONCLUSION",
+      "section_heading_line": 1086,
+      "line_start": 1089,
+      "line_end": 1106,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "0946f8c4d0d088ae6eb77fcd68adced125826c2c72ee6149f7814c4969f30a2d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5334377884864807,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 15,
+      "rerank_score": -0.7755453586578369,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.1494,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+      "selfrag:1-introduction:l172-184:c7200-8200:3bc5408cf815",
+      "selfrag:unknown:l1019-1038:c33600-34600:17d964094835",
+      "selfrag:appendix:l1951-1965:c74400-75400:542e753da885",
+      "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+      "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9",
+      "selfrag:appendix:l1457-1514:c56000-57000:07f1cda5a820",
+      "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+      "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+      "selfrag:unknown:l468-481:c20800-21800:8e3c43a385fb",
+      "selfrag:appendix:l1963-1974:c75200-76200:a695044ff6fa",
+      "swebench:appendix:l4340-4381:c129600-130600:476192151cbc",
+      "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+      "selfrag:unknown:l182-211:c8000-9000:65db5efc4c42",
+      "selfrag:6-conclusion:l1089-1106:c38400-39400:0946f8c4d0d0",
+      "selfrag:unknown:l1-23:c0-1000:98f90869856e",
+      "sweagent:appendix:l9480-9523:c235200-236200:30b75b68f980",
+      "selfrag:1-introduction:l43-54:c2400-3400:08b76f6aca88",
+      "sweagent:appendix:l9443-9491:c234400-235400:6646a106928c",
+      "sweagent:appendix:l12115-12128:c296800-297800:fdc82a60278e"
+    ],
+    "reranked_candidate_ids": [
+      "selfrag:unknown:l250-266:c11200-12200:7c28ccee0cc9",
+      "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831",
+      "selfrag:1-introduction:l149-166:c5600-6600:3adc3a63897d",
+      "selfrag:unknown:l238-254:c10400-11400:f014798e0025",
+      "selfrag:6-conclusion:l1089-1106:c38400-39400:0946f8c4d0d0",
+      "selfrag:1-introduction:l172-184:c7200-8200:3bc5408cf815",
+      "selfrag:1-introduction:l43-54:c2400-3400:08b76f6aca88",
+      "selfrag:unknown:l1-23:c0-1000:98f90869856e",
+      "selfrag:appendix:l1457-1514:c56000-57000:07f1cda5a820",
+      "selfrag:1-introduction:l52-68:c3200-4200:aa054999da78",
+      "selfrag:unknown:l468-481:c20800-21800:8e3c43a385fb",
+      "selfrag:unknown:l182-211:c8000-9000:65db5efc4c42",
+      "selfrag:unknown:l1019-1038:c33600-34600:17d964094835",
+      "selfrag:appendix:l1951-1965:c74400-75400:542e753da885",
+      "selfrag:appendix:l1963-1974:c75200-76200:a695044ff6fa",
+      "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+      "sweagent:appendix:l12115-12128:c296800-297800:fdc82a60278e",
+      "swebench:appendix:l4340-4381:c129600-130600:476192151cbc",
+      "sweagent:appendix:l9480-9523:c235200-236200:30b75b68f980",
+      "sweagent:appendix:l9443-9491:c234400-235400:6646a106928c"
+    ],
+    "candidate_snapshot_sha256": "0172ee42061ad12f23cdb8c191cf1fc644f51afe681436c981f33e0989341b2c"
+  }
+}

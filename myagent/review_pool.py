@@ -97,6 +97,14 @@ def _question_files(question_root: Path) -> list[Path]:
     root = Path(question_root)
     if not root.is_dir():
         raise FileNotFoundError(f"题库目录不存在：{root}")
+    direct_files = [
+        path
+        for split_dir in (root / "dev", root / "val")
+        if split_dir.is_dir()
+        for path in sorted(split_dir.glob("*.json"))
+    ]
+    if direct_files:
+        return direct_files
     return [
         path
         for path in sorted(root.rglob("*.json"))

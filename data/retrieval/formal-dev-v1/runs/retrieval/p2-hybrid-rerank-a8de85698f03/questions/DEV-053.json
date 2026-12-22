@@ -1,0 +1,6046 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-a8de85698f03",
+  "run_version": "a8de85698f0326f9f5dd53542205327d96ff5a7e29794bafa56dcc4b16a639da",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-053",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-053.json",
+  "query": "What are the different core contributions of AgentBoard and WebArena as intellectuals?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-351ff3d9f309/questions/DEV-053.json",
+    "sha256": "2881684aef1e57761367fd3f7827a5c6974658240fa4d17e5ba1d47ba568bc37",
+    "run_id": "p2-rewrite-351ff3d9f309",
+    "run_version": "351ff3d9f3098a45105a56f2552bdd9aead75f5792a64b6b2c4d0393274082b5",
+    "question_id": "DEV-053",
+    "question_version": 1,
+    "visible_input_sha256": "2b37bbe9760a71e426b6396978243b9a3f92de72db0c99976c9514e12b5c4a12",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2010,
+      "line_end": 2035,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "73646d75df21d7344c9215cca708e70b437f0f947680d2d5578c534450c193be",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6202938556671143,
+        "bm25": 16.530899111446217
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.530899111446217,
+          "raw_bm25": -16.530899111446217
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "1 Introduction",
+      "section_heading_line": 31,
+      "line_start": 139,
+      "line_end": 156,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.029138513513513514,
+      "fusion_score": 0.029138513513513514,
+      "ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5437743067741394,
+        "bm25": 10.283529358331819
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.283529358331819,
+          "raw_bm25": -10.283529358331819
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 192,
+      "line_end": 234,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "9a50912f2e6d9873a3a8c849351448ceeb2854ad52a4c5041693d0350eedae88",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.028258706467661692,
+      "fusion_score": 0.028258706467661692,
+      "ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5422468781471252,
+        "bm25": 9.604796735787914
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.604796735787914,
+          "raw_bm25": -9.604796735787914
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:6-conclusion:l1243-1265:c44000-45000:6f34acabce91",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "6 Conclusion",
+      "section_heading_line": 1199,
+      "line_start": 1243,
+      "line_end": 1265,
+      "char_start": 44000,
+      "char_end": 45000,
+      "text_sha256": "6f34acabce91b94545322f436a7b9b0847b4b73c7548fed8645507944c754e23",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.02651914295749912,
+      "fusion_score": 0.02651914295749912,
+      "ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.537514328956604,
+        "bm25": 8.497385896951172
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.497385896951172,
+          "raw_bm25": -8.497385896951172
+        }
+      },
+      "best_channel_rank": 13
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5815131664276123,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:6-conclusion:l1204-1228:c42400-43400:f9ccb4185848",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "6 Conclusion",
+      "section_heading_line": 1199,
+      "line_start": 1204,
+      "line_end": 1228,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "f9ccb4185848aa7cc828623f4e2021e163c14b63c09c74e62a8a716a8c09fa16",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.107119526306185
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.107119526306185,
+          "raw_bm25": -12.107119526306185
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2056,
+      "line_end": 2073,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.333103026680188
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.333103026680188,
+          "raw_bm25": -10.333103026680188
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 123,
+      "line_end": 135,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5791352391242981,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l1-26:c0-1000:9074dccf7ae4",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 26,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "9074dccf7ae4ec028b4f8df4e3e66b670967413a2f67d30bc4e0cf14e26ae482",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5771375894546509,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:1-introduction:l517-528:c13600-14600:e4b8a2d9913e",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 470,
+      "line_start": 517,
+      "line_end": 528,
+      "char_start": 13600,
+      "char_end": 14600,
+      "text_sha256": "e4b8a2d9913e476a204633b2565bac3d8858b0f12215777e70731522cf3b6ce9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.004215806236363
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.004215806236363,
+          "raw_bm25": -10.004215806236363
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "References",
+      "section_heading_line": 1327,
+      "line_start": 1617,
+      "line_end": 1640,
+      "char_start": 56000,
+      "char_end": 57000,
+      "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5680713653564453,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l270-327:c8000-9000:886c36d52c60",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 270,
+      "line_end": 327,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "886c36d52c6080ddbf6fd325b3353e5e43db6e52e2e318b1fc4ecbbdf02ae142",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667780637741089,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.675222570456501
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.675222570456501,
+          "raw_bm25": -9.675222570456501
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 167,
+      "line_end": 190,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "4bd894da1d8f4130947bcbc1a77368ec9e0128a23bf93ee15c5491fb47516144",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5613406300544739,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4038,
+      "line_end": 4090,
+      "char_start": 121600,
+      "char_end": 122600,
+      "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.547181333754885
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.547181333754885,
+          "raw_bm25": -9.547181333754885
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "2 Related Works",
+      "section_heading_line": 172,
+      "line_start": 201,
+      "line_end": 224,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "879a8aebec8001cc0a62e2f5d9db5d691179e55139580e5c46af83f09db996a4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5591309070587158,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 1689,
+      "line_end": 1717,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "6271727d6a6d6ce35d7ecd0748b9d8aa0cf5b2829ee2236a6ee37b0df0c737db",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.359491064101665
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.359491064101665,
+          "raw_bm25": -9.359491064101665
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5571240186691284,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:3-1-environments:l635-722:c22400-23400:2cba4b0b4a4e",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "3.1 Environments",
+      "section_heading_line": 609,
+      "line_start": 635,
+      "line_end": 722,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "2cba4b0b4a4e457eed511b843fdec4db9b47712d73587b4640671564336cc5f3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.172222185710549
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.172222185710549,
+          "raw_bm25": -9.172222185710549
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1187,
+      "line_end": 1212,
+      "char_start": 41600,
+      "char_end": 42600,
+      "text_sha256": "fd71b6d79a0c5686328e29f397a420ca6b5a523e920633b3538f8639a53c9788",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5515729188919067,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2010,
+      "line_end": 2035,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "73646d75df21d7344c9215cca708e70b437f0f947680d2d5578c534450c193be",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6202938556671143,
+        "bm25": 16.530899111446217
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.530899111446217,
+          "raw_bm25": -16.530899111446217
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "1 Introduction",
+      "section_heading_line": 31,
+      "line_start": 139,
+      "line_end": 156,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.029138513513513514,
+      "fusion_score": 0.029138513513513514,
+      "ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5437743067741394,
+        "bm25": 10.283529358331819
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.283529358331819,
+          "raw_bm25": -10.283529358331819
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 192,
+      "line_end": 234,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "9a50912f2e6d9873a3a8c849351448ceeb2854ad52a4c5041693d0350eedae88",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.028258706467661692,
+      "fusion_score": 0.028258706467661692,
+      "ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5422468781471252,
+        "bm25": 9.604796735787914
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.604796735787914,
+          "raw_bm25": -9.604796735787914
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:6-conclusion:l1243-1265:c44000-45000:6f34acabce91",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "6 Conclusion",
+      "section_heading_line": 1199,
+      "line_start": 1243,
+      "line_end": 1265,
+      "char_start": 44000,
+      "char_end": 45000,
+      "text_sha256": "6f34acabce91b94545322f436a7b9b0847b4b73c7548fed8645507944c754e23",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.02651914295749912,
+      "fusion_score": 0.02651914295749912,
+      "ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.537514328956604,
+        "bm25": 8.497385896951172
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.497385896951172,
+          "raw_bm25": -8.497385896951172
+        }
+      },
+      "best_channel_rank": 13
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5815131664276123,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2010,
+        "line_end": 2035,
+        "char_start": 59200,
+        "char_end": 60200,
+        "text_sha256": "73646d75df21d7344c9215cca708e70b437f0f947680d2d5578c534450c193be",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.03278688524590164,
+        "fusion_score": 0.03278688524590164,
+        "ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6202938556671143,
+          "bm25": 16.530899111446217
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.530899111446217,
+            "raw_bm25": -16.530899111446217
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 139,
+        "line_end": 156,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.029138513513513514,
+        "fusion_score": 0.029138513513513514,
+        "ranks": {
+          "dense": 14,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5437743067741394,
+          "bm25": 10.283529358331819
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.283529358331819,
+            "raw_bm25": -10.283529358331819
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 45,
+        "line_start": 192,
+        "line_end": 234,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "9a50912f2e6d9873a3a8c849351448ceeb2854ad52a4c5041693d0350eedae88",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.028258706467661692,
+        "fusion_score": 0.028258706467661692,
+        "ranks": {
+          "dense": 15,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5422468781471252,
+          "bm25": 9.604796735787914
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.604796735787914,
+            "raw_bm25": -9.604796735787914
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:6-conclusion:l1243-1265:c44000-45000:6f34acabce91",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "6 Conclusion",
+        "section_heading_line": 1199,
+        "line_start": 1243,
+        "line_end": 1265,
+        "char_start": 44000,
+        "char_end": 45000,
+        "text_sha256": "6f34acabce91b94545322f436a7b9b0847b4b73c7548fed8645507944c754e23",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.02651914295749912,
+        "fusion_score": 0.02651914295749912,
+        "ranks": {
+          "dense": 18,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 18,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.537514328956604,
+          "bm25": 8.497385896951172
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.497385896951172,
+            "raw_bm25": -8.497385896951172
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 64,
+        "line_end": 116,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5815131664276123,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:6-conclusion:l1204-1228:c42400-43400:f9ccb4185848",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "6 Conclusion",
+        "section_heading_line": 1199,
+        "line_start": 1204,
+        "line_end": 1228,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "f9ccb4185848aa7cc828623f4e2021e163c14b63c09c74e62a8a716a8c09fa16",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.107119526306185
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.107119526306185,
+            "raw_bm25": -12.107119526306185
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2056,
+        "line_end": 2073,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.333103026680188
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.333103026680188,
+            "raw_bm25": -10.333103026680188
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 123,
+        "line_end": 135,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5791352391242981,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l1-26:c0-1000:9074dccf7ae4",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 26,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "9074dccf7ae4ec028b4f8df4e3e66b670967413a2f67d30bc4e0cf14e26ae482",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5771375894546509,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:1-introduction:l517-528:c13600-14600:e4b8a2d9913e",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 517,
+        "line_end": 528,
+        "char_start": 13600,
+        "char_end": 14600,
+        "text_sha256": "e4b8a2d9913e476a204633b2565bac3d8858b0f12215777e70731522cf3b6ce9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.004215806236363
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.004215806236363,
+            "raw_bm25": -10.004215806236363
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "References",
+        "section_heading_line": 1327,
+        "line_start": 1617,
+        "line_end": 1640,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5680713653564453,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:1-introduction:l270-327:c8000-9000:886c36d52c60",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 45,
+        "line_start": 270,
+        "line_end": 327,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "886c36d52c6080ddbf6fd325b3353e5e43db6e52e2e318b1fc4ecbbdf02ae142",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5667780637741089,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "8 ETHICS STATEMENT",
+        "section_heading_line": 1081,
+        "line_start": 1084,
+        "line_end": 1094,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.675222570456501
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.675222570456501,
+            "raw_bm25": -9.675222570456501
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 167,
+        "line_end": 190,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "4bd894da1d8f4130947bcbc1a77368ec9e0128a23bf93ee15c5491fb47516144",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5613406300544739,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4038,
+        "line_end": 4090,
+        "char_start": 121600,
+        "char_end": 122600,
+        "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.547181333754885
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.547181333754885,
+            "raw_bm25": -9.547181333754885
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 201,
+        "line_end": 224,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "879a8aebec8001cc0a62e2f5d9db5d691179e55139580e5c46af83f09db996a4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5591309070587158,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 1689,
+        "line_end": 1717,
+        "char_start": 55200,
+        "char_end": 56200,
+        "text_sha256": "6271727d6a6d6ce35d7ecd0748b9d8aa0cf5b2829ee2236a6ee37b0df0c737db",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.359491064101665
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.359491064101665,
+            "raw_bm25": -9.359491064101665
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 913,
+        "line_end": 934,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5571240186691284,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:3-1-environments:l635-722:c22400-23400:2cba4b0b4a4e",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "3.1 Environments",
+        "section_heading_line": 609,
+        "line_start": 635,
+        "line_end": 722,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "2cba4b0b4a4e457eed511b843fdec4db9b47712d73587b4640671564336cc5f3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.172222185710549
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.172222185710549,
+            "raw_bm25": -9.172222185710549
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1187,
+        "line_end": 1212,
+        "char_start": 41600,
+        "char_end": 42600,
+        "text_sha256": "fd71b6d79a0c5686328e29f397a420ca6b5a523e920633b3538f8639a53c9788",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5515729188919067,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2010,
+        "line_end": 2035,
+        "char_start": 59200,
+        "char_end": 60200,
+        "text_sha256": "73646d75df21d7344c9215cca708e70b437f0f947680d2d5578c534450c193be",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.03278688524590164,
+        "fusion_score": 0.03278688524590164,
+        "ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6202938556671143,
+          "bm25": 16.530899111446217
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.530899111446217,
+            "raw_bm25": -16.530899111446217
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 139,
+        "line_end": 156,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.029138513513513514,
+        "fusion_score": 0.029138513513513514,
+        "ranks": {
+          "dense": 14,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5437743067741394,
+          "bm25": 10.283529358331819
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.283529358331819,
+            "raw_bm25": -10.283529358331819
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 45,
+        "line_start": 192,
+        "line_end": 234,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "9a50912f2e6d9873a3a8c849351448ceeb2854ad52a4c5041693d0350eedae88",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.028258706467661692,
+        "fusion_score": 0.028258706467661692,
+        "ranks": {
+          "dense": 15,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5422468781471252,
+          "bm25": 9.604796735787914
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.604796735787914,
+            "raw_bm25": -9.604796735787914
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:6-conclusion:l1243-1265:c44000-45000:6f34acabce91",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "6 Conclusion",
+        "section_heading_line": 1199,
+        "line_start": 1243,
+        "line_end": 1265,
+        "char_start": 44000,
+        "char_end": 45000,
+        "text_sha256": "6f34acabce91b94545322f436a7b9b0847b4b73c7548fed8645507944c754e23",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.02651914295749912,
+        "fusion_score": 0.02651914295749912,
+        "ranks": {
+          "dense": 18,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 18,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.537514328956604,
+          "bm25": 8.497385896951172
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.497385896951172,
+            "raw_bm25": -8.497385896951172
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 64,
+        "line_end": 116,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5815131664276123,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:6-conclusion:l1204-1228:c42400-43400:f9ccb4185848",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "6 Conclusion",
+        "section_heading_line": 1199,
+        "line_start": 1204,
+        "line_end": 1228,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "f9ccb4185848aa7cc828623f4e2021e163c14b63c09c74e62a8a716a8c09fa16",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.107119526306185
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.107119526306185,
+            "raw_bm25": -12.107119526306185
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2056,
+        "line_end": 2073,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.333103026680188
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.333103026680188,
+            "raw_bm25": -10.333103026680188
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 123,
+        "line_end": 135,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5791352391242981,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l1-26:c0-1000:9074dccf7ae4",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 26,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "9074dccf7ae4ec028b4f8df4e3e66b670967413a2f67d30bc4e0cf14e26ae482",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5771375894546509,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:1-introduction:l517-528:c13600-14600:e4b8a2d9913e",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 517,
+        "line_end": 528,
+        "char_start": 13600,
+        "char_end": 14600,
+        "text_sha256": "e4b8a2d9913e476a204633b2565bac3d8858b0f12215777e70731522cf3b6ce9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.004215806236363
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.004215806236363,
+            "raw_bm25": -10.004215806236363
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "References",
+        "section_heading_line": 1327,
+        "line_start": 1617,
+        "line_end": 1640,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5680713653564453,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:1-introduction:l270-327:c8000-9000:886c36d52c60",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 45,
+        "line_start": 270,
+        "line_end": 327,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "886c36d52c6080ddbf6fd325b3353e5e43db6e52e2e318b1fc4ecbbdf02ae142",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5667780637741089,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "8 ETHICS STATEMENT",
+        "section_heading_line": 1081,
+        "line_start": 1084,
+        "line_end": 1094,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.675222570456501
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.675222570456501,
+            "raw_bm25": -9.675222570456501
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 167,
+        "line_end": 190,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "4bd894da1d8f4130947bcbc1a77368ec9e0128a23bf93ee15c5491fb47516144",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5613406300544739,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4038,
+        "line_end": 4090,
+        "char_start": 121600,
+        "char_end": 122600,
+        "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.547181333754885
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.547181333754885,
+            "raw_bm25": -9.547181333754885
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 201,
+        "line_end": 224,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "879a8aebec8001cc0a62e2f5d9db5d691179e55139580e5c46af83f09db996a4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5591309070587158,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 1689,
+        "line_end": 1717,
+        "char_start": 55200,
+        "char_end": 56200,
+        "text_sha256": "6271727d6a6d6ce35d7ecd0748b9d8aa0cf5b2829ee2236a6ee37b0df0c737db",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.359491064101665
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.359491064101665,
+            "raw_bm25": -9.359491064101665
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 913,
+        "line_end": 934,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5571240186691284,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:3-1-environments:l635-722:c22400-23400:2cba4b0b4a4e",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "3.1 Environments",
+        "section_heading_line": 609,
+        "line_start": 635,
+        "line_end": 722,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "2cba4b0b4a4e457eed511b843fdec4db9b47712d73587b4640671564336cc5f3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.172222185710549
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.172222185710549,
+            "raw_bm25": -9.172222185710549
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1187,
+        "line_end": 1212,
+        "char_start": 41600,
+        "char_end": 42600,
+        "text_sha256": "fd71b6d79a0c5686328e29f397a420ca6b5a523e920633b3538f8639a53c9788",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5515729188919067,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:1-introduction:l66-214:c3200-4200:1438d19f855a",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 45,
+        "line_start": 66,
+        "line_end": 214,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "1438d19f855ac545ecd07178006296bb4df82f754c3aabbce7d6ba1228d26b84",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.042818881466346
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.042818881466346,
+            "raw_bm25": -9.042818881466346
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:1-introduction:l79-97:c3200-4200:779642e41046",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 79,
+        "line_end": 97,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "779642e41046a8eabdc8406447e4ed4b84a184dd4358c966bf9ad2373fa700fa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5483730435371399,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:2-agentboard-overview:l350-360:c9600-10600:c173a391831e",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "2 AGENTBOARD – Overview",
+        "section_heading_line": 341,
+        "line_start": 350,
+        "line_end": 360,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "c173a391831e510c6d3553a2aa5868584aba202910fb60ec1fb1e3fe068a0a70",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.841419043032499
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.841419043032499,
+            "raw_bm25": -8.841419043032499
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 187,
+        "line_end": 205,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5453687906265259,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 41,
+        "line_end": 58,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5445976257324219,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12192,
+        "line_end": 12211,
+        "char_start": 301600,
+        "char_end": 302600,
+        "text_sha256": "d63780783b94d890aa9f17099bc739345907a97542b67677d8b7c27dd52c91ee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.410300568760771
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.410300568760771,
+            "raw_bm25": -8.410300568760771
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:2-agentboard-overview:l358-369:c10400-11400:176cc781dec4",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "2 AGENTBOARD – Overview",
+        "section_heading_line": 341,
+        "line_start": 358,
+        "line_end": 369,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "176cc781dec43b8f47a63b0e0d39268de0a19705dae62037d37d56e3e46150bc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.244919413107773
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.244919413107773,
+            "raw_bm25": -8.244919413107773
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l2686-2713:c76000-77000:f6c749cba2f9",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2686,
+        "line_end": 2713,
+        "char_start": 76000,
+        "char_end": 77000,
+        "text_sha256": "f6c749cba2f9bbdb4f5167602f3ca0f4327eeecca6b3664da705a389f9ea5f04",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.158930835765053
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.158930835765053,
+            "raw_bm25": -8.158930835765053
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:unknown:l1728-1745:c45600-46600:f799dc1d46a6",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1728,
+        "line_end": 1745,
+        "char_start": 45600,
+        "char_end": 46600,
+        "text_sha256": "f799dc1d46a630cd4af64b75b8bb947e6759560c9456e1478108577de2116a0e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5387520790100098,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:7-conclusion:l1718-1730:c44800-45800:091a049222e3",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "7 Conclusion",
+        "section_heading_line": 1716,
+        "line_start": 1718,
+        "line_end": 1730,
+        "char_start": 44800,
+        "char_end": 45800,
+        "text_sha256": "091a049222e3d4cd1f303172c2cb09e66c30cf005fcb725810fb994e30931481",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.538684070110321,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l3029-3063:c92000-93000:cd03b400d62c",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 3029,
+        "line_end": 3063,
+        "char_start": 92000,
+        "char_end": 93000,
+        "text_sha256": "cd03b400d62c9ddf30d2fbefd33f6b70553d3925420a3d7f0dd13fd42287facf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.103409168709405
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.103409168709405,
+            "raw_bm25": -8.103409168709405
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l4994-5003:c150400-150942:8746fe5e0da3",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4994,
+        "line_end": 5003,
+        "char_start": 150400,
+        "char_end": 150942,
+        "text_sha256": "8746fe5e0da31cdd86b6d4cd50f9f3d88069a77c92476b4c9d98144b72b9c392",
+        "text_chars": 542,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.790315344082231
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.790315344082231,
+            "raw_bm25": -7.790315344082231
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l5217-5228:c171200-172200:8f2aa62999e7",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 5217,
+        "line_end": 5228,
+        "char_start": 171200,
+        "char_end": 172200,
+        "text_sha256": "8f2aa62999e7cb7735dedc07da0287d51e35e4276050f7ba3820b86102ae88f3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.706542415830186
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.706542415830186,
+            "raw_bm25": -7.706542415830186
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:6-conclusion:l1224-1246:c43200-44200:8ea88e8e1eb8",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "6 Conclusion",
+        "section_heading_line": 1199,
+        "line_start": 1224,
+        "line_end": 1246,
+        "char_start": 43200,
+        "char_end": 44200,
+        "text_sha256": "8ea88e8e1eb8fc114ae626f208927ea5fb1c0fb6642eec6ec1d1a18a876f0bab",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5367417931556702,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:1-introduction:l410-422:c10400-11400:74b866a90eda",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 132,
+        "line_start": 410,
+        "line_end": 422,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "74b866a90eda55e8dcdbedf271f0be8492f75b0eecdadcd802c2dfc6052303c3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.687002527325912
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.687002527325912,
+            "raw_bm25": -7.687002527325912
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l645-734:c26400-27400:7c934cb48a8d",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 645,
+        "line_end": 734,
+        "char_start": 26400,
+        "char_end": 27400,
+        "text_sha256": "7c934cb48a8df1348f51998c3e7a16fd586d1e83cfba83756a6aa96ce00e12a8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5356831550598145,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:1-introduction:l66-214:c3200-4200:1438d19f855a",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 45,
+        "line_start": 66,
+        "line_end": 214,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "1438d19f855ac545ecd07178006296bb4df82f754c3aabbce7d6ba1228d26b84",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.042818881466346
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.042818881466346,
+            "raw_bm25": -9.042818881466346
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:1-introduction:l79-97:c3200-4200:779642e41046",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "1 Introduction",
+        "section_heading_line": 31,
+        "line_start": 79,
+        "line_end": 97,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "779642e41046a8eabdc8406447e4ed4b84a184dd4358c966bf9ad2373fa700fa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5483730435371399,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:2-agentboard-overview:l350-360:c9600-10600:c173a391831e",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "2 AGENTBOARD – Overview",
+        "section_heading_line": 341,
+        "line_start": 350,
+        "line_end": 360,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "c173a391831e510c6d3553a2aa5868584aba202910fb60ec1fb1e3fe068a0a70",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.841419043032499
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.841419043032499,
+            "raw_bm25": -8.841419043032499
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 187,
+        "line_end": 205,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5453687906265259,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 41,
+        "line_end": 58,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5445976257324219,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12192,
+        "line_end": 12211,
+        "char_start": 301600,
+        "char_end": 302600,
+        "text_sha256": "d63780783b94d890aa9f17099bc739345907a97542b67677d8b7c27dd52c91ee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.410300568760771
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.410300568760771,
+            "raw_bm25": -8.410300568760771
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:2-agentboard-overview:l358-369:c10400-11400:176cc781dec4",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "2 AGENTBOARD – Overview",
+        "section_heading_line": 341,
+        "line_start": 358,
+        "line_end": 369,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "176cc781dec43b8f47a63b0e0d39268de0a19705dae62037d37d56e3e46150bc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.244919413107773
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.244919413107773,
+            "raw_bm25": -8.244919413107773
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l2686-2713:c76000-77000:f6c749cba2f9",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2686,
+        "line_end": 2713,
+        "char_start": 76000,
+        "char_end": 77000,
+        "text_sha256": "f6c749cba2f9bbdb4f5167602f3ca0f4327eeecca6b3664da705a389f9ea5f04",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.158930835765053
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.158930835765053,
+            "raw_bm25": -8.158930835765053
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:unknown:l1728-1745:c45600-46600:f799dc1d46a6",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1728,
+        "line_end": 1745,
+        "char_start": 45600,
+        "char_end": 46600,
+        "text_sha256": "f799dc1d46a630cd4af64b75b8bb947e6759560c9456e1478108577de2116a0e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5387520790100098,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:7-conclusion:l1718-1730:c44800-45800:091a049222e3",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "7 Conclusion",
+        "section_heading_line": 1716,
+        "line_start": 1718,
+        "line_end": 1730,
+        "char_start": 44800,
+        "char_end": 45800,
+        "text_sha256": "091a049222e3d4cd1f303172c2cb09e66c30cf005fcb725810fb994e30931481",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.538684070110321,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l3029-3063:c92000-93000:cd03b400d62c",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 3029,
+        "line_end": 3063,
+        "char_start": 92000,
+        "char_end": 93000,
+        "text_sha256": "cd03b400d62c9ddf30d2fbefd33f6b70553d3925420a3d7f0dd13fd42287facf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.103409168709405
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.103409168709405,
+            "raw_bm25": -8.103409168709405
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l4994-5003:c150400-150942:8746fe5e0da3",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4994,
+        "line_end": 5003,
+        "char_start": 150400,
+        "char_end": 150942,
+        "text_sha256": "8746fe5e0da31cdd86b6d4cd50f9f3d88069a77c92476b4c9d98144b72b9c392",
+        "text_chars": 542,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.790315344082231
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.790315344082231,
+            "raw_bm25": -7.790315344082231
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l5217-5228:c171200-172200:8f2aa62999e7",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 5217,
+        "line_end": 5228,
+        "char_start": 171200,
+        "char_end": 172200,
+        "text_sha256": "8f2aa62999e7cb7735dedc07da0287d51e35e4276050f7ba3820b86102ae88f3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.706542415830186
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.706542415830186,
+            "raw_bm25": -7.706542415830186
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:6-conclusion:l1224-1246:c43200-44200:8ea88e8e1eb8",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "6 Conclusion",
+        "section_heading_line": 1199,
+        "line_start": 1224,
+        "line_end": 1246,
+        "char_start": 43200,
+        "char_end": 44200,
+        "text_sha256": "8ea88e8e1eb8fc114ae626f208927ea5fb1c0fb6642eec6ec1d1a18a876f0bab",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5367417931556702,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:1-introduction:l410-422:c10400-11400:74b866a90eda",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 132,
+        "line_start": 410,
+        "line_end": 422,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "74b866a90eda55e8dcdbedf271f0be8492f75b0eecdadcd802c2dfc6052303c3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.687002527325912
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.687002527325912,
+            "raw_bm25": -7.687002527325912
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l645-734:c26400-27400:7c934cb48a8d",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 645,
+        "line_end": 734,
+        "char_start": 26400,
+        "char_end": 27400,
+        "text_sha256": "7c934cb48a8df1348f51998c3e7a16fd586d1e83cfba83756a6aa96ce00e12a8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5356831550598145,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 67.9526
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 578.6271
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "are",
+      "the",
+      "different",
+      "core",
+      "contributions",
+      "of",
+      "agentboard",
+      "and",
+      "webarena",
+      "as",
+      "intellectuals"
+    ],
+    "fts_query": "\"what\" OR \"are\" OR \"the\" OR \"different\" OR \"core\" OR \"contributions\" OR \"of\" OR \"agentboard\" OR \"and\" OR \"webarena\" OR \"as\" OR \"intellectuals\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.32700000156182796,
+    "query_encode_ms": 64.24759999936214,
+    "dense_search_ms": 3.179799998179078,
+    "total_query_ms": 646.6271,
+    "bm25_search_ms": 578.6271,
+    "fusion_ms": 0.2552,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 0.9532
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 5719.7472999978345,
+    "index_load_ms": 127.99359999917215,
+    "model_load_ms": 9535.231300003943,
+    "total_load_ms": 15386.427700002969
+  },
+  "elapsed_ms": 648.3004000000001,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-a1ac933bdb7c",
+  "source_run_version": "a1ac933bdb7c2eeeb41c58db964c61c3bff99f5db757e410310bff4d96f663d9",
+  "source_result_sha256": "b81f885f4ccc65d84f8bf2f77f94b37910b7196bde3210c18f224b707c922efd",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2010,
+      "line_end": 2035,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "73646d75df21d7344c9215cca708e70b437f0f947680d2d5578c534450c193be",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6202938556671143,
+        "bm25": 16.530899111446217
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.530899111446217,
+          "raw_bm25": -16.530899111446217
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -0.938146710395813,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "1 Introduction",
+      "section_heading_line": 31,
+      "line_start": 139,
+      "line_end": 156,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.029138513513513514,
+      "fusion_score": 0.029138513513513514,
+      "ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5437743067741394,
+        "bm25": 10.283529358331819
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.283529358331819,
+          "raw_bm25": -10.283529358331819
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 2,
+      "rerank_score": -1.3969870805740356,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l270-327:c8000-9000:886c36d52c60",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 270,
+      "line_end": 327,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "886c36d52c6080ddbf6fd325b3353e5e43db6e52e2e318b1fc4ecbbdf02ae142",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667780637741089,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -1.7206969261169434,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5815131664276123,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 5,
+      "rerank_score": -1.9946064949035645,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 192,
+      "line_end": 234,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "9a50912f2e6d9873a3a8c849351448ceeb2854ad52a4c5041693d0350eedae88",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.028258706467661692,
+      "fusion_score": 0.028258706467661692,
+      "ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5422468781471252,
+        "bm25": 9.604796735787914
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.604796735787914,
+          "raw_bm25": -9.604796735787914
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 3,
+      "rerank_score": -2.345428943634033,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 123,
+      "line_end": 135,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "b4641e20daf1b57ca939f3d7490eed12b7df72dd52fc7591ef7c6448be63caf7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5791352391242981,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 8,
+      "rerank_score": -2.577610731124878,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:6-conclusion:l1204-1228:c42400-43400:f9ccb4185848",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "6 Conclusion",
+      "section_heading_line": 1199,
+      "line_start": 1204,
+      "line_end": 1228,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "f9ccb4185848aa7cc828623f4e2021e163c14b63c09c74e62a8a716a8c09fa16",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.107119526306185
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.107119526306185,
+          "raw_bm25": -12.107119526306185
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 6,
+      "rerank_score": -2.6158878803253174,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2056,
+      "line_end": 2073,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "6ac110539df4167a983ca5116540227c933ff3ae37f2b3eb758d3a07c3b3d991",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.333103026680188
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.333103026680188,
+          "raw_bm25": -10.333103026680188
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 7,
+      "rerank_score": -2.616490602493286,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:3-1-environments:l635-722:c22400-23400:2cba4b0b4a4e",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "3.1 Environments",
+      "section_heading_line": 609,
+      "line_start": 635,
+      "line_end": 722,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "2cba4b0b4a4e457eed511b843fdec4db9b47712d73587b4640671564336cc5f3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.172222185710549
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.172222185710549,
+          "raw_bm25": -9.172222185710549
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 19,
+      "rerank_score": -2.7225067615509033,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 913,
+      "line_end": 934,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "85d614cffaede190e1d528538698c882aa8bf7ea7e0f592d3ac241f2c8784ed2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5571240186691284,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 18,
+      "rerank_score": -2.8663833141326904,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 167,
+      "line_end": 190,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "4bd894da1d8f4130947bcbc1a77368ec9e0128a23bf93ee15c5491fb47516144",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5613406300544739,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 14,
+      "rerank_score": -3.233386754989624,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "References",
+      "section_heading_line": 1327,
+      "line_start": 1617,
+      "line_end": 1640,
+      "char_start": 56000,
+      "char_end": 57000,
+      "text_sha256": "9deb73082d49f1d065b4436a81d01629616f51d21c563a56c8c55c1d14cf6afb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5680713653564453,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 11,
+      "rerank_score": -3.5380935668945312,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:6-conclusion:l1243-1265:c44000-45000:6f34acabce91",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "6 Conclusion",
+      "section_heading_line": 1199,
+      "line_start": 1243,
+      "line_end": 1265,
+      "char_start": 44000,
+      "char_end": 45000,
+      "text_sha256": "6f34acabce91b94545322f436a7b9b0847b4b73c7548fed8645507944c754e23",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.02651914295749912,
+      "fusion_score": 0.02651914295749912,
+      "ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.537514328956604,
+        "bm25": 8.497385896951172
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.497385896951172,
+          "raw_bm25": -8.497385896951172
+        }
+      },
+      "best_channel_rank": 13,
+      "original_rank": 4,
+      "rerank_score": -3.9909005165100098,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 1689,
+      "line_end": 1717,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "6271727d6a6d6ce35d7ecd0748b9d8aa0cf5b2829ee2236a6ee37b0df0c737db",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.359491064101665
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.359491064101665,
+          "raw_bm25": -9.359491064101665
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -4.588926792144775,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1187,
+      "line_end": 1212,
+      "char_start": 41600,
+      "char_end": 42600,
+      "text_sha256": "fd71b6d79a0c5686328e29f397a420ca6b5a523e920633b3538f8639a53c9788",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5515729188919067,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": -5.119706153869629,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:unknown:l1-26:c0-1000:9074dccf7ae4",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 26,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "9074dccf7ae4ec028b4f8df4e3e66b670967413a2f67d30bc4e0cf14e26ae482",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5771375894546509,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 9,
+      "rerank_score": -6.970618724822998,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "2 Related Works",
+      "section_heading_line": 172,
+      "line_start": 201,
+      "line_end": 224,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "879a8aebec8001cc0a62e2f5d9db5d691179e55139580e5c46af83f09db996a4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5591309070587158,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 16,
+      "rerank_score": -7.287093162536621,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:1-introduction:l517-528:c13600-14600:e4b8a2d9913e",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 470,
+      "line_start": 517,
+      "line_end": 528,
+      "char_start": 13600,
+      "char_end": 14600,
+      "text_sha256": "e4b8a2d9913e476a204633b2565bac3d8858b0f12215777e70731522cf3b6ce9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.004215806236363
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.004215806236363,
+          "raw_bm25": -10.004215806236363
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 10,
+      "rerank_score": -7.7543463706970215,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4038,
+      "line_end": 4090,
+      "char_start": 121600,
+      "char_end": 122600,
+      "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.547181333754885
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.547181333754885,
+          "raw_bm25": -9.547181333754885
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 15,
+      "rerank_score": -8.622177124023438,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.675222570456501
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.675222570456501,
+          "raw_bm25": -9.675222570456501
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 13,
+      "rerank_score": -8.732492446899414,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2010,
+      "line_end": 2035,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "73646d75df21d7344c9215cca708e70b437f0f947680d2d5578c534450c193be",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6202938556671143,
+        "bm25": 16.530899111446217
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.530899111446217,
+          "raw_bm25": -16.530899111446217
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -0.938146710395813,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "1 Introduction",
+      "section_heading_line": 31,
+      "line_start": 139,
+      "line_end": 156,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.029138513513513514,
+      "fusion_score": 0.029138513513513514,
+      "ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5437743067741394,
+        "bm25": 10.283529358331819
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.283529358331819,
+          "raw_bm25": -10.283529358331819
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 2,
+      "rerank_score": -1.3969870805740356,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l270-327:c8000-9000:886c36d52c60",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 270,
+      "line_end": 327,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "886c36d52c6080ddbf6fd325b3353e5e43db6e52e2e318b1fc4ecbbdf02ae142",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667780637741089,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -1.7206969261169434,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5815131664276123,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 5,
+      "rerank_score": -1.9946064949035645,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 192,
+      "line_end": 234,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "9a50912f2e6d9873a3a8c849351448ceeb2854ad52a4c5041693d0350eedae88",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.028258706467661692,
+      "fusion_score": 0.028258706467661692,
+      "ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5422468781471252,
+        "bm25": 9.604796735787914
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.604796735787914,
+          "raw_bm25": -9.604796735787914
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 3,
+      "rerank_score": -2.345428943634033,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2010,
+      "line_end": 2035,
+      "char_start": 59200,
+      "char_end": 60200,
+      "text_sha256": "73646d75df21d7344c9215cca708e70b437f0f947680d2d5578c534450c193be",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6202938556671143,
+        "bm25": 16.530899111446217
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.530899111446217,
+          "raw_bm25": -16.530899111446217
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -0.938146710395813,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "1 Introduction",
+      "section_heading_line": 31,
+      "line_start": 139,
+      "line_end": 156,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "0731aaab580f54c3db59474c249d6a8477f0273f486e58631e433abd178c3709",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.029138513513513514,
+      "fusion_score": 0.029138513513513514,
+      "ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5437743067741394,
+        "bm25": 10.283529358331819
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.283529358331819,
+          "raw_bm25": -10.283529358331819
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 2,
+      "rerank_score": -1.3969870805740356,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l270-327:c8000-9000:886c36d52c60",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 270,
+      "line_end": 327,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "886c36d52c6080ddbf6fd325b3353e5e43db6e52e2e318b1fc4ecbbdf02ae142",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5667780637741089,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -1.7206969261169434,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5815131664276123,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 5,
+      "rerank_score": -1.9946064949035645,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 45,
+      "line_start": 192,
+      "line_end": 234,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "9a50912f2e6d9873a3a8c849351448ceeb2854ad52a4c5041693d0350eedae88",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.028258706467661692,
+      "fusion_score": 0.028258706467661692,
+      "ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5422468781471252,
+        "bm25": 9.604796735787914
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.604796735787914,
+          "raw_bm25": -9.604796735787914
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 3,
+      "rerank_score": -2.345428943634033,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 0.9532,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+      "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+      "workarena:6-conclusion:l1243-1265:c44000-45000:6f34acabce91",
+      "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "workarena:6-conclusion:l1204-1228:c42400-43400:f9ccb4185848",
+      "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+      "workarena:unknown:l1-26:c0-1000:9074dccf7ae4",
+      "memorysurvey:1-introduction:l517-528:c13600-14600:e4b8a2d9913e",
+      "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+      "agentboard:1-introduction:l270-327:c8000-9000:886c36d52c60",
+      "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+      "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+      "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+      "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+      "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "agentboard:3-1-environments:l635-722:c22400-23400:2cba4b0b4a4e",
+      "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c"
+    ],
+    "reranked_candidate_ids": [
+      "agentboard:unknown:l2010-2035:c59200-60200:73646d75df21",
+      "workarena:1-introduction:l139-156:c4800-5800:0731aaab580f",
+      "agentboard:1-introduction:l270-327:c8000-9000:886c36d52c60",
+      "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "agentboard:1-introduction:l192-234:c4000-5000:9a50912f2e6d",
+      "webarena:1-introduction:l123-135:c4800-5800:b4641e20daf1",
+      "workarena:6-conclusion:l1204-1228:c42400-43400:f9ccb4185848",
+      "agentboard:appendix:l2056-2073:c61600-62600:6ac110539df4",
+      "agentboard:3-1-environments:l635-722:c22400-23400:2cba4b0b4a4e",
+      "webarena:unknown:l913-934:c37600-38600:85d614cffaed",
+      "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+      "workarena:references:l1617-1640:c56000-57000:9deb73082d49",
+      "workarena:6-conclusion:l1243-1265:c44000-45000:6f34acabce91",
+      "osworld:references:l1689-1717:c55200-56200:6271727d6a6d",
+      "workarena:unknown:l1187-1212:c41600-42600:fd71b6d79a0c",
+      "workarena:unknown:l1-26:c0-1000:9074dccf7ae4",
+      "workarena:2-related-works:l201-224:c8000-9000:879a8aebec80",
+      "memorysurvey:1-introduction:l517-528:c13600-14600:e4b8a2d9913e",
+      "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+      "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714"
+    ],
+    "candidate_snapshot_sha256": "8949f100ca1f6c2dc828a1ce931f857eaa6858dc69eab0d058de304115f290de"
+  }
+}

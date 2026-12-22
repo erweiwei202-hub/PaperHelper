@@ -1,0 +1,5561 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-a8de85698f03",
+  "run_version": "a8de85698f0326f9f5dd53542205327d96ff5a7e29794bafa56dcc4b16a639da",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-010",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-010.json",
+  "query": "What is the short- and long-term memory of Reflexion? How many more reflections are left in AlfWorld and programming missions?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-351ff3d9f309/questions/DEV-010.json",
+    "sha256": "7d5e85e44b3d2d4553968fc8f841fc420bddba6c11a09068d71260a1f006ec38",
+    "run_id": "p2-rewrite-351ff3d9f309",
+    "run_version": "351ff3d9f3098a45105a56f2552bdd9aead75f5792a64b6b2c4d0393274082b5",
+    "question_id": "DEV-010",
+    "question_version": 1,
+    "visible_input_sha256": "bb5e53e9bf7d2bd0d2d084158ccb4a327500c34b95c0de1eb0a7adc43de3ec91",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 559,
+      "line_end": 625,
+      "char_start": 20000,
+      "char_end": 21000,
+      "text_sha256": "81088f3adfc6bbf0dbc6006d1234c893be79b4a002181e5658e647166782ce53",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.7000395059585571,
+        "bm25": 23.535265864202916
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.535265864202916,
+          "raw_bm25": -23.535265864202916
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 601,
+      "line_end": 637,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "6901986ae7a431e482f5ed89232525d0de7acdb78a2e25e3232c416d0bf3e1cc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03149801587301587,
+      "fusion_score": 0.03149801587301587,
+      "ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6289629936218262,
+        "bm25": 20.67980279716744
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 20.67980279716744,
+          "raw_bm25": -20.67980279716744
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 488,
+      "line_end": 506,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03047794966520434,
+      "fusion_score": 0.03047794966520434,
+      "ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5629687309265137,
+        "bm25": 26.077855160599015
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 26.077855160599015,
+          "raw_bm25": -26.077855160599015
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 247,
+      "line_end": 261,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.029437229437229435,
+      "fusion_score": 0.029437229437229435,
+      "ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5660021901130676,
+        "bm25": 18.600632998827024
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.600632998827024,
+          "raw_bm25": -18.600632998827024
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 226,
+      "line_end": 241,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.028850145288501453,
+      "fusion_score": 0.028850145288501453,
+      "ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5803440809249878,
+        "bm25": 16.468235742043934
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.468235742043934,
+          "raw_bm25": -16.468235742043934
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l416-454:c12000-13000:73dcba3b8a24",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 416,
+      "line_end": 454,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "73dcba3b8a248a8c9975484fa93442a2bfdf907f92ba07f8fc921aa68d80c36f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.028782894736842105,
+      "fusion_score": 0.028782894736842105,
+      "ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5552090406417847,
+        "bm25": 19.482331463987222
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.482331463987222,
+          "raw_bm25": -19.482331463987222
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l537-549:c18400-19400:d50824a8f9cf",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 537,
+      "line_end": 549,
+      "char_start": 18400,
+      "char_end": 19400,
+      "text_sha256": "d50824a8f9cfb1f222e0dd9edc47792bc300a7f0fdbcee90fcbcdb687ea259a5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02871794871794872,
+      "fusion_score": 0.02871794871794872,
+      "ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5573097467422485,
+        "bm25": 18.755088184940078
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.755088184940078,
+          "raw_bm25": -18.755088184940078
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 237,
+      "line_end": 250,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "debcd4c12237ed6beea227dc58e8087f8093941e606fcd09cddc639fcb7ef43b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02821939586645469,
+      "fusion_score": 0.02821939586645469,
+      "ranks": {
+        "dense": 14,
+        "bm25": 8
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": 0.5596988201141357,
+        "bm25": 18.07774188484493
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.07774188484493,
+          "raw_bm25": -18.07774188484493
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:unknown:l2248-2265:c84800-85800:ca431d891705",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2248,
+      "line_end": 2265,
+      "char_start": 84800,
+      "char_end": 85800,
+      "text_sha256": "ca431d8917050f966dec54b64c9ff781ca70f4274f284e8f88dc762433e42c68",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.027912386121341344,
+      "fusion_score": 0.027912386121341344,
+      "ranks": {
+        "dense": 7,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5722395181655884,
+        "bm25": 15.770238940337308
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.770238940337308,
+          "raw_bm25": -15.770238940337308
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1224-1242:c44800-45800:9792caf18aec",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1224,
+      "line_end": 1242,
+      "char_start": 44800,
+      "char_end": 45800,
+      "text_sha256": "9792caf18aecdb0f8f79a0d6d6951572a9e64388c7900b7da8615ca7230af6e4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.027272727272727275,
+      "fusion_score": 0.027272727272727275,
+      "ranks": {
+        "dense": 17,
+        "bm25": 10
+      },
+      "source_ranks": {
+        "dense": 17,
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": 0.5477502346038818,
+        "bm25": 16.897364876167345
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.897364876167345,
+          "raw_bm25": -16.897364876167345
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l462-474:c13600-14600:c747eeb5dd39",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 462,
+      "line_end": 474,
+      "char_start": 13600,
+      "char_end": 14600,
+      "text_sha256": "c747eeb5dd39b64926ea20cefc65a22467d3632da05a0ddb4c925b1f9fbee7d1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.026547116736990152,
+      "fusion_score": 0.026547116736990152,
+      "ranks": {
+        "dense": 19,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5444983243942261,
+        "bm25": 16.493874687256877
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.493874687256877,
+          "raw_bm25": -16.493874687256877
+        }
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 547,
+      "line_end": 561,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "54286948cca8ed038b6dd4e4acec35d55910f6ea84868c1837ac6fbbd773d58b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6439322233200073,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 512,
+      "line_end": 531,
+      "char_start": 16800,
+      "char_end": 17800,
+      "text_sha256": "9c8a119a15d3526433fa3a02b2f8073806b0c77753c17d886b8cf5f7598d0fb2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6309608221054077,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l472-492:c14400-15400:4be2194da94f",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 472,
+      "line_end": 492,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "4be2194da94f5af7bca5c34c8efa473de7e136f8228cd9c5537d8e846b1c7456",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5819829106330872,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 917,
+      "line_end": 934,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 18.08007850384792
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.08007850384792,
+          "raw_bm25": -18.08007850384792
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:unknown:l2262-2278:c85600-86600:16f2b7f0773f",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2262,
+      "line_end": 2278,
+      "char_start": 85600,
+      "char_end": 86600,
+      "text_sha256": "16f2b7f0773f74a61d2328b11c85f88bee45889eebd818c26ea6c66a7dd3621d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5685828924179077,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 388,
+      "line_end": 432,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.550819816795617
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.550819816795617,
+          "raw_bm25": -17.550819816795617
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l528-539:c17600-18600:72d4aa56d20b",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 528,
+      "line_end": 539,
+      "char_start": 17600,
+      "char_end": 18600,
+      "text_sha256": "72d4aa56d20bf7d2d0f4979947276ef0c9683497c61bcd9bb6a7c815ea99272f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5666507482528687,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:5-2-1-memory-in-textual-form:l1580-1593:c53600-54600:7302def8e50a",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "5.2.1 Memory in Textual Form",
+      "section_heading_line": 1525,
+      "line_start": 1580,
+      "line_end": 1593,
+      "char_start": 53600,
+      "char_end": 54600,
+      "text_sha256": "7302def8e50a29f1b6df55e09d26c4a6fb2b3bb382c0a8572f945270f82c95ae",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "bm25": 11
+      },
+      "source_ranks": {
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.68107531853527
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.68107531853527,
+          "raw_bm25": -16.68107531853527
+        }
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 170,
+      "line_end": 229,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "f135220767d1a740fd67cf69088272c678d52bb27875e719beb2afefb21aac8c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5615425109863281,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 559,
+      "line_end": 625,
+      "char_start": 20000,
+      "char_end": 21000,
+      "text_sha256": "81088f3adfc6bbf0dbc6006d1234c893be79b4a002181e5658e647166782ce53",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.7000395059585571,
+        "bm25": 23.535265864202916
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.535265864202916,
+          "raw_bm25": -23.535265864202916
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 601,
+      "line_end": 637,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "6901986ae7a431e482f5ed89232525d0de7acdb78a2e25e3232c416d0bf3e1cc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03149801587301587,
+      "fusion_score": 0.03149801587301587,
+      "ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6289629936218262,
+        "bm25": 20.67980279716744
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 20.67980279716744,
+          "raw_bm25": -20.67980279716744
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 488,
+      "line_end": 506,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03047794966520434,
+      "fusion_score": 0.03047794966520434,
+      "ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5629687309265137,
+        "bm25": 26.077855160599015
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 26.077855160599015,
+          "raw_bm25": -26.077855160599015
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 247,
+      "line_end": 261,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.029437229437229435,
+      "fusion_score": 0.029437229437229435,
+      "ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5660021901130676,
+        "bm25": 18.600632998827024
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.600632998827024,
+          "raw_bm25": -18.600632998827024
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 226,
+      "line_end": 241,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.028850145288501453,
+      "fusion_score": 0.028850145288501453,
+      "ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5803440809249878,
+        "bm25": 16.468235742043934
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.468235742043934,
+          "raw_bm25": -16.468235742043934
+        }
+      },
+      "best_channel_rank": 6
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 559,
+        "line_end": 625,
+        "char_start": 20000,
+        "char_end": 21000,
+        "text_sha256": "81088f3adfc6bbf0dbc6006d1234c893be79b4a002181e5658e647166782ce53",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.03252247488101534,
+        "fusion_score": 0.03252247488101534,
+        "ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.7000395059585571,
+          "bm25": 23.535265864202916
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 23.535265864202916,
+            "raw_bm25": -23.535265864202916
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 601,
+        "line_end": 637,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "6901986ae7a431e482f5ed89232525d0de7acdb78a2e25e3232c416d0bf3e1cc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.03149801587301587,
+        "fusion_score": 0.03149801587301587,
+        "ranks": {
+          "dense": 4,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.6289629936218262,
+          "bm25": 20.67980279716744
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 20.67980279716744,
+            "raw_bm25": -20.67980279716744
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 488,
+        "line_end": 506,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.03047794966520434,
+        "fusion_score": 0.03047794966520434,
+        "ranks": {
+          "dense": 11,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.5629687309265137,
+          "bm25": 26.077855160599015
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 26.077855160599015,
+            "raw_bm25": -26.077855160599015
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 247,
+        "line_end": 261,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.029437229437229435,
+        "fusion_score": 0.029437229437229435,
+        "ranks": {
+          "dense": 10,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.5660021901130676,
+          "bm25": 18.600632998827024
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.600632998827024,
+            "raw_bm25": -18.600632998827024
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 226,
+        "line_end": 241,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.028850145288501453,
+        "fusion_score": 0.028850145288501453,
+        "ranks": {
+          "dense": 6,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 6,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.5803440809249878,
+          "bm25": 16.468235742043934
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.468235742043934,
+            "raw_bm25": -16.468235742043934
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l416-454:c12000-13000:73dcba3b8a24",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 416,
+        "line_end": 454,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "73dcba3b8a248a8c9975484fa93442a2bfdf907f92ba07f8fc921aa68d80c36f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.028782894736842105,
+        "fusion_score": 0.028782894736842105,
+        "ranks": {
+          "dense": 16,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5552090406417847,
+          "bm25": 19.482331463987222
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 19.482331463987222,
+            "raw_bm25": -19.482331463987222
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l537-549:c18400-19400:d50824a8f9cf",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 537,
+        "line_end": 549,
+        "char_start": 18400,
+        "char_end": 19400,
+        "text_sha256": "d50824a8f9cfb1f222e0dd9edc47792bc300a7f0fdbcee90fcbcdb687ea259a5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.02871794871794872,
+        "fusion_score": 0.02871794871794872,
+        "ranks": {
+          "dense": 15,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.5573097467422485,
+          "bm25": 18.755088184940078
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.755088184940078,
+            "raw_bm25": -18.755088184940078
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 237,
+        "line_end": 250,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "debcd4c12237ed6beea227dc58e8087f8093941e606fcd09cddc639fcb7ef43b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.02821939586645469,
+        "fusion_score": 0.02821939586645469,
+        "ranks": {
+          "dense": 14,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.5596988201141357,
+          "bm25": 18.07774188484493
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.07774188484493,
+            "raw_bm25": -18.07774188484493
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:unknown:l2248-2265:c84800-85800:ca431d891705",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2248,
+        "line_end": 2265,
+        "char_start": 84800,
+        "char_end": 85800,
+        "text_sha256": "ca431d8917050f966dec54b64c9ff781ca70f4274f284e8f88dc762433e42c68",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.027912386121341344,
+        "fusion_score": 0.027912386121341344,
+        "ranks": {
+          "dense": 7,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 7,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.5722395181655884,
+          "bm25": 15.770238940337308
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.770238940337308,
+            "raw_bm25": -15.770238940337308
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:references:l1224-1242:c44800-45800:9792caf18aec",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1224,
+        "line_end": 1242,
+        "char_start": 44800,
+        "char_end": 45800,
+        "text_sha256": "9792caf18aecdb0f8f79a0d6d6951572a9e64388c7900b7da8615ca7230af6e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.027272727272727275,
+        "fusion_score": 0.027272727272727275,
+        "ranks": {
+          "dense": 17,
+          "bm25": 10
+        },
+        "source_ranks": {
+          "dense": 17,
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": 0.5477502346038818,
+          "bm25": 16.897364876167345
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.897364876167345,
+            "raw_bm25": -16.897364876167345
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l462-474:c13600-14600:c747eeb5dd39",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 462,
+        "line_end": 474,
+        "char_start": 13600,
+        "char_end": 14600,
+        "text_sha256": "c747eeb5dd39b64926ea20cefc65a22467d3632da05a0ddb4c925b1f9fbee7d1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.026547116736990152,
+        "fusion_score": 0.026547116736990152,
+        "ranks": {
+          "dense": 19,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.5444983243942261,
+          "bm25": 16.493874687256877
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.493874687256877,
+            "raw_bm25": -16.493874687256877
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 547,
+        "line_end": 561,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "54286948cca8ed038b6dd4e4acec35d55910f6ea84868c1837ac6fbbd773d58b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6439322233200073,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 512,
+        "line_end": 531,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "9c8a119a15d3526433fa3a02b2f8073806b0c77753c17d886b8cf5f7598d0fb2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6309608221054077,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l472-492:c14400-15400:4be2194da94f",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 472,
+        "line_end": 492,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "4be2194da94f5af7bca5c34c8efa473de7e136f8228cd9c5537d8e846b1c7456",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5819829106330872,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 917,
+        "line_end": 934,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 18.08007850384792
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.08007850384792,
+            "raw_bm25": -18.08007850384792
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:unknown:l2262-2278:c85600-86600:16f2b7f0773f",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2262,
+        "line_end": 2278,
+        "char_start": 85600,
+        "char_end": 86600,
+        "text_sha256": "16f2b7f0773f74a61d2328b11c85f88bee45889eebd818c26ea6c66a7dd3621d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5685828924179077,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 388,
+        "line_end": 432,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.550819816795617
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.550819816795617,
+            "raw_bm25": -17.550819816795617
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l528-539:c17600-18600:72d4aa56d20b",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 528,
+        "line_end": 539,
+        "char_start": 17600,
+        "char_end": 18600,
+        "text_sha256": "72d4aa56d20bf7d2d0f4979947276ef0c9683497c61bcd9bb6a7c815ea99272f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5666507482528687,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:5-2-1-memory-in-textual-form:l1580-1593:c53600-54600:7302def8e50a",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "5.2.1 Memory in Textual Form",
+        "section_heading_line": 1525,
+        "line_start": 1580,
+        "line_end": 1593,
+        "char_start": 53600,
+        "char_end": 54600,
+        "text_sha256": "7302def8e50a29f1b6df55e09d26c4a6fb2b3bb382c0a8572f945270f82c95ae",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.68107531853527
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.68107531853527,
+            "raw_bm25": -16.68107531853527
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 170,
+        "line_end": 229,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "f135220767d1a740fd67cf69088272c678d52bb27875e719beb2afefb21aac8c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5615425109863281,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 559,
+        "line_end": 625,
+        "char_start": 20000,
+        "char_end": 21000,
+        "text_sha256": "81088f3adfc6bbf0dbc6006d1234c893be79b4a002181e5658e647166782ce53",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.03252247488101534,
+        "fusion_score": 0.03252247488101534,
+        "ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.7000395059585571,
+          "bm25": 23.535265864202916
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 23.535265864202916,
+            "raw_bm25": -23.535265864202916
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 601,
+        "line_end": 637,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "6901986ae7a431e482f5ed89232525d0de7acdb78a2e25e3232c416d0bf3e1cc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.03149801587301587,
+        "fusion_score": 0.03149801587301587,
+        "ranks": {
+          "dense": 4,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.6289629936218262,
+          "bm25": 20.67980279716744
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 20.67980279716744,
+            "raw_bm25": -20.67980279716744
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 488,
+        "line_end": 506,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.03047794966520434,
+        "fusion_score": 0.03047794966520434,
+        "ranks": {
+          "dense": 11,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.5629687309265137,
+          "bm25": 26.077855160599015
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 26.077855160599015,
+            "raw_bm25": -26.077855160599015
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 247,
+        "line_end": 261,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.029437229437229435,
+        "fusion_score": 0.029437229437229435,
+        "ranks": {
+          "dense": 10,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.5660021901130676,
+          "bm25": 18.600632998827024
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.600632998827024,
+            "raw_bm25": -18.600632998827024
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 226,
+        "line_end": 241,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.028850145288501453,
+        "fusion_score": 0.028850145288501453,
+        "ranks": {
+          "dense": 6,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 6,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.5803440809249878,
+          "bm25": 16.468235742043934
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.468235742043934,
+            "raw_bm25": -16.468235742043934
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l416-454:c12000-13000:73dcba3b8a24",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 416,
+        "line_end": 454,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "73dcba3b8a248a8c9975484fa93442a2bfdf907f92ba07f8fc921aa68d80c36f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.028782894736842105,
+        "fusion_score": 0.028782894736842105,
+        "ranks": {
+          "dense": 16,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5552090406417847,
+          "bm25": 19.482331463987222
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 19.482331463987222,
+            "raw_bm25": -19.482331463987222
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l537-549:c18400-19400:d50824a8f9cf",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 537,
+        "line_end": 549,
+        "char_start": 18400,
+        "char_end": 19400,
+        "text_sha256": "d50824a8f9cfb1f222e0dd9edc47792bc300a7f0fdbcee90fcbcdb687ea259a5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.02871794871794872,
+        "fusion_score": 0.02871794871794872,
+        "ranks": {
+          "dense": 15,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.5573097467422485,
+          "bm25": 18.755088184940078
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.755088184940078,
+            "raw_bm25": -18.755088184940078
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 237,
+        "line_end": 250,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "debcd4c12237ed6beea227dc58e8087f8093941e606fcd09cddc639fcb7ef43b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.02821939586645469,
+        "fusion_score": 0.02821939586645469,
+        "ranks": {
+          "dense": 14,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.5596988201141357,
+          "bm25": 18.07774188484493
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.07774188484493,
+            "raw_bm25": -18.07774188484493
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:unknown:l2248-2265:c84800-85800:ca431d891705",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2248,
+        "line_end": 2265,
+        "char_start": 84800,
+        "char_end": 85800,
+        "text_sha256": "ca431d8917050f966dec54b64c9ff781ca70f4274f284e8f88dc762433e42c68",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.027912386121341344,
+        "fusion_score": 0.027912386121341344,
+        "ranks": {
+          "dense": 7,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 7,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.5722395181655884,
+          "bm25": 15.770238940337308
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.770238940337308,
+            "raw_bm25": -15.770238940337308
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:references:l1224-1242:c44800-45800:9792caf18aec",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "References",
+        "section_heading_line": 968,
+        "line_start": 1224,
+        "line_end": 1242,
+        "char_start": 44800,
+        "char_end": 45800,
+        "text_sha256": "9792caf18aecdb0f8f79a0d6d6951572a9e64388c7900b7da8615ca7230af6e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.027272727272727275,
+        "fusion_score": 0.027272727272727275,
+        "ranks": {
+          "dense": 17,
+          "bm25": 10
+        },
+        "source_ranks": {
+          "dense": 17,
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": 0.5477502346038818,
+          "bm25": 16.897364876167345
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.897364876167345,
+            "raw_bm25": -16.897364876167345
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l462-474:c13600-14600:c747eeb5dd39",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 462,
+        "line_end": 474,
+        "char_start": 13600,
+        "char_end": 14600,
+        "text_sha256": "c747eeb5dd39b64926ea20cefc65a22467d3632da05a0ddb4c925b1f9fbee7d1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.026547116736990152,
+        "fusion_score": 0.026547116736990152,
+        "ranks": {
+          "dense": 19,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.5444983243942261,
+          "bm25": 16.493874687256877
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.493874687256877,
+            "raw_bm25": -16.493874687256877
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 547,
+        "line_end": 561,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "54286948cca8ed038b6dd4e4acec35d55910f6ea84868c1837ac6fbbd773d58b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6439322233200073,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 512,
+        "line_end": 531,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "9c8a119a15d3526433fa3a02b2f8073806b0c77753c17d886b8cf5f7598d0fb2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6309608221054077,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l472-492:c14400-15400:4be2194da94f",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 472,
+        "line_end": 492,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "4be2194da94f5af7bca5c34c8efa473de7e136f8228cd9c5537d8e846b1c7456",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5819829106330872,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 917,
+        "line_end": 934,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 18.08007850384792
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.08007850384792,
+            "raw_bm25": -18.08007850384792
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:unknown:l2262-2278:c85600-86600:16f2b7f0773f",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2262,
+        "line_end": 2278,
+        "char_start": 85600,
+        "char_end": 86600,
+        "text_sha256": "16f2b7f0773f74a61d2328b11c85f88bee45889eebd818c26ea6c66a7dd3621d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5685828924179077,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 388,
+        "line_end": 432,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.550819816795617
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.550819816795617,
+            "raw_bm25": -17.550819816795617
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l528-539:c17600-18600:72d4aa56d20b",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 528,
+        "line_end": 539,
+        "char_start": 17600,
+        "char_end": 18600,
+        "text_sha256": "72d4aa56d20bf7d2d0f4979947276ef0c9683497c61bcd9bb6a7c815ea99272f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5666507482528687,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:5-2-1-memory-in-textual-form:l1580-1593:c53600-54600:7302def8e50a",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "5.2.1 Memory in Textual Form",
+        "section_heading_line": 1525,
+        "line_start": 1580,
+        "line_end": 1593,
+        "char_start": 53600,
+        "char_end": 54600,
+        "text_sha256": "7302def8e50a29f1b6df55e09d26c4a6fb2b3bb382c0a8572f945270f82c95ae",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.68107531853527
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.68107531853527,
+            "raw_bm25": -16.68107531853527
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 170,
+        "line_end": 229,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "f135220767d1a740fd67cf69088272c678d52bb27875e719beb2afefb21aac8c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5615425109863281,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:1-introduction:l256-300:c7200-8200:f9896b26f669",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 256,
+        "line_end": 300,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "f9896b26f669965fdb04dfb0f7c276e0d9ded0c8973a67f4eecbe428b20047a3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.560129702091217,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:1-introduction:l46-58:c2400-3400:00b233c94b87",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 46,
+        "line_end": 58,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "00b233c94b872dbe5e2ce9a17bd6026ed8614b16619ab7c4734021f6398414d5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.12091939763336
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.12091939763336,
+            "raw_bm25": -16.12091939763336
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l2411-2429:c91200-92200:9bdebbba3030",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2411,
+        "line_end": 2429,
+        "char_start": 91200,
+        "char_end": 92200,
+        "text_sha256": "9bdebbba30300ec18fa2815451522fbfec49670d45a202a3d7a229e7389d746d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.091251883700277
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.091251883700277,
+            "raw_bm25": -16.091251883700277
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:2-related-work:l339-386:c11200-12200:b34420d3b6d5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 339,
+        "line_end": 386,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "b34420d3b6d54c9ba4e611bf3db7deacfcdb78da7686bde6e07ca436a2d8a31a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.063730557203744
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.063730557203744,
+            "raw_bm25": -16.063730557203744
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l1268-1283:c45600-46600:4056ec5b3bfd",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1268,
+        "line_end": 1283,
+        "char_start": 45600,
+        "char_end": 46600,
+        "text_sha256": "4056ec5b3bfd958d57ba47a4b642715a45f296542666f5c6f17f98815462dff6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.654845956565758
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.654845956565758,
+            "raw_bm25": -15.654845956565758
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l1817-1995:c70400-71400:1d1e6cd7cb56",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1817,
+        "line_end": 1995,
+        "char_start": 70400,
+        "char_end": 71400,
+        "text_sha256": "1d1e6cd7cb563422734fd0fba03cd778a5d315d4178312cb7729700f30fed464",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5469224452972412,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l746-763:c24800-25800:dfe7daeb71e7",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 746,
+        "line_end": 763,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "dfe7daeb71e72214948271c601769fdd1ad5ca2eecf0cb39f258b2010b4f79c2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.117960979833864
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.117960979833864,
+            "raw_bm25": -15.117960979833864
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l2409-2511:c71200-72200:e170e2e6866e",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2409,
+        "line_end": 2511,
+        "char_start": 71200,
+        "char_end": 72200,
+        "text_sha256": "e170e2e6866e838bf5436e4ad22fbc99461a6ccc4ef2e0023e82918b3cbb792a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5342904329299927,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l271-360:c8000-9000:9b96866e21ed",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 271,
+        "line_end": 360,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9b96866e21ed9b500b907e6f415364168bc2b0e2922ee983ad13230a3fa57817",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.017658690447018
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.017658690447018,
+            "raw_bm25": -15.017658690447018
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:1-introduction:l256-300:c7200-8200:f9896b26f669",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 256,
+        "line_end": 300,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "f9896b26f669965fdb04dfb0f7c276e0d9ded0c8973a67f4eecbe428b20047a3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.560129702091217,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:1-introduction:l46-58:c2400-3400:00b233c94b87",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 40,
+        "line_start": 46,
+        "line_end": 58,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "00b233c94b872dbe5e2ce9a17bd6026ed8614b16619ab7c4734021f6398414d5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.12091939763336
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.12091939763336,
+            "raw_bm25": -16.12091939763336
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l2411-2429:c91200-92200:9bdebbba3030",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2411,
+        "line_end": 2429,
+        "char_start": 91200,
+        "char_end": 92200,
+        "text_sha256": "9bdebbba30300ec18fa2815451522fbfec49670d45a202a3d7a229e7389d746d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.091251883700277
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.091251883700277,
+            "raw_bm25": -16.091251883700277
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:2-related-work:l339-386:c11200-12200:b34420d3b6d5",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 339,
+        "line_end": 386,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "b34420d3b6d54c9ba4e611bf3db7deacfcdb78da7686bde6e07ca436a2d8a31a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.063730557203744
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.063730557203744,
+            "raw_bm25": -16.063730557203744
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l1268-1283:c45600-46600:4056ec5b3bfd",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1268,
+        "line_end": 1283,
+        "char_start": 45600,
+        "char_end": 46600,
+        "text_sha256": "4056ec5b3bfd958d57ba47a4b642715a45f296542666f5c6f17f98815462dff6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.654845956565758
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.654845956565758,
+            "raw_bm25": -15.654845956565758
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l1817-1995:c70400-71400:1d1e6cd7cb56",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1817,
+        "line_end": 1995,
+        "char_start": 70400,
+        "char_end": 71400,
+        "text_sha256": "1d1e6cd7cb563422734fd0fba03cd778a5d315d4178312cb7729700f30fed464",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5469224452972412,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l746-763:c24800-25800:dfe7daeb71e7",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 746,
+        "line_end": 763,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "dfe7daeb71e72214948271c601769fdd1ad5ca2eecf0cb39f258b2010b4f79c2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.117960979833864
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.117960979833864,
+            "raw_bm25": -15.117960979833864
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l2409-2511:c71200-72200:e170e2e6866e",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2409,
+        "line_end": 2511,
+        "char_start": 71200,
+        "char_end": 72200,
+        "text_sha256": "e170e2e6866e838bf5436e4ad22fbc99461a6ccc4ef2e0023e82918b3cbb792a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5342904329299927,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l271-360:c8000-9000:9b96866e21ed",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 271,
+        "line_end": 360,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9b96866e21ed9b500b907e6f415364168bc2b0e2922ee983ad13230a3fa57817",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.017658690447018
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.017658690447018,
+            "raw_bm25": -15.017658690447018
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 137.4294
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 681.423
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "is",
+      "the",
+      "short",
+      "and",
+      "long",
+      "term",
+      "memory",
+      "of",
+      "reflexion",
+      "how",
+      "many",
+      "more",
+      "reflections",
+      "are",
+      "left",
+      "in",
+      "alfworld",
+      "programming",
+      "missions"
+    ],
+    "fts_query": "\"what\" OR \"is\" OR \"the\" OR \"short\" OR \"and\" OR \"long\" OR \"term\" OR \"memory\" OR \"of\" OR \"reflexion\" OR \"how\" OR \"many\" OR \"more\" OR \"reflections\" OR \"are\" OR \"left\" OR \"in\" OR \"alfworld\" OR \"programming\" OR \"missions\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.37209999572951347,
+    "query_encode_ms": 131.97189999482362,
+    "dense_search_ms": 4.850599994824734,
+    "total_query_ms": 818.9001,
+    "bm25_search_ms": 681.423,
+    "fusion_ms": 0.8914,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.0126
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 5719.7472999978345,
+    "index_load_ms": 127.99359999917215,
+    "model_load_ms": 9535.231300003943,
+    "total_load_ms": 15386.427700002969
+  },
+  "elapsed_ms": 821.3527,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-a1ac933bdb7c",
+  "source_run_version": "a1ac933bdb7c2eeeb41c58db964c61c3bff99f5db757e410310bff4d96f663d9",
+  "source_result_sha256": "9626c3ab12c0d8e1102f9fe0c8a56ee90b074a93ca34193af44e9ca604e527b0",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l537-549:c18400-19400:d50824a8f9cf",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 537,
+      "line_end": 549,
+      "char_start": 18400,
+      "char_end": 19400,
+      "text_sha256": "d50824a8f9cfb1f222e0dd9edc47792bc300a7f0fdbcee90fcbcdb687ea259a5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02871794871794872,
+      "fusion_score": 0.02871794871794872,
+      "ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5573097467422485,
+        "bm25": 18.755088184940078
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.755088184940078,
+          "raw_bm25": -18.755088184940078
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 7,
+      "rerank_score": 0.8276539444923401,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 559,
+      "line_end": 625,
+      "char_start": 20000,
+      "char_end": 21000,
+      "text_sha256": "81088f3adfc6bbf0dbc6006d1234c893be79b4a002181e5658e647166782ce53",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.7000395059585571,
+        "bm25": 23.535265864202916
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.535265864202916,
+          "raw_bm25": -23.535265864202916
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 0.20998825132846832,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 917,
+      "line_end": 934,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 18.08007850384792
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.08007850384792,
+          "raw_bm25": -18.08007850384792
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -0.02796201780438423,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 247,
+      "line_end": 261,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.029437229437229435,
+      "fusion_score": 0.029437229437229435,
+      "ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5660021901130676,
+        "bm25": 18.600632998827024
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.600632998827024,
+          "raw_bm25": -18.600632998827024
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 4,
+      "rerank_score": -0.27071163058280945,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l416-454:c12000-13000:73dcba3b8a24",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 416,
+      "line_end": 454,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "73dcba3b8a248a8c9975484fa93442a2bfdf907f92ba07f8fc921aa68d80c36f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.028782894736842105,
+      "fusion_score": 0.028782894736842105,
+      "ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5552090406417847,
+        "bm25": 19.482331463987222
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.482331463987222,
+          "raw_bm25": -19.482331463987222
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 6,
+      "rerank_score": -0.342742919921875,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 488,
+      "line_end": 506,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03047794966520434,
+      "fusion_score": 0.03047794966520434,
+      "ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5629687309265137,
+        "bm25": 26.077855160599015
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 26.077855160599015,
+          "raw_bm25": -26.077855160599015
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 3,
+      "rerank_score": -0.36375555396080017,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 601,
+      "line_end": 637,
+      "char_start": 20800,
+      "char_end": 21800,
+      "text_sha256": "6901986ae7a431e482f5ed89232525d0de7acdb78a2e25e3232c416d0bf3e1cc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03149801587301587,
+      "fusion_score": 0.03149801587301587,
+      "ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": 0.6289629936218262,
+        "bm25": 20.67980279716744
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 20.67980279716744,
+          "raw_bm25": -20.67980279716744
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 2,
+      "rerank_score": -0.753677487373352,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 512,
+      "line_end": 531,
+      "char_start": 16800,
+      "char_end": 17800,
+      "text_sha256": "9c8a119a15d3526433fa3a02b2f8073806b0c77753c17d886b8cf5f7598d0fb2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6309608221054077,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 13,
+      "rerank_score": -0.957403838634491,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 547,
+      "line_end": 561,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "54286948cca8ed038b6dd4e4acec35d55910f6ea84868c1837ac6fbbd773d58b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.6439322233200073,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 12,
+      "rerank_score": -1.7114368677139282,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:references:l1224-1242:c44800-45800:9792caf18aec",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "References",
+      "section_heading_line": 968,
+      "line_start": 1224,
+      "line_end": 1242,
+      "char_start": 44800,
+      "char_end": 45800,
+      "text_sha256": "9792caf18aecdb0f8f79a0d6d6951572a9e64388c7900b7da8615ca7230af6e4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.027272727272727275,
+      "fusion_score": 0.027272727272727275,
+      "ranks": {
+        "dense": 17,
+        "bm25": 10
+      },
+      "source_ranks": {
+        "dense": 17,
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": 0.5477502346038818,
+        "bm25": 16.897364876167345
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.897364876167345,
+          "raw_bm25": -16.897364876167345
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 10,
+      "rerank_score": -1.8673197031021118,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 388,
+      "line_end": 432,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 17.550819816795617
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 17.550819816795617,
+          "raw_bm25": -17.550819816795617
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 17,
+      "rerank_score": -2.337630271911621,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 237,
+      "line_end": 250,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "debcd4c12237ed6beea227dc58e8087f8093941e606fcd09cddc639fcb7ef43b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02821939586645469,
+      "fusion_score": 0.02821939586645469,
+      "ranks": {
+        "dense": 14,
+        "bm25": 8
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": 0.5596988201141357,
+        "bm25": 18.07774188484493
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.07774188484493,
+          "raw_bm25": -18.07774188484493
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 8,
+      "rerank_score": -2.3985354900360107,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 226,
+      "line_end": 241,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.028850145288501453,
+      "fusion_score": 0.028850145288501453,
+      "ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5803440809249878,
+        "bm25": 16.468235742043934
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.468235742043934,
+          "raw_bm25": -16.468235742043934
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 5,
+      "rerank_score": -2.5088870525360107,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 170,
+      "line_end": 229,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "f135220767d1a740fd67cf69088272c678d52bb27875e719beb2afefb21aac8c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5615425109863281,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12,
+      "original_rank": 20,
+      "rerank_score": -2.5347206592559814,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l528-539:c17600-18600:72d4aa56d20b",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 528,
+      "line_end": 539,
+      "char_start": 17600,
+      "char_end": 18600,
+      "text_sha256": "72d4aa56d20bf7d2d0f4979947276ef0c9683497c61bcd9bb6a7c815ea99272f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5666507482528687,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 18,
+      "rerank_score": -2.7344601154327393,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:unknown:l2262-2278:c85600-86600:16f2b7f0773f",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2262,
+      "line_end": 2278,
+      "char_start": 85600,
+      "char_end": 86600,
+      "text_sha256": "16f2b7f0773f74a61d2328b11c85f88bee45889eebd818c26ea6c66a7dd3621d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5685828924179077,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 16,
+      "rerank_score": -3.2133824825286865,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l472-492:c14400-15400:4be2194da94f",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 472,
+      "line_end": 492,
+      "char_start": 14400,
+      "char_end": 15400,
+      "text_sha256": "4be2194da94f5af7bca5c34c8efa473de7e136f8228cd9c5537d8e846b1c7456",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5819829106330872,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 14,
+      "rerank_score": -3.6117734909057617,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:unknown:l2248-2265:c84800-85800:ca431d891705",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 2248,
+      "line_end": 2265,
+      "char_start": 84800,
+      "char_end": 85800,
+      "text_sha256": "ca431d8917050f966dec54b64c9ff781ca70f4274f284e8f88dc762433e42c68",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.027912386121341344,
+      "fusion_score": 0.027912386121341344,
+      "ranks": {
+        "dense": 7,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5722395181655884,
+        "bm25": 15.770238940337308
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 15.770238940337308,
+          "raw_bm25": -15.770238940337308
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 9,
+      "rerank_score": -4.155622959136963,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l462-474:c13600-14600:c747eeb5dd39",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 462,
+      "line_end": 474,
+      "char_start": 13600,
+      "char_end": 14600,
+      "text_sha256": "c747eeb5dd39b64926ea20cefc65a22467d3632da05a0ddb4c925b1f9fbee7d1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.026547116736990152,
+      "fusion_score": 0.026547116736990152,
+      "ranks": {
+        "dense": 19,
+        "bm25": 12
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": 0.5444983243942261,
+        "bm25": 16.493874687256877
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.493874687256877,
+          "raw_bm25": -16.493874687256877
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 11,
+      "rerank_score": -4.306298732757568,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:5-2-1-memory-in-textual-form:l1580-1593:c53600-54600:7302def8e50a",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "5.2.1 Memory in Textual Form",
+      "section_heading_line": 1525,
+      "line_start": 1580,
+      "line_end": 1593,
+      "char_start": 53600,
+      "char_end": 54600,
+      "text_sha256": "7302def8e50a29f1b6df55e09d26c4a6fb2b3bb382c0a8572f945270f82c95ae",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "bm25": 11
+      },
+      "source_ranks": {
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 16.68107531853527
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 16.68107531853527,
+          "raw_bm25": -16.68107531853527
+        }
+      },
+      "best_channel_rank": 11,
+      "original_rank": 19,
+      "rerank_score": -5.925361633300781,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l537-549:c18400-19400:d50824a8f9cf",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 537,
+      "line_end": 549,
+      "char_start": 18400,
+      "char_end": 19400,
+      "text_sha256": "d50824a8f9cfb1f222e0dd9edc47792bc300a7f0fdbcee90fcbcdb687ea259a5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02871794871794872,
+      "fusion_score": 0.02871794871794872,
+      "ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5573097467422485,
+        "bm25": 18.755088184940078
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.755088184940078,
+          "raw_bm25": -18.755088184940078
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 7,
+      "rerank_score": 0.8276539444923401,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 559,
+      "line_end": 625,
+      "char_start": 20000,
+      "char_end": 21000,
+      "text_sha256": "81088f3adfc6bbf0dbc6006d1234c893be79b4a002181e5658e647166782ce53",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.7000395059585571,
+        "bm25": 23.535265864202916
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.535265864202916,
+          "raw_bm25": -23.535265864202916
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 0.20998825132846832,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 917,
+      "line_end": 934,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 18.08007850384792
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.08007850384792,
+          "raw_bm25": -18.08007850384792
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -0.02796201780438423,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 247,
+      "line_end": 261,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.029437229437229435,
+      "fusion_score": 0.029437229437229435,
+      "ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5660021901130676,
+        "bm25": 18.600632998827024
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.600632998827024,
+          "raw_bm25": -18.600632998827024
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 4,
+      "rerank_score": -0.27071163058280945,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l416-454:c12000-13000:73dcba3b8a24",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 416,
+      "line_end": 454,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "73dcba3b8a248a8c9975484fa93442a2bfdf907f92ba07f8fc921aa68d80c36f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.028782894736842105,
+      "fusion_score": 0.028782894736842105,
+      "ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5552090406417847,
+        "bm25": 19.482331463987222
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.482331463987222,
+          "raw_bm25": -19.482331463987222
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 6,
+      "rerank_score": -0.342742919921875,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l537-549:c18400-19400:d50824a8f9cf",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 537,
+      "line_end": 549,
+      "char_start": 18400,
+      "char_end": 19400,
+      "text_sha256": "d50824a8f9cfb1f222e0dd9edc47792bc300a7f0fdbcee90fcbcdb687ea259a5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02871794871794872,
+      "fusion_score": 0.02871794871794872,
+      "ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.5573097467422485,
+        "bm25": 18.755088184940078
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.755088184940078,
+          "raw_bm25": -18.755088184940078
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 7,
+      "rerank_score": 0.8276539444923401,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 559,
+      "line_end": 625,
+      "char_start": 20000,
+      "char_end": 21000,
+      "text_sha256": "81088f3adfc6bbf0dbc6006d1234c893be79b4a002181e5658e647166782ce53",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.03252247488101534,
+      "fusion_score": 0.03252247488101534,
+      "ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.7000395059585571,
+        "bm25": 23.535265864202916
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 23.535265864202916,
+          "raw_bm25": -23.535265864202916
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 0.20998825132846832,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 917,
+      "line_end": 934,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "7be4b4bf39e4296c15efdb453fe6eca05712ab389d8e118caac3dd92d88fcc76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 18.08007850384792
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.08007850384792,
+          "raw_bm25": -18.08007850384792
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -0.02796201780438423,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 247,
+      "line_end": 261,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.029437229437229435,
+      "fusion_score": 0.029437229437229435,
+      "ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5660021901130676,
+        "bm25": 18.600632998827024
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 18.600632998827024,
+          "raw_bm25": -18.600632998827024
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 4,
+      "rerank_score": -0.27071163058280945,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l416-454:c12000-13000:73dcba3b8a24",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 416,
+      "line_end": 454,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "73dcba3b8a248a8c9975484fa93442a2bfdf907f92ba07f8fc921aa68d80c36f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.028782894736842105,
+      "fusion_score": 0.028782894736842105,
+      "ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5552090406417847,
+        "bm25": 19.482331463987222
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 19.482331463987222,
+          "raw_bm25": -19.482331463987222
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 6,
+      "rerank_score": -0.342742919921875,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.0126,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+      "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l416-454:c12000-13000:73dcba3b8a24",
+      "reflexion:4-1-sequential-decision-making-alfworld:l537-549:c18400-19400:d50824a8f9cf",
+      "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+      "memorysurvey:unknown:l2248-2265:c84800-85800:ca431d891705",
+      "reflexion:references:l1224-1242:c44800-45800:9792caf18aec",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l462-474:c13600-14600:c747eeb5dd39",
+      "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+      "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l472-492:c14400-15400:4be2194da94f",
+      "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "memorysurvey:unknown:l2262-2278:c85600-86600:16f2b7f0773f",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "reflexion:4-1-sequential-decision-making-alfworld:l528-539:c17600-18600:72d4aa56d20b",
+      "memorysurvey:5-2-1-memory-in-textual-form:l1580-1593:c53600-54600:7302def8e50a",
+      "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1"
+    ],
+    "reranked_candidate_ids": [
+      "reflexion:4-1-sequential-decision-making-alfworld:l537-549:c18400-19400:d50824a8f9cf",
+      "reflexion:4-1-sequential-decision-making-alfworld:l559-625:c20000-21000:81088f3adfc6",
+      "reflexion:unknown:l917-934:c32000-33000:7be4b4bf39e4",
+      "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l416-454:c12000-13000:73dcba3b8a24",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "reflexion:unknown:l601-637:c20800-21800:6901986ae7a4",
+      "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+      "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+      "reflexion:references:l1224-1242:c44800-45800:9792caf18aec",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "reflexion:1-introduction:l237-250:c5600-6600:debcd4c12237",
+      "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+      "reflexion:4-1-sequential-decision-making-alfworld:l528-539:c17600-18600:72d4aa56d20b",
+      "memorysurvey:unknown:l2262-2278:c85600-86600:16f2b7f0773f",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l472-492:c14400-15400:4be2194da94f",
+      "memorysurvey:unknown:l2248-2265:c84800-85800:ca431d891705",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l462-474:c13600-14600:c747eeb5dd39",
+      "memorysurvey:5-2-1-memory-in-textual-form:l1580-1593:c53600-54600:7302def8e50a"
+    ],
+    "candidate_snapshot_sha256": "e2a7d5a77032f470fae022333ca140454a8f992f339c83de6d60b85a901815c7"
+  }
+}

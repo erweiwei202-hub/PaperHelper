@@ -1251,6 +1251,7 @@ def export_blind_view(
     split: str,
     *,
     question_id: str | None = None,
+    question_ids: Sequence[str] | None = None,
     pending_only: bool = False,
     output: Path | None = None,
 ) -> dict[str, Any]:
@@ -1261,9 +1262,24 @@ def export_blind_view(
     if question_id is not None and question_id not in state["questions"]:
         raise ValueError(f"复核状态中没有题目：{question_id}")
 
-    selected_ids = (
-        [question_id] if question_id is not None else sorted(state["questions"])
-    )
+    if question_id is not None:
+        selected_ids = [question_id]
+    elif question_ids is not None:
+        normalized_ids = sorted(
+            {str(item).strip() for item in question_ids if str(item).strip()}
+        )
+        if not normalized_ids:
+            raise ValueError("按题号导出时至少需要一个题号")
+        missing_ids = [
+            item for item in normalized_ids if item not in state["questions"]
+        ]
+        if missing_ids:
+            raise ValueError(
+                "复核状态中没有题目：" + "、".join(missing_ids)
+            )
+        selected_ids = normalized_ids
+    else:
+        selected_ids = sorted(state["questions"])
     views: dict[str, Any] = {}
     all_items: list[dict[str, Any]] = []
     for qid in selected_ids:
@@ -1317,6 +1333,236 @@ def export_blind_view(
     if output is not None:
         _atomic_write_json(Path(output), payload)
     return payload
+
+
+def _split_question_ids(
+    question_ids: Sequence[str], batch_count: int
+) -> list[list[str]]:
+    if batch_count < 1:
+        raise ValueError("批次数量必须大于 0")
+    total = len(question_ids)
+    if batch_count > total:
+        raise ValueError(
+            f"批次数量 {batch_count} 超过题目数量 {total}"
+        )
+    base, remainder = divmod(total, batch_count)
+    batches: list[list[str]] = []
+    start = 0
+    for index in range(batch_count):
+        size = base + (1 if index < remainder else 0)
+        batches.append(list(question_ids[start : start + size]))
+        start += size
+    return batches
+
+
+def _decision_format_examples(rule_version: str) -> list[dict[str, Any]]:
+    checks = {
+        "visible_text_only": True,
+        "truncation_checked": True,
+        "numeric_unit_checked": True,
+        "table_header_checked": True,
+        "cross_paper_checked": True,
+        "equivalent_evidence_checked": True,
+    }
+    return [
+        {
+            "review_item_id": "EXAMPLE-NOT-A-REAL-ID-1",
+            "status": "supported",
+            "facets": ["F1"],
+            "quotes": [
+                {
+                    "facet": "F1",
+                    "quote": "从块内正文逐字复制的短引",
+                }
+            ],
+            "rationale": "块内……一句具体说明该短引如何支持 F1，不能使用旧模板句。",
+            "rule_version": rule_version,
+            "reviewer_id": "codex-ai-reviewer",
+            "model": "codex",
+            "checks": checks,
+            "findings": [],
+        },
+        {
+            "review_item_id": "EXAMPLE-NOT-A-REAL-ID-2",
+            "status": "reviewed_no_support",
+            "facets": [],
+            "quotes": [],
+            "rationale": "块内……具体说明为何没有直接支持任何必需要点。",
+            "rule_version": rule_version,
+            "reviewer_id": "codex-ai-reviewer",
+            "model": "codex",
+            "checks": checks,
+            "findings": [],
+        },
+    ]
+
+
+def _batch_readme(
+    *,
+    split: str,
+    output_root: Path,
+    state: Mapping[str, Any],
+    batch_summaries: Sequence[Mapping[str, Any]],
+) -> str:
+    lines = [
+        "# 正式证据复核盲审批次",
+        "",
+        f"- 划分：`{split}`",
+        f"- 复核规则版本：`{state.get('rule_version')}`",
+        f"- 候选池版本：`{state.get('pool_version')}`",
+        f"- 复核状态版本：`v{state.get('review_version')}`",
+        f"- 批次数量：{len(batch_summaries)}",
+        "",
+        "## 输入文件",
+        "",
+        "每个批次目录包含：",
+        "",
+        "- `batch.json`：该批次全部题目与候选项（不含检索来源、排名、分数与旧结论）。",
+        "- `questions/<题号>.json`：单题输入，含 `question` 与 `items`，便于逐题读取。",
+        "- `question-ids.json`：该批次题号列表，与其它批次互不重叠。",
+        "",
+        "| 批次 | 题号范围 | 题目数 | 题块对数 |",
+        "|---|---|---:|---:|",
+    ]
+    for batch in batch_summaries:
+        lines.append(
+            f"| {batch['batch_id']} | {batch['first_question_id']}～"
+            f"{batch['last_question_id']} | {batch['question_count']} | "
+            f"{batch['item_count']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## 判定规则",
+            "",
+            "1. 只依据块内可见正文判断，不跨块补全，不引用外部知识补齐。",
+            "2. `status` 只能是 `supported` 或 `reviewed_no_support`；"
+            "确实无法判定时用 `unresolved`，但 `unresolved` 会阻断冻结，需复核后改为终态。",
+            "3. `supported` 必须给出 `facets`（题目必需要点的子集），"
+            "并为每个要点给出 `quotes`：`quote` 必须是对应块正文中的连续原文片段，"
+            "归一化后长度不少于 4。",
+            "4. `reviewed_no_support` 的 `facets` 必须为空数组，`quotes` 可为空。",
+            "5. `rationale` 必须写出块内具体依据，长度不少于 6 个归一化字符，"
+            "不能使用旧模板句。",
+            "6. 不得声称人工复核；`human_review_claimed` 禁止为 true。",
+            "7. `checks` 缺省为全部 true；如某项未检查或发现问题，"
+            "按实际情况填写布尔值，并在 `findings` 记录"
+            "（`type` 取 `missed_label`、`false_positive`、`equivalent_evidence`、"
+            "`numeric_unit`、`table_header`、`cross_paper`、`truncated`、`other`）。",
+            "8. 每个 `review_item_id` 只输出一条决策；输出为 JSON 数组，"
+            "或形如 `{\"decisions\": [...]}` 的对象。",
+            "",
+            "## 输出格式样例",
+            "",
+            "见 `decision-format-example.json`。样例中的 `review_item_id` 是占位值，"
+            "**禁止直接导入**；请复制结构并替换为输入文件里的真实 `review_item_id`。",
+            "",
+            "## 导入前校验（不写状态）",
+            "",
+            "```powershell",
+            "E:/Myagent/.venv/Scripts/python.exe -X utf8 -m myagent evidence-review import `",
+            f"  --input <批次决策JSON> --output-root {Path(output_root)} `",
+            f"  --split {split} --dry-run",
+            "```",
+            "",
+            "校验通过后由汇总方正式导入并生成复核报告。",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def export_blind_batches(
+    output_root: Path,
+    split: str,
+    *,
+    output_dir: Path,
+    batch_count: int = 2,
+) -> dict[str, Any]:
+    """按题号把盲审视图切分为互不重叠的批次，并写出格式样例。"""
+    split = _normalize_split(split)
+    state = load_review_state(output_root, split)
+    question_ids = sorted(state["questions"])
+    batches = _split_question_ids(question_ids, int(batch_count))
+    target = Path(output_dir)
+    target.mkdir(parents=True, exist_ok=True)
+    batch_summaries: list[dict[str, Any]] = []
+    seen_item_ids: set[str] = set()
+    for index, batch_ids in enumerate(batches, start=1):
+        batch_id = f"batch-{index}"
+        batch_dir = target / batch_id
+        view = export_blind_view(
+            output_root, split, question_ids=batch_ids
+        )
+        batch_payload = {
+            "schema_version": SCHEMA_VERSION,
+            "rule_version": state["rule_version"],
+            "split": split,
+            "batch_id": batch_id,
+            "batch_count": len(batches),
+            "question_ids": batch_ids,
+            "questions": view["questions"],
+            "by_question": view["by_question"],
+        }
+        _atomic_write_json(batch_dir / "batch.json", batch_payload)
+        _atomic_write_json(batch_dir / "question-ids.json", batch_ids)
+        for qid in batch_ids:
+            _atomic_write_json(
+                batch_dir / "questions" / f"{qid}.json",
+                {
+                    "question": view["by_question"][qid]["question"],
+                    "items": view["by_question"][qid]["items"],
+                },
+            )
+        item_ids = [item["review_item_id"] for item in view["items"]]
+        if len(item_ids) != len(set(item_ids)):
+            raise ValueError(f"批次 {batch_id} 存在重复 review_item_id")
+        duplicate = seen_item_ids & set(item_ids)
+        if duplicate:
+            raise ValueError(
+                f"批次 {batch_id} 与其它批次重叠：{sorted(duplicate)[:5]}"
+            )
+        seen_item_ids.update(item_ids)
+        batch_summaries.append(
+            {
+                "batch_id": batch_id,
+                "batch_dir": str(batch_dir),
+                "question_ids": batch_ids,
+                "question_count": len(batch_ids),
+                "item_count": len(view["items"]),
+                "first_question_id": batch_ids[0],
+                "last_question_id": batch_ids[-1],
+            }
+        )
+    expected_items = sum(
+        len(question["pairs"])
+        for question in state["questions"].values()
+    )
+    if len(seen_item_ids) != expected_items:
+        raise ValueError(
+            f"批次覆盖不完整：{len(seen_item_ids)} != {expected_items}"
+        )
+    _atomic_write_json(
+        target / "decision-format-example.json",
+        _decision_format_examples(str(state["rule_version"])),
+    )
+    readme = _batch_readme(
+        split=split,
+        output_root=Path(output_root),
+        state=state,
+        batch_summaries=batch_summaries,
+    )
+    (target / "README.md").write_text(
+        readme, encoding="utf-8", newline="\n"
+    )
+    return {
+        "split": split,
+        "output_dir": str(target),
+        "batch_count": len(batches),
+        "question_count": len(question_ids),
+        "item_count": len(seen_item_ids),
+        "batches": batch_summaries,
+    }
 
 
 def _normalize_status(raw_status: Any, facets: Sequence[str]) -> str:
@@ -1590,8 +1836,12 @@ def import_review_decisions(
     model: str = "codex",
     rule_version: str = RULE_VERSION,
     now: str | None = None,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
-    """导入逐项 AI 复核决策；重复项只计一次，冲突更新要求再读裁决。"""
+    """导入逐项 AI 复核决策；重复项只计一次，冲突更新要求再读裁决。
+
+    ``dry_run=True`` 时按同样规则完整校验并汇总变化，但不写回状态文件。
+    """
     split = _normalize_split(split)
     output_root = Path(output_root)
     state = load_review_state(output_root, split)
@@ -1746,7 +1996,8 @@ def import_review_decisions(
                 "duplicate_ignored": duplicate_ignored,
             }
         )
-        _persist_state(output_root, state)
+        if not dry_run:
+            _persist_state(output_root, state)
 
     counts = _summarize_state(state)
     return {
@@ -1759,6 +2010,7 @@ def import_review_decisions(
         "review_version": state["review_version"],
         "pool_version": state["pool_version"],
         "changed_items": batches,
+        "dry_run": bool(dry_run),
     }
 
 
@@ -3116,6 +3368,35 @@ def _pair_source_for_sample(
     }
 
 
+def _load_source_annotation_facets(
+    state: Mapping[str, Any],
+) -> dict[tuple[str, str], list[str]]:
+    raw_path = str(state.get("source_annotation_path") or "").strip()
+    if not raw_path:
+        return {}
+    path = _record_to_path(raw_path)
+    if not path.is_file():
+        return {}
+    payload = _read_json(path, "源标注快照")
+    questions = payload.get("questions")
+    if not isinstance(questions, Mapping):
+        return {}
+    facets_map: dict[tuple[str, str], list[str]] = {}
+    for question_id, question in questions.items():
+        if not isinstance(question, Mapping):
+            continue
+        reviewed = question.get("reviewed_pool")
+        if not isinstance(reviewed, Mapping):
+            continue
+        for chunk_id, facets in reviewed.items():
+            if not isinstance(facets, list):
+                continue
+            facets_map[(str(question_id), str(chunk_id))] = sorted(
+                str(facet) for facet in facets
+            )
+    return facets_map
+
+
 def _build_review_report(
     output_root: Path,
     split: str,
@@ -3137,6 +3418,15 @@ def _build_review_report(
         (item["question_id"], item["chunk_id"]): item
         for item in (legacy_audit or {}).get("items", [])
     }
+    source_annotation_map = (
+        {} if legacy_map else _load_source_annotation_facets(state)
+    )
+    if legacy_map:
+        change_comparison_source = "legacy_v2"
+    elif source_annotation_map:
+        change_comparison_source = "source_annotation"
+    else:
+        change_comparison_source = None
 
     changed_rows: list[dict[str, Any]] = []
     supported_samples: list[dict[str, Any]] = []
@@ -3171,6 +3461,10 @@ def _build_review_report(
                 if legacy is not None
                 else None
             )
+            if v2_facets is None and source_annotation_map:
+                v2_facets = source_annotation_map.get(
+                    (question_id, chunk_id)
+                )
             if status == STATUS_SUPPORTED:
                 if len(supported_samples) < 3:
                     supported_samples.append(
@@ -3302,6 +3596,7 @@ def _build_review_report(
             "source_pool_sha256": state.get("source_pool_sha256"),
             "source_annotation_version": state.get("source_annotation_version", 0),
             "source_annotation_sha256": state.get("source_annotation_sha256"),
+            "change_comparison_source": change_comparison_source,
             "proposal_version": (proposals or {}).get("version", 0),
             "confirmed_case_difference_summary": confirmed_summary,
         },
@@ -3367,6 +3662,18 @@ def _format_review_report_markdown(report: Mapping[str, Any]) -> str:
     summary = report["summary"]
     coverage = report["coverage"]
     source = report["source_versions"]
+    source_version = int(source.get("source_annotation_version") or 0)
+    comparison_source = source.get("change_comparison_source")
+    if comparison_source == "legacy_v2":
+        change_label = "相对 v2 改判"
+    elif comparison_source == "source_annotation":
+        change_label = (
+            "相对初始证据基线改判"
+            if source_version == 1
+            else f"相对源标注 v{source_version} 改判"
+        )
+    else:
+        change_label = "改判"
     lines = [
         "# 全量 AI 证据复核报告",
         "",
@@ -3390,7 +3697,7 @@ def _format_review_report_markdown(report: Mapping[str, Any]) -> str:
         f"| 过期待重审 | {summary['stale_pairs']} |",
         f"| 复用旧逐项记录 | {summary['reused_legacy_pairs']} |",
         f"| 新逐项复核 | {summary['new_review_pairs']} |",
-        f"| 相对 v2 改判 | {summary['changed_from_v2_pairs']} |",
+        f"| {change_label} | {summary['changed_from_v2_pairs']} |",
         f"| 冲突已裁决 | {summary['resolved_conflict_pairs']} |",
         f"| 等价证据提案 | {summary['equivalent_evidence_proposals']} |",
         f"| 与已确认判例一致 | {summary['confirmed_case_matches']} |",
@@ -3476,7 +3783,10 @@ def _format_review_report_markdown(report: Mapping[str, Any]) -> str:
             "",
             "- 本报告只记录 AI 逐项复核，实际独立人工盲审为 0。",
             "- 判断仅依据块内可见正文；截断内容不作跨块补全。",
-            "- 等价证据提案保存在独立 sidecar，未修改 v2 候选池或标注快照。",
+            (
+                "- 等价证据提案保存在独立 sidecar，未修改源候选池或"
+                f"标注快照（源标注 v{source_version}）。"
+            ),
             "",
         ]
     )

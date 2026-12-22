@@ -1052,8 +1052,31 @@ def build_parser() -> ArgumentParser:
     )
     evidence_view.add_argument("--split", default="dev")
     evidence_view.add_argument("--question", default=None)
+    evidence_view.add_argument(
+        "--questions-file",
+        type=Path,
+        default=None,
+        help="按题号分批导出：JSON 字符串数组或含 question_ids 的对象",
+    )
     evidence_view.add_argument("--pending-only", action="store_true")
     evidence_view.add_argument("--output", type=Path, default=None)
+
+    evidence_batches = evidence_review_actions.add_parser(
+        "batches",
+        help="按题号切分盲审批次，写出逐题输入、格式样例与校验说明",
+    )
+    evidence_batches.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_EVIDENCE_REVIEW_ROOT,
+    )
+    evidence_batches.add_argument("--split", default="dev")
+    evidence_batches.add_argument(
+        "--output-dir", type=Path, required=True
+    )
+    evidence_batches.add_argument(
+        "--batch-count", type=int, default=2
+    )
 
     evidence_audit = evidence_review_actions.add_parser(
         "audit-legacy", help="逐项审计旧初筛与旧逐项记录，仅复用合规记录"
@@ -1087,6 +1110,11 @@ def build_parser() -> ArgumentParser:
     evidence_import.add_argument("--split", default="dev")
     evidence_import.add_argument("--reviewer-id", default="codex-ai-reviewer")
     evidence_import.add_argument("--model", default="codex")
+    evidence_import.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="完整校验并汇总变化，但不写回复核状态",
+    )
 
     evidence_propose = evidence_review_actions.add_parser(
         "propose", help="写入等价证据提案 sidecar 并对照已确认判例"
@@ -1387,8 +1415,25 @@ def build_parser() -> ArgumentParser:
         command.add_argument(
             "--evidence-package",
             type=Path,
-            default=freeze_evidence_default,
-            help="固定排名证据包，用于缺审时定位受影响配置",
+            default=None,
+            help=(
+                "固定排名证据包，用于缺审时定位受影响配置；"
+                "pilot 配置默认使用 pilot 证据包，formal 配置默认不加载"
+            ),
+        )
+        command.add_argument(
+            "--source-profile",
+            choices=("pilot", "formal"),
+            default="pilot",
+            help="冻结配置：pilot 用于试验池，formal 用于正式开发/验证划分",
+        )
+        command.add_argument(
+            "--skip-confirmed-cases",
+            action="store_true",
+            help=(
+                "没有 T15 用户确认判例时跳过判例输入；"
+                "仅用于正式开发/验证划分，不得把空判例写成已确认"
+            ),
         )
         if include_frozen_at:
             command.add_argument(
@@ -1494,6 +1539,45 @@ def build_parser() -> ArgumentParser:
         "--skip-repeat-check",
         action="store_true",
         help="跳过重复重算一致性检查",
+    )
+
+    label_freeze_baseline = label_freeze_actions.add_parser(
+        "baseline",
+        help="由候选池 initial_facets 生成正式流程的基础标注快照",
+    )
+    label_freeze_baseline.add_argument(
+        "--pool-root",
+        type=Path,
+        required=True,
+        help="候选池根目录（含 pool/pool.json）",
+    )
+    label_freeze_baseline.add_argument(
+        "--output-root",
+        type=Path,
+        default=None,
+        help="基础标注输出根目录；省略时写到候选池根目录",
+    )
+    label_freeze_baseline.add_argument(
+        "--question-root",
+        type=Path,
+        default=None,
+        help="可选：题库根目录，用于核对候选池题目快照",
+    )
+    label_freeze_baseline.add_argument(
+        "--split",
+        default="dev",
+        help="划分名称",
+    )
+    label_freeze_baseline.add_argument(
+        "--annotation-version",
+        type=int,
+        default=1,
+        help="基础标注版本号",
+    )
+    label_freeze_baseline.add_argument(
+        "--generated-at",
+        default=None,
+        help="可选：显式指定生成时间",
     )
 
     label_freeze_versions = label_freeze_actions.add_parser(
@@ -1683,6 +1767,108 @@ def build_parser() -> ArgumentParser:
         default=PROJECT_ROOT / "runs" / "pilot-matrix-reports",
         help="不可变试验矩阵报告输出根目录",
     )
+
+    formal_evidence_command = commands.add_parser(
+        "formal-evidence",
+        help="正式开发/验证集证据包的预检、构建、校验与重放",
+    )
+    formal_actions = formal_evidence_command.add_subparsers(
+        dest="formal_action", required=True
+    )
+    formal_preflight = formal_actions.add_parser(
+        "preflight",
+        help="核对十二配置、题目覆盖、P2 改写快照与重排来源",
+    )
+    formal_preflight.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval/dev"),
+        help="题目目录或题库根目录",
+    )
+    formal_preflight.add_argument(
+        "--rewrite-run-dir",
+        type=Path,
+        required=True,
+        help="P2 改写运行目录",
+    )
+    formal_preflight.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="十二个配置的最终运行目录，可重复指定",
+    )
+    formal_build = formal_actions.add_parser(
+        "build",
+        help="生成正式证据包并自检",
+    )
+    formal_build.add_argument(
+        "--output-dir",
+        type=Path,
+        required=True,
+        help="正式证据包输出目录",
+    )
+    formal_build.add_argument(
+        "--question-root",
+        type=Path,
+        default=Path("data/retrieval/dev"),
+        help="题目目录或题库根目录",
+    )
+    formal_build.add_argument(
+        "--rewrite-run-dir",
+        type=Path,
+        required=True,
+        help="P2 改写运行目录",
+    )
+    formal_build.add_argument(
+        "--run",
+        dest="run_dirs",
+        action="append",
+        type=Path,
+        required=True,
+        help="十二个配置的最终运行目录，可重复指定",
+    )
+    formal_build.add_argument(
+        "--annotations",
+        type=Path,
+        required=True,
+        help="冻结的开发集标注快照",
+    )
+    formal_build.add_argument(
+        "--review-pool-root",
+        type=Path,
+        default=None,
+        help="可选：开发集候选池根目录（打包其紧凑副本）",
+    )
+    formal_build.add_argument(
+        "--approvals",
+        type=Path,
+        default=None,
+        help="可选：实验批准记录路径",
+    )
+    formal_build.add_argument("--stage", default="dev")
+    formal_build.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="覆盖已存在的非空证据包目录",
+    )
+    formal_verify = formal_actions.add_parser(
+        "verify",
+        help="校验证据包文件哈希、全量题数和重放报告 ID",
+    )
+    formal_verify.add_argument("package_dir", type=Path)
+    formal_replay = formal_actions.add_parser(
+        "replay",
+        help="仅凭证据包重放统一评分报告",
+    )
+    formal_replay.add_argument("package_dir", type=Path)
+    formal_analyze = formal_actions.add_parser(
+        "analyze",
+        help="仅凭证据包生成四张实验卡的确定性分析汇总",
+    )
+    formal_analyze.add_argument("package_dir", type=Path)
+    formal_analyze.add_argument("--output", type=Path, default=None)
     return parser
 
 
@@ -1770,6 +1956,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_pilot_matrix(args, parser)
     if args.command == "pilot-evidence":
         return _run_pilot_evidence(args, parser)
+    if args.command == "formal-evidence":
+        return _run_formal_evidence(args, parser)
     parser.error(f"未知命令：{args.command}")
     return 2
 
@@ -2930,12 +3118,32 @@ def _read_evidence_list(
     return payload
 
 
+def _read_question_ids_file(path: Path) -> list[str]:
+    try:
+        payload = strict_json_load(Path(path), "题号列表")
+    except ValueError as error:
+        raise ValueError(f"JSON 文件格式无效：{path}（{error}）") from error
+    if isinstance(payload, dict):
+        for key in ("question_ids", "questions", "ids"):
+            if key in payload:
+                payload = payload[key]
+                break
+    if not isinstance(payload, list) or any(
+        not isinstance(item, str) for item in payload
+    ):
+        raise ValueError(
+            f"题号文件必须是 JSON 字符串数组或含 question_ids 的对象：{path}"
+        )
+    return [item.strip() for item in payload if item.strip()]
+
+
 def _run_evidence_review(args: Namespace, parser: ArgumentParser) -> int:
     from myagent.evidence_review import (
         add_equivalent_evidence_proposals,
         apply_reusable_legacy_reviews,
         audit_legacy_annotations,
         export_blind_view,
+        export_blind_batches,
         import_review_decisions,
         initialize_review,
         list_review_versions,
@@ -2970,10 +3178,18 @@ def _run_evidence_review(args: Namespace, parser: ArgumentParser) -> int:
             )
             return 0
         if args.evidence_review_action == "view":
+            question_ids = None
+            if args.questions_file is not None:
+                if args.question is not None:
+                    raise ValueError(
+                        "--question 与 --questions-file 不能同时使用"
+                    )
+                question_ids = _read_question_ids_file(args.questions_file)
             view = export_blind_view(
                 args.output_root,
                 args.split,
                 question_id=args.question,
+                question_ids=question_ids,
                 pending_only=args.pending_only,
                 output=args.output,
             )
@@ -2985,6 +3201,28 @@ def _run_evidence_review(args: Namespace, parser: ArgumentParser) -> int:
             else:
                 print(
                     f"盲审视图 {item_count} 项；使用 --output 保存完整盲审 JSON"
+                )
+            return 0
+        if args.evidence_review_action == "batches":
+            result = export_blind_batches(
+                args.output_root,
+                args.split,
+                output_dir=args.output_dir,
+                batch_count=args.batch_count,
+            )
+            print(
+                f"盲审批次 {result['batch_count']} 个："
+                f"题目 {result['question_count']}，"
+                f"题块对 {result['item_count']}；"
+                f"输出 {display_path(Path(result['output_dir']))}"
+            )
+            for batch in result["batches"]:
+                print(
+                    f"- {batch['batch_id']}："
+                    f"{batch['first_question_id']}～"
+                    f"{batch['last_question_id']}，"
+                    f"题目 {batch['question_count']}，"
+                    f"项 {batch['item_count']}"
                 )
             return 0
         if args.evidence_review_action == "audit-legacy":
@@ -3023,10 +3261,12 @@ def _run_evidence_review(args: Namespace, parser: ArgumentParser) -> int:
                 decisions,
                 reviewer_id=args.reviewer_id,
                 model=args.model,
+                dry_run=args.dry_run,
             )
             counts = summary["counts"]
+            prefix = "预检逐项复核（未写入）" if args.dry_run else "导入逐项复核"
             print(
-                f"导入逐项复核 {summary['processed']} 项："
+                f"{prefix} {summary['processed']} 项："
                 f"新增/更新 {summary['changed']}，"
                 f"无变化 {summary['unchanged']}，"
                 f"批内重复 {summary['duplicate_ignored']}；"
@@ -3216,6 +3456,7 @@ def _run_label_freeze(
     args: Namespace, parser: ArgumentParser
 ) -> int:
     from myagent.label_freeze import (
+        build_pool_baseline_annotation,
         build_frozen_annotation,
         format_freeze_result,
         format_verify_result,
@@ -3226,6 +3467,28 @@ def _run_label_freeze(
     )
 
     try:
+        if args.label_freeze_action == "baseline":
+            result = build_pool_baseline_annotation(
+                args.pool_root,
+                split=args.split,
+                annotation_version=args.annotation_version,
+                output_root=args.output_root,
+                question_root=args.question_root,
+                generated_at=args.generated_at,
+            )
+            print(
+                f"基础标注 v{result['annotation_version']}："
+                f"{result['question_count']} 题，"
+                f"{result['pair_count']} 题块对，"
+                f"初始正例 {result['positive_pairs']}，"
+                f"空集 {result['non_positive_pairs']}"
+            )
+            print(f"标注文件：{display_path(Path(result['annotation_path']))}")
+            print(
+                f"当前标注：{display_path(Path(result['current_path']))}"
+            )
+            return 0
+
         if args.label_freeze_action in {"freeze", "resume", "verify"}:
             frozen_at = (
                 getattr(args, "frozen_at", None)
@@ -3237,18 +3500,42 @@ def _run_label_freeze(
                     f"找不到已冻结产物或冻结时间：{args.output_root}"
                 )
                 return 2
+            confirmed_cases = (
+                None
+                if args.skip_confirmed_cases
+                else args.confirmed_cases
+            )
+            confirmed_annotation = (
+                None
+                if args.skip_confirmed_cases
+                else args.confirmed_annotation
+            )
+            evidence_stage = (
+                "pilot"
+                if args.source_profile == "pilot"
+                else (
+                    "validation"
+                    if args.split == "val"
+                    else "dev"
+                )
+            )
+            evidence_package = args.evidence_package
+            if evidence_package is None and args.source_profile == "pilot":
+                evidence_package = freeze_evidence_default
             result = build_frozen_annotation(
                 pool_root=args.pool_root,
                 question_root=args.question_root,
                 chunks_path=args.chunks,
                 base_annotation=args.base_annotation,
-                confirmed_cases=args.confirmed_cases,
-                confirmed_annotation=args.confirmed_annotation,
+                confirmed_cases=confirmed_cases,
+                confirmed_annotation=confirmed_annotation,
                 review_root=args.review_root,
                 split=args.split,
                 annotation_version=args.annotation_version,
                 frozen_at=frozen_at,
-                evidence_package=args.evidence_package,
+                evidence_package=evidence_package,
+                evidence_stage=evidence_stage,
+                source_profile=args.source_profile,
             )
             if args.label_freeze_action == "verify":
                 verified = verify_frozen_artifacts(
@@ -3463,4 +3750,90 @@ def _run_pilot_evidence(args: Namespace, parser: ArgumentParser) -> int:
         parser.error(str(error))
         return 2
     parser.error(f"未知 pilot-evidence 操作：{args.evidence_action}")
+    return 2
+
+
+def _run_formal_evidence(args: Namespace, parser: ArgumentParser) -> int:
+    from myagent.formal_evidence import (
+        build_formal_evidence_package,
+        format_formal_verification,
+        format_preflight,
+        preflight_formal_evidence,
+        replay_formal_evidence,
+        verify_formal_evidence,
+    )
+
+    try:
+        if args.formal_action == "preflight":
+            result = preflight_formal_evidence(
+                args.run_dirs,
+                question_root=args.question_root,
+                rewrite_run_dir=args.rewrite_run_dir,
+            )
+            print(format_preflight(result))
+            return 0 if result["ok"] else 1
+        if args.formal_action == "build":
+            built = build_formal_evidence_package(
+                args.output_dir,
+                run_dirs=args.run_dirs,
+                question_root=args.question_root,
+                annotations=args.annotations,
+                rewrite_run_dir=args.rewrite_run_dir,
+                review_pool_root=args.review_pool_root,
+                approvals=args.approvals,
+                stage=args.stage,
+                overwrite=args.overwrite,
+            )
+            print(
+                f"正式证据包：{display_path(Path(built['package_dir']))}"
+            )
+            print(
+                f"题目 {built['question_count']} 道，"
+                f"配置 {built['run_count']} 组，"
+                f"文件 {built['file_count']} 个，"
+                f"共 {built['total_bytes']} 字节"
+            )
+            print(f"期望报告 ID：{built['expected_report_id']}")
+            print("证据包自检：通过")
+            return 0
+        if args.formal_action == "verify":
+            result = verify_formal_evidence(args.package_dir)
+            print(format_formal_verification(result))
+            return 0 if result["ok"] else 1
+        if args.formal_action == "replay":
+            report = replay_formal_evidence(args.package_dir)
+            print(
+                f"重放报告：{report.get('report_id')}；"
+                f"配置 {len(report.get('configs') or [])}，"
+                f"逐题 {len(report.get('question_results') or [])}"
+            )
+            return 0
+        if args.formal_action == "analyze":
+            from myagent.formal_analysis import build_formal_analysis
+
+            analysis = build_formal_analysis(args.package_dir)
+            if args.output is not None:
+                text = (
+                    json.dumps(analysis, ensure_ascii=False, indent=2)
+                    + "\n"
+                )
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(
+                    text, encoding="utf-8", newline="\n"
+                )
+                print(
+                    f"卡片分析：{display_path(args.output)}；"
+                    f"报告 {analysis.get('report_id')}"
+                )
+            else:
+                print(
+                    json.dumps(
+                        analysis, ensure_ascii=False, indent=2
+                    )
+                )
+            return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+        return 2
+    parser.error(f"未知 formal-evidence 操作：{args.formal_action}")
     return 2

@@ -1,0 +1,63 @@
+{
+  "id": "DEV-031",
+  "split": "dev",
+  "type": "semantic_paraphrase",
+  "question": "Self-RAG 默认把 ISREL、ISSUP 和 ISUSE 的权重设成多少，检索阈值和段级束宽又是多少？",
+  "standalone_query": "Self-RAG 默认把 ISREL、ISSUP 和 ISUSE 的权重设成多少，检索阈值和段级束宽又是多少？",
+  "paper_ids": [
+    "selfrag"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "single",
+  "requires_numeric": true,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "Self-RAG 在默认配置中将 ISREL、ISSUP 和 ISUSE 的权重分别设为 1.0、1.0 和 0.5；",
+    "F2": "为鼓励频繁检索，多数任务的检索阈值设为 0.2，而 ALCE 因引用要求设为 0。",
+    "F3": "段级束宽为 2，token 级生成则采用贪心解码。"
+  },
+  "evidence": [
+    {
+      "paper_id": "selfrag",
+      "start_line": 614,
+      "end_line": 621,
+      "quote": "As a default configuration, we assign the weight terms\nISREL ,\nISSUP ,\nISUSE\nvalues of 1.0, 1.0 and 0.5, respectively. To encourage frequent retrieval, we set the retrieval threshold\nto 0.2 for most tasks and to 0 for ALCE (Gao et al., 2023) due to citation requirements. We speed\nup inference using vllm (Kwon et al., 2023). At each segment level, we adopt a beam width of 2.\nFor a token-level generation, we use greedy decoding.",
+      "facets": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "mapped_chunk_ids": [
+        "selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_drafted_from_current_corpus",
+    "locator_note": "历史 R100 只用于定位候选段落；本记录的摘录、行号、要点、块映射与判例均按当前语料重建。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_all_evidence",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "complete": true
+    }
+  ]
+}

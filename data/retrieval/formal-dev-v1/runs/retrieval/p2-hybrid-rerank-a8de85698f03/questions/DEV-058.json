@@ -1,0 +1,6049 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-a8de85698f03",
+  "run_version": "a8de85698f0326f9f5dd53542205327d96ff5a7e29794bafa56dcc4b16a639da",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-058",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-058.json",
+  "query": "What core modules are the framework of Reflexion and RAP, respectively, and how are the actions modelled?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-351ff3d9f309/questions/DEV-058.json",
+    "sha256": "1481826490c2dd8cf2a30d31ef5b54e00fbe6818f588fa89137d1c6c874bdd1d",
+    "run_id": "p2-rewrite-351ff3d9f309",
+    "run_version": "351ff3d9f3098a45105a56f2552bdd9aead75f5792a64b6b2c4d0393274082b5",
+    "question_id": "DEV-058",
+    "question_version": 1,
+    "visible_input_sha256": "984612c7d850cb105ad6dba355a0761f5e877a04eaac96c0c024b28ea18126c5",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l44-61:c1600-2600:94eccfb8c5d6",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 44,
+      "line_end": 61,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "94eccfb8c5d697ac778dd98b942ed1042dc62d11fd32705a29934dce2c91a24b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02964254577157803,
+      "fusion_score": 0.02964254577157803,
+      "ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.5620035529136658,
+        "bm25": 13.106851492560548
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.106851492560548,
+          "raw_bm25": -13.106851492560548
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 488,
+      "line_end": 506,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.029051670471052088,
+      "fusion_score": 0.029051670471052088,
+      "ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.6023122072219849,
+        "bm25": 9.88099742918435
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.88099742918435,
+          "raw_bm25": -9.88099742918435
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 745,
+      "line_end": 771,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "dd8211cc1ffb2ca7f616b392f13ceab5aa021c6e947716579376ca99adde387c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.028205128205128206,
+      "fusion_score": 0.028205128205128206,
+      "ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.559726357460022,
+        "bm25": 11.653048203495175
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.653048203495175,
+          "raw_bm25": -11.653048203495175
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "rap:4-2-math-reasoning:l1055-1091:c32000-33000:f74d50a4f1a3",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "4.2 Math Reasoning",
+      "section_heading_line": 954,
+      "line_start": 1055,
+      "line_end": 1091,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "f74d50a4f1a32089df8ad62ffd3fdaf69638cc693499ccc89beb23d85b889cbb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.02632034632034632,
+      "fusion_score": 0.02632034632034632,
+      "ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5619188547134399,
+        "bm25": 10.209627153558673
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.209627153558673,
+          "raw_bm25": -10.209627153558673
+        }
+      },
+      "best_channel_rank": 15
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "rap:2-related-work:l281-327:c8800-9800:f3fa5455122d",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "2 Related Work",
+      "section_heading_line": 170,
+      "line_start": 281,
+      "line_end": 327,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "f3fa5455122da0c0a3ec4863debb4af885a59446e3ab84bc08f5aa17790ad70f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.949439821325042
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.949439821325042,
+          "raw_bm25": -14.949439821325042
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 388,
+      "line_end": 432,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5841670036315918,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l722-771:c29600-30600:d848de4400e7",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 722,
+      "line_end": 771,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "d848de4400e76b0793dfd10dfc4daaf27500745107b01a13830b4c834537a1c0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.168023144604252
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.168023144604252,
+          "raw_bm25": -12.168023144604252
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 170,
+      "line_end": 229,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "f135220767d1a740fd67cf69088272c678d52bb27875e719beb2afefb21aac8c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5771586894989014,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:1-introduction:l499-509:c12000-13000:38650952f79d",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 470,
+      "line_start": 499,
+      "line_end": 509,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "38650952f79d586df978321330b04313f266130c6e1f9f48c17685e3fd5659c9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.080750891608528
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.080750891608528,
+          "raw_bm25": -12.080750891608528
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l501-514:c16000-17000:e02e5de0ec8f",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 501,
+      "line_end": 514,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e02e5de0ec8f00931b537bebe2aea28714001c1f475ff9e1e4ea1b68238a12cb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5761646032333374,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-3-programming:l778-814:c27200-28200:120ff651f16a",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.3 Programming",
+      "section_heading_line": 760,
+      "line_start": 778,
+      "line_end": 814,
+      "char_start": 27200,
+      "char_end": 28200,
+      "text_sha256": "120ff651f16adf4c2db5c15495591fe12388f3eca59f4ee1d11ef417e3b6b2ba",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5760512948036194,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l1270-1300:c38400-39400:3fd8ef74f79c",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1270,
+      "line_end": 1300,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "3fd8ef74f79ca9e920633df98259b0498f3939fcfaa6fa74353ef9340849300d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.543879674016695
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.543879674016695,
+          "raw_bm25": -11.543879674016695
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 226,
+      "line_end": 241,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5749700665473938,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "rap:4-1-plan-generation:l922-945:c28800-29800:bc3f034a3c17",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "4.1 Plan Generation",
+      "section_heading_line": 769,
+      "line_start": 922,
+      "line_end": 945,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "bc3f034a3c17022b2e81ca71059319a554cd86cda2d148b463e218d577d9af1b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.395707138487538
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.395707138487538,
+          "raw_bm25": -11.395707138487538
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 377,
+      "line_end": 390,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "6f0d43b157116925ed0a868683a62f5cda140165136020b791be5c408edf49cb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5727965831756592,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "rap:abstract:l25-48:c800-1800:6cbcc65a7acc",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Abstract",
+      "section_heading_line": 13,
+      "line_start": 25,
+      "line_end": 48,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "6cbcc65a7acc13264bbf87527b50be2e6a6be40a60cda9c22846ac1d00dbebdd",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.38417016790629
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.38417016790629,
+          "raw_bm25": -11.38417016790629
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 547,
+      "line_end": 561,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "54286948cca8ed038b6dd4e4acec35d55910f6ea84868c1837ac6fbbd773d58b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5726059675216675,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1691,
+      "line_end": 1717,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.30221642969639
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.30221642969639,
+          "raw_bm25": -11.30221642969639
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 247,
+      "line_end": 261,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5713672041893005,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l707-726:c28800-29800:6fe8d131b2cb",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 707,
+      "line_end": 726,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "6fe8d131b2cbb82ebed3dde1115c9449d356c464d256421dc2ec72d5f6b94924",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.237258279699358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.237258279699358,
+          "raw_bm25": -11.237258279699358
+        }
+      },
+      "best_channel_rank": 10
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l44-61:c1600-2600:94eccfb8c5d6",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 44,
+      "line_end": 61,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "94eccfb8c5d697ac778dd98b942ed1042dc62d11fd32705a29934dce2c91a24b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02964254577157803,
+      "fusion_score": 0.02964254577157803,
+      "ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.5620035529136658,
+        "bm25": 13.106851492560548
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.106851492560548,
+          "raw_bm25": -13.106851492560548
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 488,
+      "line_end": 506,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.029051670471052088,
+      "fusion_score": 0.029051670471052088,
+      "ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.6023122072219849,
+        "bm25": 9.88099742918435
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.88099742918435,
+          "raw_bm25": -9.88099742918435
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 745,
+      "line_end": 771,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "dd8211cc1ffb2ca7f616b392f13ceab5aa021c6e947716579376ca99adde387c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.028205128205128206,
+      "fusion_score": 0.028205128205128206,
+      "ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.559726357460022,
+        "bm25": 11.653048203495175
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.653048203495175,
+          "raw_bm25": -11.653048203495175
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "rap:4-2-math-reasoning:l1055-1091:c32000-33000:f74d50a4f1a3",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "4.2 Math Reasoning",
+      "section_heading_line": 954,
+      "line_start": 1055,
+      "line_end": 1091,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "f74d50a4f1a32089df8ad62ffd3fdaf69638cc693499ccc89beb23d85b889cbb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.02632034632034632,
+      "fusion_score": 0.02632034632034632,
+      "ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5619188547134399,
+        "bm25": 10.209627153558673
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.209627153558673,
+          "raw_bm25": -10.209627153558673
+        }
+      },
+      "best_channel_rank": 15
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "rap:2-related-work:l281-327:c8800-9800:f3fa5455122d",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "2 Related Work",
+      "section_heading_line": 170,
+      "line_start": 281,
+      "line_end": 327,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "f3fa5455122da0c0a3ec4863debb4af885a59446e3ab84bc08f5aa17790ad70f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.949439821325042
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.949439821325042,
+          "raw_bm25": -14.949439821325042
+        }
+      },
+      "best_channel_rank": 1
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l44-61:c1600-2600:94eccfb8c5d6",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 44,
+        "line_end": 61,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "94eccfb8c5d697ac778dd98b942ed1042dc62d11fd32705a29934dce2c91a24b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.02964254577157803,
+        "fusion_score": 0.02964254577157803,
+        "ranks": {
+          "dense": 14,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.5620035529136658,
+          "bm25": 13.106851492560548
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.106851492560548,
+            "raw_bm25": -13.106851492560548
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 488,
+        "line_end": 506,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.029051670471052088,
+        "fusion_score": 0.029051670471052088,
+        "ranks": {
+          "dense": 1,
+          "bm25": 19
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": 0.6023122072219849,
+          "bm25": 9.88099742918435
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.88099742918435,
+            "raw_bm25": -9.88099742918435
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 745,
+        "line_end": 771,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "dd8211cc1ffb2ca7f616b392f13ceab5aa021c6e947716579376ca99adde387c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.028205128205128206,
+        "fusion_score": 0.028205128205128206,
+        "ranks": {
+          "dense": 18,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 18,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.559726357460022,
+          "bm25": 11.653048203495175
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.653048203495175,
+            "raw_bm25": -11.653048203495175
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "rap:4-2-math-reasoning:l1055-1091:c32000-33000:f74d50a4f1a3",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "4.2 Math Reasoning",
+        "section_heading_line": 954,
+        "line_start": 1055,
+        "line_end": 1091,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "f74d50a4f1a32089df8ad62ffd3fdaf69638cc693499ccc89beb23d85b889cbb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.02632034632034632,
+        "fusion_score": 0.02632034632034632,
+        "ranks": {
+          "dense": 15,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.5619188547134399,
+          "bm25": 10.209627153558673
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.209627153558673,
+            "raw_bm25": -10.209627153558673
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "rap:2-related-work:l281-327:c8800-9800:f3fa5455122d",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "2 Related Work",
+        "section_heading_line": 170,
+        "line_start": 281,
+        "line_end": 327,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "f3fa5455122da0c0a3ec4863debb4af885a59446e3ab84bc08f5aa17790ad70f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.949439821325042
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.949439821325042,
+            "raw_bm25": -14.949439821325042
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 388,
+        "line_end": 432,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5841670036315918,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-1-hotpotqa:l722-771:c29600-30600:d848de4400e7",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.1 HotPotQA",
+        "section_heading_line": 691,
+        "line_start": 722,
+        "line_end": 771,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "d848de4400e76b0793dfd10dfc4daaf27500745107b01a13830b4c834537a1c0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.168023144604252
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.168023144604252,
+            "raw_bm25": -12.168023144604252
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 170,
+        "line_end": 229,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "f135220767d1a740fd67cf69088272c678d52bb27875e719beb2afefb21aac8c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5771586894989014,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:1-introduction:l499-509:c12000-13000:38650952f79d",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 499,
+        "line_end": 509,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "38650952f79d586df978321330b04313f266130c6e1f9f48c17685e3fd5659c9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.080750891608528
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.080750891608528,
+            "raw_bm25": -12.080750891608528
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l501-514:c16000-17000:e02e5de0ec8f",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 501,
+        "line_end": 514,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "e02e5de0ec8f00931b537bebe2aea28714001c1f475ff9e1e4ea1b68238a12cb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5761646032333374,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-3-programming:l778-814:c27200-28200:120ff651f16a",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.3 Programming",
+        "section_heading_line": 760,
+        "line_start": 778,
+        "line_end": 814,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "120ff651f16adf4c2db5c15495591fe12388f3eca59f4ee1d11ef417e3b6b2ba",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5760512948036194,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "rap:unknown:l1270-1300:c38400-39400:3fd8ef74f79c",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1270,
+        "line_end": 1300,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "3fd8ef74f79ca9e920633df98259b0498f3939fcfaa6fa74353ef9340849300d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.543879674016695
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.543879674016695,
+            "raw_bm25": -11.543879674016695
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 226,
+        "line_end": 241,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5749700665473938,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "rap:4-1-plan-generation:l922-945:c28800-29800:bc3f034a3c17",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "4.1 Plan Generation",
+        "section_heading_line": 769,
+        "line_start": 922,
+        "line_end": 945,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "bc3f034a3c17022b2e81ca71059319a554cd86cda2d148b463e218d577d9af1b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.395707138487538
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.395707138487538,
+            "raw_bm25": -11.395707138487538
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 377,
+        "line_end": 390,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "6f0d43b157116925ed0a868683a62f5cda140165136020b791be5c408edf49cb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5727965831756592,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "rap:abstract:l25-48:c800-1800:6cbcc65a7acc",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Abstract",
+        "section_heading_line": 13,
+        "line_start": 25,
+        "line_end": 48,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "6cbcc65a7acc13264bbf87527b50be2e6a6be40a60cda9c22846ac1d00dbebdd",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.38417016790629
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.38417016790629,
+            "raw_bm25": -11.38417016790629
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 547,
+        "line_end": 561,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "54286948cca8ed038b6dd4e4acec35d55910f6ea84868c1837ac6fbbd773d58b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5726059675216675,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1691,
+        "line_end": 1717,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.30221642969639
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.30221642969639,
+            "raw_bm25": -11.30221642969639
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 247,
+        "line_end": 261,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5713672041893005,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-1-hotpotqa:l707-726:c28800-29800:6fe8d131b2cb",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.1 HotPotQA",
+        "section_heading_line": 691,
+        "line_start": 707,
+        "line_end": 726,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "6fe8d131b2cbb82ebed3dde1115c9449d356c464d256421dc2ec72d5f6b94924",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.237258279699358
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.237258279699358,
+            "raw_bm25": -11.237258279699358
+          }
+        },
+        "best_channel_rank": 10
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l44-61:c1600-2600:94eccfb8c5d6",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 44,
+        "line_end": 61,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "94eccfb8c5d697ac778dd98b942ed1042dc62d11fd32705a29934dce2c91a24b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.02964254577157803,
+        "fusion_score": 0.02964254577157803,
+        "ranks": {
+          "dense": 14,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.5620035529136658,
+          "bm25": 13.106851492560548
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.106851492560548,
+            "raw_bm25": -13.106851492560548
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 488,
+        "line_end": 506,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.029051670471052088,
+        "fusion_score": 0.029051670471052088,
+        "ranks": {
+          "dense": 1,
+          "bm25": 19
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": 0.6023122072219849,
+          "bm25": 9.88099742918435
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.88099742918435,
+            "raw_bm25": -9.88099742918435
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 745,
+        "line_end": 771,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "dd8211cc1ffb2ca7f616b392f13ceab5aa021c6e947716579376ca99adde387c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.028205128205128206,
+        "fusion_score": 0.028205128205128206,
+        "ranks": {
+          "dense": 18,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 18,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.559726357460022,
+          "bm25": 11.653048203495175
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.653048203495175,
+            "raw_bm25": -11.653048203495175
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "rap:4-2-math-reasoning:l1055-1091:c32000-33000:f74d50a4f1a3",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "4.2 Math Reasoning",
+        "section_heading_line": 954,
+        "line_start": 1055,
+        "line_end": 1091,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "f74d50a4f1a32089df8ad62ffd3fdaf69638cc693499ccc89beb23d85b889cbb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.02632034632034632,
+        "fusion_score": 0.02632034632034632,
+        "ranks": {
+          "dense": 15,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 15,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.5619188547134399,
+          "bm25": 10.209627153558673
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.209627153558673,
+            "raw_bm25": -10.209627153558673
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "rap:2-related-work:l281-327:c8800-9800:f3fa5455122d",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "2 Related Work",
+        "section_heading_line": 170,
+        "line_start": 281,
+        "line_end": 327,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "f3fa5455122da0c0a3ec4863debb4af885a59446e3ab84bc08f5aa17790ad70f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.949439821325042
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.949439821325042,
+            "raw_bm25": -14.949439821325042
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 388,
+        "line_end": 432,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5841670036315918,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-1-hotpotqa:l722-771:c29600-30600:d848de4400e7",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.1 HotPotQA",
+        "section_heading_line": 691,
+        "line_start": 722,
+        "line_end": 771,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "d848de4400e76b0793dfd10dfc4daaf27500745107b01a13830b4c834537a1c0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.168023144604252
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.168023144604252,
+            "raw_bm25": -12.168023144604252
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 170,
+        "line_end": 229,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "f135220767d1a740fd67cf69088272c678d52bb27875e719beb2afefb21aac8c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5771586894989014,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "memorysurvey:1-introduction:l499-509:c12000-13000:38650952f79d",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 499,
+        "line_end": 509,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "38650952f79d586df978321330b04313f266130c6e1f9f48c17685e3fd5659c9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.080750891608528
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.080750891608528,
+            "raw_bm25": -12.080750891608528
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l501-514:c16000-17000:e02e5de0ec8f",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 501,
+        "line_end": 514,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "e02e5de0ec8f00931b537bebe2aea28714001c1f475ff9e1e4ea1b68238a12cb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5761646032333374,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-3-programming:l778-814:c27200-28200:120ff651f16a",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.3 Programming",
+        "section_heading_line": 760,
+        "line_start": 778,
+        "line_end": 814,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "120ff651f16adf4c2db5c15495591fe12388f3eca59f4ee1d11ef417e3b6b2ba",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5760512948036194,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "rap:unknown:l1270-1300:c38400-39400:3fd8ef74f79c",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1270,
+        "line_end": 1300,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "3fd8ef74f79ca9e920633df98259b0498f3939fcfaa6fa74353ef9340849300d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.543879674016695
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.543879674016695,
+            "raw_bm25": -11.543879674016695
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 226,
+        "line_end": 241,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5749700665473938,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "rap:4-1-plan-generation:l922-945:c28800-29800:bc3f034a3c17",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "4.1 Plan Generation",
+        "section_heading_line": 769,
+        "line_start": 922,
+        "line_end": 945,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "bc3f034a3c17022b2e81ca71059319a554cd86cda2d148b463e218d577d9af1b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.395707138487538
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.395707138487538,
+            "raw_bm25": -11.395707138487538
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 377,
+        "line_end": 390,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "6f0d43b157116925ed0a868683a62f5cda140165136020b791be5c408edf49cb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5727965831756592,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "rap:abstract:l25-48:c800-1800:6cbcc65a7acc",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Abstract",
+        "section_heading_line": 13,
+        "line_start": 25,
+        "line_end": 48,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "6cbcc65a7acc13264bbf87527b50be2e6a6be40a60cda9c22846ac1d00dbebdd",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.38417016790629
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.38417016790629,
+            "raw_bm25": -11.38417016790629
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "4.1 Sequential decision making: ALFWorld",
+        "section_heading_line": 528,
+        "line_start": 547,
+        "line_end": 561,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "54286948cca8ed038b6dd4e4acec35d55910f6ea84868c1837ac6fbbd773d58b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5726059675216675,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1691,
+        "line_end": 1717,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.30221642969639
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.30221642969639,
+            "raw_bm25": -11.30221642969639
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "1 Introduction",
+        "section_heading_line": 49,
+        "line_start": 247,
+        "line_end": 261,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5713672041893005,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "lats:5-1-hotpotqa:l707-726:c28800-29800:6fe8d131b2cb",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "5.1 HotPotQA",
+        "section_heading_line": 691,
+        "line_start": 707,
+        "line_end": 726,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "6fe8d131b2cbb82ebed3dde1115c9449d356c464d256421dc2ec72d5f6b94924",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.237258279699358
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.237258279699358,
+            "raw_bm25": -11.237258279699358
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "rap:references:l2563-2642:c70400-71400:e34e76fc9534",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "References",
+        "section_heading_line": 1317,
+        "line_start": 2563,
+        "line_end": 2642,
+        "char_start": 70400,
+        "char_end": 71400,
+        "text_sha256": "e34e76fc95341f115086e27c968f2320b7528c77be03eefb8b4ad699e6466592",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5687732696533203,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "rap:unknown:l763-787:c23200-24200:9367222a34b3",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 763,
+        "line_end": 787,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "9367222a34b3edc9e5d09d74fc689b808b5bdbc88289e3030c0d58c20d4f5d06",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.17768967471062
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.17768967471062,
+            "raw_bm25": -11.17768967471062
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l472-492:c14400-15400:4be2194da94f",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 472,
+        "line_end": 492,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "4be2194da94f5af7bca5c34c8efa473de7e136f8228cd9c5537d8e846b1c7456",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5650351047515869,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "rap:1-introduction:l129-149:c4800-5800:5a3375b567d6",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "1 Introduction",
+        "section_heading_line": 53,
+        "line_start": 129,
+        "line_end": 149,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "5a3375b567d6dcceebc11e361ac24bce9f9c7bcb3a143fa2cfe31f5dbb536063",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.862257023554164
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.862257023554164,
+            "raw_bm25": -10.862257023554164
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l746-763:c24800-25800:dfe7daeb71e7",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 746,
+        "line_end": 763,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "dfe7daeb71e72214948271c601769fdd1ad5ca2eecf0cb39f258b2010b4f79c2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5635656118392944,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "rap:4-1-plan-generation:l862-909:c27200-28200:f2663f0fec35",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "4.1 Plan Generation",
+        "section_heading_line": 769,
+        "line_start": 862,
+        "line_end": 909,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "f2663f0fec351dd037e3990a91d00503d38d288c2f5b209b55fb38273e6d2820",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.458072249240066
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.458072249240066,
+            "raw_bm25": -10.458072249240066
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 512,
+        "line_end": 531,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "9c8a119a15d3526433fa3a02b2f8073806b0c77753c17d886b8cf5f7598d0fb2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5626980662345886,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l271-360:c8000-9000:9b96866e21ed",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 271,
+        "line_end": 360,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9b96866e21ed9b500b907e6f415364168bc2b0e2922ee983ad13230a3fa57817",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.421672913100181
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.421672913100181,
+            "raw_bm25": -10.421672913100181
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:1-introduction:l490-501:c11200-12200:bfe6fd4fa06a",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 490,
+        "line_end": 501,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "bfe6fd4fa06a98b672a53e0444bece44f09db57fc3e387a1278f8850235f1cc9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.412587566402795
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.412587566402795,
+            "raw_bm25": -10.412587566402795
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 920,
+        "line_end": 940,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5606637001037598,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:1-introduction:l480-492:c10400-11400:78152bb7170a",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 480,
+        "line_end": 492,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "78152bb7170a5d8ea53e4a0840dbe03f92024ed5808ccb93cd04870496a5a85f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.220054957643086
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.220054957643086,
+            "raw_bm25": -10.220054957643086
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l757-771:c25600-26600:101c867cef2e",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 757,
+        "line_end": 771,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "101c867cef2e9076d623213bf840170f31761bf6956bf18a24f916a8afa6fdd0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5600191950798035,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l3119-3138:c105600-106600:3a5389f571e8",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 3119,
+        "line_end": 3138,
+        "char_start": 105600,
+        "char_end": 106600,
+        "text_sha256": "3a5389f571e8c98b8247bc7efd2bae51e507549d7bcd8281797e4ed23beb3880",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.066657103152385
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.066657103152385,
+            "raw_bm25": -10.066657103152385
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "rap:5-1-complex-problems:l1228-1252:c36800-37800:6dfa0b57634a",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "5.1 Complex problems",
+        "section_heading_line": 1208,
+        "line_start": 1228,
+        "line_end": 1252,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "6dfa0b57634aa5c324216a5a803e471fc2db8615ff69a1838080c7e7e57f1519",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5555801391601562,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l2032-2048:c73600-74600:91c93c564cc6",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2032,
+        "line_end": 2048,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "91c93c564cc6b28bdca881e6cb7723a1c6b1c2b5bf7fbc09f8413122b2b8a7d4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.87398054790466
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.87398054790466,
+            "raw_bm25": -9.87398054790466
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "rap:4-3-logical-reasoning:l1107-1128:c33600-34600:5e0b01aa005c",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "4.3 Logical Reasoning",
+        "section_heading_line": 1099,
+        "line_start": 1107,
+        "line_end": 1128,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "5e0b01aa005c8d8213e29d040d1be499a999b2dcd78e66b5618164320b6135db",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5551121830940247,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "rap:references:l2563-2642:c70400-71400:e34e76fc9534",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "References",
+        "section_heading_line": 1317,
+        "line_start": 2563,
+        "line_end": 2642,
+        "char_start": 70400,
+        "char_end": 71400,
+        "text_sha256": "e34e76fc95341f115086e27c968f2320b7528c77be03eefb8b4ad699e6466592",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5687732696533203,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "rap:unknown:l763-787:c23200-24200:9367222a34b3",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 763,
+        "line_end": 787,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "9367222a34b3edc9e5d09d74fc689b808b5bdbc88289e3030c0d58c20d4f5d06",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.17768967471062
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.17768967471062,
+            "raw_bm25": -11.17768967471062
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l472-492:c14400-15400:4be2194da94f",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "3 Reflexion: reinforcement via verbal reflection",
+        "section_heading_line": 384,
+        "line_start": 472,
+        "line_end": 492,
+        "char_start": 14400,
+        "char_end": 15400,
+        "text_sha256": "4be2194da94f5af7bca5c34c8efa473de7e136f8228cd9c5537d8e846b1c7456",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5650351047515869,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "rap:1-introduction:l129-149:c4800-5800:5a3375b567d6",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "1 Introduction",
+        "section_heading_line": 53,
+        "line_start": 129,
+        "line_end": 149,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "5a3375b567d6dcceebc11e361ac24bce9f9c7bcb3a143fa2cfe31f5dbb536063",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.862257023554164
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.862257023554164,
+            "raw_bm25": -10.862257023554164
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l746-763:c24800-25800:dfe7daeb71e7",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 746,
+        "line_end": 763,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "dfe7daeb71e72214948271c601769fdd1ad5ca2eecf0cb39f258b2010b4f79c2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5635656118392944,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "rap:4-1-plan-generation:l862-909:c27200-28200:f2663f0fec35",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "4.1 Plan Generation",
+        "section_heading_line": 769,
+        "line_start": 862,
+        "line_end": 909,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "f2663f0fec351dd037e3990a91d00503d38d288c2f5b209b55fb38273e6d2820",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.458072249240066
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.458072249240066,
+            "raw_bm25": -10.458072249240066
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l512-531:c16800-17800:9c8a119a15d3",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 512,
+        "line_end": 531,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "9c8a119a15d3526433fa3a02b2f8073806b0c77753c17d886b8cf5f7598d0fb2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5626980662345886,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l271-360:c8000-9000:9b96866e21ed",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 271,
+        "line_end": 360,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9b96866e21ed9b500b907e6f415364168bc2b0e2922ee983ad13230a3fa57817",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.421672913100181
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.421672913100181,
+            "raw_bm25": -10.421672913100181
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:1-introduction:l490-501:c11200-12200:bfe6fd4fa06a",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 490,
+        "line_end": 501,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "bfe6fd4fa06a98b672a53e0444bece44f09db57fc3e387a1278f8850235f1cc9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.412587566402795
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.412587566402795,
+            "raw_bm25": -10.412587566402795
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "lats:unknown:l920-940:c36000-37000:2d837cb1db4f",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 920,
+        "line_end": 940,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "2d837cb1db4f435c521cee21180f29d340cf213a40eb0a1c2f6871c9891eb9ab",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5606637001037598,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:1-introduction:l480-492:c10400-11400:78152bb7170a",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "1 Introduction",
+        "section_heading_line": 470,
+        "line_start": 480,
+        "line_end": 492,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "78152bb7170a5d8ea53e4a0840dbe03f92024ed5808ccb93cd04870496a5a85f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.220054957643086
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.220054957643086,
+            "raw_bm25": -10.220054957643086
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l757-771:c25600-26600:101c867cef2e",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 757,
+        "line_end": 771,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "101c867cef2e9076d623213bf840170f31761bf6956bf18a24f916a8afa6fdd0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5600191950798035,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l3119-3138:c105600-106600:3a5389f571e8",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 3119,
+        "line_end": 3138,
+        "char_start": 105600,
+        "char_end": 106600,
+        "text_sha256": "3a5389f571e8c98b8247bc7efd2bae51e507549d7bcd8281797e4ed23beb3880",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.066657103152385
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.066657103152385,
+            "raw_bm25": -10.066657103152385
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "rap:5-1-complex-problems:l1228-1252:c36800-37800:6dfa0b57634a",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "5.1 Complex problems",
+        "section_heading_line": 1208,
+        "line_start": 1228,
+        "line_end": 1252,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "6dfa0b57634aa5c324216a5a803e471fc2db8615ff69a1838080c7e7e57f1519",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5555801391601562,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:unknown:l2032-2048:c73600-74600:91c93c564cc6",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 2032,
+        "line_end": 2048,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "91c93c564cc6b28bdca881e6cb7723a1c6b1c2b5bf7fbc09f8413122b2b8a7d4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.87398054790466
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.87398054790466,
+            "raw_bm25": -9.87398054790466
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "rap:4-3-logical-reasoning:l1107-1128:c33600-34600:5e0b01aa005c",
+        "paper_id": "rap",
+        "title": "Reasoning with Language Model is Planning with World Model",
+        "section": "4.3 Logical Reasoning",
+        "section_heading_line": 1099,
+        "line_start": 1107,
+        "line_end": 1128,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "5e0b01aa005c8d8213e29d040d1be499a999b2dcd78e66b5618164320b6135db",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/rap.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5551121830940247,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 90.6542
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 662.2788
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "core",
+      "modules",
+      "are",
+      "the",
+      "framework",
+      "of",
+      "reflexion",
+      "and",
+      "rap",
+      "respectively",
+      "how",
+      "actions",
+      "modelled"
+    ],
+    "fts_query": "\"what\" OR \"core\" OR \"modules\" OR \"are\" OR \"the\" OR \"framework\" OR \"of\" OR \"reflexion\" OR \"and\" OR \"rap\" OR \"respectively\" OR \"how\" OR \"actions\" OR \"modelled\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.23729999520583078,
+    "query_encode_ms": 88.14600000187056,
+    "dense_search_ms": 2.1037999977124855,
+    "total_query_ms": 752.973,
+    "bm25_search_ms": 662.2788,
+    "fusion_ms": 0.3823,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.0608
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 5719.7472999978345,
+    "index_load_ms": 127.99359999917215,
+    "model_load_ms": 9535.231300003943,
+    "total_load_ms": 15386.427700002969
+  },
+  "elapsed_ms": 755.1619,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-a1ac933bdb7c",
+  "source_run_version": "a1ac933bdb7c2eeeb41c58db964c61c3bff99f5db757e410310bff4d96f663d9",
+  "source_result_sha256": "d6443f7e89f5a824facd84934a0929d2a6747e3c648ad3a227094184bd408819",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l722-771:c29600-30600:d848de4400e7",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 722,
+      "line_end": 771,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "d848de4400e76b0793dfd10dfc4daaf27500745107b01a13830b4c834537a1c0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.168023144604252
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.168023144604252,
+          "raw_bm25": -12.168023144604252
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 7,
+      "rerank_score": -0.3629150092601776,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 377,
+      "line_end": 390,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "6f0d43b157116925ed0a868683a62f5cda140165136020b791be5c408edf49cb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5727965831756592,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -0.7846404910087585,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 388,
+      "line_end": 432,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5841670036315918,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 6,
+      "rerank_score": -1.314264178276062,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l707-726:c28800-29800:6fe8d131b2cb",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 707,
+      "line_end": 726,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "6fe8d131b2cbb82ebed3dde1115c9449d356c464d256421dc2ec72d5f6b94924",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.237258279699358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.237258279699358,
+          "raw_bm25": -11.237258279699358
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": -1.544968843460083,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 745,
+      "line_end": 771,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "dd8211cc1ffb2ca7f616b392f13ceab5aa021c6e947716579376ca99adde387c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.028205128205128206,
+      "fusion_score": 0.028205128205128206,
+      "ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.559726357460022,
+        "bm25": 11.653048203495175
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.653048203495175,
+          "raw_bm25": -11.653048203495175
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 3,
+      "rerank_score": -1.5909565687179565,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l1270-1300:c38400-39400:3fd8ef74f79c",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1270,
+      "line_end": 1300,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "3fd8ef74f79ca9e920633df98259b0498f3939fcfaa6fa74353ef9340849300d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.543879674016695
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.543879674016695,
+          "raw_bm25": -11.543879674016695
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": -1.6025651693344116,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "rap:2-related-work:l281-327:c8800-9800:f3fa5455122d",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "2 Related Work",
+      "section_heading_line": 170,
+      "line_start": 281,
+      "line_end": 327,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "f3fa5455122da0c0a3ec4863debb4af885a59446e3ab84bc08f5aa17790ad70f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 14.949439821325042
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.949439821325042,
+          "raw_bm25": -14.949439821325042
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 5,
+      "rerank_score": -1.63942551612854,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1691,
+      "line_end": 1717,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.30221642969639
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.30221642969639,
+          "raw_bm25": -11.30221642969639
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 18,
+      "rerank_score": -1.6716872453689575,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 488,
+      "line_end": 506,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "eac849e811656a60534c19c2f430d1b41684dfc50bf5f2d95f08b67ab6241b57",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.029051670471052088,
+      "fusion_score": 0.029051670471052088,
+      "ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.6023122072219849,
+        "bm25": 9.88099742918435
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.88099742918435,
+          "raw_bm25": -9.88099742918435
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 2,
+      "rerank_score": -1.7144513130187988,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l44-61:c1600-2600:94eccfb8c5d6",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 44,
+      "line_end": 61,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "94eccfb8c5d697ac778dd98b942ed1042dc62d11fd32705a29934dce2c91a24b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.02964254577157803,
+      "fusion_score": 0.02964254577157803,
+      "ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.5620035529136658,
+        "bm25": 13.106851492560548
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.106851492560548,
+          "raw_bm25": -13.106851492560548
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 1,
+      "rerank_score": -1.7931287288665771,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "rap:abstract:l25-48:c800-1800:6cbcc65a7acc",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Abstract",
+      "section_heading_line": 13,
+      "line_start": 25,
+      "line_end": 48,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "6cbcc65a7acc13264bbf87527b50be2e6a6be40a60cda9c22846ac1d00dbebdd",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.38417016790629
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.38417016790629,
+          "raw_bm25": -11.38417016790629
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 16,
+      "rerank_score": -1.8723138570785522,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "rap:4-1-plan-generation:l922-945:c28800-29800:bc3f034a3c17",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "4.1 Plan Generation",
+      "section_heading_line": 769,
+      "line_start": 922,
+      "line_end": 945,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "bc3f034a3c17022b2e81ca71059319a554cd86cda2d148b463e218d577d9af1b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.395707138487538
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.395707138487538,
+          "raw_bm25": -11.395707138487538
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 14,
+      "rerank_score": -2.61726450920105,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 170,
+      "line_end": 229,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "f135220767d1a740fd67cf69088272c678d52bb27875e719beb2afefb21aac8c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5771586894989014,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 8,
+      "rerank_score": -3.0383737087249756,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "rap:4-2-math-reasoning:l1055-1091:c32000-33000:f74d50a4f1a3",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "4.2 Math Reasoning",
+      "section_heading_line": 954,
+      "line_start": 1055,
+      "line_end": 1091,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "f74d50a4f1a32089df8ad62ffd3fdaf69638cc693499ccc89beb23d85b889cbb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.02632034632034632,
+      "fusion_score": 0.02632034632034632,
+      "ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5619188547134399,
+        "bm25": 10.209627153558673
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.209627153558673,
+          "raw_bm25": -10.209627153558673
+        }
+      },
+      "best_channel_rank": 15,
+      "original_rank": 4,
+      "rerank_score": -3.2613015174865723,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l501-514:c16000-17000:e02e5de0ec8f",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 501,
+      "line_end": 514,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e02e5de0ec8f00931b537bebe2aea28714001c1f475ff9e1e4ea1b68238a12cb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5761646032333374,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 10,
+      "rerank_score": -3.434889793395996,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 247,
+      "line_end": 261,
+      "char_start": 6400,
+      "char_end": 7400,
+      "text_sha256": "bcb3496f98b8821eba1f7e4086686c3d30de5fe738c390a73a0e1857664d5edc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5713672041893005,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 19,
+      "rerank_score": -3.465944528579712,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-3-programming:l778-814:c27200-28200:120ff651f16a",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.3 Programming",
+      "section_heading_line": 760,
+      "line_start": 778,
+      "line_end": 814,
+      "char_start": 27200,
+      "char_end": 28200,
+      "text_sha256": "120ff651f16adf4c2db5c15495591fe12388f3eca59f4ee1d11ef417e3b6b2ba",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5760512948036194,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 11,
+      "rerank_score": -3.760540723800659,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "4.1 Sequential decision making: ALFWorld",
+      "section_heading_line": 528,
+      "line_start": 547,
+      "line_end": 561,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "54286948cca8ed038b6dd4e4acec35d55910f6ea84868c1837ac6fbbd773d58b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5726059675216675,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 17,
+      "rerank_score": -3.974745750427246,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "1 Introduction",
+      "section_heading_line": 49,
+      "line_start": 226,
+      "line_end": 241,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "672b9b91b2b11685c9c8bd261b30be07031a52838ba116de8c01ee4d3dc3e26e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5749700665473938,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 13,
+      "rerank_score": -4.7497358322143555,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "memorysurvey:1-introduction:l499-509:c12000-13000:38650952f79d",
+      "paper_id": "memorysurvey",
+      "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+      "section": "1 Introduction",
+      "section_heading_line": 470,
+      "line_start": 499,
+      "line_end": 509,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "38650952f79d586df978321330b04313f266130c6e1f9f48c17685e3fd5659c9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.080750891608528
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.080750891608528,
+          "raw_bm25": -12.080750891608528
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 9,
+      "rerank_score": -8.581578254699707,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l722-771:c29600-30600:d848de4400e7",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 722,
+      "line_end": 771,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "d848de4400e76b0793dfd10dfc4daaf27500745107b01a13830b4c834537a1c0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.168023144604252
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.168023144604252,
+          "raw_bm25": -12.168023144604252
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 7,
+      "rerank_score": -0.3629150092601776,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 377,
+      "line_end": 390,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "6f0d43b157116925ed0a868683a62f5cda140165136020b791be5c408edf49cb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5727965831756592,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -0.7846404910087585,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 388,
+      "line_end": 432,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5841670036315918,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 6,
+      "rerank_score": -1.314264178276062,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l707-726:c28800-29800:6fe8d131b2cb",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 707,
+      "line_end": 726,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "6fe8d131b2cbb82ebed3dde1115c9449d356c464d256421dc2ec72d5f6b94924",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.237258279699358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.237258279699358,
+          "raw_bm25": -11.237258279699358
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": -1.544968843460083,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 745,
+      "line_end": 771,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "dd8211cc1ffb2ca7f616b392f13ceab5aa021c6e947716579376ca99adde387c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.028205128205128206,
+      "fusion_score": 0.028205128205128206,
+      "ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.559726357460022,
+        "bm25": 11.653048203495175
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.653048203495175,
+          "raw_bm25": -11.653048203495175
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 3,
+      "rerank_score": -1.5909565687179565,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l722-771:c29600-30600:d848de4400e7",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 722,
+      "line_end": 771,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "d848de4400e76b0793dfd10dfc4daaf27500745107b01a13830b4c834537a1c0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.168023144604252
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.168023144604252,
+          "raw_bm25": -12.168023144604252
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 7,
+      "rerank_score": -0.3629150092601776,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 377,
+      "line_end": 390,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "6f0d43b157116925ed0a868683a62f5cda140165136020b791be5c408edf49cb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5727965831756592,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 15,
+      "rerank_score": -0.7846404910087585,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "3 Reflexion: reinforcement via verbal reflection",
+      "section_heading_line": 384,
+      "line_start": 388,
+      "line_end": 432,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "18ff891ec3f086938d84d8c0b0f9a88e2b9638844a9c4697048c348ac06aa635",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5841670036315918,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 6,
+      "rerank_score": -1.314264178276062,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "lats:5-1-hotpotqa:l707-726:c28800-29800:6fe8d131b2cb",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "5.1 HotPotQA",
+      "section_heading_line": 691,
+      "line_start": 707,
+      "line_end": 726,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "6fe8d131b2cbb82ebed3dde1115c9449d356c464d256421dc2ec72d5f6b94924",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.237258279699358
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.237258279699358,
+          "raw_bm25": -11.237258279699358
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": -1.544968843460083,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+      "paper_id": "rap",
+      "title": "Reasoning with Language Model is Planning with World Model",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 745,
+      "line_end": 771,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "dd8211cc1ffb2ca7f616b392f13ceab5aa021c6e947716579376ca99adde387c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/rap.txt",
+      "score": 0.028205128205128206,
+      "fusion_score": 0.028205128205128206,
+      "ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.559726357460022,
+        "bm25": 11.653048203495175
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.653048203495175,
+          "raw_bm25": -11.653048203495175
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 3,
+      "rerank_score": -1.5909565687179565,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.0608,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "reflexion:unknown:l44-61:c1600-2600:94eccfb8c5d6",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+      "rap:4-2-math-reasoning:l1055-1091:c32000-33000:f74d50a4f1a3",
+      "rap:2-related-work:l281-327:c8800-9800:f3fa5455122d",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "lats:5-1-hotpotqa:l722-771:c29600-30600:d848de4400e7",
+      "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+      "memorysurvey:1-introduction:l499-509:c12000-13000:38650952f79d",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l501-514:c16000-17000:e02e5de0ec8f",
+      "reflexion:4-3-programming:l778-814:c27200-28200:120ff651f16a",
+      "rap:unknown:l1270-1300:c38400-39400:3fd8ef74f79c",
+      "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "rap:4-1-plan-generation:l922-945:c28800-29800:bc3f034a3c17",
+      "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711",
+      "rap:abstract:l25-48:c800-1800:6cbcc65a7acc",
+      "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+      "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+      "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "lats:5-1-hotpotqa:l707-726:c28800-29800:6fe8d131b2cb"
+    ],
+    "reranked_candidate_ids": [
+      "lats:5-1-hotpotqa:l722-771:c29600-30600:d848de4400e7",
+      "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l388-432:c11200-12200:18ff891ec3f0",
+      "lats:5-1-hotpotqa:l707-726:c28800-29800:6fe8d131b2cb",
+      "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb",
+      "rap:unknown:l1270-1300:c38400-39400:3fd8ef74f79c",
+      "rap:2-related-work:l281-327:c8800-9800:f3fa5455122d",
+      "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l488-506:c15200-16200:eac849e81165",
+      "reflexion:unknown:l44-61:c1600-2600:94eccfb8c5d6",
+      "rap:abstract:l25-48:c800-1800:6cbcc65a7acc",
+      "rap:4-1-plan-generation:l922-945:c28800-29800:bc3f034a3c17",
+      "reflexion:1-introduction:l170-229:c4000-5000:f135220767d1",
+      "rap:4-2-math-reasoning:l1055-1091:c32000-33000:f74d50a4f1a3",
+      "reflexion:3-reflexion-reinforcement-via-verbal-reflection:l501-514:c16000-17000:e02e5de0ec8f",
+      "reflexion:1-introduction:l247-261:c6400-7400:bcb3496f98b8",
+      "reflexion:4-3-programming:l778-814:c27200-28200:120ff651f16a",
+      "reflexion:4-1-sequential-decision-making-alfworld:l547-561:c19200-20200:54286948cca8",
+      "reflexion:1-introduction:l226-241:c4800-5800:672b9b91b2b1",
+      "memorysurvey:1-introduction:l499-509:c12000-13000:38650952f79d"
+    ],
+    "candidate_snapshot_sha256": "d0a29eff4848f792030b448b2312aedfc872eb9b3e25225f8c18d5ee5ce2848e"
+  }
+}

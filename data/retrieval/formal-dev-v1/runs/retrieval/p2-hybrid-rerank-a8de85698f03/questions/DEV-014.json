@@ -1,0 +1,5969 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-a8de85698f03",
+  "run_version": "a8de85698f0326f9f5dd53542205327d96ff5a7e29794bafa56dcc4b16a639da",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-014",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-014.json",
+  "query": "What is the core contribution of the SWE-bench?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-351ff3d9f309/questions/DEV-014.json",
+    "sha256": "c108a7bdca144106673fe873c8adedb00890465d1ab7bb5c35c58873777633f5",
+    "run_id": "p2-rewrite-351ff3d9f309",
+    "run_version": "351ff3d9f3098a45105a56f2552bdd9aead75f5792a64b6b2c4d0393274082b5",
+    "question_id": "DEV-014",
+    "question_version": 1,
+    "visible_input_sha256": "921b400509892fda7f1670a9128480184df97f7e4461b474a986c1c5c5bfe059",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 120,
+      "line_end": 134,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.02878726010616578,
+      "fusion_score": 0.02878726010616578,
+      "ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.5670680403709412,
+        "bm25": 9.164555918960453
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.164555918960453,
+          "raw_bm25": -9.164555918960453
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 400,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.028370221327967807,
+      "fusion_score": 0.028370221327967807,
+      "ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5266145467758179,
+        "bm25": 9.486000647481493
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.486000647481493,
+          "raw_bm25": -9.486000647481493
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 241,
+      "line_end": 257,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.028309409888357256,
+      "fusion_score": 0.028309409888357256,
+      "ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "source_ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.013157894736842105
+      },
+      "channel_raw_scores": {
+        "dense": 0.5410152673721313,
+        "bm25": 9.42318473736517
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.42318473736517,
+          "raw_bm25": -9.42318473736517
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2360-2378:c90400-91400:534aead93d4a",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2360,
+      "line_end": 2378,
+      "char_start": 90400,
+      "char_end": 91400,
+      "text_sha256": "534aead93d4adb34b7ac5030ebfe4539c1196db47101e9124ae856012b59a73e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.026334026334026334,
+      "fusion_score": 0.026334026334026334,
+      "ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.01282051282051282
+      },
+      "channel_raw_scores": {
+        "dense": 0.5108036994934082,
+        "bm25": 9.182715174226374
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.182715174226374,
+          "raw_bm25": -9.182715174226374
+        }
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1046,
+      "line_end": 1060,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "3fc79fee1e07e5838d598137804ac9f816951d56d0ebea3bce910f05e4361d9f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.025645240835114255,
+      "fusion_score": 0.025645240835114255,
+      "ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5028607845306396,
+        "bm25": 9.343565778008186
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.343565778008186,
+          "raw_bm25": -9.343565778008186
+        }
+      },
+      "best_channel_rank": 17
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2215-2229:c77600-78600:f481903d19f2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2215,
+      "line_end": 2229,
+      "char_start": 77600,
+      "char_end": 78600,
+      "text_sha256": "f481903d19f20d8b25cea7eeb7cfaf30feadc80af9e04665480d4f56f173f3e1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.027750865191567
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.027750865191567,
+          "raw_bm25": -13.027750865191567
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1066,
+      "line_end": 1086,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5735737085342407,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.280996962227118
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.280996962227118,
+          "raw_bm25": -12.280996962227118
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2020,
+      "line_end": 2038,
+      "char_start": 79200,
+      "char_end": 80200,
+      "text_sha256": "855ce495360fd09671098c40335adf029c152a42ecf8ce658cd7e65aaedb171f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.908280213097918
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.908280213097918,
+          "raw_bm25": -10.908280213097918
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l111-124:c3200-4200:dfba39c7aab7",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 111,
+      "line_end": 124,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "dfba39c7aab79fffa2ba9cdf2d6edb59b914c8c4c68491ccbf17f0e66af7539d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5646642446517944,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 11939,
+      "line_end": 11953,
+      "char_start": 286400,
+      "char_end": 287400,
+      "text_sha256": "f2c725c7d4859478df27493a23ba4746305b74180c544f35dfd0003b49177dc3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.690766523775387
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.690766523775387,
+          "raw_bm25": -10.690766523775387
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "2.3 FEATURES OF SWE-BENCH",
+      "section_heading_line": 216,
+      "line_start": 219,
+      "line_end": 233,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "4911e94a87c28a6bd7f175c5fe6e1af002c680d11ae2fd686939078344ea5228",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.553187370300293,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l80-113:c2400-3400:f58c67f5a995",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 80,
+      "line_end": 113,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "f58c67f5a995b2b5402bbcb05acf1e9137f594d0acc2210bdeb4c6ae35d6cef5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.270732118929555
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.270732118929555,
+          "raw_bm25": -10.270732118929555
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1112-1134:c38400-39400:6ab04316a12c",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1112,
+      "line_end": 1134,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "6ab04316a12c8633adf299690dd7f02543f9cab132c211f88e398f5ec7a67610",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5488014221191406,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12192,
+      "line_end": 12211,
+      "char_start": 301600,
+      "char_end": 302600,
+      "text_sha256": "d63780783b94d890aa9f17099bc739345907a97542b67677d8b7c27dd52c91ee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.183021134309488
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.183021134309488,
+          "raw_bm25": -10.183021134309488
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l8054-8085:c205600-206600:3838fe8bdb14",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 8054,
+      "line_end": 8085,
+      "char_start": 205600,
+      "char_end": 206600,
+      "text_sha256": "3838fe8bdb144b5b05938d8f2b7165eedcf9efb0ecca8a24aa1cdf26afc45d1b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.71155638114455
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.71155638114455,
+          "raw_bm25": -9.71155638114455
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l1077-1092:c36800-37800:9fb0bc7250e5",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1077,
+      "line_end": 1092,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "9fb0bc7250e553d3e4d7f0876b72f4132658633c4e1d82a6bd844bc4abb08d6a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5385128259658813,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l8502-8538:c213600-214600:a2b3e3d2b355",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 8502,
+      "line_end": 8538,
+      "char_start": 213600,
+      "char_end": 214600,
+      "text_sha256": "a2b3e3d2b355b2af8a327b8ce4914249ff74586fdef26278fdac16a2e69e5c49",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.620895335577789
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.620895335577789,
+          "raw_bm25": -9.620895335577789
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "9 REPRODUCIBILITY STATEMENT",
+      "section_heading_line": 1100,
+      "line_start": 1104,
+      "line_end": 1114,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "a1620f4d60656b3a59e87d414602117e10adaa37001585546037a1170ff40c9e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5362224578857422,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:2-3-features-of-swe-bench:l230-243:c9600-10600:5a2259b6eecd",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "2.3 FEATURES OF SWE-BENCH",
+      "section_heading_line": 216,
+      "line_start": 230,
+      "line_end": 243,
+      "char_start": 9600,
+      "char_end": 10600,
+      "text_sha256": "5a2259b6eecd6c808bf48b15336a8f17318f338da1ddcbbc4512e528bb890b43",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5284948945045471,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 120,
+      "line_end": 134,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.02878726010616578,
+      "fusion_score": 0.02878726010616578,
+      "ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.5670680403709412,
+        "bm25": 9.164555918960453
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.164555918960453,
+          "raw_bm25": -9.164555918960453
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 400,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.028370221327967807,
+      "fusion_score": 0.028370221327967807,
+      "ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5266145467758179,
+        "bm25": 9.486000647481493
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.486000647481493,
+          "raw_bm25": -9.486000647481493
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 241,
+      "line_end": 257,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.028309409888357256,
+      "fusion_score": 0.028309409888357256,
+      "ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "source_ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.013157894736842105
+      },
+      "channel_raw_scores": {
+        "dense": 0.5410152673721313,
+        "bm25": 9.42318473736517
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.42318473736517,
+          "raw_bm25": -9.42318473736517
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2360-2378:c90400-91400:534aead93d4a",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2360,
+      "line_end": 2378,
+      "char_start": 90400,
+      "char_end": 91400,
+      "text_sha256": "534aead93d4adb34b7ac5030ebfe4539c1196db47101e9124ae856012b59a73e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.026334026334026334,
+      "fusion_score": 0.026334026334026334,
+      "ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.01282051282051282
+      },
+      "channel_raw_scores": {
+        "dense": 0.5108036994934082,
+        "bm25": 9.182715174226374
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.182715174226374,
+          "raw_bm25": -9.182715174226374
+        }
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1046,
+      "line_end": 1060,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "3fc79fee1e07e5838d598137804ac9f816951d56d0ebea3bce910f05e4361d9f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.025645240835114255,
+      "fusion_score": 0.025645240835114255,
+      "ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5028607845306396,
+        "bm25": 9.343565778008186
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.343565778008186,
+          "raw_bm25": -9.343565778008186
+        }
+      },
+      "best_channel_rank": 17
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 120,
+        "line_end": 134,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.02878726010616578,
+        "fusion_score": 0.02878726010616578,
+        "ranks": {
+          "dense": 2,
+          "bm25": 19
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": 0.5670680403709412,
+          "bm25": 9.164555918960453
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.164555918960453,
+            "raw_bm25": -9.164555918960453
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 380,
+        "line_end": 400,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.028370221327967807,
+        "fusion_score": 0.028370221327967807,
+        "ranks": {
+          "dense": 10,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5266145467758179,
+          "bm25": 9.486000647481493
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.486000647481493,
+            "raw_bm25": -9.486000647481493
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 241,
+        "line_end": 257,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.028309409888357256,
+        "fusion_score": 0.028309409888357256,
+        "ranks": {
+          "dense": 6,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 6,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.5410152673721313,
+          "bm25": 9.42318473736517
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.42318473736517,
+            "raw_bm25": -9.42318473736517
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l2360-2378:c90400-91400:534aead93d4a",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2360,
+        "line_end": 2378,
+        "char_start": 90400,
+        "char_end": 91400,
+        "text_sha256": "534aead93d4adb34b7ac5030ebfe4539c1196db47101e9124ae856012b59a73e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.026334026334026334,
+        "fusion_score": 0.026334026334026334,
+        "ranks": {
+          "dense": 14,
+          "bm25": 18
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": 0.5108036994934082,
+          "bm25": 9.182715174226374
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.182715174226374,
+            "raw_bm25": -9.182715174226374
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1046,
+        "line_end": 1060,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "3fc79fee1e07e5838d598137804ac9f816951d56d0ebea3bce910f05e4361d9f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.025645240835114255,
+        "fusion_score": 0.025645240835114255,
+        "ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.5028607845306396,
+          "bm25": 9.343565778008186
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.343565778008186,
+            "raw_bm25": -9.343565778008186
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l2215-2229:c77600-78600:f481903d19f2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2215,
+        "line_end": 2229,
+        "char_start": 77600,
+        "char_end": 78600,
+        "text_sha256": "f481903d19f20d8b25cea7eeb7cfaf30feadc80af9e04665480d4f56f173f3e1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.027750865191567
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.027750865191567,
+            "raw_bm25": -13.027750865191567
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1066,
+        "line_end": 1086,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5735737085342407,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "8 ETHICS STATEMENT",
+        "section_heading_line": 1081,
+        "line_start": 1084,
+        "line_end": 1094,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.280996962227118
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.280996962227118,
+            "raw_bm25": -12.280996962227118
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2020,
+        "line_end": 2038,
+        "char_start": 79200,
+        "char_end": 80200,
+        "text_sha256": "855ce495360fd09671098c40335adf029c152a42ecf8ce658cd7e65aaedb171f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.908280213097918
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.908280213097918,
+            "raw_bm25": -10.908280213097918
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:1-introduction:l111-124:c3200-4200:dfba39c7aab7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 111,
+        "line_end": 124,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "dfba39c7aab79fffa2ba9cdf2d6edb59b914c8c4c68491ccbf17f0e66af7539d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5646642446517944,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11939,
+        "line_end": 11953,
+        "char_start": 286400,
+        "char_end": 287400,
+        "text_sha256": "f2c725c7d4859478df27493a23ba4746305b74180c544f35dfd0003b49177dc3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.690766523775387
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.690766523775387,
+            "raw_bm25": -10.690766523775387
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "2.3 FEATURES OF SWE-BENCH",
+        "section_heading_line": 216,
+        "line_start": 219,
+        "line_end": 233,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "4911e94a87c28a6bd7f175c5fe6e1af002c680d11ae2fd686939078344ea5228",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.553187370300293,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:1-introduction:l80-113:c2400-3400:f58c67f5a995",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 80,
+        "line_end": 113,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "f58c67f5a995b2b5402bbcb05acf1e9137f594d0acc2210bdeb4c6ae35d6cef5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.270732118929555
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.270732118929555,
+            "raw_bm25": -10.270732118929555
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1112-1134:c38400-39400:6ab04316a12c",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1112,
+        "line_end": 1134,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "6ab04316a12c8633adf299690dd7f02543f9cab132c211f88e398f5ec7a67610",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5488014221191406,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12192,
+        "line_end": 12211,
+        "char_start": 301600,
+        "char_end": 302600,
+        "text_sha256": "d63780783b94d890aa9f17099bc739345907a97542b67677d8b7c27dd52c91ee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.183021134309488
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.183021134309488,
+            "raw_bm25": -10.183021134309488
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l8054-8085:c205600-206600:3838fe8bdb14",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 8054,
+        "line_end": 8085,
+        "char_start": 205600,
+        "char_end": 206600,
+        "text_sha256": "3838fe8bdb144b5b05938d8f2b7165eedcf9efb0ecca8a24aa1cdf26afc45d1b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.71155638114455
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.71155638114455,
+            "raw_bm25": -9.71155638114455
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l1077-1092:c36800-37800:9fb0bc7250e5",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1077,
+        "line_end": 1092,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "9fb0bc7250e553d3e4d7f0876b72f4132658633c4e1d82a6bd844bc4abb08d6a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5385128259658813,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l8502-8538:c213600-214600:a2b3e3d2b355",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 8502,
+        "line_end": 8538,
+        "char_start": 213600,
+        "char_end": 214600,
+        "text_sha256": "a2b3e3d2b355b2af8a327b8ce4914249ff74586fdef26278fdac16a2e69e5c49",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.620895335577789
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.620895335577789,
+            "raw_bm25": -9.620895335577789
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "9 REPRODUCIBILITY STATEMENT",
+        "section_heading_line": 1100,
+        "line_start": 1104,
+        "line_end": 1114,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "a1620f4d60656b3a59e87d414602117e10adaa37001585546037a1170ff40c9e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5362224578857422,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:2-3-features-of-swe-bench:l230-243:c9600-10600:5a2259b6eecd",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "2.3 FEATURES OF SWE-BENCH",
+        "section_heading_line": 216,
+        "line_start": 230,
+        "line_end": 243,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "5a2259b6eecd6c808bf48b15336a8f17318f338da1ddcbbc4512e528bb890b43",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5284948945045471,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 120,
+        "line_end": 134,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.02878726010616578,
+        "fusion_score": 0.02878726010616578,
+        "ranks": {
+          "dense": 2,
+          "bm25": 19
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": 0.5670680403709412,
+          "bm25": 9.164555918960453
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.164555918960453,
+            "raw_bm25": -9.164555918960453
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 380,
+        "line_end": 400,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.028370221327967807,
+        "fusion_score": 0.028370221327967807,
+        "ranks": {
+          "dense": 10,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.5266145467758179,
+          "bm25": 9.486000647481493
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.486000647481493,
+            "raw_bm25": -9.486000647481493
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 241,
+        "line_end": 257,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.028309409888357256,
+        "fusion_score": 0.028309409888357256,
+        "ranks": {
+          "dense": 6,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 6,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.5410152673721313,
+          "bm25": 9.42318473736517
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.42318473736517,
+            "raw_bm25": -9.42318473736517
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l2360-2378:c90400-91400:534aead93d4a",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2360,
+        "line_end": 2378,
+        "char_start": 90400,
+        "char_end": 91400,
+        "text_sha256": "534aead93d4adb34b7ac5030ebfe4539c1196db47101e9124ae856012b59a73e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.026334026334026334,
+        "fusion_score": 0.026334026334026334,
+        "ranks": {
+          "dense": 14,
+          "bm25": 18
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": 0.5108036994934082,
+          "bm25": 9.182715174226374
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.182715174226374,
+            "raw_bm25": -9.182715174226374
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1046,
+        "line_end": 1060,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "3fc79fee1e07e5838d598137804ac9f816951d56d0ebea3bce910f05e4361d9f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.025645240835114255,
+        "fusion_score": 0.025645240835114255,
+        "ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.5028607845306396,
+          "bm25": 9.343565778008186
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.343565778008186,
+            "raw_bm25": -9.343565778008186
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l2215-2229:c77600-78600:f481903d19f2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2215,
+        "line_end": 2229,
+        "char_start": 77600,
+        "char_end": 78600,
+        "text_sha256": "f481903d19f20d8b25cea7eeb7cfaf30feadc80af9e04665480d4f56f173f3e1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.027750865191567
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.027750865191567,
+            "raw_bm25": -13.027750865191567
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1066,
+        "line_end": 1086,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5735737085342407,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "8 ETHICS STATEMENT",
+        "section_heading_line": 1081,
+        "line_start": 1084,
+        "line_end": 1094,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.280996962227118
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.280996962227118,
+            "raw_bm25": -12.280996962227118
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2020,
+        "line_end": 2038,
+        "char_start": 79200,
+        "char_end": 80200,
+        "text_sha256": "855ce495360fd09671098c40335adf029c152a42ecf8ce658cd7e65aaedb171f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.908280213097918
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.908280213097918,
+            "raw_bm25": -10.908280213097918
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:1-introduction:l111-124:c3200-4200:dfba39c7aab7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 111,
+        "line_end": 124,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "dfba39c7aab79fffa2ba9cdf2d6edb59b914c8c4c68491ccbf17f0e66af7539d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5646642446517944,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 11939,
+        "line_end": 11953,
+        "char_start": 286400,
+        "char_end": 287400,
+        "text_sha256": "f2c725c7d4859478df27493a23ba4746305b74180c544f35dfd0003b49177dc3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.690766523775387
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.690766523775387,
+            "raw_bm25": -10.690766523775387
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "2.3 FEATURES OF SWE-BENCH",
+        "section_heading_line": 216,
+        "line_start": 219,
+        "line_end": 233,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "4911e94a87c28a6bd7f175c5fe6e1af002c680d11ae2fd686939078344ea5228",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.553187370300293,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:1-introduction:l80-113:c2400-3400:f58c67f5a995",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 80,
+        "line_end": 113,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "f58c67f5a995b2b5402bbcb05acf1e9137f594d0acc2210bdeb4c6ae35d6cef5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.270732118929555
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.270732118929555,
+            "raw_bm25": -10.270732118929555
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1112-1134:c38400-39400:6ab04316a12c",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1112,
+        "line_end": 1134,
+        "char_start": 38400,
+        "char_end": 39400,
+        "text_sha256": "6ab04316a12c8633adf299690dd7f02543f9cab132c211f88e398f5ec7a67610",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5488014221191406,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12192,
+        "line_end": 12211,
+        "char_start": 301600,
+        "char_end": 302600,
+        "text_sha256": "d63780783b94d890aa9f17099bc739345907a97542b67677d8b7c27dd52c91ee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.183021134309488
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.183021134309488,
+            "raw_bm25": -10.183021134309488
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l8054-8085:c205600-206600:3838fe8bdb14",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 8054,
+        "line_end": 8085,
+        "char_start": 205600,
+        "char_end": 206600,
+        "text_sha256": "3838fe8bdb144b5b05938d8f2b7165eedcf9efb0ecca8a24aa1cdf26afc45d1b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.71155638114455
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.71155638114455,
+            "raw_bm25": -9.71155638114455
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l1077-1092:c36800-37800:9fb0bc7250e5",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1077,
+        "line_end": 1092,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "9fb0bc7250e553d3e4d7f0876b72f4132658633c4e1d82a6bd844bc4abb08d6a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5385128259658813,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l8502-8538:c213600-214600:a2b3e3d2b355",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 8502,
+        "line_end": 8538,
+        "char_start": 213600,
+        "char_end": 214600,
+        "text_sha256": "a2b3e3d2b355b2af8a327b8ce4914249ff74586fdef26278fdac16a2e69e5c49",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.620895335577789
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.620895335577789,
+            "raw_bm25": -9.620895335577789
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "9 REPRODUCIBILITY STATEMENT",
+        "section_heading_line": 1100,
+        "line_start": 1104,
+        "line_end": 1114,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "a1620f4d60656b3a59e87d414602117e10adaa37001585546037a1170ff40c9e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5362224578857422,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:2-3-features-of-swe-bench:l230-243:c9600-10600:5a2259b6eecd",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "2.3 FEATURES OF SWE-BENCH",
+        "section_heading_line": 216,
+        "line_start": 230,
+        "line_end": 243,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "5a2259b6eecd6c808bf48b15336a8f17318f338da1ddcbbc4512e528bb890b43",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5284948945045471,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4038,
+        "line_end": 4090,
+        "char_start": 121600,
+        "char_end": 122600,
+        "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.547180351227754
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.547180351227754,
+            "raw_bm25": -9.547180351227754
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l8295-8321:c209600-210600:fd9610fd5fce",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 8295,
+        "line_end": 8321,
+        "char_start": 209600,
+        "char_end": 210600,
+        "text_sha256": "fd9610fd5fcef5c80847c1c15ea3b16589c3709315892505b5fcfb9ef099e969",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.500453219088824
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.500453219088824,
+            "raw_bm25": -9.500453219088824
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l346-366:c13600-14600:773236bc5e1f",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 346,
+        "line_end": 366,
+        "char_start": 13600,
+        "char_end": 14600,
+        "text_sha256": "773236bc5e1f59bfa584644e3594a37ab25295b805c05c63b346dc476be540d3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5217138528823853,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l2661-2683:c95200-96200:9044bf0e8ac6",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2661,
+        "line_end": 2683,
+        "char_start": 95200,
+        "char_end": 96200,
+        "text_sha256": "9044bf0e8ac6f5da099ea70e077d197ad09b0307a9bf5b9b866489409498b416",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.480954772102027
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.480954772102027,
+            "raw_bm25": -9.480954772102027
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l1-30:c0-1000:2d08e8351ca6",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 30,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "2d08e8351ca67dab11372af1ceddaa2166e9a75c497737742f76b644588de7a5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5169498324394226,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l9043-9083:c223200-224200:a6b4c133ab22",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9043,
+        "line_end": 9083,
+        "char_start": 223200,
+        "char_end": 224200,
+        "text_sha256": "a6b4c133ab22c1ded72f78ea868ca3591c21bf24cb939a125fae3e2b9facd575",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.439655890669783
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.439655890669783,
+            "raw_bm25": -9.439655890669783
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1092,
+        "line_end": 1106,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5137873291969299,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l9129-9171:c225600-226600:2390b82d378b",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9129,
+        "line_end": 9171,
+        "char_start": 225600,
+        "char_end": 226600,
+        "text_sha256": "2390b82d378b6722a88e64d66686ba5c9b9dec47c145da2da6101162e2b7ec5c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.439655516884672
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.439655516884672,
+            "raw_bm25": -9.439655516884672
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l4600-4651:c122400-123400:d04503efe7a9",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 4600,
+        "line_end": 4651,
+        "char_start": 122400,
+        "char_end": 123400,
+        "text_sha256": "d04503efe7a9885903384552407f6e7a3c275d0da2164dfda6286d4fd1f52c1c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5082091093063354,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l9219-9257:c228000-229000:0cd61f803c02",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9219,
+        "line_end": 9257,
+        "char_start": 228000,
+        "char_end": 229000,
+        "text_sha256": "0cd61f803c028be71597e5ad39691f924d6ba180bf0a2b5c86a769a65a597a53",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.42746763926016
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.42746763926016,
+            "raw_bm25": -9.42746763926016
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l189-209:c7200-8200:e76d56fecb6f",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 189,
+        "line_end": 209,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "e76d56fecb6f3bc6661dd5314d9244a10e8b9fd7e8063ddd3dd2c1566df6e7df",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5068952441215515,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l3148-3169:c98400-99400:392d47f39c1d",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 3148,
+        "line_end": 3169,
+        "char_start": 98400,
+        "char_end": 99400,
+        "text_sha256": "392d47f39c1d5f272770b0f47fcedddb8e1c64b6b536039ed94b2f02f1a94ad2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5060516595840454,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l27-44:c800-1800:9c7055f00622",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 27,
+        "line_end": 44,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "9c7055f006222c6694acb27820464e48e2730eb173042dea20b805e976220882",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5031872987747192,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l3012-3025:c94400-95400:28b6cc644a70",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 3012,
+        "line_end": 3025,
+        "char_start": 94400,
+        "char_end": 95400,
+        "text_sha256": "28b6cc644a70e64ba1e34b64e59510933c80f76d8d658dc7b662b611ca6bc04a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.502792239189148,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l251-304:c11200-12200:8a6f133e7f1a",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 251,
+        "line_end": 304,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "8a6f133e7f1adce3a8154d7d9af014232f6d785070064c7a39ed32395bca41dc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.101562684484213
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.101562684484213,
+            "raw_bm25": -9.101562684484213
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l4038-4090:c121600-122600:a26a9387d9a7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4038,
+        "line_end": 4090,
+        "char_start": 121600,
+        "char_end": 122600,
+        "text_sha256": "a26a9387d9a77c873483f09bd131ed1ffa26968d802a07ac207bfb1f29b8c645",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.547180351227754
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.547180351227754,
+            "raw_bm25": -9.547180351227754
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l8295-8321:c209600-210600:fd9610fd5fce",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 8295,
+        "line_end": 8321,
+        "char_start": 209600,
+        "char_end": 210600,
+        "text_sha256": "fd9610fd5fcef5c80847c1c15ea3b16589c3709315892505b5fcfb9ef099e969",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.500453219088824
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.500453219088824,
+            "raw_bm25": -9.500453219088824
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l346-366:c13600-14600:773236bc5e1f",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 346,
+        "line_end": 366,
+        "char_start": 13600,
+        "char_end": 14600,
+        "text_sha256": "773236bc5e1f59bfa584644e3594a37ab25295b805c05c63b346dc476be540d3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5217138528823853,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l2661-2683:c95200-96200:9044bf0e8ac6",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2661,
+        "line_end": 2683,
+        "char_start": 95200,
+        "char_end": 96200,
+        "text_sha256": "9044bf0e8ac6f5da099ea70e077d197ad09b0307a9bf5b9b866489409498b416",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.480954772102027
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.480954772102027,
+            "raw_bm25": -9.480954772102027
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l1-30:c0-1000:2d08e8351ca6",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 30,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "2d08e8351ca67dab11372af1ceddaa2166e9a75c497737742f76b644588de7a5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5169498324394226,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l9043-9083:c223200-224200:a6b4c133ab22",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9043,
+        "line_end": 9083,
+        "char_start": 223200,
+        "char_end": 224200,
+        "text_sha256": "a6b4c133ab22c1ded72f78ea868ca3591c21bf24cb939a125fae3e2b9facd575",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.439655890669783
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.439655890669783,
+            "raw_bm25": -9.439655890669783
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1092,
+        "line_end": 1106,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5137873291969299,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l9129-9171:c225600-226600:2390b82d378b",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9129,
+        "line_end": 9171,
+        "char_start": 225600,
+        "char_end": 226600,
+        "text_sha256": "2390b82d378b6722a88e64d66686ba5c9b9dec47c145da2da6101162e2b7ec5c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.439655516884672
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.439655516884672,
+            "raw_bm25": -9.439655516884672
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l4600-4651:c122400-123400:d04503efe7a9",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 4600,
+        "line_end": 4651,
+        "char_start": 122400,
+        "char_end": 123400,
+        "text_sha256": "d04503efe7a9885903384552407f6e7a3c275d0da2164dfda6286d4fd1f52c1c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5082091093063354,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l9219-9257:c228000-229000:0cd61f803c02",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 9219,
+        "line_end": 9257,
+        "char_start": 228000,
+        "char_end": 229000,
+        "text_sha256": "0cd61f803c028be71597e5ad39691f924d6ba180bf0a2b5c86a769a65a597a53",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.42746763926016
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.42746763926016,
+            "raw_bm25": -9.42746763926016
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l189-209:c7200-8200:e76d56fecb6f",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 189,
+        "line_end": 209,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "e76d56fecb6f3bc6661dd5314d9244a10e8b9fd7e8063ddd3dd2c1566df6e7df",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5068952441215515,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l3148-3169:c98400-99400:392d47f39c1d",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 3148,
+        "line_end": 3169,
+        "char_start": 98400,
+        "char_end": 99400,
+        "text_sha256": "392d47f39c1d5f272770b0f47fcedddb8e1c64b6b536039ed94b2f02f1a94ad2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5060516595840454,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l27-44:c800-1800:9c7055f00622",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 27,
+        "line_end": 44,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "9c7055f006222c6694acb27820464e48e2730eb173042dea20b805e976220882",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5031872987747192,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l3012-3025:c94400-95400:28b6cc644a70",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 3012,
+        "line_end": 3025,
+        "char_start": 94400,
+        "char_end": 95400,
+        "text_sha256": "28b6cc644a70e64ba1e34b64e59510933c80f76d8d658dc7b662b611ca6bc04a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.502792239189148,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l251-304:c11200-12200:8a6f133e7f1a",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 251,
+        "line_end": 304,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "8a6f133e7f1adce3a8154d7d9af014232f6d785070064c7a39ed32395bca41dc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.101562684484213
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.101562684484213,
+            "raw_bm25": -9.101562684484213
+          }
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 102.1012
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 705.3172
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "is",
+      "the",
+      "core",
+      "contribution",
+      "of",
+      "swe",
+      "bench"
+    ],
+    "fts_query": "\"what\" OR \"is\" OR \"the\" OR \"core\" OR \"contribution\" OR \"of\" OR \"swe\" OR \"bench\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.1249999986612238,
+    "query_encode_ms": 98.82340000331169,
+    "dense_search_ms": 2.8908000022056513,
+    "total_query_ms": 807.4767,
+    "bm25_search_ms": 705.3172,
+    "fusion_ms": 0.3439,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.2749
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 5719.7472999978345,
+    "index_load_ms": 127.99359999917215,
+    "model_load_ms": 9535.231300003943,
+    "total_load_ms": 15386.427700002969
+  },
+  "elapsed_ms": 809.8564,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-a1ac933bdb7c",
+  "source_run_version": "a1ac933bdb7c2eeeb41c58db964c61c3bff99f5db757e410310bff4d96f663d9",
+  "source_result_sha256": "5f3cdfb8ab907458b69a55193637d163f1d86dbb7752d71321f1749ae1974709",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 120,
+      "line_end": 134,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.02878726010616578,
+      "fusion_score": 0.02878726010616578,
+      "ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.5670680403709412,
+        "bm25": 9.164555918960453
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.164555918960453,
+          "raw_bm25": -9.164555918960453
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 1,
+      "rerank_score": 1.385759949684143,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1112-1134:c38400-39400:6ab04316a12c",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1112,
+      "line_end": 1134,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "6ab04316a12c8633adf299690dd7f02543f9cab132c211f88e398f5ec7a67610",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5488014221191406,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 14,
+      "rerank_score": 1.0108327865600586,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1066,
+      "line_end": 1086,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5735737085342407,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 7,
+      "rerank_score": 0.7943668961524963,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "2.3 FEATURES OF SWE-BENCH",
+      "section_heading_line": 216,
+      "line_start": 219,
+      "line_end": 233,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "4911e94a87c28a6bd7f175c5fe6e1af002c680d11ae2fd686939078344ea5228",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.553187370300293,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 12,
+      "rerank_score": 0.15858910977840424,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12192,
+      "line_end": 12211,
+      "char_start": 301600,
+      "char_end": 302600,
+      "text_sha256": "d63780783b94d890aa9f17099bc739345907a97542b67677d8b7c27dd52c91ee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.183021134309488
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.183021134309488,
+          "raw_bm25": -10.183021134309488
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 15,
+      "rerank_score": 0.029017578810453415,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.280996962227118
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.280996962227118,
+          "raw_bm25": -12.280996962227118
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 8,
+      "rerank_score": -0.07052835822105408,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2215-2229:c77600-78600:f481903d19f2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2215,
+      "line_end": 2229,
+      "char_start": 77600,
+      "char_end": 78600,
+      "text_sha256": "f481903d19f20d8b25cea7eeb7cfaf30feadc80af9e04665480d4f56f173f3e1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "bm25": 1
+      },
+      "source_ranks": {
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 13.027750865191567
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.027750865191567,
+          "raw_bm25": -13.027750865191567
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 6,
+      "rerank_score": -0.38563212752342224,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "9 REPRODUCIBILITY STATEMENT",
+      "section_heading_line": 1100,
+      "line_start": 1104,
+      "line_end": 1114,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "a1620f4d60656b3a59e87d414602117e10adaa37001585546037a1170ff40c9e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5362224578857422,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 19,
+      "rerank_score": -0.4585987329483032,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l111-124:c3200-4200:dfba39c7aab7",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 111,
+      "line_end": 124,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "dfba39c7aab79fffa2ba9cdf2d6edb59b914c8c4c68491ccbf17f0e66af7539d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5646642446517944,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 10,
+      "rerank_score": -0.5790418982505798,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l80-113:c2400-3400:f58c67f5a995",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 80,
+      "line_end": 113,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "f58c67f5a995b2b5402bbcb05acf1e9137f594d0acc2210bdeb4c6ae35d6cef5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.270732118929555
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.270732118929555,
+          "raw_bm25": -10.270732118929555
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 13,
+      "rerank_score": -0.8416988849639893,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 400,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.028370221327967807,
+      "fusion_score": 0.028370221327967807,
+      "ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.5266145467758179,
+        "bm25": 9.486000647481493
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.486000647481493,
+          "raw_bm25": -9.486000647481493
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 2,
+      "rerank_score": -0.9245538711547852,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1046,
+      "line_end": 1060,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "3fc79fee1e07e5838d598137804ac9f816951d56d0ebea3bce910f05e4361d9f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.025645240835114255,
+      "fusion_score": 0.025645240835114255,
+      "ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5028607845306396,
+        "bm25": 9.343565778008186
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.343565778008186,
+          "raw_bm25": -9.343565778008186
+        }
+      },
+      "best_channel_rank": 17,
+      "original_rank": 5,
+      "rerank_score": -0.9701390862464905,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l1077-1092:c36800-37800:9fb0bc7250e5",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1077,
+      "line_end": 1092,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "9fb0bc7250e553d3e4d7f0876b72f4132658633c4e1d82a6bd844bc4abb08d6a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5385128259658813,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 17,
+      "rerank_score": -1.6359610557556152,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:2-3-features-of-swe-bench:l230-243:c9600-10600:5a2259b6eecd",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "2.3 FEATURES OF SWE-BENCH",
+      "section_heading_line": 216,
+      "line_start": 230,
+      "line_end": 243,
+      "char_start": 9600,
+      "char_end": 10600,
+      "text_sha256": "5a2259b6eecd6c808bf48b15336a8f17318f338da1ddcbbc4512e528bb890b43",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5284948945045471,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 20,
+      "rerank_score": -1.8986501693725586,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 241,
+      "line_end": 257,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.028309409888357256,
+      "fusion_score": 0.028309409888357256,
+      "ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "source_ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": 16
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.013157894736842105
+      },
+      "channel_raw_scores": {
+        "dense": 0.5410152673721313,
+        "bm25": 9.42318473736517
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.42318473736517,
+          "raw_bm25": -9.42318473736517
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 3,
+      "rerank_score": -1.9111933708190918,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 11939,
+      "line_end": 11953,
+      "char_start": 286400,
+      "char_end": 287400,
+      "text_sha256": "f2c725c7d4859478df27493a23ba4746305b74180c544f35dfd0003b49177dc3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.690766523775387
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.690766523775387,
+          "raw_bm25": -10.690766523775387
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 11,
+      "rerank_score": -1.9720627069473267,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2020,
+      "line_end": 2038,
+      "char_start": 79200,
+      "char_end": 80200,
+      "text_sha256": "855ce495360fd09671098c40335adf029c152a42ecf8ce658cd7e65aaedb171f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.908280213097918
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.908280213097918,
+          "raw_bm25": -10.908280213097918
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 9,
+      "rerank_score": -2.560549020767212,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l2360-2378:c90400-91400:534aead93d4a",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 2360,
+      "line_end": 2378,
+      "char_start": 90400,
+      "char_end": 91400,
+      "text_sha256": "534aead93d4adb34b7ac5030ebfe4539c1196db47101e9124ae856012b59a73e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.026334026334026334,
+      "fusion_score": 0.026334026334026334,
+      "ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 18
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.01282051282051282
+      },
+      "channel_raw_scores": {
+        "dense": 0.5108036994934082,
+        "bm25": 9.182715174226374
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.182715174226374,
+          "raw_bm25": -9.182715174226374
+        }
+      },
+      "best_channel_rank": 14,
+      "original_rank": 4,
+      "rerank_score": -2.5796093940734863,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l8054-8085:c205600-206600:3838fe8bdb14",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 8054,
+      "line_end": 8085,
+      "char_start": 205600,
+      "char_end": 206600,
+      "text_sha256": "3838fe8bdb144b5b05938d8f2b7165eedcf9efb0ecca8a24aa1cdf26afc45d1b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "bm25": 7
+      },
+      "source_ranks": {
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.71155638114455
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.71155638114455,
+          "raw_bm25": -9.71155638114455
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 16,
+      "rerank_score": -4.753548622131348,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l8502-8538:c213600-214600:a2b3e3d2b355",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 8502,
+      "line_end": 8538,
+      "char_start": 213600,
+      "char_end": 214600,
+      "text_sha256": "a2b3e3d2b355b2af8a327b8ce4914249ff74586fdef26278fdac16a2e69e5c49",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.620895335577789
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.620895335577789,
+          "raw_bm25": -9.620895335577789
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 18,
+      "rerank_score": -6.561402320861816,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 120,
+      "line_end": 134,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.02878726010616578,
+      "fusion_score": 0.02878726010616578,
+      "ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.5670680403709412,
+        "bm25": 9.164555918960453
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.164555918960453,
+          "raw_bm25": -9.164555918960453
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 1,
+      "rerank_score": 1.385759949684143,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1112-1134:c38400-39400:6ab04316a12c",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1112,
+      "line_end": 1134,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "6ab04316a12c8633adf299690dd7f02543f9cab132c211f88e398f5ec7a67610",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5488014221191406,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 14,
+      "rerank_score": 1.0108327865600586,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1066,
+      "line_end": 1086,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5735737085342407,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 7,
+      "rerank_score": 0.7943668961524963,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "2.3 FEATURES OF SWE-BENCH",
+      "section_heading_line": 216,
+      "line_start": 219,
+      "line_end": 233,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "4911e94a87c28a6bd7f175c5fe6e1af002c680d11ae2fd686939078344ea5228",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.553187370300293,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 12,
+      "rerank_score": 0.15858910977840424,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12192,
+      "line_end": 12211,
+      "char_start": 301600,
+      "char_end": 302600,
+      "text_sha256": "d63780783b94d890aa9f17099bc739345907a97542b67677d8b7c27dd52c91ee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.183021134309488
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.183021134309488,
+          "raw_bm25": -10.183021134309488
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 15,
+      "rerank_score": 0.029017578810453415,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 120,
+      "line_end": 134,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.02878726010616578,
+      "fusion_score": 0.02878726010616578,
+      "ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 19
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.012658227848101266
+      },
+      "channel_raw_scores": {
+        "dense": 0.5670680403709412,
+        "bm25": 9.164555918960453
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.164555918960453,
+          "raw_bm25": -9.164555918960453
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 1,
+      "rerank_score": 1.385759949684143,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1112-1134:c38400-39400:6ab04316a12c",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1112,
+      "line_end": 1134,
+      "char_start": 38400,
+      "char_end": 39400,
+      "text_sha256": "6ab04316a12c8633adf299690dd7f02543f9cab132c211f88e398f5ec7a67610",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5488014221191406,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 14,
+      "rerank_score": 1.0108327865600586,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1066,
+      "line_end": 1086,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5735737085342407,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 7,
+      "rerank_score": 0.7943668961524963,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "2.3 FEATURES OF SWE-BENCH",
+      "section_heading_line": 216,
+      "line_start": 219,
+      "line_end": 233,
+      "char_start": 8800,
+      "char_end": 9800,
+      "text_sha256": "4911e94a87c28a6bd7f175c5fe6e1af002c680d11ae2fd686939078344ea5228",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.553187370300293,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 12,
+      "rerank_score": 0.15858910977840424,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12192,
+      "line_end": 12211,
+      "char_start": 301600,
+      "char_end": 302600,
+      "text_sha256": "d63780783b94d890aa9f17099bc739345907a97542b67677d8b7c27dd52c91ee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "bm25": 6
+      },
+      "source_ranks": {
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.183021134309488
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.183021134309488,
+          "raw_bm25": -10.183021134309488
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 15,
+      "rerank_score": 0.029017578810453415,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.2749,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "sweagent:appendix:l2360-2378:c90400-91400:534aead93d4a",
+      "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+      "swebench:appendix:l2215-2229:c77600-78600:f481903d19f2",
+      "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+      "swebench:1-introduction:l111-124:c3200-4200:dfba39c7aab7",
+      "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+      "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+      "swebench:1-introduction:l80-113:c2400-3400:f58c67f5a995",
+      "swebench:unknown:l1112-1134:c38400-39400:6ab04316a12c",
+      "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+      "sweagent:appendix:l8054-8085:c205600-206600:3838fe8bdb14",
+      "sweagent:unknown:l1077-1092:c36800-37800:9fb0bc7250e5",
+      "sweagent:appendix:l8502-8538:c213600-214600:a2b3e3d2b355",
+      "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+      "swebench:2-3-features-of-swe-bench:l230-243:c9600-10600:5a2259b6eecd"
+    ],
+    "reranked_candidate_ids": [
+      "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "swebench:unknown:l1112-1134:c38400-39400:6ab04316a12c",
+      "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+      "sweagent:appendix:l12192-12211:c301600-302600:d63780783b94",
+      "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "swebench:appendix:l2215-2229:c77600-78600:f481903d19f2",
+      "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+      "swebench:1-introduction:l111-124:c3200-4200:dfba39c7aab7",
+      "swebench:1-introduction:l80-113:c2400-3400:f58c67f5a995",
+      "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+      "sweagent:unknown:l1077-1092:c36800-37800:9fb0bc7250e5",
+      "swebench:2-3-features-of-swe-bench:l230-243:c9600-10600:5a2259b6eecd",
+      "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "sweagent:appendix:l11939-11953:c286400-287400:f2c725c7d485",
+      "sweagent:appendix:l2020-2038:c79200-80200:855ce495360f",
+      "sweagent:appendix:l2360-2378:c90400-91400:534aead93d4a",
+      "sweagent:appendix:l8054-8085:c205600-206600:3838fe8bdb14",
+      "sweagent:appendix:l8502-8538:c213600-214600:a2b3e3d2b355"
+    ],
+    "candidate_snapshot_sha256": "436d32b65a5304cac314eb4f1eed98ba3738e7fd91059c7764e93ce773d4dfdd"
+  }
+}
