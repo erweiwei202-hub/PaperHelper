@@ -1,95 +1,171 @@
-# 论文检索项目｜先看这一页
+# PaperHelper · 科研论文多轮问答与评测
 
-[Wiki 检索与策略改进一次性实验规格](.scratch/paper-agent-wiki-strategy/spec.md)记录主问答基线收尾、Wiki 检索和问答对照、自动策略改进及递归对照的启动条件。设计讨论见[任务书](.scratch/paper-agent-wiki-strategy/任务书.md)与[早期配对实验草案](docs/Wiki与现有RAG配对实验方案.md)。
+用中文追问 20 篇英文论文，核对每条论断的原文出处。PaperHelper 是一个 Python 命令行项目，支持跨篇比较、条件更正、定向补检和会话恢复。评测程序复用同一套问答逻辑，能从一次失分回查当时的查询、模型看到的证据和逐项判分。
 
-## 论文 Agent Harness · 设计规格
+[快速开始](#快速开始) · [系统架构](#系统架构) · [检索结果](#检索结果) · [问答与记忆评测](#问答与记忆评测) · [Wiki 与策略改进](#wiki-与策略改进) · [项目进度](进度.md)
 
-[评测与记忆实验 Spec v2](.scratch/paper-agent-evaluation/spec.md)的五个开发阶段已完成离线验收：QA-pilot 走通 4 组 16 轮，M1 以 16 个固定历史目标轮 × 2 个配置完成 32 个目标单位，支持中断续跑、独立复算、匿名评审和配对汇总。成绩、复现命令、证据定位和检测记录见[离线验收报告](docs/paper-agent评测验收-v2.md)；真实模型范围、独立裁判会话、单价和费用上限仍待用户分别确认，见 [QA-pilot 实验卡](docs/Agent通用探索卡-QA-pilot.md)与 [M1 实验卡](docs/Agent记忆实验卡-M1.md)。
+**当前规格**：[Wiki 检索与策略改进一次性实验规格](.scratch/paper-agent-wiki-strategy/spec.md)。先完成既有 Agent 模块实验，依据成绩选定并冻结基线，再比较 Wiki 与策略改进，最后汇总结果并交付项目简历。
 
-[离线评测与记忆验收 v2](docs/paper-agent评测验收-v2.md) · [QA-pilot 卡](docs/Agent通用探索卡-QA-pilot.md) · [M1 卡](docs/Agent记忆实验卡-M1.md) · [开发验收与复现](docs/paper-agent开发验收.md) · [代码边界审查与下一阶段规划](docs/Agent代码审查与下一阶段规划.md) · [代码目录与模块边界](docs/architecture/代码目录与模块边界.md) · [系统架构与四轮样例](docs/ClaudeCode论文问答设计.md) · [评测集设计](docs/Agent评测集设计.md) · [实验卡草案](docs/Agent实验方案.md) · [压缩策略](docs/上下文压缩策略.md)
+> **当前进展 · 2026-12-24**　默认检索方案 P1-DR 在 60 道验证题中有 **40 道**找齐了回答所需的原文。真实多轮问答已进入开发评测，基线仍有失败轮次和待审项。Wiki 检索与自动策略改进已完成实验设计，等待基线收尾和分阶段验证。
 
-2026-12-23 [首批通用题复核与评测入口检测](docs/Agent首批通用题复核.md)记录了历史审查对应的回归覆盖、评分证据跨划分校验和 16 轮开发候选题的裁决建议。
+## 从一道跨论文问题看项目
 
-[代码边界审查](docs/Agent代码审查与下一阶段规划.md)中的 12 项执行、存档、协议、上下文及评测问题已修复，逐项修复与回归记录见该文档。
+> WebArena 的网站导航任务和 SWE-bench 的补丁修复任务，各自检查什么来判定任务成功？
 
-源码和测试已按业务职责归入子包，入口仍为 `python -m myagent`。旧模块导入路径由兼容层继续提供；当前目录、模块接口与历史源码摘要的处理见[代码目录与模块边界](docs/architecture/代码目录与模块边界.md)。
+这道开发题有三个必要证据点。WebArena 用程序检查执行轨迹中的网站状态是否符合目标。SWE-bench 要求 **FAIL TO PASS** 和 **PASS TO PASS** 两组测试都能找到并全部通过。两处原句分别在 WebArena 第 517–522 行、SWE-bench 第 2195–2198 行。[DEV-012 原题、摘录和块 ID](data/retrieval/dev/DEV-012.json)
 
-已实现的数据流为用户原问与历史 → 统一会话入口 → nano-cc 风格工具循环 → P1-DR 检索与证据回查 → 带引用的回答与轮次追踪。`paper-agent run|chat|batch|recover` 共用该入口。通用题库计划 260 个计分单元，开发与封存验证各 130 个。当前已有全量模板、130 个开发草稿及首批 16 轮候选稿。真实模型生成与压缩效果待测，现有验收范围见[开发验收](docs/paper-agent开发验收.md)。
+实际运行中，P1-DR 的前 20 个候选只覆盖 SWE-bench 的两个要点，重排后这两项都进入前五。要点召回为 **2/3**，完整命中记 **0**。WebArena 的证据在召回阶段就已缺失，重排只能调整已有候选的顺序。读者可以在逐题结果中搜索 `p1-dense-rerank-8487f0e762ed` 和 `DEV-012`，比较 `covered_facets_at_20` 与 `covered_facets_at_5`。[原始排名](data/retrieval/formal-dev-v1/runs/retrieval/p1-dense-rerank-8487f0e762ed/questions/DEV-012.json) · [逐题计分](data/retrieval/formal-dev-v1/reports/report-bdc8768dc6657e57/question-results.json)
 
-## 现有检索系统与实验记录
+同一个问题交给 Agent，还要看它能否发现缺少 WebArena 的依据、定向补检，并给两篇论文的结论分别附上正确引用。
 
-| 我想知道 | 从这里开始 |
-|---|---|
-| 现在做到哪、下一步等谁决定 | [进度](进度.md) |
-| **T13 独立验证 v3 结果是什么** | [T13 独立验证报告](docs/T13独立验证报告.md)。60 道验证题 × 4 个计分配置共 240 个有效计分组合；v3 永久证据包为 `data/retrieval/validation-v3`，`P1-DR` 40/60（66.67%）、`P2-HR` 36/60（60.00%），开发集默认候选 `P2-HR` 未在验证集保持第一；AI 逐项复核 2,242 项，独立人工盲审 0。 |
-| **T14 Agent 接入与最终实验报告** | [T14 最终实验报告](docs/T14最终实验报告.md)。问答 CLI 默认使用验证第一的 `P1-DR`（Dense 前 20 → 固定重排 → 前 5），保留其他显式策略与旧 `search` 四模式；单篇、跨篇、追问、空结果与 5 条失败提示演示通过，检索/重排为真实模型，NLU/Generate 为固定离线响应，不代表生成质量；本地补齐忽略语料后全套测试 366 passed、2 skipped（缺本地模型权重）。 |
-| **12 题探索池的冻结标注（v4）和合并后成绩是什么** | [标注冻结与统一重算](docs/标注冻结与统一重算.md)。该探索池产物为 `data/retrieval/label-freeze-pilot-v2`，旧 v1 保留；合并 T15/T16 后的不可变冻结与三版本固定排名重算，仍是 AI 标注，独立人工盲审 0。 |
-| **T11 正式实验做到哪一步** | [T11 正式实验报告](docs/T11正式实验报告.md) 与 [T11 正式实验方案](docs/T11正式实验方案.md)。60 道开发题 × 12 配置的 720 个计划组合全部完成并通过永久证据包校验；当前为 AI 逐项复核与 AI 裁决，独立人工盲审 0。 |
-| **T12 选型与验证冻结做到哪一步** | [T12 选型与验证冻结](docs/T12选型与验证冻结.md)。基于 T11 冻结开发集成绩选出 `P1-B`、`P1-DR`、`P2-H`、`P2-HR` 四个配置，共 240 个计分组合；`P1-D` 为 `P1-DR` 的来源运行（不计分）。T13 实验卡已冻结，v1/v2 历史与 v3 最终结果见 T13 报告。 |
-| **已经完成的 12 题探索得到什么结果** | [T01–T10 实验结果](docs/试验矩阵验收.md)。记录 v2 阶段的探索和校准，不是正式选型。 |
-| 怎样复算探索成绩、检查文件是否一致 | [复算与检测](docs/检索评分报告.md) |
+## 快速开始
 
-单项实现记录按用途放在[文档分类](#文档以后怎么找)。原始终端日志、历史版本和模型指纹留在对应文档末尾，不必读懂它们才能看实验结果。
+以下命令在仓库根目录用 PowerShell 执行，实测环境为 Windows、uv 和 Python 3.11.15。首次克隆时创建项目环境，已有 `.venv` 时从第二行开始。
+
+```powershell
+uv venv --python 3.11 .venv
+uv pip install --python .venv/Scripts/python.exe -r requirements-dev.txt
+./.venv/Scripts/python.exe -X utf8 -m myagent --help
+```
+
+### 用仓库里的证据包复算检索成绩
+
+首次体验可以直接运行这两条命令。程序读取已归档的排名和冻结标注，重新计算逐题分数与报告摘要。模型权重、原始论文 TXT 和 API 密钥均可省去。
+
+```powershell
+./.venv/Scripts/python.exe -X utf8 -m myagent formal-evidence replay data/retrieval/formal-dev-v1
+./.venv/Scripts/python.exe -X utf8 -m myagent formal-evidence replay data/retrieval/validation-v3
+```
+
+| 证据包 | 预期终端输出 | 归档报告 |
+|---|---|---|
+| T11 开发集 | 配置 12，逐题 720，报告 ID 以 `bdc8768d` 开头 | [汇总](data/retrieval/formal-dev-v1/reports/report-bdc8768dc6657e57/report.json) · [同题配对](data/retrieval/formal-dev-v1/reports/report-bdc8768dc6657e57/pair-comparisons.json) |
+| T13 验证集 v3 | 配置 4，逐题 240，报告 ID 以 `0504946d` 开头 | [汇总](data/retrieval/validation-v3/reports/report-0504946d8988f914/report.json) · [逐题结果](data/retrieval/validation-v3/reports/report-0504946d8988f914/question-results.json) |
+
+### 在本地跑一组离线问答
+
+仓库包含分块和清单。核验引文还需要本机的原始论文，将与元数据版本匹配的 20 份 TXT 放到 `reference/corpus/papers/text/<paper_id>.txt`。遇到“来源 TXT 不存在”时，按报错路径补齐文件，核对 `text_sha256` 后重试。[论文清单](reference/corpus/selected_papers.md) · [版本和校验值](reference/corpus/papers_meta.jsonl)
+
+```powershell
+./.venv/Scripts/python.exe -X utf8 -m myagent chunks check
+./.venv/Scripts/python.exe -X utf8 -m myagent.evaluation.agent_eval run --card QA-pilot --dataset data/agent_eval/pilot-qa-draft-v3.json --mode offline --run-id readme-qa
+./.venv/Scripts/python.exe -X utf8 -m myagent.evaluation.agent_eval verify --run-dir runs/paper-agent/QA-pilot/readme-qa
+```
+
+预期块库校验通过，共 20 篇、2,858 块。离线模式用固定模型响应、本地检索替身和固定裁判跑完 4 组四轮会话，最后输出 `status: ok`、`units: 16`。同一版本中断后在原 `run` 命令末尾加 `--resume`。重新独立运行时换一个 `--run-id`。
+
+### 用真实模型连续追问
+
+在上述语料基础上，准备 BGE-M3 和 BGE reranker v2-m3 的 ONNX INT8 权重及分词器，分别放入 `models/bge-m3/` 和 `models/bge-reranker-v2-m3/`。设置 OpenAI 兼容服务的环境变量 `PAPERHELPER_BASE_URL`、`PAPERHELPER_API_KEY` 和 `PAPERHELPER_MODEL`。首次构建 Dense 索引后可复用 `.cache/dense/`。[向量模型文件](myagent/retrieval/bge.py) · [重排模型文件](myagent/retrieval/rerank.py) · [模型客户端](myagent/llm/client.py)
+
+```powershell
+./.venv/Scripts/python.exe -X utf8 -m myagent index --method dense
+./.venv/Scripts/python.exe -X utf8 -m myagent paper-agent chat --session-id reading-01
+```
+
+试着依次输入“Self-RAG 每一步都会检索吗？”和“它怎样评价取回的段落？请给出论文原句。” 用相同的会话 ID 继续追问。会话和追踪默认写入 `runs/paper-agent/local/` 下的 `sessions/` 和 `traces/`。
 
 ## 系统架构
 
-检索和评分是两条相接的处理线。左半找证据，右半用统一标注判断证据够不够。评分器不调用检索模型，回答生成也不在这轮实验里。
-
-```text
-【数据准备，实验开始前固定】
-20 篇英文论文
-    │ 清洗、按 1000 字符滑窗切块、重叠 200 字符
-    ▼
-2,858 个文本块 ─────────────► 块库清单、正文与原文位置
-    ├──► BM25 关键词索引
-    └──► Dense 语义索引（BGE-M3，1,024 维）
-
-【一次检索，每个配置实际执行的部分】
-题目与独立查询 P1 ───────────────┐
-自动英文改写 P2，每题共用一个快照 ─┤
-                              ▼
-                         本次有效查询
-                        ╱            ╲
-                   BM25 前 20      Dense 前 20
-                        ╲            ╱
-                     合并排名 → Hybrid 前 20
-                              │
-                 ┌────────────┴────────────┐
-                 ▼                         ▼
-            直接截取前 5             重排已有候选，取前 5
-                 │                         │
-                 └────────────┬────────────┘
-                              ▼
-                 每题最终证据 ID、名次与原文
-
-【统一评分，与检索方法分开】
-所有方案的候选按“题目＋文本块”去重
-    ├──► 问题与必需要点
-    ├──► 独立审查候选，记录每个块支持哪些要点
-    └──► 同一份最终标注 ──► 评分器 ◄── 各配置最终前 5
-                                  │
-                                  ▼
-                    逐题分数、方案配对差、失败原因
+```mermaid
+flowchart TD
+    P[20 篇论文与元数据] --> K[2858 个带原文位置的证据块]
+    K --> I[BM25 与 Dense 索引]
+    U[原问与本会话历史] --> C[组装上下文与有效条件]
+    C --> A{模型选择动作}
+    A -->|search_papers| R[检索前 20 块并重排]
+    I --> R
+    R -->|最多 5 块| V[本轮可见原文]
+    A -->|retrieve_chunk| H[核对来源与版本后回查]
+    K --> H
+    H --> V
+    V -->|按调用 ID 回填| A
+    A -->|结束本轮| O[校验引用并输出回答、澄清或证据缺口]
+    O --> S[会话、逐次尝试与工具追踪]
+    S --> E[规则检查与匿名评审]
+    G[独立保存的评分要点和标准证据] --> E
+    E --> T[逐轮结果、配对和离线复算]
 ```
 
-图的边界有三条。第一，自动改写只看用户问题，看不到答案要点、标注或排名。第二，重排只改变已有前 20 段的顺序，不能补回检索没找到的证据。第三，同一题同一段在所有方案里共用一个标注，不能按方案改分。具体模块、字段和文件见 [T11 方案中的模块边界](docs/T11正式实验方案.md#模块边界与数据接口)。
-
-## 实验前后看同一张卡
-
-每组正式实验先在[实验卡](docs/T11正式实验方案.md#实验卡)写明要回答的问题、比较哪些配置、只改什么、哪些条件固定、原始结果放哪，以及允许和禁止下的结论。你确认范围后再运行。实验后在同一张卡填运行编号、共同有效题、结果、失败和限制，不另换一套指标或删去不利结果。单张成绩表只展示数字，不代替实验卡。
-
-## 当前只到了哪一步
-
-T01–T10 已完成 12 道试验题的工程验收和探索性比较。T15 已按用户确认的两处 DEV-001 判例生成 v3 快照并重算（[标注修正重算](docs/标注修正重算.md)）；T16 已完成 596 项全量 AI 证据复核与等价证据提案（[证据复核报告](docs/证据复核报告.md)）；T18 已把 T15 确认判例与 T16 全量 AI 复核合并冻结为不可变 v4 标注（`data/retrieval/label-freeze-pilot-v2`，596/596 个题块对：支持 62、空集 534、AI 逐项复核 596、用户确认判例 2），并完成固定 12 组 × 12 题的三版本重算（[标注冻结与统一重算](docs/标注冻结与统一重算.md)）。T11 已完成完整 60 道开发题的 12 配置矩阵、开发集独立候选池与 v2 冻结标注（2,761/2,761 个题块对：支持 264、空集 2,497、AI 逐项复核 2,761、相对基线改判 183、独立人工盲审 0）、统一重算和永久证据包，见 [T11 正式实验报告](docs/T11正式实验报告.md)。T12 已基于 T11 统一 AI 标注完成选型并冻结 T13 实验卡：冻结 `P1-B`、`P1-DR`、`P2-H`、`P2-HR` 四个计分配置，共 60×4＝240 个计分组合；`P1-D` 作为 `P1-DR` 的来源运行不计分；计划 ID `08439424...`，选型分析 ID `d2a776f7...`，见 [T12 选型与验证冻结](docs/T12选型与验证冻结.md)。T13 已完成 v3 独立验证并归档永久证据包 `data/retrieval/validation-v3`：60 道验证题 × 4 个计分配置共 240 个有效计分组合，`P1-DR` 为 40/60（66.67%）、`P2-HR` 为 36/60（60.00%）、`P2-H` 为 32/60（53.33%）、`P1-B` 为 16/60（26.67%）；开发集默认候选 `P2-HR` 未在验证集保持第一。v1 因覆盖门阻断、v2 只纠正 `VAL-050` 字面错误后被取代、v3 拆分 `VAL-029` 并补入 4 个相邻块，共重审 87 项；最终 2,242/2,242 个题块对为 AI 逐项复核（支持 161、空集 2,081），独立人工盲审 0。因题面修订发生在 `VAL` 首次使用后，本轮不能写成完全未触碰验证集的洁净验证；所有结果只作当前 v3 题面与 AI 判定口径下的描述性比较，不宣称统计显著、单独归因 RRF 或评价生成回答质量。T14 已完成 Agent 接入与最终实验报告：问答 CLI 默认使用验证第一的 `P1-DR`（Dense 前 20 → 固定 BGE 重排 → 前 5），保留 `P1-B`、`P1-D`、`P2-H`、`P2-HR` 显式策略和旧 `search` 四模式；单篇、跨篇、追问、空结果与 5 条失败提示演示通过，引用可回查本轮最终证据的论文、章节、行号与原文摘录（检索重排为真实模型，NLU/Generate 为固定离线响应，不代表生成回答质量）；本地补齐被忽略语料后全套测试 366 passed、2 skipped（缺本地模型权重，语料不入库）。真实 LLM 的多轮问答质量评测尚未执行，详见 [T14 最终实验报告](docs/T14最终实验报告.md)。
-
-## 文档以后怎么找
-
-| 用途 | 文档 | 什么时候读 |
+| 模块 | 关键输入与输出 | 代码入口 |
 |---|---|---|
-| **入口** | 本页、[进度](进度.md)、[T11 方案](docs/T11正式实验方案.md) | 每次打开项目 |
-| **结果** | [T14 最终实验报告](docs/T14最终实验报告.md)、[T13 独立验证报告](docs/T13独立验证报告.md)、[T12 选型与验证冻结](docs/T12选型与验证冻结.md)、[T11 正式实验报告](docs/T11正式实验报告.md)、[T11 正式实验方案](docs/T11正式实验方案.md)、[T18 标注冻结与统一重算](docs/标注冻结与统一重算.md)、[T15 标注修正重算](docs/标注修正重算.md)、[T16 证据复核报告](docs/证据复核报告.md)、[12 题探索结果](docs/试验矩阵验收.md)、[复算与检测](docs/检索评分报告.md)（[T11 P1-B 基线结果](docs/T11P1-B基线结果.md) 为部分批准时的历史阶段记录） | 看成绩、复现或判断结果是否可信 |
-| **研究规则** | [评测方案](docs/检索评测方案.md)、[检索设计](docs/检索设计.md)、[实验手册](实验手册.md)、[术语](GLOSSARY.md) | 讨论指标、实验解释和后续取舍 |
-| **单项记录** | [题库](docs/检索题库冻结报告.md)、[BM25 与后续流程](docs/检索实验流程.md)、[跨语言试验](docs/bge-m3-smoke.md)、[混合检索](docs/混合检索RRF.md)、[重排](docs/重排验收.md)、[英文改写](docs/查询改写.md)、[标注](docs/候选池盲审.md)、[题目判例](docs/检索试验题复核.md) | 已看结论，要查某模块怎样实现或某条数据从哪里来 |
-| **长期计划** | [复现计划](复现计划.md) | 回看 15 天的学习目标。其中旧命令不是当前入口。 |
+| 语料与索引 | 1,000 字符滑窗、重叠 200 字符。用 `chunk_id` 关联论文、章节、行号、正文和版本 | [分块](myagent/corpus/chunking.py) · [块库](myagent/corpus/chunk_store.py) |
+| 检索 | 记录有效查询、候选与最终名次。默认 P1-DR 用 BGE-M3 生成 1,024 维归一化向量，FAISS 精确内积搜索后用交叉编码器重排 | [检索策略](myagent/retrieval/strategy.py) · [向量索引](myagent/retrieval/vector_store.py) · [重排](myagent/retrieval/rerank.py) |
+| Agent 工具循环 | `run`、`chat`、`batch` 共用 `run_agent_turn`。一次输入对应一轮，分别记录模型请求、工具调用与重试。`recover` 封存中断尝试并列出已选轮次 | [命令行](myagent/cli/agent.py) · [执行器](myagent/agent/runner.py) · [会话存档](myagent/agent/store.py) |
+| 记忆与引用 | 请求按预算装入近期对话和有效条件。输出含 `action`、`answer`、`claims`、`citations`、`gaps` 与终止原因。只有本轮可见且能回查原文的证据可供引用 | [上下文](myagent/agent/context.py) · [记忆写入](myagent/agent/memory.py) |
+| 评测 | 执行端只接收原问、允许的历史和配置。评分端独立读取目标动作、必要项和标准证据，输出严格成功、失分原因和配对差 | [评测 CLI](myagent/evaluation/agent_eval.py) · [运行编排](myagent/experiments/agent_evaluation.py) · [评分](myagent/evaluation/agent_scoring.py) |
 
-单项记录保留实现证据，不要求顺序读完。旧版数字先看日期和标注版本；T11 正式结果以 `data/retrieval/formal-dev-v1/` 和正式报告为准，T13 最终结果以 `data/retrieval/validation-v3/` 和 [T13 独立验证报告](docs/T13独立验证报告.md) 为准，v1/v2 只作修订历史，不混进 12 题探索成绩或当前验证成绩。T14 Agent 接入、演示与限制以 [T14 最终实验报告](docs/T14最终实验报告.md) 为准；真实 LLM 生成回答质量评测尚未执行。
+`paper-agent` 适配 nano-cc 的消息状态和工具注册机制，模型决定何时拆题、补检或澄清。程序只开放上图两个论文工具，默认每轮最多搜索 2 次、调用工具 5 次、请求模型 6 次，限时 90 秒。顶层 `chat` 保留早期的 NLU → Retrieve → Generate 基线。[Agent Harness 规格](.scratch/paper-agent-harness/spec.md) · [上游版本与改动](docs/nano-cc适配记录.md) · [Apache 2.0 许可](THIRD_PARTY_LICENSES/nano-cc-LICENSE.txt)
+
+## 检索结果
+
+**Complete Evidence Hit@5** 统计前五块合起来覆盖全部必要要点的题数。每题每块在所有配置间共用一份标注，成功返回空结果的题计零分。试验阶段用 12 题校准，正式开发用 60 题比较 12 个配置，再冻结其中 4 个配置进入 60 题验证。两侧目标论文各 10 篇，检索范围始终为全部 20 篇。
+
+| 配置 | 查询与候选来源 | 开发集 T11 | 验证集 T13 v3 |
+|---|---|---:|---:|
+| P1-B | 中文独立查询 → BM25 | 13/60 | 16/60 |
+| **P1-DR** | 中文独立查询 → Dense → 重排 | 38/60 | **40/60** |
+| P2-H | 自动英文改写 → BM25 与 Dense 融合 | 33/60 | 32/60 |
+| P2-HR | 自动英文改写 → 融合 → 重排 | **39/60** | 36/60 |
+
+P2 为每题保存并复用一份英文查询。混合检索两路各取前 20，按等权 RRF（`k=60`）融合到前 20。验证集上单看 P2-H → P2-HR，开启重排后新增 5 题、持平 54 题、丢失 1 题。P1-DR 与 P2-HR 同时改变查询和候选来源，适合比较整套方案。[检索评测规格](.scratch/paper-retrieval-evaluation/spec.md) · [十二个配置与命令](docs/T11正式实验方案.md#十二个配置与准确入口)
+
+检索与重排使用真实模型。开发和验证分别由 AI 逐项复核 2,761 和 2,242 个题块对，独立人工盲审均为 0。验证题首次使用后修订到 v3，成绩仅描述当前题面和冻结标注下的证据覆盖。T14 接入演示的理解与生成采用固定响应。[T11 开发报告](docs/T11正式实验报告.md) · [T12 选型冻结](docs/T12选型与验证冻结.md) · [T13 验证报告](docs/T13独立验证报告.md) · [T14 接入报告](docs/T14最终实验报告.md)
+
+## 问答与记忆评测
+
+自然会话沿用本配置前轮的实际回答。**严格任务成功**要求动作合适、必要项完整、条件与事实正确、引用有效、预算与追踪合规。例如离线样例 `qa-dev-01-r1` 的回答提到检索与自我反思，引文有效，却漏了按需检索和反思标记的评价对象，因此覆盖 1/3，严格失败。[逐项判例](docs/paper-agent评测验收-v2.md) · [评测与记忆规格 v2](.scratch/paper-agent-evaluation/spec.md)
+
+### 离线验收
+
+| 任务 | 怎么比较 | 固定响应与固定裁判结果 |
+|---|---|---|
+| QA-pilot | 4 组连续对话，含 10 轮应答和 6 轮其他动作 | 严格成功 13/16，四轮全对 2/4 组 |
+| M1 | 固定末问和最近三轮，只改变窗口外的关键条件。比较共享键 `shared` 与分字段写入 `slot` | 两侧都正确才得分，配对成功 0/6 → 6/6。另有 4 道控制题，两组各通过 4/4 |
+
+M1 的例子是把 Self-RAG 的任务条件从多数任务改为 ALCE。即使后面只追问“阈值是多少”，也要区分 0.2 与 0。离线结果用于验证状态更新、计分和恢复，人工抽查 0，服务端 Token 与费用未知。以下命令重新执行两个配置并核验 32 个目标轮。[M1 实验卡](docs/Agent记忆实验卡-M1.md) · [固定历史与原文](docs/记忆更新实验方案.md)
+
+```powershell
+./.venv/Scripts/python.exe -X utf8 -m myagent.evaluation.agent_eval run --card M1 --dataset data/agent_eval/m1-draft-v1.json --mode offline --run-id readme-m1
+./.venv/Scripts/python.exe -X utf8 -m myagent.evaluation.agent_eval verify --run-dir runs/paper-agent/M1/readme-m1
+```
+
+### 真实模型开发评测
+
+通用题库规划开发、封存验证各 130 个单元。当前开发稿含 130 条待复核记录，验证侧为模板。下表给出每侧配额，M1 独立计分。[开发稿](data/agent_eval/development-draft-v1.json) · [评测集设计](docs/Agent评测集设计.md) · [全量开发实验卡与运行命令](docs/Agent全量开发实验卡-v2.md)
+
+| 实验 | 计分单位 | 固定条件下考察的选择 |
+|---|---:|---|
+| Q 主问答 | 15 组 × 4 轮 | 每轮最多搜索 1 次（`zq1`）或 2 次（`zq2`），看严格成功和四轮全对 |
+| D 决策 | 20 例 | 固定决策前状态，看首个动作是否属于允许集合 |
+| F 故障 | 18 例 | 自然返回与单次故障注入配对，记录实际触发、恢复和正确停止 |
+| C 上下文 | 32 轮 | 8K、16K 各比较 A 的近期窗口、裁剪与去重，以及 B 增加的结构化记忆、证据目录和按需回查。N 复用这批题，另测预算触发的模型摘要 |
+
+本地运行 `q-live-20261224-001` 的初始汇总中，`zq2` 完成 36/60 轮，两配置合计 7 项待审。这里的 36 是执行完成数。收尾时核对计划和尝试记录，某轮修复若改变后续可见历史，从该轮续跑受影响的会话分支。[当前进度](进度.md) · [基线复用条件](.scratch/paper-agent-wiki-strategy/spec.md)
+
+**如何复查一次失分**　打开本机 `runs/paper-agent/<卡名>/<运行号>/`，在 `reports/units.jsonl` 搜题号，沿 `evidence_links` 查看 `raw/` 的请求、工具返回与引文，再到 `reviews/` 查匿名判分理由。`reports/summary.json` 汇总分母与异常，`reports/pairs.json` 列出配对得失。首个完成且合规的尝试计分，所有失败尝试和成本保留。`score` 根据存档另存重算版本，`verify` 核对摘要、逐题与汇总。
+
+## Wiki 与策略改进
+
+**以下是待验证的设计。** 两条实验线共用选定并复核后的 60 轮 Agent 基线，分别切换检索候选来源和一条冻结的行动规则。模型、会话起点、记忆、工具预算和评分口径固定。净增按处理组独自成功数减去对照组独自成功数计算。[一次性实验规格](.scratch/paper-agent-wiki-strategy/spec.md) · [任务书](.scratch/paper-agent-wiki-strategy/任务书.md)
+
+**Wiki 召回**　先用 Self-RAG、Self-Refine 和 Reflexion 核对事实条目到原文块的映射。Markdown 供 Obsidian 阅读，SQLite 保存可重建的链接和来源。用 BGE-M3 匹配事实条目，映射回原文块后与 Dense 各取至多 20 块，等权 RRF 融合，再交给同一个重排器。Agent 最终看到的仍是至多五块论文原文。
+
+**自动策略**　从与计分会话隔离、经过复核的行为失误中提炼一条规则，写明触发条件、行动和停止条件。历史材料不足时最多补采 4 组四轮会话。仍缺有效案例时停止该分支。策略组继续使用原始 P1-DR。
+
+| 阶段 | 进入下一阶段或判定改善的条件 |
+|---|---|
+| Wiki 检索 | 60 道开发题完整命中净增至少 3 题，再在预先封存的 30 道同库新题上净增至少 2 题。每阶段 10 道跨篇题的完整命中数均须持平或增加 |
+| Wiki 问答与策略问答 | Wiki 通过两次检索对照后进入问答。策略分支可独立开展。两者各自对比原始基线，60 轮中严格成功净增至少 3 轮，误拒数持平或减少 |
+| 条件式递归改进 | 仅在策略问答达标后，更新一次策略生成提示词。原版和新版用相同反馈各生成一条规则，在封存的 8 组四轮新对话上比较，目标为 32 轮中净增至少 2 轮，误拒数持平或减少 |
+
+## 开发与复现资料
+
+- **读代码**　[模块边界](docs/architecture/代码目录与模块边界.md) · [架构决策](docs/adr/) · [四轮问答样例](docs/ClaudeCode论文问答设计.md) · [上下文压缩](docs/上下文压缩策略.md) · [开发验收](docs/paper-agent开发验收.md)
+- **查检索实验**　[12 题探索](docs/试验矩阵验收.md) · [候选池盲审](docs/候选池盲审.md) · [标注修正](docs/标注修正重算.md) · [证据复核](docs/证据复核报告.md) · [冻结与统一重算](docs/标注冻结与统一重算.md)
+- **复核问答**　[首批题面与证据](docs/Agent首批通用题复核.md) · [QA-pilot 实验卡](docs/Agent通用探索卡-QA-pilot.md) · [代码审查与回归](docs/Agent代码审查与下一阶段规划.md)
+- **继续项目**　[进度与交接](进度.md) · [复现计划](复现计划.md) · [实验手册](实验手册.md) · [术语表](GLOSSARY.md) · [协作约定](AGENTS.md)
+
+正式实验逐卡确认问题、唯一处理、固定条件、同题分母、预算和允许结论。运行后在同一张卡补入原始记录、配对得失、失败与复核量。
+
+全量测试还需要匹配的 PDF，放在 `reference/corpus/papers/pdf/` 下。执行 `./.venv/Scripts/python.exe -m pytest -q -rs` 可查看通过数和模型相关用例的跳过原因。
