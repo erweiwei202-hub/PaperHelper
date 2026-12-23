@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: completed
 
 # 基于 nano-cc 的科研论文 Agent Harness 设计与评测
 

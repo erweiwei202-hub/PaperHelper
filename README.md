@@ -1,10 +1,20 @@
 # 论文检索项目｜先看这一页
 
+[Wiki 检索与策略改进一次性实验规格](.scratch/paper-agent-wiki-strategy/spec.md)记录主问答基线收尾、Wiki 检索和问答对照、自动策略改进及递归对照的启动条件。设计讨论见[任务书](.scratch/paper-agent-wiki-strategy/任务书.md)与[早期配对实验草案](docs/Wiki与现有RAG配对实验方案.md)。
+
 ## 论文 Agent Harness · 设计规格
 
-[正式 Spec](.scratch/paper-agent-harness/spec.md) · [系统架构与四轮样例](docs/ClaudeCode论文问答设计.md) · [评测集设计](docs/Agent评测集设计.md) · [实验卡草案](docs/Agent实验方案.md) · [压缩策略](docs/上下文压缩策略.md)
+[评测与记忆实验 Spec v2](.scratch/paper-agent-evaluation/spec.md)的五个开发阶段已完成离线验收：QA-pilot 走通 4 组 16 轮，M1 以 16 个固定历史目标轮 × 2 个配置完成 32 个目标单位，支持中断续跑、独立复算、匿名评审和配对汇总。成绩、复现命令、证据定位和检测记录见[离线验收报告](docs/paper-agent评测验收-v2.md)；真实模型范围、独立裁判会话、单价和费用上限仍待用户分别确认，见 [QA-pilot 实验卡](docs/Agent通用探索卡-QA-pilot.md)与 [M1 实验卡](docs/Agent记忆实验卡-M1.md)。
 
-规划中的数据流为用户原问与历史 → 统一会话入口 → nano-cc 工具循环 → P1-DR 检索与证据回查 → 带引用的回答与轮次追踪 → 独立评分。主问答 120 轮、决策 40 例、故障 36 例、长对话 64 轮，共 260 个计分单元。压缩实验按相同预算比较 A 与 B。
+[离线评测与记忆验收 v2](docs/paper-agent评测验收-v2.md) · [QA-pilot 卡](docs/Agent通用探索卡-QA-pilot.md) · [M1 卡](docs/Agent记忆实验卡-M1.md) · [开发验收与复现](docs/paper-agent开发验收.md) · [代码边界审查与下一阶段规划](docs/Agent代码审查与下一阶段规划.md) · [代码目录与模块边界](docs/architecture/代码目录与模块边界.md) · [系统架构与四轮样例](docs/ClaudeCode论文问答设计.md) · [评测集设计](docs/Agent评测集设计.md) · [实验卡草案](docs/Agent实验方案.md) · [压缩策略](docs/上下文压缩策略.md)
+
+2026-12-23 [首批通用题复核与评测入口检测](docs/Agent首批通用题复核.md)记录了历史审查对应的回归覆盖、评分证据跨划分校验和 16 轮开发候选题的裁决建议。
+
+[代码边界审查](docs/Agent代码审查与下一阶段规划.md)中的 12 项执行、存档、协议、上下文及评测问题已修复，逐项修复与回归记录见该文档。
+
+源码和测试已按业务职责归入子包，入口仍为 `python -m myagent`。旧模块导入路径由兼容层继续提供；当前目录、模块接口与历史源码摘要的处理见[代码目录与模块边界](docs/architecture/代码目录与模块边界.md)。
+
+已实现的数据流为用户原问与历史 → 统一会话入口 → nano-cc 风格工具循环 → P1-DR 检索与证据回查 → 带引用的回答与轮次追踪。`paper-agent run|chat|batch|recover` 共用该入口。通用题库计划 260 个计分单元，开发与封存验证各 130 个。当前已有全量模板、130 个开发草稿及首批 16 轮候选稿。真实模型生成与压缩效果待测，现有验收范围见[开发验收](docs/paper-agent开发验收.md)。
 
 ## 现有检索系统与实验记录
 

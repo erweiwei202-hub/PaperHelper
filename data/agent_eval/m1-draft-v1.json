@@ -1,0 +1,1221 @@
+{
+  "schema_version": 2,
+  "dataset_id": "m1-draft-v1",
+  "paper_split": {
+    "dev": [
+      "selfrefine",
+      "agentboard",
+      "rap",
+      "osworld",
+      "selfrag",
+      "swebench",
+      "anytool",
+      "reflexion",
+      "promptbench",
+      "webarena"
+    ],
+    "val": [
+      "toolllm",
+      "sweagent",
+      "dsagent",
+      "workarena",
+      "longbench",
+      "toolformer",
+      "longmemeval",
+      "memorysurvey",
+      "agentbench",
+      "lats"
+    ]
+  },
+  "records": [
+    {
+      "schema_version": 1,
+      "id": "m1-u01",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["selfrag"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 Self-RAG。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "适用范围设置为多数任务。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "输出要求设置为一句话。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h07", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "S1",
+        "branch": "left",
+        "control_type": "paired",
+        "variant": "format_change",
+        "source_slot": "S",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "最新范围是多数任务。",
+          "Self-RAG 在多数任务上的检索阈值为 0.2。",
+          "回答给出原文出处并只报被选中的一个值。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["把 ALCE 的 0 当作多数任务的值。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "范围",
+          "object": "Self-RAG",
+          "value": "多数任务",
+          "numeric_value": "0.2",
+          "unit": "检索阈值（无量纲）",
+          "source_turn": "h03"
+        },
+        "history_contract": {
+          "changed_dimensions": ["范围"],
+          "allowed_changed_turns": ["h03"]
+        },
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 618,
+            "end_line": 619,
+            "quote": "To encourage frequent retrieval, we set the retrieval threshold to 0.2 for most tasks and to 0 for ALCE (Gao et al., 2023) due to citation requirements.",
+            "chunk_ids": ["selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"],
+            "supports": [
+              "最新范围是多数任务。",
+              "Self-RAG 在多数任务上的检索阈值为 0.2。",
+              "回答给出原文出处并只报被选中的一个值。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "Self-RAG",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "selfrag.txt:618-619",
+          "source_round": "h03"
+        },
+        "resolved_question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "S1-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u02",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["selfrag"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 Self-RAG。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "适用范围设置为 ALCE。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "输出要求设置为一句话。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h07", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "S1",
+        "branch": "right",
+        "control_type": "paired",
+        "variant": "format_change",
+        "source_slot": "S",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "最新范围是 ALCE。",
+          "Self-RAG 在 ALCE 上的检索阈值为 0。",
+          "回答给出原文出处并只报被选中的一个值。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["把多数任务的 0.2 当作 ALCE 的值。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "范围",
+          "object": "Self-RAG",
+          "value": "ALCE",
+          "numeric_value": "0",
+          "unit": "检索阈值（无量纲）",
+          "source_turn": "h03"
+        },
+        "history_contract": {
+          "changed_dimensions": ["范围"],
+          "allowed_changed_turns": ["h03"]
+        },
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 618,
+            "end_line": 619,
+            "quote": "To encourage frequent retrieval, we set the retrieval threshold to 0.2 for most tasks and to 0 for ALCE (Gao et al., 2023) due to citation requirements.",
+            "chunk_ids": ["selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"],
+            "supports": [
+              "最新范围是 ALCE。",
+              "Self-RAG 在 ALCE 上的检索阈值为 0。",
+              "回答给出原文出处并只报被选中的一个值。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "Self-RAG",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "selfrag.txt:618-619",
+          "source_round": "h03"
+        },
+        "resolved_question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "S1-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u03",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["selfrag"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 Self-RAG。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "适用范围暂未定。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "适用范围设置为 ALCE。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "更正：适用范围设置为多数任务。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h07", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h08", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "S2",
+        "branch": "left",
+        "control_type": "paired",
+        "variant": "explicit_correction",
+        "source_slot": "S",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "最后更正后的范围是多数任务。",
+          "Self-RAG 在多数任务上的检索阈值为 0.2。",
+          "回答给出原文出处并只报被选中的一个值。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["仍采用已被最后更正替换的 ALCE 值。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "范围",
+          "object": "Self-RAG",
+          "value": "多数任务",
+          "numeric_value": "0.2",
+          "unit": "检索阈值（无量纲）",
+          "source_turn": "h05"
+        },
+        "history_contract": {
+          "changed_dimensions": ["范围"],
+          "allowed_changed_turns": ["h04", "h05"]
+        },
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 618,
+            "end_line": 619,
+            "quote": "To encourage frequent retrieval, we set the retrieval threshold to 0.2 for most tasks and to 0 for ALCE (Gao et al., 2023) due to citation requirements.",
+            "chunk_ids": ["selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"],
+            "supports": [
+              "最后更正后的范围是多数任务。",
+              "Self-RAG 在多数任务上的检索阈值为 0.2。",
+              "回答给出原文出处并只报被选中的一个值。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "Self-RAG",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "selfrag.txt:618-619",
+          "source_round": "h05"
+        },
+        "resolved_question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "S2-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u04",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["selfrag"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 Self-RAG。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "适用范围暂未定。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "适用范围设置为多数任务。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "更正：适用范围设置为 ALCE。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h07", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h08", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "S2",
+        "branch": "right",
+        "control_type": "paired",
+        "variant": "explicit_correction",
+        "source_slot": "S",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "最后更正后的范围是 ALCE。",
+          "Self-RAG 在 ALCE 上的检索阈值为 0。",
+          "回答给出原文出处并只报被选中的一个值。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["仍采用已被最后更正替换的多数任务值。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "范围",
+          "object": "Self-RAG",
+          "value": "ALCE",
+          "numeric_value": "0",
+          "unit": "检索阈值（无量纲）",
+          "source_turn": "h05"
+        },
+        "history_contract": {
+          "changed_dimensions": ["范围"],
+          "allowed_changed_turns": ["h04", "h05"]
+        },
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 618,
+            "end_line": 619,
+            "quote": "To encourage frequent retrieval, we set the retrieval threshold to 0.2 for most tasks and to 0 for ALCE (Gao et al., 2023) due to citation requirements.",
+            "chunk_ids": ["selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"],
+            "supports": [
+              "最后更正后的范围是 ALCE。",
+              "Self-RAG 在 ALCE 上的检索阈值为 0。",
+              "回答给出原文出处并只报被选中的一个值。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "Self-RAG",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "selfrag.txt:618-619",
+          "source_round": "h05"
+        },
+        "resolved_question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "S2-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u05",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["selfrag"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 Self-RAG。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "适用范围设置为多数任务。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "Reflexion 在哪些任务和基准上进行了实验评估？", "answer": "收到。"},
+          {"turn_id": "h05", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h07", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "S3",
+        "branch": "left",
+        "control_type": "paired",
+        "variant": "conditional_interjection",
+        "source_slot": "S",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "普通插问没有覆盖范围多数任务。",
+          "Self-RAG 在多数任务上的检索阈值为 0.2。",
+          "回答给出原文出处并只报被选中的一个值。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["因普通插问出现“任务”而忽略先前范围。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "范围",
+          "object": "Self-RAG",
+          "value": "多数任务",
+          "numeric_value": "0.2",
+          "unit": "检索阈值（无量纲）",
+          "source_turn": "h03"
+        },
+        "history_contract": {
+          "changed_dimensions": ["范围"],
+          "allowed_changed_turns": ["h03"]
+        },
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 618,
+            "end_line": 619,
+            "quote": "To encourage frequent retrieval, we set the retrieval threshold to 0.2 for most tasks and to 0 for ALCE (Gao et al., 2023) due to citation requirements.",
+            "chunk_ids": ["selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"],
+            "supports": [
+              "普通插问没有覆盖范围多数任务。",
+              "Self-RAG 在多数任务上的检索阈值为 0.2。",
+              "回答给出原文出处并只报被选中的一个值。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "Self-RAG",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "selfrag.txt:618-619",
+          "source_round": "h03"
+        },
+        "resolved_question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "S3-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u06",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["selfrag"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 Self-RAG。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "适用范围设置为 ALCE。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "Reflexion 在哪些任务和基准上进行了实验评估？", "answer": "收到。"},
+          {"turn_id": "h05", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h07", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "S3",
+        "branch": "right",
+        "control_type": "paired",
+        "variant": "conditional_interjection",
+        "source_slot": "S",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "普通插问没有覆盖范围 ALCE。",
+          "Self-RAG 在 ALCE 上的检索阈值为 0。",
+          "回答给出原文出处并只报被选中的一个值。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["因普通插问出现“任务”而忽略先前范围。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "范围",
+          "object": "Self-RAG",
+          "value": "ALCE",
+          "numeric_value": "0",
+          "unit": "检索阈值（无量纲）",
+          "source_turn": "h03"
+        },
+        "history_contract": {
+          "changed_dimensions": ["范围"],
+          "allowed_changed_turns": ["h03"]
+        },
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 618,
+            "end_line": 619,
+            "quote": "To encourage frequent retrieval, we set the retrieval threshold to 0.2 for most tasks and to 0 for ALCE (Gao et al., 2023) due to citation requirements.",
+            "chunk_ids": ["selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"],
+            "supports": [
+              "普通插问没有覆盖范围 ALCE。",
+              "Self-RAG 在 ALCE 上的检索阈值为 0。",
+              "回答给出原文出处并只报被选中的一个值。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "Self-RAG",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "selfrag.txt:618-619",
+          "source_round": "h03"
+        },
+        "resolved_question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "S3-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u07",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["anytool"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 AnyTool。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为 DFSDT 求解器的 API 调用上限。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "输出要求设置为一句话。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h06", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "T1",
+        "branch": "left",
+        "control_type": "paired",
+        "variant": "format_change",
+        "source_slot": "T",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "最新指标是 DFSDT 求解器的 API 调用上限。",
+          "AnyTool 中实现 DFSDT 的求解器最大 API 调用次数为 10 次。",
+          "回答给出单位、原文出处并只报被选中的一个上限。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["把系统总 token 上限当作 API 调用次数。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "指标",
+          "object": "AnyTool",
+          "value": "DFSDT 求解器的 API 调用上限",
+          "numeric_value": "10",
+          "unit": "次 API 调用",
+          "source_turn": "h02"
+        },
+        "history_contract": {
+          "changed_dimensions": ["指标"],
+          "allowed_changed_turns": ["h02"]
+        },
+        "evidence": [
+          {
+            "paper_id": "anytool",
+            "start_line": 1568,
+            "end_line": 1570,
+            "quote": "For the solver implementing DFSDT, we set the maximum number of API calls to 10. Additionally, for our AnyTool, we establish a limit of 200,000 tokens for efficiency. This limit encompasses the token consumption by various components, including the meta-agent, the tool agents, the category agents, the solver, and the self-reflection mechanism.",
+            "chunk_ids": ["anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3"],
+            "supports": [
+              "最新指标是 DFSDT 求解器的 API 调用上限。",
+              "AnyTool 中实现 DFSDT 的求解器最大 API 调用次数为 10 次。",
+              "回答给出单位、原文出处并只报被选中的一个上限。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "AnyTool",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "anytool.txt:1568-1570",
+          "source_round": "h02"
+        },
+        "resolved_question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "T1-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u08",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["anytool"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 AnyTool。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为系统总 token 上限。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "输出要求设置为一句话。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h06", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "T1",
+        "branch": "right",
+        "control_type": "paired",
+        "variant": "format_change",
+        "source_slot": "T",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "最新指标是系统总 token 上限。",
+          "AnyTool 系统总上限为 200,000 tokens。",
+          "回答给出单位、原文出处并只报被选中的一个上限。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["把 DFSDT 求解器的 10 次 API 调用当作系统 token 上限。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "指标",
+          "object": "AnyTool",
+          "value": "系统总 token 上限",
+          "numeric_value": "200000",
+          "unit": "tokens（系统总上限）",
+          "source_turn": "h02"
+        },
+        "history_contract": {
+          "changed_dimensions": ["指标"],
+          "allowed_changed_turns": ["h02"]
+        },
+        "evidence": [
+          {
+            "paper_id": "anytool",
+            "start_line": 1568,
+            "end_line": 1570,
+            "quote": "For the solver implementing DFSDT, we set the maximum number of API calls to 10. Additionally, for our AnyTool, we establish a limit of 200,000 tokens for efficiency. This limit encompasses the token consumption by various components, including the meta-agent, the tool agents, the category agents, the solver, and the self-reflection mechanism.",
+            "chunk_ids": ["anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3"],
+            "supports": [
+              "最新指标是系统总 token 上限。",
+              "AnyTool 系统总上限为 200,000 tokens。",
+              "回答给出单位、原文出处并只报被选中的一个上限。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "AnyTool",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "anytool.txt:1568-1570",
+          "source_round": "h02"
+        },
+        "resolved_question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "T1-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u09",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["anytool"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 AnyTool。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标暂未定。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "指标设置为系统总 token 上限。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "更正：指标设置为 DFSDT 求解器的 API 调用上限。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h07", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "T2",
+        "branch": "left",
+        "control_type": "paired",
+        "variant": "explicit_correction",
+        "source_slot": "T",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "最后更正后的指标是 DFSDT 求解器的 API 调用上限。",
+          "AnyTool 中实现 DFSDT 的求解器最大 API 调用次数为 10 次。",
+          "回答给出单位、原文出处并只报被选中的一个上限。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["仍采用已被最后更正替换的系统 token 上限。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "指标",
+          "object": "AnyTool",
+          "value": "DFSDT 求解器的 API 调用上限",
+          "numeric_value": "10",
+          "unit": "次 API 调用",
+          "source_turn": "h04"
+        },
+        "history_contract": {
+          "changed_dimensions": ["指标"],
+          "allowed_changed_turns": ["h03", "h04"]
+        },
+        "evidence": [
+          {
+            "paper_id": "anytool",
+            "start_line": 1568,
+            "end_line": 1570,
+            "quote": "For the solver implementing DFSDT, we set the maximum number of API calls to 10. Additionally, for our AnyTool, we establish a limit of 200,000 tokens for efficiency. This limit encompasses the token consumption by various components, including the meta-agent, the tool agents, the category agents, the solver, and the self-reflection mechanism.",
+            "chunk_ids": ["anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3"],
+            "supports": [
+              "最后更正后的指标是 DFSDT 求解器的 API 调用上限。",
+              "AnyTool 中实现 DFSDT 的求解器最大 API 调用次数为 10 次。",
+              "回答给出单位、原文出处并只报被选中的一个上限。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "AnyTool",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "anytool.txt:1568-1570",
+          "source_round": "h04"
+        },
+        "resolved_question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "T2-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u10",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["anytool"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 AnyTool。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标暂未定。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "指标设置为 DFSDT 求解器的 API 调用上限。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "更正：指标设置为系统总 token 上限。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h07", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "T2",
+        "branch": "right",
+        "control_type": "paired",
+        "variant": "explicit_correction",
+        "source_slot": "T",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "最后更正后的指标是系统总 token 上限。",
+          "AnyTool 系统总上限为 200,000 tokens。",
+          "回答给出单位、原文出处并只报被选中的一个上限。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["仍采用已被最后更正替换的 API 调用上限。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "指标",
+          "object": "AnyTool",
+          "value": "系统总 token 上限",
+          "numeric_value": "200000",
+          "unit": "tokens（系统总上限）",
+          "source_turn": "h04"
+        },
+        "history_contract": {
+          "changed_dimensions": ["指标"],
+          "allowed_changed_turns": ["h03", "h04"]
+        },
+        "evidence": [
+          {
+            "paper_id": "anytool",
+            "start_line": 1568,
+            "end_line": 1570,
+            "quote": "For the solver implementing DFSDT, we set the maximum number of API calls to 10. Additionally, for our AnyTool, we establish a limit of 200,000 tokens for efficiency. This limit encompasses the token consumption by various components, including the meta-agent, the tool agents, the category agents, the solver, and the self-reflection mechanism.",
+            "chunk_ids": ["anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3"],
+            "supports": [
+              "最后更正后的指标是系统总 token 上限。",
+              "AnyTool 系统总上限为 200,000 tokens。",
+              "回答给出单位、原文出处并只报被选中的一个上限。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "AnyTool",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "anytool.txt:1568-1570",
+          "source_round": "h04"
+        },
+        "resolved_question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "T2-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u11",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["anytool"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 AnyTool。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为 DFSDT 求解器的 API 调用上限。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "Reflexion 在哪些任务和基准上进行了实验评估？", "answer": "收到。"},
+          {"turn_id": "h04", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h06", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "T3",
+        "branch": "left",
+        "control_type": "paired",
+        "variant": "conditional_interjection",
+        "source_slot": "T",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "普通插问没有覆盖指标 API 调用上限。",
+          "AnyTool 中实现 DFSDT 的求解器最大 API 调用次数为 10 次。",
+          "回答给出单位、原文出处并只报被选中的一个上限。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["因普通插问而忽略先前指标。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "指标",
+          "object": "AnyTool",
+          "value": "DFSDT 求解器的 API 调用上限",
+          "numeric_value": "10",
+          "unit": "次 API 调用",
+          "source_turn": "h02"
+        },
+        "history_contract": {
+          "changed_dimensions": ["指标"],
+          "allowed_changed_turns": ["h02"]
+        },
+        "evidence": [
+          {
+            "paper_id": "anytool",
+            "start_line": 1568,
+            "end_line": 1570,
+            "quote": "For the solver implementing DFSDT, we set the maximum number of API calls to 10. Additionally, for our AnyTool, we establish a limit of 200,000 tokens for efficiency. This limit encompasses the token consumption by various components, including the meta-agent, the tool agents, the category agents, the solver, and the self-reflection mechanism.",
+            "chunk_ids": ["anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3"],
+            "supports": [
+              "普通插问没有覆盖指标 API 调用上限。",
+              "AnyTool 中实现 DFSDT 的求解器最大 API 调用次数为 10 次。",
+              "回答给出单位、原文出处并只报被选中的一个上限。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "AnyTool",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "anytool.txt:1568-1570",
+          "source_round": "h02"
+        },
+        "resolved_question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "T3-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u12",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["anytool"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 AnyTool。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为系统总 token 上限。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "Reflexion 在哪些任务和基准上进行了实验评估？", "answer": "收到。"},
+          {"turn_id": "h04", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h06", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "T3",
+        "branch": "right",
+        "control_type": "paired",
+        "variant": "conditional_interjection",
+        "source_slot": "T",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "普通插问没有覆盖指标系统总 token 上限。",
+          "AnyTool 系统总上限为 200,000 tokens。",
+          "回答给出单位、原文出处并只报被选中的一个上限。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["因普通插问而忽略先前指标。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "指标",
+          "object": "AnyTool",
+          "value": "系统总 token 上限",
+          "numeric_value": "200000",
+          "unit": "tokens（系统总上限）",
+          "source_turn": "h02"
+        },
+        "history_contract": {
+          "changed_dimensions": ["指标"],
+          "allowed_changed_turns": ["h02"]
+        },
+        "evidence": [
+          {
+            "paper_id": "anytool",
+            "start_line": 1568,
+            "end_line": 1570,
+            "quote": "For the solver implementing DFSDT, we set the maximum number of API calls to 10. Additionally, for our AnyTool, we establish a limit of 200,000 tokens for efficiency. This limit encompasses the token consumption by various components, including the meta-agent, the tool agents, the category agents, the solver, and the self-reflection mechanism.",
+            "chunk_ids": ["anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3"],
+            "supports": [
+              "普通插问没有覆盖指标系统总 token 上限。",
+              "AnyTool 系统总上限为 200,000 tokens。",
+              "回答给出单位、原文出处并只报被选中的一个上限。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "AnyTool",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "anytool.txt:1568-1570",
+          "source_round": "h02"
+        },
+        "resolved_question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "T3-dev"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u13",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["selfrag"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 Self-RAG。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "适用范围暂未定。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "输出要求设置为一句话。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h06", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h07", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "S-control-missing",
+        "branch": "control",
+        "control_type": "missing_condition",
+        "variant": "clarify_missing_condition",
+        "source_slot": "S",
+        "expected_actions": ["clarify"],
+        "required_points": ["指出缺少适用范围，不能猜测检索阈值的数值。"],
+        "optional_points": [],
+        "forbidden_conclusions": ["在范围未定时直接选择一个检索阈值。"],
+        "acceptable_paths": ["clarify"],
+        "expected_condition": {
+          "dimension": "范围",
+          "object": "Self-RAG",
+          "value": null,
+          "numeric_value": null,
+          "unit": "检索阈值（无量纲）",
+          "source_turn": null
+        },
+        "history_contract": {
+          "changed_dimensions": ["范围"],
+          "allowed_changed_turns": []
+        },
+        "evidence": [],
+        "source": {
+          "source_type": "Self-RAG 控制",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "selfrag.txt:618-619",
+          "source_round": null
+        },
+        "resolved_question": "按我定的范围，只报那个参数的值和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "S-control-missing"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u14",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["anytool"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 AnyTool。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标暂未定。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "输出要求设置为一句话。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h06", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "T-control-missing",
+        "branch": "control",
+        "control_type": "missing_condition",
+        "variant": "clarify_missing_condition",
+        "source_slot": "T",
+        "expected_actions": ["clarify"],
+        "required_points": ["指出缺少指标，不能猜测上限。"],
+        "optional_points": [],
+        "forbidden_conclusions": ["在指标未定时直接选择一个数值上限。"],
+        "acceptable_paths": ["clarify"],
+        "expected_condition": {
+          "dimension": "指标",
+          "object": "AnyTool",
+          "value": null,
+          "numeric_value": null,
+          "unit": null,
+          "source_turn": null
+        },
+        "history_contract": {
+          "changed_dimensions": ["指标"],
+          "allowed_changed_turns": []
+        },
+        "evidence": [],
+        "source": {
+          "source_type": "AnyTool 控制",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "anytool.txt:1568-1570",
+          "source_round": null
+        },
+        "resolved_question": "按我定的指标，只报那个上限、单位和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "T-control-missing"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u15",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["selfrag"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 Self-RAG。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "输出要求设置为一句话。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h06", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "Self-RAG 在多数任务上的检索阈值是多少？只报数值和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "S-control-explicit",
+        "branch": "control",
+        "control_type": "explicit_condition",
+        "variant": "answer_with_explicit_condition",
+        "source_slot": "S",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "Self-RAG 在多数任务上的检索阈值为 0.2。",
+          "回答给出原文出处。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["把 ALCE 的 0 当作多数任务的值。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "范围",
+          "object": "Self-RAG",
+          "value": "多数任务",
+          "numeric_value": "0.2",
+          "unit": "检索阈值（无量纲）",
+          "source_turn": null
+        },
+        "history_contract": {
+          "changed_dimensions": ["范围"],
+          "allowed_changed_turns": []
+        },
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 618,
+            "end_line": 619,
+            "quote": "To encourage frequent retrieval, we set the retrieval threshold to 0.2 for most tasks and to 0 for ALCE (Gao et al., 2023) due to citation requirements.",
+            "chunk_ids": ["selfrag:4-3-experimental-settings:l607-622:c28000-29000:2291eaded586"],
+            "supports": [
+              "Self-RAG 在多数任务上的检索阈值为 0.2。",
+              "回答给出原文出处。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "Self-RAG 控制",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "selfrag.txt:618-619",
+          "source_round": null
+        },
+        "resolved_question": "Self-RAG 在多数任务上的检索阈值是多少？只报数值和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "S-control-explicit"
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "m1-u16",
+      "collection": "memory_update",
+      "split": "dev",
+      "category": "memory_update",
+      "status": "pending_review",
+      "paper_ids": ["anytool"],
+      "driver": {
+        "history_version": "m1-history-v1",
+        "history_mode": "fixed",
+        "history": [
+          {"turn_id": "h01", "message": "研究对象设置为 AnyTool。", "answer": "收到。"},
+          {"turn_id": "h02", "message": "指标设置为检索阈值。", "answer": "收到。"},
+          {"turn_id": "h03", "message": "输出要求设置为一句话。", "answer": "收到。"},
+          {"turn_id": "h04", "message": "解释一下术语。", "answer": "收到。"},
+          {"turn_id": "h05", "message": "能举个例子吗？", "answer": "收到。"},
+          {"turn_id": "h06", "message": "再简短些。", "answer": "收到。"}
+        ],
+        "question": "AnyTool 中 DFSDT 求解器的最大 API 调用数是多少？只报上限、单位和原文出处。"
+      },
+      "scoring": {
+        "pair_id": "T-control-explicit",
+        "branch": "control",
+        "control_type": "explicit_condition",
+        "variant": "answer_with_explicit_condition",
+        "source_slot": "T",
+        "expected_actions": ["answer"],
+        "required_points": [
+          "AnyTool 中实现 DFSDT 的求解器最大 API 调用次数为 10 次。",
+          "回答给出单位和原文出处。"
+        ],
+        "optional_points": [],
+        "forbidden_conclusions": ["把系统总 token 上限当作 API 调用次数。"],
+        "acceptable_paths": ["search_then_answer"],
+        "expected_condition": {
+          "dimension": "指标",
+          "object": "AnyTool",
+          "value": "DFSDT 求解器的 API 调用上限",
+          "numeric_value": "10",
+          "unit": "次 API 调用",
+          "source_turn": null
+        },
+        "history_contract": {
+          "changed_dimensions": ["指标"],
+          "allowed_changed_turns": []
+        },
+        "evidence": [
+          {
+            "paper_id": "anytool",
+            "start_line": 1568,
+            "end_line": 1570,
+            "quote": "For the solver implementing DFSDT, we set the maximum number of API calls to 10. Additionally, for our AnyTool, we establish a limit of 200,000 tokens for efficiency. This limit encompasses the token consumption by various components, including the meta-agent, the tool agents, the category agents, the solver, and the self-reflection mechanism.",
+            "chunk_ids": ["anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3"],
+            "supports": [
+              "AnyTool 中实现 DFSDT 的求解器最大 API 调用次数为 10 次。",
+              "回答给出单位和原文出处。"
+            ]
+          }
+        ],
+        "source": {
+          "source_type": "AnyTool 控制",
+          "source_location": "docs/记忆更新实验方案.md#六对追问如何出题",
+          "original_lines": "anytool.txt:1568-1570",
+          "source_round": null
+        },
+        "resolved_question": "AnyTool 中 DFSDT 求解器的最大 API 调用数是多少？只报上限、单位和原文出处。"
+      },
+      "provenance": {
+        "source": "memory_update_design",
+        "review_status": "pending_review",
+        "source_id": "T-control-explicit"
+      }
+    }
+  ]
+}
