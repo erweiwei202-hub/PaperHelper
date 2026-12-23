@@ -5,8 +5,8 @@ import pytest
 
 
 def build_toy_retriever(tmp_path: Path):
-    from myagent.retrieval.bm25 import build_bm25_index
-    from myagent.corpus.chunk_store import build_chunk_store
+    from myagent.bm25 import build_bm25_index
+    from myagent.chunk_store import build_chunk_store
     from myagent.retrieval import PaperRetriever
 
     texts = {
@@ -175,7 +175,7 @@ def test_retrieve_chunk_reports_missing_store_files(tmp_path: Path) -> None:
 def test_corpus_status_validates_fresh_toy_store_and_index(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.diagnostics import infer_retriever_paths, inspect_corpus_status
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
 
     retriever = build_toy_retriever(tmp_path)
     paths = infer_retriever_paths(retriever)
@@ -198,7 +198,7 @@ def test_corpus_status_validates_fresh_toy_store_and_index(
 def test_corpus_status_detects_metadata_change_as_stale(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.diagnostics import infer_retriever_paths, inspect_corpus_status
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
 
     retriever = build_toy_retriever(tmp_path)
     paths = infer_retriever_paths(retriever)
@@ -222,7 +222,7 @@ def test_corpus_status_detects_metadata_change_as_stale(
 def test_corpus_status_detects_added_paper_in_metadata(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.diagnostics import infer_retriever_paths, inspect_corpus_status
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
 
     retriever = build_toy_retriever(tmp_path)
     paths = infer_retriever_paths(retriever)
@@ -247,7 +247,7 @@ def test_corpus_status_detects_added_paper_in_metadata(
 def test_corpus_status_detects_corpus_manifest_fingerprint_tampering(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.diagnostics import infer_retriever_paths, inspect_corpus_status
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
 
     retriever = build_toy_retriever(tmp_path)
     paths = infer_retriever_paths(retriever)
@@ -270,7 +270,7 @@ def test_corpus_status_detects_index_content_fingerprint_tampering(
     tmp_path: Path,
 ) -> None:
     import sqlite3
-    from myagent.retrieval.diagnostics import infer_retriever_paths, inspect_corpus_status
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
 
     retriever = build_toy_retriever(tmp_path)
     paths = infer_retriever_paths(retriever)
@@ -307,7 +307,7 @@ def test_corpus_status_detects_index_content_fingerprint_tampering(
 def test_malformed_chunk_manifest_is_reported_as_structured_unavailable(
     tmp_path: Path, case: str
 ) -> None:
-    from myagent.retrieval.diagnostics import infer_retriever_paths, inspect_corpus_status
+    from myagent.diagnostics import infer_retriever_paths, inspect_corpus_status
 
     retriever = build_toy_retriever(tmp_path)
     paths = infer_retriever_paths(retriever)

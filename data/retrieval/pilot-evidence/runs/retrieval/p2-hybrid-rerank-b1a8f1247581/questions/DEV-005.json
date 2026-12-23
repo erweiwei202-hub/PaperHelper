@@ -1,0 +1,4655 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-b1a8f1247581",
+  "run_version": "b1a8f1247581719f4cd46a586ddfe21ed7ababf0bdd1621206bca5b2338a4b12",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-005",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-005.json",
+  "query": "In WebArena, the same time frame is written as \"2 hours 58 minutes\" or \"2:58\", and how do you judge the two answers when rating?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-1b1c1d37fd14/questions/DEV-005.json",
+    "sha256": "a88b4368af7fae5ab72fdbefeae5cb0c9e0641a3fe7775d1b49cbcfdce64e942",
+    "run_id": "p2-rewrite-1b1c1d37fd14",
+    "run_version": "1b1c1d37fd1411db4d4fda84cf6cba88d0964c1c01054adcf2199f56dd20ab39",
+    "question_id": "DEV-005",
+    "question_version": 1,
+    "visible_input_sha256": "0aa39e39aaca8ade44b998520d73726280dba86902bda1abcb9bacd16d07754d",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "chunk_id": "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "3.2 EVALUATION ANNOTATION",
+      "section_heading_line": 491,
+      "line_start": 510,
+      "line_end": 523,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "ad2d17fc65a5b7f0574f7de39c8a951b37a761a3a48bc7d627a915646c0a9d50",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.03131881575727918
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.02928692699490662
+    },
+    {
+      "rank": 3,
+      "chunk_id": "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Appendix",
+      "section_heading_line": 1298,
+      "line_start": 1487,
+      "line_end": 1506,
+      "char_start": 65600,
+      "char_end": 66600,
+      "text_sha256": "a79b4f2714fce48d7c28236871145aef5b2f49afb0db0c2265b188ba54c1a474",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.01639344262295082
+    },
+    {
+      "rank": 4,
+      "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+      "section_heading_line": 436,
+      "line_start": 520,
+      "line_end": 585,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "9d0086251ae963cf4518d99b481436af82eff72a9f74b9e753acaead9487e021",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.016129032258064516
+    },
+    {
+      "rank": 5,
+      "chunk_id": "agentbench:appendix:l2311-2329:c76800-77800:fa5c83c75989",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "Appendix",
+      "section_heading_line": 1956,
+      "line_start": 2311,
+      "line_end": 2329,
+      "char_start": 76800,
+      "char_end": 77800,
+      "text_sha256": "fa5c83c75989973396e9ba71ad762ba01a87cbe3809230f81a59a8f1f1845443",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.015873015873015872
+    },
+    {
+      "rank": 6,
+      "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2945,
+      "line_end": 2957,
+      "char_start": 87200,
+      "char_end": 88200,
+      "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015873015873015872
+    },
+    {
+      "rank": 7,
+      "chunk_id": "agentbench:appendix:l2336-2351:c78400-79400:bd763787ef6f",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "Appendix",
+      "section_heading_line": 1956,
+      "line_start": 2336,
+      "line_end": 2351,
+      "char_start": 78400,
+      "char_end": 79400,
+      "text_sha256": "bd763787ef6f971e8cd2f3c389f5b1a04da722e1cc986890b2d2ce46b8e269f3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.015625
+    },
+    {
+      "rank": 8,
+      "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "2 Related Works",
+      "section_heading_line": 172,
+      "line_start": 187,
+      "line_end": 205,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015625
+    },
+    {
+      "rank": 9,
+      "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2932,
+      "line_end": 2947,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015384615384615385
+    },
+    {
+      "rank": 10,
+      "chunk_id": "longbench:references:l2381-2398:c56000-57000:ee3a3594b7be",
+      "paper_id": "longbench",
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "section": "References",
+      "section_heading_line": 1666,
+      "line_start": 2381,
+      "line_end": 2398,
+      "char_start": 56000,
+      "char_end": 57000,
+      "text_sha256": "ee3a3594b7be5270ba0a9225cc6e522201559a9ce8e4a1163ea4ff1d6f7b782d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longbench.txt",
+      "score": 0.015384615384615385
+    },
+    {
+      "rank": 11,
+      "chunk_id": "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 2048,
+      "line_end": 2093,
+      "char_start": 73600,
+      "char_end": 74600,
+      "text_sha256": "14bd9738c157e5dd558a1963ef3d0b93526d2deb02552088516a2e1f34eae77f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015151515151515152
+    },
+    {
+      "rank": 12,
+      "chunk_id": "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "2 RELATED WORK",
+      "section_heading_line": 117,
+      "line_start": 223,
+      "line_end": 288,
+      "char_start": 9600,
+      "char_end": 10600,
+      "text_sha256": "2a5c6491dceb5e03dcd9b961c502b3c1597a47448e37ded84225200936e9469b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015151515151515152
+    },
+    {
+      "rank": 13,
+      "chunk_id": "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 2032,
+      "line_end": 2053,
+      "char_start": 72800,
+      "char_end": 73800,
+      "text_sha256": "c80dd800d9efd9eb26737e5284f175504da97b2c539118a746af1662717b861c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014925373134328358
+    },
+    {
+      "rank": 14,
+      "chunk_id": "agentboard:appendix:l2661-2698:c75200-76200:b8a4a5c40ec2",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2661,
+      "line_end": 2698,
+      "char_start": 75200,
+      "char_end": 76200,
+      "text_sha256": "b8a4a5c40ec2908e334d899073f365da865df97e0ded1b4f2acfcb5f852749e3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.014705882352941176
+    },
+    {
+      "rank": 15,
+      "chunk_id": "longbench:3-2-1-data-collection-and-annotation:l530-553:c15200-16200:8a28be5c6c10",
+      "paper_id": "longbench",
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "section": "3.2.1 Data Collection and Annotation",
+      "section_heading_line": 265,
+      "line_start": 530,
+      "line_end": 553,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "8a28be5c6c10c3bb119f4c8b77540d768c281a8ce7d9ae88723deb35d1a6c1f2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longbench.txt",
+      "score": 0.014705882352941176
+    },
+    {
+      "rank": 16,
+      "chunk_id": "agentboard:appendix:l2912-2927:c84800-85800:60a4d49e2f8b",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2912,
+      "line_end": 2927,
+      "char_start": 84800,
+      "char_end": 85800,
+      "text_sha256": "60a4d49e2f8bc348ee7363996af8ee8eca55014bff504e3c942515b8912c1010",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.014492753623188406
+    },
+    {
+      "rank": 17,
+      "chunk_id": "webarena:unknown:l362-423:c16800-17800:28c3d0ad3a07",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 362,
+      "line_end": 423,
+      "char_start": 16800,
+      "char_end": 17800,
+      "text_sha256": "28c3d0ad3a07681770b6d7b9e68e4fda7034e50af711ad2a1e0d531dcc15cdee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014492753623188406
+    },
+    {
+      "rank": 18,
+      "chunk_id": "osworld:references:l2887-2926:c88800-89800:1521331ceaf1",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 2887,
+      "line_end": 2926,
+      "char_start": 88800,
+      "char_end": 89800,
+      "text_sha256": "1521331ceaf1d4caa840aa7849bbe1f60995b08264338e1e167eee41aae72a9a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.014285714285714285
+    },
+    {
+      "rank": 19,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014285714285714285
+    },
+    {
+      "rank": 20,
+      "chunk_id": "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2155,
+      "line_end": 2183,
+      "char_start": 76800,
+      "char_end": 77800,
+      "text_sha256": "bf4160e30f5c5ab355ab9621407b61ce83b318c736b7b184fbf7efe616efe9f1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014084507042253521
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "chunk_id": "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "3.2 EVALUATION ANNOTATION",
+      "section_heading_line": 491,
+      "line_start": 510,
+      "line_end": 523,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "ad2d17fc65a5b7f0574f7de39c8a951b37a761a3a48bc7d627a915646c0a9d50",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.03131881575727918
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.02928692699490662
+    },
+    {
+      "rank": 3,
+      "chunk_id": "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Appendix",
+      "section_heading_line": 1298,
+      "line_start": 1487,
+      "line_end": 1506,
+      "char_start": 65600,
+      "char_end": 66600,
+      "text_sha256": "a79b4f2714fce48d7c28236871145aef5b2f49afb0db0c2265b188ba54c1a474",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.01639344262295082
+    },
+    {
+      "rank": 4,
+      "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+      "section_heading_line": 436,
+      "line_start": 520,
+      "line_end": 585,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "9d0086251ae963cf4518d99b481436af82eff72a9f74b9e753acaead9487e021",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.016129032258064516
+    },
+    {
+      "rank": 5,
+      "chunk_id": "agentbench:appendix:l2311-2329:c76800-77800:fa5c83c75989",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "Appendix",
+      "section_heading_line": 1956,
+      "line_start": 2311,
+      "line_end": 2329,
+      "char_start": 76800,
+      "char_end": 77800,
+      "text_sha256": "fa5c83c75989973396e9ba71ad762ba01a87cbe3809230f81a59a8f1f1845443",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.015873015873015872
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "3.2 EVALUATION ANNOTATION",
+        "section_heading_line": 491,
+        "line_start": 510,
+        "line_end": 523,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "ad2d17fc65a5b7f0574f7de39c8a951b37a761a3a48bc7d627a915646c0a9d50",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.03131881575727918,
+        "fusion_score": 0.03131881575727918,
+        "ranks": {
+          "dense": 1,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.6011415719985962,
+          "bm25": 16.144758255516145
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.144758255516145,
+            "raw_bm25": -16.144758255516145
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.4 Human Performance",
+        "section_heading_line": 818,
+        "line_start": 823,
+        "line_end": 875,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.02928692699490662,
+        "fusion_score": 0.02928692699490662,
+        "ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.5542104244232178,
+          "bm25": 13.211070168337855
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.211070168337855,
+            "raw_bm25": -13.211070168337855
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Appendix",
+        "section_heading_line": 1298,
+        "line_start": 1487,
+        "line_end": 1506,
+        "char_start": 65600,
+        "char_end": 66600,
+        "text_sha256": "a79b4f2714fce48d7c28236871145aef5b2f49afb0db0c2265b188ba54c1a474",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 19.456893808860144
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 19.456893808860144,
+            "raw_bm25": -19.456893808860144
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+        "section_heading_line": 436,
+        "line_start": 520,
+        "line_end": 585,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "9d0086251ae963cf4518d99b481436af82eff72a9f74b9e753acaead9487e021",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 18.76802433702633
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.76802433702633,
+            "raw_bm25": -18.76802433702633
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "agentbench:appendix:l2311-2329:c76800-77800:fa5c83c75989",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 2311,
+        "line_end": 2329,
+        "char_start": 76800,
+        "char_end": 77800,
+        "text_sha256": "fa5c83c75989973396e9ba71ad762ba01a87cbe3809230f81a59a8f1f1845443",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.29303444945935
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.29303444945935,
+            "raw_bm25": -17.29303444945935
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2945,
+        "line_end": 2957,
+        "char_start": 87200,
+        "char_end": 88200,
+        "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5470044612884521,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "agentbench:appendix:l2336-2351:c78400-79400:bd763787ef6f",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 2336,
+        "line_end": 2351,
+        "char_start": 78400,
+        "char_end": 79400,
+        "text_sha256": "bd763787ef6f971e8cd2f3c389f5b1a04da722e1cc986890b2d2ce46b8e269f3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.151824864769793
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.151824864769793,
+            "raw_bm25": -17.151824864769793
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 187,
+        "line_end": 205,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5277087092399597,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2932,
+        "line_end": 2947,
+        "char_start": 86400,
+        "char_end": 87400,
+        "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.51479172706604,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "longbench:references:l2381-2398:c56000-57000:ee3a3594b7be",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "References",
+        "section_heading_line": 1666,
+        "line_start": 2381,
+        "line_end": 2398,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "ee3a3594b7be5270ba0a9225cc6e522201559a9ce8e4a1163ea4ff1d6f7b782d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.994728639114502
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.994728639114502,
+            "raw_bm25": -16.994728639114502
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2048,
+        "line_end": 2093,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "14bd9738c157e5dd558a1963ef3d0b93526d2deb02552088516a2e1f34eae77f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5094459652900696,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 223,
+        "line_end": 288,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "2a5c6491dceb5e03dcd9b961c502b3c1597a47448e37ded84225200936e9469b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.64737645827083
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.64737645827083,
+            "raw_bm25": -16.64737645827083
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2032,
+        "line_end": 2053,
+        "char_start": 72800,
+        "char_end": 73800,
+        "text_sha256": "c80dd800d9efd9eb26737e5284f175504da97b2c539118a746af1662717b861c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5082592368125916,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2661-2698:c75200-76200:b8a4a5c40ec2",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2661,
+        "line_end": 2698,
+        "char_start": 75200,
+        "char_end": 76200,
+        "text_sha256": "b8a4a5c40ec2908e334d899073f365da865df97e0ded1b4f2acfcb5f852749e3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5078060626983643,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "longbench:3-2-1-data-collection-and-annotation:l530-553:c15200-16200:8a28be5c6c10",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "3.2.1 Data Collection and Annotation",
+        "section_heading_line": 265,
+        "line_start": 530,
+        "line_end": 553,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "8a28be5c6c10c3bb119f4c8b77540d768c281a8ce7d9ae88723deb35d1a6c1f2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.815335080476473
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.815335080476473,
+            "raw_bm25": -15.815335080476473
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2912-2927:c84800-85800:60a4d49e2f8b",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2912,
+        "line_end": 2927,
+        "char_start": 84800,
+        "char_end": 85800,
+        "text_sha256": "60a4d49e2f8bc348ee7363996af8ee8eca55014bff504e3c942515b8912c1010",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5067055225372314,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l362-423:c16800-17800:28c3d0ad3a07",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 362,
+        "line_end": 423,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "28c3d0ad3a07681770b6d7b9e68e4fda7034e50af711ad2a1e0d531dcc15cdee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.717856042911503
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.717856042911503,
+            "raw_bm25": -15.717856042911503
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l2887-2926:c88800-89800:1521331ceaf1",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 2887,
+        "line_end": 2926,
+        "char_start": 88800,
+        "char_end": 89800,
+        "text_sha256": "1521331ceaf1d4caa840aa7849bbe1f60995b08264338e1e167eee41aae72a9a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.370185109170633
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.370185109170633,
+            "raw_bm25": -15.370185109170633
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 64,
+        "line_end": 116,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5047222375869751,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2155,
+        "line_end": 2183,
+        "char_start": 76800,
+        "char_end": 77800,
+        "text_sha256": "bf4160e30f5c5ab355ab9621407b61ce83b318c736b7b184fbf7efe616efe9f1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.196472673529772
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.196472673529772,
+            "raw_bm25": -15.196472673529772
+          }
+        },
+        "best_channel_rank": 11
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "3.2 EVALUATION ANNOTATION",
+        "section_heading_line": 491,
+        "line_start": 510,
+        "line_end": 523,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "ad2d17fc65a5b7f0574f7de39c8a951b37a761a3a48bc7d627a915646c0a9d50",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.03131881575727918,
+        "fusion_score": 0.03131881575727918,
+        "ranks": {
+          "dense": 1,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.6011415719985962,
+          "bm25": 16.144758255516145
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.144758255516145,
+            "raw_bm25": -16.144758255516145
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "3.4 Human Performance",
+        "section_heading_line": 818,
+        "line_start": 823,
+        "line_end": 875,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.02928692699490662,
+        "fusion_score": 0.02928692699490662,
+        "ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.5542104244232178,
+          "bm25": 13.211070168337855
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.211070168337855,
+            "raw_bm25": -13.211070168337855
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Appendix",
+        "section_heading_line": 1298,
+        "line_start": 1487,
+        "line_end": 1506,
+        "char_start": 65600,
+        "char_end": 66600,
+        "text_sha256": "a79b4f2714fce48d7c28236871145aef5b2f49afb0db0c2265b188ba54c1a474",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "bm25": 1
+        },
+        "source_ranks": {
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 19.456893808860144
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 19.456893808860144,
+            "raw_bm25": -19.456893808860144
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+        "section_heading_line": 436,
+        "line_start": 520,
+        "line_end": 585,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "9d0086251ae963cf4518d99b481436af82eff72a9f74b9e753acaead9487e021",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 18.76802433702633
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 18.76802433702633,
+            "raw_bm25": -18.76802433702633
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "agentbench:appendix:l2311-2329:c76800-77800:fa5c83c75989",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 2311,
+        "line_end": 2329,
+        "char_start": 76800,
+        "char_end": 77800,
+        "text_sha256": "fa5c83c75989973396e9ba71ad762ba01a87cbe3809230f81a59a8f1f1845443",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.29303444945935
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.29303444945935,
+            "raw_bm25": -17.29303444945935
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2945,
+        "line_end": 2957,
+        "char_start": 87200,
+        "char_end": 88200,
+        "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5470044612884521,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "agentbench:appendix:l2336-2351:c78400-79400:bd763787ef6f",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 2336,
+        "line_end": 2351,
+        "char_start": 78400,
+        "char_end": 79400,
+        "text_sha256": "bd763787ef6f971e8cd2f3c389f5b1a04da722e1cc986890b2d2ce46b8e269f3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 17.151824864769793
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 17.151824864769793,
+            "raw_bm25": -17.151824864769793
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "2 Related Works",
+        "section_heading_line": 172,
+        "line_start": 187,
+        "line_end": 205,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5277087092399597,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2932,
+        "line_end": 2947,
+        "char_start": 86400,
+        "char_end": 87400,
+        "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.51479172706604,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "longbench:references:l2381-2398:c56000-57000:ee3a3594b7be",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "References",
+        "section_heading_line": 1666,
+        "line_start": 2381,
+        "line_end": 2398,
+        "char_start": 56000,
+        "char_end": 57000,
+        "text_sha256": "ee3a3594b7be5270ba0a9225cc6e522201559a9ce8e4a1163ea4ff1d6f7b782d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.994728639114502
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.994728639114502,
+            "raw_bm25": -16.994728639114502
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2048,
+        "line_end": 2093,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "14bd9738c157e5dd558a1963ef3d0b93526d2deb02552088516a2e1f34eae77f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5094459652900696,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "2 RELATED WORK",
+        "section_heading_line": 117,
+        "line_start": 223,
+        "line_end": 288,
+        "char_start": 9600,
+        "char_end": 10600,
+        "text_sha256": "2a5c6491dceb5e03dcd9b961c502b3c1597a47448e37ded84225200936e9469b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "bm25": 6
+        },
+        "source_ranks": {
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 16.64737645827083
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.64737645827083,
+            "raw_bm25": -16.64737645827083
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 2032,
+        "line_end": 2053,
+        "char_start": 72800,
+        "char_end": 73800,
+        "text_sha256": "c80dd800d9efd9eb26737e5284f175504da97b2c539118a746af1662717b861c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5082592368125916,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2661-2698:c75200-76200:b8a4a5c40ec2",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2661,
+        "line_end": 2698,
+        "char_start": 75200,
+        "char_end": 76200,
+        "text_sha256": "b8a4a5c40ec2908e334d899073f365da865df97e0ded1b4f2acfcb5f852749e3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5078060626983643,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "longbench:3-2-1-data-collection-and-annotation:l530-553:c15200-16200:8a28be5c6c10",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "3.2.1 Data Collection and Annotation",
+        "section_heading_line": 265,
+        "line_start": 530,
+        "line_end": 553,
+        "char_start": 15200,
+        "char_end": 16200,
+        "text_sha256": "8a28be5c6c10c3bb119f4c8b77540d768c281a8ce7d9ae88723deb35d1a6c1f2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.815335080476473
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.815335080476473,
+            "raw_bm25": -15.815335080476473
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "agentboard:appendix:l2912-2927:c84800-85800:60a4d49e2f8b",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 2912,
+        "line_end": 2927,
+        "char_start": 84800,
+        "char_end": 85800,
+        "text_sha256": "60a4d49e2f8bc348ee7363996af8ee8eca55014bff504e3c942515b8912c1010",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5067055225372314,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:unknown:l362-423:c16800-17800:28c3d0ad3a07",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 362,
+        "line_end": 423,
+        "char_start": 16800,
+        "char_end": 17800,
+        "text_sha256": "28c3d0ad3a07681770b6d7b9e68e4fda7034e50af711ad2a1e0d531dcc15cdee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.717856042911503
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.717856042911503,
+            "raw_bm25": -15.717856042911503
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l2887-2926:c88800-89800:1521331ceaf1",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 2887,
+        "line_end": 2926,
+        "char_start": 88800,
+        "char_end": 89800,
+        "text_sha256": "1521331ceaf1d4caa840aa7849bbe1f60995b08264338e1e167eee41aae72a9a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.370185109170633
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.370185109170633,
+            "raw_bm25": -15.370185109170633
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 50,
+        "line_start": 64,
+        "line_end": 116,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5047222375869751,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2155,
+        "line_end": 2183,
+        "char_start": 76800,
+        "char_end": 77800,
+        "text_sha256": "bf4160e30f5c5ab355ab9621407b61ce83b318c736b7b184fbf7efe616efe9f1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 15.196472673529772
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.196472673529772,
+            "raw_bm25": -15.196472673529772
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l899-937:c32800-33800:b04324a3e8bd",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 899,
+        "line_end": 937,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "b04324a3e8bdd3373313eac97c93262659f7062a8aee66036d803d192543919a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5039854645729065,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 903,
+        "line_end": 924,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5037107467651367,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l2982-3020:c91200-92200:6c7bd160fffc",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 2982,
+        "line_end": 3020,
+        "char_start": 91200,
+        "char_end": 92200,
+        "text_sha256": "6c7bd160fffcaf047e34c45ed3e98c1af7a2ef54234d9c6ba045de0ac6ddf6e6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.08155642025732
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.08155642025732,
+            "raw_bm25": -14.08155642025732
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l4134-4157:c118400-119400:cf24c3b2db7f",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4134,
+        "line_end": 4157,
+        "char_start": 118400,
+        "char_end": 119400,
+        "text_sha256": "cf24c3b2db7f98972bb39b166a2ef86704e59f864da01911103a1ca322539918",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.92593008191914
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.92593008191914,
+            "raw_bm25": -13.92593008191914
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 41,
+        "line_end": 58,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5019781589508057,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l3221-3242:c100000-101000:721847e3461e",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 3221,
+        "line_end": 3242,
+        "char_start": 100000,
+        "char_end": 101000,
+        "text_sha256": "721847e3461e1d2ee413d164d9f533f53a3e920262d16ca748988a18f4bddac3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5012699961662292,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l1932-1953:c73600-74600:41b0739048d3",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1932,
+        "line_end": 1953,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "41b0739048d36e8a33a2489681ea811e6a8e6021f451355a1558f1d195385a0d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.556358486916713
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.556358486916713,
+            "raw_bm25": -13.556358486916713
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l2174-2204:c84800-85800:30c4f0f53aad",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2174,
+        "line_end": 2204,
+        "char_start": 84800,
+        "char_end": 85800,
+        "text_sha256": "30c4f0f53aadb85551a839fbc2731c0273073506d6ec8f5c53c4a30ed5b14aba",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.281197423200101
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.281197423200101,
+            "raw_bm25": -13.281197423200101
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:5-1-analysis:l779-874:c33600-34600:b008f863d7b1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "5.1 ANALYSIS",
+        "section_heading_line": 742,
+        "line_start": 779,
+        "line_end": 874,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "b008f863d7b1103d61c0f027aa5e3b6c8328aa501ca258bf8dfe8e471609fddf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4985062777996063,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l3285-3349:c103200-104200:15a2185d6044",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 3285,
+        "line_end": 3349,
+        "char_start": 103200,
+        "char_end": 104200,
+        "text_sha256": "15a2185d604451c10c9c9f7d603a0d2f1c3732d8adbd5644c52198c48cca3046",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4978432059288025,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l3777-3805:c120800-121800:517ed77278fc",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 3777,
+        "line_end": 3805,
+        "char_start": 120800,
+        "char_end": 121800,
+        "text_sha256": "517ed77278fc28301392f94f019176fa39448f155f2bb5c39e43ce6d180d60bd",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.201654900347744
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.201654900347744,
+            "raw_bm25": -13.201654900347744
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 167,
+        "line_end": 190,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "4bd894da1d8f4130947bcbc1a77368ec9e0128a23bf93ee15c5491fb47516144",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.49554795026779175,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:2-2-website-selection:l253-296:c12000-13000:617692a87255",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2.2 WEBSITE SELECTION",
+        "section_heading_line": 232,
+        "line_start": 253,
+        "line_end": 296,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "617692a87255986944d108eb9506945d9e2afed195223e4157f83b337e77881a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.16896135833434
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.16896135833434,
+            "raw_bm25": -13.16896135833434
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:3-2-evaluation-annotation:l555-596:c25600-26600:aeb79161ff7c",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "3.2 EVALUATION ANNOTATION",
+        "section_heading_line": 491,
+        "line_start": 555,
+        "line_end": 596,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "aeb79161ff7c9bf6db823bf190fd32b14e853f3fd7d994fbc70619fd5dbe5a3d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4951010048389435,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "longbench:references:l2867-3071:c64800-65800:4d923c37bd51",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "References",
+        "section_heading_line": 1666,
+        "line_start": 2867,
+        "line_end": 3071,
+        "char_start": 64800,
+        "char_end": 65800,
+        "text_sha256": "4d923c37bd5163c138f2a2a23b7468e5655b4791125e727703ead6a6aa6052c0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.49438464641571045,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:6-1-1-subjective-evaluation:l2055-2070:c75200-76200:9f58d6bb5a3a",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "6.1.1 Subjective Evaluation",
+        "section_heading_line": 2038,
+        "line_start": 2055,
+        "line_end": 2070,
+        "char_start": 75200,
+        "char_end": 76200,
+        "text_sha256": "9f58d6bb5a3a91d8b86f1686716f44df13d3464a31265da87c8d387e8a3957a0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.952996744142718
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.952996744142718,
+            "raw_bm25": -12.952996744142718
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 37,
+        "fusion_rank": 37,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:references:l2002-2023:c71200-72200:768db6235960",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2002,
+        "line_end": 2023,
+        "char_start": 71200,
+        "char_end": 72200,
+        "text_sha256": "768db62359606375de671daeae2e9e3fe6ece8811414e65a7f1b41a08c328209",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.941109710438052
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.941109710438052,
+            "raw_bm25": -12.941109710438052
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 38,
+        "fusion_rank": 38,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l2493-2518:c101600-102600:03aeeed244a4",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 2493,
+        "line_end": 2518,
+        "char_start": 101600,
+        "char_end": 102600,
+        "text_sha256": "03aeeed244a4cedb727d085f8cdab55f1bc8bba817367c10ac63866edbe0fca9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4933595061302185,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l899-937:c32800-33800:b04324a3e8bd",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 899,
+        "line_end": 937,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "b04324a3e8bdd3373313eac97c93262659f7062a8aee66036d803d192543919a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5039854645729065,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "lats:unknown:l903-924:c35200-36200:5ba631543303",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 903,
+        "line_end": 924,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "5ba63154330352dc86123aca34211232b7dfb48431e31abdacbc068487fbf307",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5037107467651367,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l2982-3020:c91200-92200:6c7bd160fffc",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 2982,
+        "line_end": 3020,
+        "char_start": 91200,
+        "char_end": 92200,
+        "text_sha256": "6c7bd160fffcaf047e34c45ed3e98c1af7a2ef54234d9c6ba045de0ac6ddf6e6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 14.08155642025732
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.08155642025732,
+            "raw_bm25": -14.08155642025732
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "dsagent:appendix:l4134-4157:c118400-119400:cf24c3b2db7f",
+        "paper_id": "dsagent",
+        "title": "DS-Agent: Automated Data Science by Empowering Large Language Models with Case-Based Reasoning",
+        "section": "Appendix",
+        "section_heading_line": 2027,
+        "line_start": 4134,
+        "line_end": 4157,
+        "char_start": 118400,
+        "char_end": 119400,
+        "text_sha256": "cf24c3b2db7f98972bb39b166a2ef86704e59f864da01911103a1ca322539918",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/dsagent.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "bm25": 13
+        },
+        "source_ranks": {
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.92593008191914
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.92593008191914,
+            "raw_bm25": -13.92593008191914
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:unknown:l41-58:c1600-2600:f2b9c9e6b007",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 41,
+        "line_end": 58,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "f2b9c9e6b00776f974cf5d5176177fdad6f97d3136cc7cdeb2a762864613d873",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5019781589508057,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l3221-3242:c100000-101000:721847e3461e",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 3221,
+        "line_end": 3242,
+        "char_start": 100000,
+        "char_end": 101000,
+        "text_sha256": "721847e3461e1d2ee413d164d9f533f53a3e920262d16ca748988a18f4bddac3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5012699961662292,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l1932-1953:c73600-74600:41b0739048d3",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 1932,
+        "line_end": 1953,
+        "char_start": 73600,
+        "char_end": 74600,
+        "text_sha256": "41b0739048d36e8a33a2489681ea811e6a8e6021f451355a1558f1d195385a0d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.556358486916713
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.556358486916713,
+            "raw_bm25": -13.556358486916713
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:appendix:l2174-2204:c84800-85800:30c4f0f53aad",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 2174,
+        "line_end": 2204,
+        "char_start": 84800,
+        "char_end": 85800,
+        "text_sha256": "30c4f0f53aadb85551a839fbc2731c0273073506d6ec8f5c53c4a30ed5b14aba",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.281197423200101
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.281197423200101,
+            "raw_bm25": -13.281197423200101
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:5-1-analysis:l779-874:c33600-34600:b008f863d7b1",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "5.1 ANALYSIS",
+        "section_heading_line": 742,
+        "line_start": 779,
+        "line_end": 874,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "b008f863d7b1103d61c0f027aa5e3b6c8328aa501ca258bf8dfe8e471609fddf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4985062777996063,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l3285-3349:c103200-104200:15a2185d6044",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 3285,
+        "line_end": 3349,
+        "char_start": 103200,
+        "char_end": 104200,
+        "text_sha256": "15a2185d604451c10c9c9f7d603a0d2f1c3732d8adbd5644c52198c48cca3046",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4978432059288025,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "agentboard:appendix:l3777-3805:c120800-121800:517ed77278fc",
+        "paper_id": "agentboard",
+        "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+        "section": "Appendix",
+        "section_heading_line": 2020,
+        "line_start": 3777,
+        "line_end": 3805,
+        "char_start": 120800,
+        "char_end": 121800,
+        "text_sha256": "517ed77278fc28301392f94f019176fa39448f155f2bb5c39e43ce6d180d60bd",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentboard.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.201654900347744
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.201654900347744,
+            "raw_bm25": -13.201654900347744
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "workarena:unknown:l167-190:c6400-7400:4bd894da1d8f",
+        "paper_id": "workarena",
+        "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 167,
+        "line_end": 190,
+        "char_start": 6400,
+        "char_end": 7400,
+        "text_sha256": "4bd894da1d8f4130947bcbc1a77368ec9e0128a23bf93ee15c5491fb47516144",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/workarena.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.49554795026779175,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:2-2-website-selection:l253-296:c12000-13000:617692a87255",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "2.2 WEBSITE SELECTION",
+        "section_heading_line": 232,
+        "line_start": 253,
+        "line_end": 296,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "617692a87255986944d108eb9506945d9e2afed195223e4157f83b337e77881a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.16896135833434
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.16896135833434,
+            "raw_bm25": -13.16896135833434
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 34,
+        "fusion_rank": 34,
+        "retained_in_top20": false,
+        "chunk_id": "webarena:3-2-evaluation-annotation:l555-596:c25600-26600:aeb79161ff7c",
+        "paper_id": "webarena",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "section": "3.2 EVALUATION ANNOTATION",
+        "section_heading_line": 491,
+        "line_start": 555,
+        "line_end": 596,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "aeb79161ff7c9bf6db823bf190fd32b14e853f3fd7d994fbc70619fd5dbe5a3d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/webarena.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4951010048389435,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 35,
+        "fusion_rank": 35,
+        "retained_in_top20": false,
+        "chunk_id": "longbench:references:l2867-3071:c64800-65800:4d923c37bd51",
+        "paper_id": "longbench",
+        "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+        "section": "References",
+        "section_heading_line": 1666,
+        "line_start": 2867,
+        "line_end": 3071,
+        "char_start": 64800,
+        "char_end": 65800,
+        "text_sha256": "4d923c37bd5163c138f2a2a23b7468e5655b4791125e727703ead6a6aa6052c0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longbench.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.49438464641571045,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 36,
+        "fusion_rank": 36,
+        "retained_in_top20": false,
+        "chunk_id": "memorysurvey:6-1-1-subjective-evaluation:l2055-2070:c75200-76200:9f58d6bb5a3a",
+        "paper_id": "memorysurvey",
+        "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+        "section": "6.1.1 Subjective Evaluation",
+        "section_heading_line": 2038,
+        "line_start": 2055,
+        "line_end": 2070,
+        "char_start": 75200,
+        "char_end": 76200,
+        "text_sha256": "9f58d6bb5a3a91d8b86f1686716f44df13d3464a31265da87c8d387e8a3957a0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/memorysurvey.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.952996744142718
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.952996744142718,
+            "raw_bm25": -12.952996744142718
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 37,
+        "fusion_rank": 37,
+        "retained_in_top20": false,
+        "chunk_id": "longmemeval:references:l2002-2023:c71200-72200:768db6235960",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 2002,
+        "line_end": 2023,
+        "char_start": 71200,
+        "char_end": 72200,
+        "text_sha256": "768db62359606375de671daeae2e9e3fe6ece8811414e65a7f1b41a08c328209",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "bm25": 20
+        },
+        "source_ranks": {
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.941109710438052
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.941109710438052,
+            "raw_bm25": -12.941109710438052
+          }
+        },
+        "best_channel_rank": 20
+      },
+      {
+        "rank": 38,
+        "fusion_rank": 38,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:appendix:l2493-2518:c101600-102600:03aeeed244a4",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Appendix",
+        "section_heading_line": 1450,
+        "line_start": 2493,
+        "line_end": 2518,
+        "char_start": 101600,
+        "char_end": 102600,
+        "text_sha256": "03aeeed244a4cedb727d085f8cdab55f1bc8bba817367c10ac63866edbe0fca9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.4933595061302185,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 46.2182
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 180.69
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "in",
+      "webarena",
+      "the",
+      "same",
+      "time",
+      "frame",
+      "is",
+      "written",
+      "as",
+      "2",
+      "hours",
+      "58",
+      "minutes",
+      "or",
+      "and",
+      "how",
+      "do",
+      "you",
+      "judge",
+      "two",
+      "answers",
+      "when",
+      "rating"
+    ],
+    "fts_query": "\"in\" OR \"webarena\" OR \"the\" OR \"same\" OR \"time\" OR \"frame\" OR \"is\" OR \"written\" OR \"as\" OR \"2\" OR \"hours\" OR \"58\" OR \"minutes\" OR \"or\" OR \"and\" OR \"how\" OR \"do\" OR \"you\" OR \"judge\" OR \"two\" OR \"answers\" OR \"when\" OR \"rating\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.18079999972542282,
+    "query_encode_ms": 44.762500000615546,
+    "dense_search_ms": 1.189399999930174,
+    "total_query_ms": 226.9315,
+    "bm25_search_ms": 180.69,
+    "fusion_ms": 0.1079,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.5087
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1355.300399999578,
+    "index_load_ms": 53.21060000005673,
+    "model_load_ms": 2689.576300000226,
+    "total_load_ms": 4099.547100000564
+  },
+  "elapsed_ms": 228.7766,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-09955116f683",
+  "source_run_version": "09955116f683fd89c884d9b2d27c0d9b135b88109dbc2d67218c5d1cb0c07a6c",
+  "source_result_sha256": "08ff81111016b9e47aa22aab1de26c57241e521bd44e2c28ad58ca210921adc8",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 1,
+      "chunk_id": "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "3.2 EVALUATION ANNOTATION",
+      "section_heading_line": 491,
+      "line_start": 510,
+      "line_end": 523,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "ad2d17fc65a5b7f0574f7de39c8a951b37a761a3a48bc7d627a915646c0a9d50",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.03131881575727918,
+      "original_rank": 1,
+      "reranked_rank": 1,
+      "rerank_score": -1.6256331205368042
+    },
+    {
+      "rank": 3,
+      "chunk_id": "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Appendix",
+      "section_heading_line": 1298,
+      "line_start": 1487,
+      "line_end": 1506,
+      "char_start": 65600,
+      "char_end": 66600,
+      "text_sha256": "a79b4f2714fce48d7c28236871145aef5b2f49afb0db0c2265b188ba54c1a474",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.01639344262295082,
+      "original_rank": 3,
+      "reranked_rank": 2,
+      "rerank_score": -3.226828098297119
+    },
+    {
+      "rank": 9,
+      "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2932,
+      "line_end": 2947,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015384615384615385,
+      "original_rank": 9,
+      "reranked_rank": 3,
+      "rerank_score": -3.5810060501098633
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.02928692699490662,
+      "original_rank": 2,
+      "reranked_rank": 4,
+      "rerank_score": -3.638289213180542
+    },
+    {
+      "rank": 6,
+      "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2945,
+      "line_end": 2957,
+      "char_start": 87200,
+      "char_end": 88200,
+      "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015873015873015872,
+      "original_rank": 6,
+      "reranked_rank": 5,
+      "rerank_score": -4.2638936042785645
+    },
+    {
+      "rank": 17,
+      "chunk_id": "webarena:unknown:l362-423:c16800-17800:28c3d0ad3a07",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 362,
+      "line_end": 423,
+      "char_start": 16800,
+      "char_end": 17800,
+      "text_sha256": "28c3d0ad3a07681770b6d7b9e68e4fda7034e50af711ad2a1e0d531dcc15cdee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014492753623188406,
+      "original_rank": 17,
+      "reranked_rank": 6,
+      "rerank_score": -4.301149368286133
+    },
+    {
+      "rank": 19,
+      "chunk_id": "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 50,
+      "line_start": 64,
+      "line_end": 116,
+      "char_start": 3200,
+      "char_end": 4200,
+      "text_sha256": "f84d033cd3100df51072aa877de8540a0f30d35be50c3e4f1144dea59e3129d9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.014285714285714285,
+      "original_rank": 19,
+      "reranked_rank": 7,
+      "rerank_score": -4.61636209487915
+    },
+    {
+      "rank": 7,
+      "chunk_id": "agentbench:appendix:l2336-2351:c78400-79400:bd763787ef6f",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "Appendix",
+      "section_heading_line": 1956,
+      "line_start": 2336,
+      "line_end": 2351,
+      "char_start": 78400,
+      "char_end": 79400,
+      "text_sha256": "bd763787ef6f971e8cd2f3c389f5b1a04da722e1cc986890b2d2ce46b8e269f3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.015625,
+      "original_rank": 7,
+      "reranked_rank": 8,
+      "rerank_score": -4.943787097930908
+    },
+    {
+      "rank": 8,
+      "chunk_id": "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+      "paper_id": "workarena",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "section": "2 Related Works",
+      "section_heading_line": 172,
+      "line_start": 187,
+      "line_end": 205,
+      "char_start": 7200,
+      "char_end": 8200,
+      "text_sha256": "63591cd5371c851e2a8651b19d2c36bf60d6d79162bbb67b7ce0cabe0f30923f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/workarena.txt",
+      "score": 0.015625,
+      "original_rank": 8,
+      "reranked_rank": 9,
+      "rerank_score": -4.96428108215332
+    },
+    {
+      "rank": 16,
+      "chunk_id": "agentboard:appendix:l2912-2927:c84800-85800:60a4d49e2f8b",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2912,
+      "line_end": 2927,
+      "char_start": 84800,
+      "char_end": 85800,
+      "text_sha256": "60a4d49e2f8bc348ee7363996af8ee8eca55014bff504e3c942515b8912c1010",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.014492753623188406,
+      "original_rank": 16,
+      "reranked_rank": 10,
+      "rerank_score": -5.037363052368164
+    },
+    {
+      "rank": 14,
+      "chunk_id": "agentboard:appendix:l2661-2698:c75200-76200:b8a4a5c40ec2",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2661,
+      "line_end": 2698,
+      "char_start": 75200,
+      "char_end": 76200,
+      "text_sha256": "b8a4a5c40ec2908e334d899073f365da865df97e0ded1b4f2acfcb5f852749e3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.014705882352941176,
+      "original_rank": 14,
+      "reranked_rank": 11,
+      "rerank_score": -5.146261215209961
+    },
+    {
+      "rank": 5,
+      "chunk_id": "agentbench:appendix:l2311-2329:c76800-77800:fa5c83c75989",
+      "paper_id": "agentbench",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "section": "Appendix",
+      "section_heading_line": 1956,
+      "line_start": 2311,
+      "line_end": 2329,
+      "char_start": 76800,
+      "char_end": 77800,
+      "text_sha256": "fa5c83c75989973396e9ba71ad762ba01a87cbe3809230f81a59a8f1f1845443",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentbench.txt",
+      "score": 0.015873015873015872,
+      "original_rank": 5,
+      "reranked_rank": 12,
+      "rerank_score": -5.180271625518799
+    },
+    {
+      "rank": 20,
+      "chunk_id": "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 2155,
+      "line_end": 2183,
+      "char_start": 76800,
+      "char_end": 77800,
+      "text_sha256": "bf4160e30f5c5ab355ab9621407b61ce83b318c736b7b184fbf7efe616efe9f1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.014084507042253521,
+      "original_rank": 20,
+      "reranked_rank": 13,
+      "rerank_score": -5.979588508605957
+    },
+    {
+      "rank": 11,
+      "chunk_id": "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 2048,
+      "line_end": 2093,
+      "char_start": 73600,
+      "char_end": 74600,
+      "text_sha256": "14bd9738c157e5dd558a1963ef3d0b93526d2deb02552088516a2e1f34eae77f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015151515151515152,
+      "original_rank": 11,
+      "reranked_rank": 14,
+      "rerank_score": -7.090498447418213
+    },
+    {
+      "rank": 15,
+      "chunk_id": "longbench:3-2-1-data-collection-and-annotation:l530-553:c15200-16200:8a28be5c6c10",
+      "paper_id": "longbench",
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "section": "3.2.1 Data Collection and Annotation",
+      "section_heading_line": 265,
+      "line_start": 530,
+      "line_end": 553,
+      "char_start": 15200,
+      "char_end": 16200,
+      "text_sha256": "8a28be5c6c10c3bb119f4c8b77540d768c281a8ce7d9ae88723deb35d1a6c1f2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longbench.txt",
+      "score": 0.014705882352941176,
+      "original_rank": 15,
+      "reranked_rank": 15,
+      "rerank_score": -7.134799480438232
+    },
+    {
+      "rank": 4,
+      "chunk_id": "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+      "section_heading_line": 436,
+      "line_start": 520,
+      "line_end": 585,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "9d0086251ae963cf4518d99b481436af82eff72a9f74b9e753acaead9487e021",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.016129032258064516,
+      "original_rank": 4,
+      "reranked_rank": 16,
+      "rerank_score": -7.346096038818359
+    },
+    {
+      "rank": 10,
+      "chunk_id": "longbench:references:l2381-2398:c56000-57000:ee3a3594b7be",
+      "paper_id": "longbench",
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "section": "References",
+      "section_heading_line": 1666,
+      "line_start": 2381,
+      "line_end": 2398,
+      "char_start": 56000,
+      "char_end": 57000,
+      "text_sha256": "ee3a3594b7be5270ba0a9225cc6e522201559a9ce8e4a1163ea4ff1d6f7b782d",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longbench.txt",
+      "score": 0.015384615384615385,
+      "original_rank": 10,
+      "reranked_rank": 17,
+      "rerank_score": -7.64894962310791
+    },
+    {
+      "rank": 13,
+      "chunk_id": "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 2032,
+      "line_end": 2053,
+      "char_start": 72800,
+      "char_end": 73800,
+      "text_sha256": "c80dd800d9efd9eb26737e5284f175504da97b2c539118a746af1662717b861c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014925373134328358,
+      "original_rank": 13,
+      "reranked_rank": 18,
+      "rerank_score": -7.929073810577393
+    },
+    {
+      "rank": 12,
+      "chunk_id": "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "2 RELATED WORK",
+      "section_heading_line": 117,
+      "line_start": 223,
+      "line_end": 288,
+      "char_start": 9600,
+      "char_end": 10600,
+      "text_sha256": "2a5c6491dceb5e03dcd9b961c502b3c1597a47448e37ded84225200936e9469b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.015151515151515152,
+      "original_rank": 12,
+      "reranked_rank": 19,
+      "rerank_score": -8.344902992248535
+    },
+    {
+      "rank": 18,
+      "chunk_id": "osworld:references:l2887-2926:c88800-89800:1521331ceaf1",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 2887,
+      "line_end": 2926,
+      "char_start": 88800,
+      "char_end": 89800,
+      "text_sha256": "1521331ceaf1d4caa840aa7849bbe1f60995b08264338e1e167eee41aae72a9a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.014285714285714285,
+      "original_rank": 18,
+      "reranked_rank": 20,
+      "rerank_score": -8.677927017211914
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 1,
+      "chunk_id": "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "3.2 EVALUATION ANNOTATION",
+      "section_heading_line": 491,
+      "line_start": 510,
+      "line_end": 523,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "ad2d17fc65a5b7f0574f7de39c8a951b37a761a3a48bc7d627a915646c0a9d50",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.03131881575727918,
+      "original_rank": 1,
+      "reranked_rank": 1,
+      "rerank_score": -1.6256331205368042
+    },
+    {
+      "rank": 3,
+      "chunk_id": "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Appendix",
+      "section_heading_line": 1298,
+      "line_start": 1487,
+      "line_end": 1506,
+      "char_start": 65600,
+      "char_end": 66600,
+      "text_sha256": "a79b4f2714fce48d7c28236871145aef5b2f49afb0db0c2265b188ba54c1a474",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.01639344262295082,
+      "original_rank": 3,
+      "reranked_rank": 2,
+      "rerank_score": -3.226828098297119
+    },
+    {
+      "rank": 9,
+      "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2932,
+      "line_end": 2947,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015384615384615385,
+      "original_rank": 9,
+      "reranked_rank": 3,
+      "rerank_score": -3.5810060501098633
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.02928692699490662,
+      "original_rank": 2,
+      "reranked_rank": 4,
+      "rerank_score": -3.638289213180542
+    },
+    {
+      "rank": 6,
+      "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2945,
+      "line_end": 2957,
+      "char_start": 87200,
+      "char_end": 88200,
+      "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015873015873015872,
+      "original_rank": 6,
+      "reranked_rank": 5,
+      "rerank_score": -4.2638936042785645
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 1,
+      "chunk_id": "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "3.2 EVALUATION ANNOTATION",
+      "section_heading_line": 491,
+      "line_start": 510,
+      "line_end": 523,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "ad2d17fc65a5b7f0574f7de39c8a951b37a761a3a48bc7d627a915646c0a9d50",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.03131881575727918,
+      "original_rank": 1,
+      "reranked_rank": 1,
+      "rerank_score": -1.6256331205368042
+    },
+    {
+      "rank": 3,
+      "chunk_id": "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+      "paper_id": "webarena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "section": "Appendix",
+      "section_heading_line": 1298,
+      "line_start": 1487,
+      "line_end": 1506,
+      "char_start": 65600,
+      "char_end": 66600,
+      "text_sha256": "a79b4f2714fce48d7c28236871145aef5b2f49afb0db0c2265b188ba54c1a474",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/webarena.txt",
+      "score": 0.01639344262295082,
+      "original_rank": 3,
+      "reranked_rank": 2,
+      "rerank_score": -3.226828098297119
+    },
+    {
+      "rank": 9,
+      "chunk_id": "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2932,
+      "line_end": 2947,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "f60f7cd92413c4c5ec519a2e282b8542076b7d1bddb4175fa9e876689c71dd4b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015384615384615385,
+      "original_rank": 9,
+      "reranked_rank": 3,
+      "rerank_score": -3.5810060501098633
+    },
+    {
+      "rank": 2,
+      "chunk_id": "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "3.4 Human Performance",
+      "section_heading_line": 818,
+      "line_start": 823,
+      "line_end": 875,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "15074a64c9c3d0b74e95437162d5ecb82f63d3dfc0f51d0162e36b25047cdf4f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.02928692699490662,
+      "original_rank": 2,
+      "reranked_rank": 4,
+      "rerank_score": -3.638289213180542
+    },
+    {
+      "rank": 6,
+      "chunk_id": "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "paper_id": "agentboard",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "section": "Appendix",
+      "section_heading_line": 2020,
+      "line_start": 2945,
+      "line_end": 2957,
+      "char_start": 87200,
+      "char_end": 88200,
+      "text_sha256": "adaaea9220ca9b7475e711619f67ba3c5e98ae6e73afef474522e2f6634db8c7",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/agentboard.txt",
+      "score": 0.015873015873015872,
+      "original_rank": 6,
+      "reranked_rank": 5,
+      "rerank_score": -4.2638936042785645
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.5087,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+      "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+      "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+      "agentbench:appendix:l2311-2329:c76800-77800:fa5c83c75989",
+      "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "agentbench:appendix:l2336-2351:c78400-79400:bd763787ef6f",
+      "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+      "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "longbench:references:l2381-2398:c56000-57000:ee3a3594b7be",
+      "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+      "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+      "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+      "agentboard:appendix:l2661-2698:c75200-76200:b8a4a5c40ec2",
+      "longbench:3-2-1-data-collection-and-annotation:l530-553:c15200-16200:8a28be5c6c10",
+      "agentboard:appendix:l2912-2927:c84800-85800:60a4d49e2f8b",
+      "webarena:unknown:l362-423:c16800-17800:28c3d0ad3a07",
+      "osworld:references:l2887-2926:c88800-89800:1521331ceaf1",
+      "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c"
+    ],
+    "reranked_candidate_ids": [
+      "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5",
+      "webarena:appendix:l1487-1506:c65600-66600:a79b4f2714fc",
+      "agentboard:appendix:l2932-2947:c86400-87400:f60f7cd92413",
+      "osworld:3-4-human-performance:l823-875:c25600-26600:15074a64c9c3",
+      "agentboard:appendix:l2945-2957:c87200-88200:adaaea9220ca",
+      "webarena:unknown:l362-423:c16800-17800:28c3d0ad3a07",
+      "webarena:1-introduction:l64-116:c3200-4200:f84d033cd310",
+      "agentbench:appendix:l2336-2351:c78400-79400:bd763787ef6f",
+      "workarena:2-related-works:l187-205:c7200-8200:63591cd5371c",
+      "agentboard:appendix:l2912-2927:c84800-85800:60a4d49e2f8b",
+      "agentboard:appendix:l2661-2698:c75200-76200:b8a4a5c40ec2",
+      "agentbench:appendix:l2311-2329:c76800-77800:fa5c83c75989",
+      "longmemeval:references:l2155-2183:c76800-77800:bf4160e30f5c",
+      "lats:references:l2048-2093:c73600-74600:14bd9738c157",
+      "longbench:3-2-1-data-collection-and-annotation:l530-553:c15200-16200:8a28be5c6c10",
+      "longmemeval:3-2-longmemeval-benchmark-curation:l520-585:c19200-20200:9d0086251ae9",
+      "longbench:references:l2381-2398:c56000-57000:ee3a3594b7be",
+      "lats:references:l2032-2053:c72800-73800:c80dd800d9ef",
+      "longmemeval:2-related-work:l223-288:c9600-10600:2a5c6491dceb",
+      "osworld:references:l2887-2926:c88800-89800:1521331ceaf1"
+    ],
+    "candidate_snapshot_sha256": "f8455a618f89d6275a2cb424416cefe1ec8ff1b3a8e06daccb2c4d309d881022"
+  }
+}

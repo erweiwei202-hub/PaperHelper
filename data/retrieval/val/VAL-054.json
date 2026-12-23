@@ -1,0 +1,93 @@
+{
+  "id": "VAL-054",
+  "split": "val",
+  "type": "cross_paper",
+  "question": "Toolformer 和 LongBench 分别如何构造或评估模型使用外部信息的能力？",
+  "standalone_query": "Toolformer 和 LongBench 分别如何构造或评估模型使用外部信息的能力？",
+  "paper_ids": [
+    "toolformer",
+    "longbench"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "Toolformer 的核心贡献是提出一种让语言模型通过简单 API 以自监督方式自学使用外部工具的方法：模型学会决定调用哪些 API、何时调用、传入什么参数。；以及如何把结果用于后续的 token 预测。",
+    "F2": "LongBench 是首个面向长上下文理解的中英双语、多任务基准"
+  },
+  "evidence": [
+    {
+      "paper_id": "toolformer",
+      "start_line": 23,
+      "end_line": 25,
+      "quote": "We introduce Toolformer, a model trained to decide which APIs to\ncall, when to call them, what arguments to pass, and how to best incorporate the\nresults into future token prediction.",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62"
+      ]
+    },
+    {
+      "paper_id": "longbench",
+      "start_line": 29,
+      "end_line": 32,
+      "quote": "we introduce LongBench, the first bilin-\ngual, multi-task benchmark for long context\nunderstanding, enabling a more rigorous eval-\nuation of long context understanding",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "longbench:abstract:l27-50:c800-1800:532c195c17ef"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

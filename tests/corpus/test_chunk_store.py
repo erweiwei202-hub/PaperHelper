@@ -75,7 +75,7 @@ def write_toy_corpus(
 def test_build_chunk_store_persists_sections_positions_ids_and_manifest(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_store import build_chunk_store
+    from myagent.chunk_store import build_chunk_store
 
     raw_text = (
         "Abstract\n"
@@ -207,7 +207,7 @@ def test_build_chunk_store_persists_sections_positions_ids_and_manifest(
 def test_build_chunk_store_keeps_short_tail_and_single_short_chunk(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_store import build_chunk_store
+    from myagent.chunk_store import build_chunk_store
 
     metadata_path, text_dir, config_path = write_toy_corpus(
         tmp_path,
@@ -266,7 +266,7 @@ def test_build_chunk_store_keeps_short_tail_and_single_short_chunk(
 def test_build_chunk_store_rejects_empty_inputs_without_partial_outputs(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_store import build_chunk_store
+    from myagent.chunk_store import build_chunk_store
 
     empty_metadata = tmp_path / "empty_meta.jsonl"
     empty_metadata.write_text("", encoding="utf-8", newline="\n")
@@ -313,7 +313,7 @@ def test_build_chunk_store_rejects_empty_inputs_without_partial_outputs(
 def test_build_chunk_store_rejects_invalid_overlap_before_writing(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_store import build_chunk_store
+    from myagent.chunk_store import build_chunk_store
 
     metadata_path, text_dir, _ = write_toy_corpus(
         tmp_path, {"toy": ("Toy Paper", "some text\n")}
@@ -339,7 +339,7 @@ def test_build_chunk_store_rejects_invalid_overlap_before_writing(
 def test_duplicate_paper_ids_and_chunk_id_collisions_are_rejected(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_store import (
+    from myagent.chunk_store import (
         build_chunk_store,
         validate_chunk_records,
         write_chunk_store,
@@ -412,7 +412,7 @@ def test_duplicate_paper_ids_and_chunk_id_collisions_are_rejected(
 def test_check_chunk_store_detects_config_and_text_changes_as_stale(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_store import build_chunk_store, check_chunk_store
+    from myagent.chunk_store import build_chunk_store, check_chunk_store
 
     metadata_path, text_dir, config_path = write_toy_corpus(
         tmp_path,
@@ -493,7 +493,7 @@ def test_check_chunk_store_detects_config_and_text_changes_as_stale(
 def test_check_chunk_store_rejects_duplicate_missing_and_inconsistent_ids(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_store import build_chunk_store, check_chunk_store
+    from myagent.chunk_store import build_chunk_store, check_chunk_store
 
     metadata_path, text_dir, config_path = write_toy_corpus(
         tmp_path, {"toy": ("Toy Paper", "abcdefghijklmnopqrst\nuvwxyz\n")},
@@ -559,7 +559,7 @@ def test_check_chunk_store_rejects_duplicate_missing_and_inconsistent_ids(
 def test_lookup_chunk_returns_txt_lines_and_reports_missing_ids(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_store import build_chunk_store, lookup_chunk
+    from myagent.chunk_store import build_chunk_store, lookup_chunk
 
     raw_text = (
         "Abstract\n"
@@ -641,7 +641,7 @@ def test_lookup_chunk_returns_txt_lines_and_reports_missing_ids(
 
 
 def test_section_detection_ignores_out_of_sequence_figure_numbers() -> None:
-    from myagent.corpus.chunk_store import detect_section_headings
+    from myagent.chunk_store import detect_section_headings
 
     raw_lines = [
         "Abstract",
@@ -982,7 +982,7 @@ def test_project_chunk_store_builds_all_20_papers_repeatably_and_looks_up_ids(
     ]
     assert len({record["paper_id"] for record in sampled}) == 5
 
-    from myagent.corpus.chunking import clean_document
+    from myagent.chunking import clean_document
 
     for record in sampled:
         get_result = run_cli(

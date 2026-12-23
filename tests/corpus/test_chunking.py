@@ -5,7 +5,7 @@ import pytest
 
 
 def test_clean_document_repairs_conservative_line_end_hyphen_and_tracks_lines() -> None:
-    from myagent.corpus.chunking import clean_document
+    from myagent.chunking import clean_document
 
     raw_text = (
         "We reinforce agents not by updating weights, but in-\n"
@@ -46,7 +46,7 @@ def test_clean_document_repairs_conservative_line_end_hyphen_and_tracks_lines() 
 
 
 def test_clean_document_keeps_letter_range_hyphens_and_normalizes_whitespace() -> None:
-    from myagent.corpus.chunking import clean_document
+    from myagent.chunking import clean_document
 
     raw_text = "SELF-\nRAG with\tspaces 123-\nbased foo-\nbar\n"
 
@@ -65,7 +65,7 @@ def test_clean_document_keeps_letter_range_hyphens_and_normalizes_whitespace() -
 
 
 def test_reflexion_cleaning_turns_in_stead_into_instead() -> None:
-    from myagent.corpus.chunking import clean_document, load_document
+    from myagent.chunking import clean_document, load_document
 
     raw_text = Path("reference/corpus/papers/text/reflexion.txt").read_text(
         encoding="utf-8"
@@ -90,7 +90,7 @@ def test_reflexion_cleaning_turns_in_stead_into_instead() -> None:
 
 
 def test_paragraph_chunks_keep_paragraph_boundaries_and_line_provenance() -> None:
-    from myagent.corpus.chunking import ChunkingPolicy, chunk_document, clean_document
+    from myagent.chunking import ChunkingPolicy, chunk_document, clean_document
 
     document = clean_document(
         "toy",
@@ -117,7 +117,7 @@ def test_paragraph_chunks_keep_paragraph_boundaries_and_line_provenance() -> Non
 
 
 def test_window_chunks_are_deterministic_with_overlap_tail_and_line_provenance() -> None:
-    from myagent.corpus.chunking import ChunkingPolicy, chunk_document, clean_document
+    from myagent.chunking import ChunkingPolicy, chunk_document, clean_document
 
     document = clean_document(
         "toy",
@@ -154,7 +154,7 @@ def test_window_chunks_are_deterministic_with_overlap_tail_and_line_provenance()
 
 
 def test_empty_document_and_invalid_window_policy_are_handled() -> None:
-    from myagent.corpus.chunking import ChunkingPolicy, chunk_document, clean_document
+    from myagent.chunking import ChunkingPolicy, chunk_document, clean_document
 
     empty = clean_document("empty", "")
     assert chunk_document(empty, ChunkingPolicy()) == []
@@ -171,7 +171,7 @@ def test_empty_document_and_invalid_window_policy_are_handled() -> None:
 
 
 def test_project_chunking_policy_selects_window_1000_200(tmp_path: Path) -> None:
-    from myagent.corpus.chunking import ChunkingPolicy, load_chunking_policy
+    from myagent.chunking import ChunkingPolicy, load_chunking_policy
 
     policy = load_chunking_policy()
 

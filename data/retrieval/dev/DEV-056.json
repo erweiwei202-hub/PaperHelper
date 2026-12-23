@@ -1,0 +1,93 @@
+{
+  "id": "DEV-056",
+  "split": "dev",
+  "type": "cross_paper",
+  "question": "Self-RAG 和 SWE-bench 分别在什么阶段筛选检索材料或候选任务实例？",
+  "standalone_query": "Self-RAG 和 SWE-bench 分别在什么阶段筛选检索材料或候选任务实例？",
+  "paper_ids": [
+    "selfrag",
+    "swebench"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "对于每个输入及此前生成的文本，模型会解码一个检索标记来评估检索的效用；若不需要检索，模型就像标准语言模型一样预测下一段输出。",
+    "F2": "对每个候选任务，先应用 PR 的测试内容并记录应用 PR 其他内容前后的测试结果，只保留至少有一个测试从失败变为通过的任务，同时过滤掉导致安装或运行时错误的实例。"
+  },
+  "evidence": [
+    {
+      "paper_id": "selfrag",
+      "start_line": 268,
+      "end_line": 271,
+      "quote": "For\nevery x and preceding generation y<t, the model decodes a retrieval token to evaluate the utility\nof retrieval. If retrieval is not required, the model predicts the next output segment, as it does in a\nstandard LM.",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "selfrag:3-1-problem-formalization-and-overview:l264-275:c12000-13000:3f2d039ccb1e"
+      ]
+    },
+    {
+      "paper_id": "swebench",
+      "start_line": 186,
+      "end_line": 189,
+      "quote": "For each candidate task, we apply the PR’s test content, and\nlog the associated test results before and after the PR’s other content is applied. We filter out task\ninstances without at least one test where its status changes from a fail to pass (henceforth referred\nto as fail-to-pass test). We also filter out instances that result in installation or runtime errors.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "swebench:2-1-benchmark-construction:l179-196:c6400-7400:1d287dd7dd2e"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

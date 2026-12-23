@@ -1,0 +1,2849 @@
+{
+  "schema_version": 1,
+  "plan_version": "validation-plan-v1",
+  "plan_id": "08439424c0fe1be9c781cd069c70a20f4ad70b6ca15a17e6befb2ac4af828404",
+  "generated_at": "2026-12-22T15:03:25+08:00",
+  "stage": "t12-selection-and-validation-freeze",
+  "status": "frozen_not_run",
+  "decision": {
+    "summary": "基于 60 道 DEV 题、12 配置、720 条统一 AI 标注评分记录，冻结 T13 四个计分配置：P1-B 基线、P1-DR 低改写强备选、P2-H 直接对照、P2-HR 默认候选；计划 60×4=240 个计分组合。",
+    "authorization": {
+      "source_quote": "把所有工单完成好，一次性完成，别再向我确认。",
+      "scope": "完成 T12 选型与验证冻结；T13 只写卡冻结，尚未运行，不读取 VAL 题目排名或标注，不编造验证结果。",
+      "constraints": [
+        "保留实验卡局限与禁止结论",
+        "T13 运行前不改模型、提示词、索引、融合、重排或缓存条件",
+        "任何验证后调参另立探索性版本"
+      ]
+    },
+    "validation_results_used": false,
+    "val_rankings_or_labels_read": false,
+    "val_question_file_opened": false,
+    "selection_analysis_ref": {
+      "analysis_version": "t12-selection-analysis-v1",
+      "analysis_id": "d2a776f7e21b63d34d385f4241c83558578af16104e02e847a64a33f159b410d",
+      "canonical_sha256": "4c823d57d06ba1177bc71a75789f224ca745b327a7b0c3f8bbd43b529e307bbf"
+    }
+  },
+  "selection": {
+    "default_candidate": "P2-HR",
+    "baseline": "P1-B",
+    "low_rewrite_alternative": "P1-DR",
+    "direct_control": "P2-H",
+    "selected_configs": [
+      {
+        "label": "P1-B",
+        "role": "baseline",
+        "description": "P1 原问 + BM25 前 20 直接截取前 5；最简可解释基线。"
+      },
+      {
+        "label": "P1-DR",
+        "role": "low_rewrite_strong_alternative",
+        "description": "P1 原问 + Dense 前 20 + 固定重排取前 5；不使用自动改写，作为强备选；需 P1-D 直接检索作为来源运行。"
+      },
+      {
+        "label": "P2-H",
+        "role": "default_direct_control",
+        "description": "P2 自动改写 + BM25/Dense 等权 RRF 前 20 直接截取前 5；同时是 P2-HR 的同候选对照。"
+      },
+      {
+        "label": "P2-HR",
+        "role": "default_candidate",
+        "description": "P2 自动改写 + BM25/Dense 等权 RRF 前 20 + 固定重排取前 5；开发集 Complete Evidence Hit@5 最高，作为默认候选。"
+      }
+    ],
+    "primary_metric": "complete_evidence_hit_at_5",
+    "secondary_metrics": [
+      "facet_recall_at_5",
+      "facet_recall_at_20",
+      "ndcg_at_5",
+      "first_complete_rank_ranking_order",
+      "latency_ms",
+      "peak_memory_mb",
+      "index_size_bytes",
+      "cache_condition",
+      "failure_cause"
+    ],
+    "selection_reason": [
+      "主指标 Complete Evidence Hit@5：P2-HR 为 39/60，P1-DR 为 38/60，P2-H 为 33/60，P1-B 为 13/60；P2-HR 为开发集最高。",
+      "六组同候选重排配对均无丢失题（新增 6～11 题），Facet Recall@20 差均为 0；重排只改排序，不补回缺失候选。",
+      "P1-DR→P2-HR 新增 5、持平 51、丢失 4 题；R@5 差 +0.0458，R@20 差 +0.0333，nDCG@5 差 -0.0131。P2-HR 并非在所有指标上支配 P1-DR，因此保留 P1-DR 作低改写备选，等待 T13 独立验证。",
+      "P2-H→P2-HR 同候选新增 6、丢失 0 题，是独立验证中的重排对照。",
+      "P1-B 是最简 BM25 基线；P1-DR 不使用改写；P2-H 与 P2-HR 共用同一 P2 快照与同一 Hybrid 前 20 候选，用于检查改写协议与重排的联合效果及重排单独配对效果。",
+      "所有配置 cost_usd.total=null（本地离线 CPU，无 API 单价记录），build_elapsed_ms 缺失；重排缓存条件不同，不能直接横比其他组延迟。",
+      "重排组的缓存复用与实际推理耗时按 warm_hit、cold_fill、partial_fill 分列在 cache_summary；T11 六组共用 fill 缓存，不能直接用端到端 P50/P95 横比冷/热条件。"
+    ],
+    "rerank_decision": {
+      "enabled_for_t13": true,
+      "frozen_rerank_configs": [
+        "P1-DR",
+        "P2-HR"
+      ],
+      "same_candidate_gain_range": [
+        6,
+        11
+      ],
+      "same_candidate_lost_total": 0,
+      "same_candidate_pairs": [
+        {
+          "left": "P1-B",
+          "right": "P1-BR",
+          "gained_count": 8,
+          "tied_count": 52,
+          "lost_count": 0,
+          "facet_recall_at_20_delta": 0.0
+        },
+        {
+          "left": "P1-D",
+          "right": "P1-DR",
+          "gained_count": 10,
+          "tied_count": 50,
+          "lost_count": 0,
+          "facet_recall_at_20_delta": 0.0
+        },
+        {
+          "left": "P1-H",
+          "right": "P1-HR",
+          "gained_count": 11,
+          "tied_count": 49,
+          "lost_count": 0,
+          "facet_recall_at_20_delta": 0.0
+        },
+        {
+          "left": "P2-B",
+          "right": "P2-BR",
+          "gained_count": 7,
+          "tied_count": 53,
+          "lost_count": 0,
+          "facet_recall_at_20_delta": 0.0
+        },
+        {
+          "left": "P2-D",
+          "right": "P2-DR",
+          "gained_count": 8,
+          "tied_count": 52,
+          "lost_count": 0,
+          "facet_recall_at_20_delta": 0.0
+        },
+        {
+          "left": "P2-H",
+          "right": "P2-HR",
+          "gained_count": 6,
+          "tied_count": 54,
+          "lost_count": 0,
+          "facet_recall_at_20_delta": 0.0
+        }
+      ],
+      "rationale": "同候选重排配对全部净增且丢失 0；接受更高的冷填充成本，但必须按缓存条件分别报告延迟。"
+    },
+    "not_frozen_to_t13": {
+      "labels": [
+        "P1-BR",
+        "P1-D",
+        "P1-H",
+        "P1-HR",
+        "P2-B",
+        "P2-BR",
+        "P2-D",
+        "P2-DR"
+      ],
+      "reason": "其余开发集配置保留为消融参照；只为 T13 冻结四个计分配置，避免扩大验证预算与多重比较；P1-D 仅作为 P1-DR 的来源运行。"
+    },
+    "acceptable_extra_latency": {
+      "warm_hit_online_p95_target_ms": 2000,
+      "warm_hit_reference": "T11 P2-HR 暖缓存在线 P95 1,134.15 ms，P1-HR 1,179.28 ms；目标 ≤ 2,000 ms。",
+      "cold_fill_target_ms": 16000,
+      "cold_fill_reference": "T11 未直接测得 Hybrid 冷缓存；P2-BR（BM25+重排）冷填充 在线 P95 15,614.32 ms。T13 的冷填充目标 ≤ 16,000 ms，超出时如实记录，不事后调参掩盖。",
+      "local_offline_cost_usd": null,
+      "cost_note": "全为本地 CPU 离线推理，无 API 账单；cost_usd.total=null，不能把缺失写成 0 成本。"
+    }
+  },
+  "dev_evidence_summary": {
+    "report_id": "bdc8768dc6657e57f5dc6f511abf006bdba0311f8c27831cb7b933d3a61f8bd2",
+    "freeze_id": "943b7fe189b79d4d7ca47b86992a29c9df6673c0982727a624fe7bde0f72b810",
+    "question_count": 60,
+    "config_count": 12,
+    "record_count": 720,
+    "pair_count": 66,
+    "configs": [
+      {
+        "label": "P1-B",
+        "complete_evidence_hit_at_5_count": 13,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.4680555555555556,
+          "facet_recall_at_5": 0.2277777777777778,
+          "complete_evidence_hit_at_5": 0.21666666666666667,
+          "ndcg_at_5": 0.10940255051272908
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 192.58195,
+          "p95": 313.10637
+        },
+        "stage_timings_ms": {},
+        "peak_memory_mb": 94.37109375,
+        "index_size_bytes": 6467584.0,
+        "rerank": null,
+        "cache": {},
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 13,
+          "failure_count": 47,
+          "primary_causes": {
+            "empty_result": 10,
+            "initial_recall_gap": 29,
+            "fusion_truncation": 0,
+            "ranking_error": 8
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 0,
+            "chunk_truncation": 0,
+            "query_rewrite_degeneration": 0
+          }
+        }
+      },
+      {
+        "label": "P1-BR",
+        "complete_evidence_hit_at_5_count": 21,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.4680555555555556,
+          "facet_recall_at_5": 0.4361111111111111,
+          "complete_evidence_hit_at_5": 0.35,
+          "ndcg_at_5": 0.2984977166821224
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 194.28244999999998,
+          "p95": 313.17842
+        },
+        "stage_timings_ms": {
+          "rerank_inference_ms": {
+            "sample_size": 50,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "rerank_total_ms": {
+            "sample_size": 50,
+            "p50": 1.6416,
+            "p95": 2.5269399999999997
+          }
+        },
+        "peak_memory_mb": 1155.9375,
+        "index_size_bytes": 6467584.0,
+        "rerank": {
+          "requested_pairs": 1000.0,
+          "scored_pairs": 0.0,
+          "cache_hits": 1000.0,
+          "cache_conditions": {
+            "not_applicable": {
+              "sample_size": 10,
+              "latency_ms": {
+                "sample_size": 10,
+                "p50": 180.1149,
+                "p95": 326.14420499999994
+              },
+              "inference_ms": {
+                "sample_size": 10,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "warm_hit": {
+              "sample_size": 50,
+              "latency_ms": {
+                "sample_size": 50,
+                "p50": 194.96995,
+                "p95": 273.5353999999999
+              },
+              "inference_ms": {
+                "sample_size": 50,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          }
+        },
+        "cache": {
+          "run_id": "p1-bm25-rerank-68a0c5088e5c",
+          "requested_pairs": 1000.0,
+          "scored_pairs": 0.0,
+          "cache_hits": 1000.0,
+          "condition_question_counts": {
+            "not_applicable": 10,
+            "warm_hit": 50
+          },
+          "cache_conditions": {
+            "not_applicable": {
+              "sample_size": 10,
+              "latency_ms": {
+                "sample_size": 10,
+                "p50": 180.1149,
+                "p95": 326.14420499999994
+              },
+              "inference_ms": {
+                "sample_size": 10,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            },
+            "warm_hit": {
+              "sample_size": 50,
+              "latency_ms": {
+                "sample_size": 50,
+                "p50": 194.96995,
+                "p95": 273.5353999999999
+              },
+              "inference_ms": {
+                "sample_size": 50,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "latency_ms": {
+            "sample_size": 60,
+            "p50": 194.28244999999998,
+            "p95": 313.17842
+          },
+          "online_elapsed_ms": {
+            "sample_size": 60,
+            "total_ms": 12609.354799999996,
+            "p50_ms": 194.28244999999998,
+            "p95_ms": 313.17842
+          }
+        },
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 21,
+          "failure_count": 39,
+          "primary_causes": {
+            "empty_result": 10,
+            "initial_recall_gap": 29,
+            "fusion_truncation": 0,
+            "ranking_error": 0
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 0,
+            "chunk_truncation": 0,
+            "query_rewrite_degeneration": 0
+          }
+        }
+      },
+      {
+        "label": "P1-D",
+        "complete_evidence_hit_at_5_count": 28,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.7902777777777777,
+          "facet_recall_at_5": 0.5430555555555556,
+          "complete_evidence_hit_at_5": 0.4666666666666667,
+          "ndcg_at_5": 0.3458767238534926
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 167.4966,
+          "p95": 343.31750999999997
+        },
+        "stage_timings_ms": {
+          "dense_search_ms": {
+            "sample_size": 60,
+            "p50": 3.0513999990944285,
+            "p95": 10.842779997619798
+          },
+          "query_encode_ms": {
+            "sample_size": 60,
+            "p50": 163.5456499971042,
+            "p95": 324.3120799965254
+          },
+          "query_tokenize_ms": {
+            "sample_size": 60,
+            "p50": 0.2122999976563733,
+            "p95": 0.6393200023012467
+          },
+          "total_query_ms": {
+            "sample_size": 60,
+            "p50": 167.0001999991655,
+            "p95": 338.37240500433836
+          }
+        },
+        "peak_memory_mb": 1183.23828125,
+        "index_size_bytes": 11896583.0,
+        "rerank": null,
+        "cache": {},
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 28,
+          "failure_count": 32,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 19,
+            "fusion_truncation": 0,
+            "ranking_error": 13
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 0,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 0
+          }
+        }
+      },
+      {
+        "label": "P1-DR",
+        "complete_evidence_hit_at_5_count": 38,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.7902777777777777,
+          "facet_recall_at_5": 0.7083333333333334,
+          "complete_evidence_hit_at_5": 0.6333333333333333,
+          "ndcg_at_5": 0.5493928983362114
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 6702.615949999999,
+          "p95": 12246.291449999999
+        },
+        "stage_timings_ms": {
+          "dense_search_ms": {
+            "sample_size": 60,
+            "p50": 3.0513999990944285,
+            "p95": 10.842779997619798
+          },
+          "query_encode_ms": {
+            "sample_size": 60,
+            "p50": 163.5456499971042,
+            "p95": 324.3120799965254
+          },
+          "query_tokenize_ms": {
+            "sample_size": 60,
+            "p50": 0.2122999976563733,
+            "p95": 0.6393200023012467
+          },
+          "rerank_inference_ms": {
+            "sample_size": 60,
+            "p50": 6435.56215,
+            "p95": 11979.300895
+          },
+          "rerank_total_ms": {
+            "sample_size": 60,
+            "p50": 6437.345799999999,
+            "p95": 11980.845155
+          },
+          "total_query_ms": {
+            "sample_size": 60,
+            "p50": 167.0001999991655,
+            "p95": 338.37240500433836
+          }
+        },
+        "peak_memory_mb": 1155.671875,
+        "index_size_bytes": 11896583.0,
+        "rerank": {
+          "requested_pairs": 1200.0,
+          "scored_pairs": 744.0,
+          "cache_hits": 456.0,
+          "cache_conditions": {
+            "cold_fill": {
+              "sample_size": 11,
+              "latency_ms": {
+                "sample_size": 11,
+                "p50": 11871.6145,
+                "p95": 13025.96905
+              },
+              "inference_ms": {
+                "sample_size": 11,
+                "p50": 11644.3369,
+                "p95": 12718.4071
+              }
+            },
+            "partial_fill": {
+              "sample_size": 49,
+              "latency_ms": {
+                "sample_size": 49,
+                "p50": 6219.496,
+                "p95": 10338.437539999994
+              },
+              "inference_ms": {
+                "sample_size": 49,
+                "p50": 5815.0665,
+                "p95": 9297.392339999999
+              }
+            }
+          }
+        },
+        "cache": {
+          "run_id": "p1-dense-rerank-8487f0e762ed",
+          "requested_pairs": 1200.0,
+          "scored_pairs": 744.0,
+          "cache_hits": 456.0,
+          "condition_question_counts": {
+            "cold_fill": 11,
+            "partial_fill": 49
+          },
+          "cache_conditions": {
+            "cold_fill": {
+              "sample_size": 11,
+              "latency_ms": {
+                "sample_size": 11,
+                "p50": 11871.6145,
+                "p95": 13025.96905
+              },
+              "inference_ms": {
+                "sample_size": 11,
+                "p50": 11644.3369,
+                "p95": 12718.4071
+              }
+            },
+            "partial_fill": {
+              "sample_size": 49,
+              "latency_ms": {
+                "sample_size": 49,
+                "p50": 6219.496,
+                "p95": 10338.437539999994
+              },
+              "inference_ms": {
+                "sample_size": 49,
+                "p50": 5815.0665,
+                "p95": 9297.392339999999
+              }
+            }
+          },
+          "latency_ms": {
+            "sample_size": 60,
+            "p50": 6702.615949999999,
+            "p95": 12246.291449999999
+          },
+          "online_elapsed_ms": {
+            "sample_size": 60,
+            "total_ms": 451828.2054999999,
+            "p50_ms": 6702.615949999999,
+            "p95_ms": 12246.291449999999
+          }
+        },
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 38,
+          "failure_count": 22,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 19,
+            "fusion_truncation": 0,
+            "ranking_error": 3
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 1,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 0
+          }
+        }
+      },
+      {
+        "label": "P1-H",
+        "complete_evidence_hit_at_5_count": 25,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.7458333333333333,
+          "facet_recall_at_5": 0.4972222222222223,
+          "complete_evidence_hit_at_5": 0.4166666666666667,
+          "ndcg_at_5": 0.280330737459248
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 819.92125,
+          "p95": 1178.0377949999997
+        },
+        "stage_timings_ms": {
+          "bm25_search_ms": {
+            "sample_size": 60,
+            "p50": 700.4937,
+            "p95": 956.940885
+          },
+          "dense_search_ms": {
+            "sample_size": 60,
+            "p50": 3.047750000405358,
+            "p95": 6.702930003302735
+          },
+          "fusion_ms": {
+            "sample_size": 60,
+            "p50": 0.36395,
+            "p95": 1.7190449999999973
+          },
+          "query_encode_ms": {
+            "sample_size": 60,
+            "p50": 120.54100000023027,
+            "p95": 229.44938500077112
+          },
+          "query_tokenize_ms": {
+            "sample_size": 60,
+            "p50": 0.18864999947254546,
+            "p95": 0.39923999829625245
+          },
+          "total_query_ms": {
+            "sample_size": 60,
+            "p50": 818.5333,
+            "p95": 1177.22666
+          }
+        },
+        "peak_memory_mb": 1195.52734375,
+        "index_size_bytes": 18364167.0,
+        "rerank": null,
+        "cache": {},
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 25,
+          "failure_count": 35,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 18,
+            "fusion_truncation": 2,
+            "ranking_error": 15
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 1,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 0
+          }
+        }
+      },
+      {
+        "label": "P1-HR",
+        "complete_evidence_hit_at_5_count": 36,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.7458333333333333,
+          "facet_recall_at_5": 0.663888888888889,
+          "complete_evidence_hit_at_5": 0.6,
+          "ndcg_at_5": 0.5160446625620039
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 820.918,
+          "p95": 1179.278785
+        },
+        "stage_timings_ms": {
+          "bm25_search_ms": {
+            "sample_size": 60,
+            "p50": 700.4937,
+            "p95": 956.940885
+          },
+          "dense_search_ms": {
+            "sample_size": 60,
+            "p50": 3.047750000405358,
+            "p95": 6.702930003302735
+          },
+          "fusion_ms": {
+            "sample_size": 60,
+            "p50": 0.36395,
+            "p95": 1.7190449999999973
+          },
+          "query_encode_ms": {
+            "sample_size": 60,
+            "p50": 120.54100000023027,
+            "p95": 229.44938500077112
+          },
+          "query_tokenize_ms": {
+            "sample_size": 60,
+            "p50": 0.18864999947254546,
+            "p95": 0.39923999829625245
+          },
+          "rerank_inference_ms": {
+            "sample_size": 60,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "rerank_total_ms": {
+            "sample_size": 60,
+            "p50": 1.06515,
+            "p95": 1.33396
+          },
+          "total_query_ms": {
+            "sample_size": 60,
+            "p50": 818.5333,
+            "p95": 1177.22666
+          }
+        },
+        "peak_memory_mb": 1155.5078125,
+        "index_size_bytes": 18364167.0,
+        "rerank": {
+          "requested_pairs": 1200.0,
+          "scored_pairs": 0.0,
+          "cache_hits": 1200.0,
+          "cache_conditions": {
+            "warm_hit": {
+              "sample_size": 60,
+              "latency_ms": {
+                "sample_size": 60,
+                "p50": 820.918,
+                "p95": 1179.278785
+              },
+              "inference_ms": {
+                "sample_size": 60,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          }
+        },
+        "cache": {
+          "run_id": "p1-hybrid-rerank-e50ec8cbed7c",
+          "requested_pairs": 1200.0,
+          "scored_pairs": 0.0,
+          "cache_hits": 1200.0,
+          "condition_question_counts": {
+            "warm_hit": 60
+          },
+          "cache_conditions": {
+            "warm_hit": {
+              "sample_size": 60,
+              "latency_ms": {
+                "sample_size": 60,
+                "p50": 820.918,
+                "p95": 1179.278785
+              },
+              "inference_ms": {
+                "sample_size": 60,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "latency_ms": {
+            "sample_size": 60,
+            "p50": 820.918,
+            "p95": 1179.278785
+          },
+          "online_elapsed_ms": {
+            "sample_size": 60,
+            "total_ms": 73619.67860000001,
+            "p50_ms": 820.918,
+            "p95_ms": 1179.278785
+          }
+        },
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 36,
+          "failure_count": 24,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 18,
+            "fusion_truncation": 2,
+            "ranking_error": 4
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 0,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 0
+          }
+        }
+      },
+      {
+        "label": "P2-B",
+        "complete_evidence_hit_at_5_count": 26,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.7236111111111112,
+          "facet_recall_at_5": 0.4986111111111111,
+          "complete_evidence_hit_at_5": 0.43333333333333335,
+          "ndcg_at_5": 0.30079288393807896
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 1096.48035,
+          "p95": 1309.96759
+        },
+        "stage_timings_ms": {},
+        "peak_memory_mb": 97.23828125,
+        "index_size_bytes": 6467584.0,
+        "rerank": null,
+        "cache": {},
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 26,
+          "failure_count": 34,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 24,
+            "fusion_truncation": 0,
+            "ranking_error": 10
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 1,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 5
+          }
+        }
+      },
+      {
+        "label": "P2-BR",
+        "complete_evidence_hit_at_5_count": 33,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.7236111111111112,
+          "facet_recall_at_5": 0.6708333333333333,
+          "complete_evidence_hit_at_5": 0.55,
+          "ndcg_at_5": 0.4641942810471384
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 12840.91495,
+          "p95": 15614.315219999999
+        },
+        "stage_timings_ms": {
+          "rerank_inference_ms": {
+            "sample_size": 60,
+            "p50": 11633.0785,
+            "p95": 14559.04062
+          },
+          "rerank_total_ms": {
+            "sample_size": 60,
+            "p50": 11634.5774,
+            "p95": 14561.762459999998
+          }
+        },
+        "peak_memory_mb": 1155.390625,
+        "index_size_bytes": 6467584.0,
+        "rerank": {
+          "requested_pairs": 1200.0,
+          "scored_pairs": 1200.0,
+          "cache_hits": 0.0,
+          "cache_conditions": {
+            "cold_fill": {
+              "sample_size": 60,
+              "latency_ms": {
+                "sample_size": 60,
+                "p50": 12840.91495,
+                "p95": 15614.315219999999
+              },
+              "inference_ms": {
+                "sample_size": 60,
+                "p50": 11633.0785,
+                "p95": 14559.04062
+              }
+            }
+          }
+        },
+        "cache": {
+          "run_id": "p2-bm25-rerank-6d34f8120cb1",
+          "requested_pairs": 1200.0,
+          "scored_pairs": 1200.0,
+          "cache_hits": 0.0,
+          "condition_question_counts": {
+            "cold_fill": 60
+          },
+          "cache_conditions": {
+            "cold_fill": {
+              "sample_size": 60,
+              "latency_ms": {
+                "sample_size": 60,
+                "p50": 12840.91495,
+                "p95": 15614.315219999999
+              },
+              "inference_ms": {
+                "sample_size": 60,
+                "p50": 11633.0785,
+                "p95": 14559.04062
+              }
+            }
+          },
+          "latency_ms": {
+            "sample_size": 60,
+            "p50": 12840.91495,
+            "p95": 15614.315219999999
+          },
+          "online_elapsed_ms": {
+            "sample_size": 60,
+            "total_ms": 779473.3458999998,
+            "p50_ms": 12840.91495,
+            "p95_ms": 15614.315219999999
+          }
+        },
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 33,
+          "failure_count": 27,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 24,
+            "fusion_truncation": 0,
+            "ranking_error": 3
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 1,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 4
+          }
+        }
+      },
+      {
+        "label": "P2-D",
+        "complete_evidence_hit_at_5_count": 28,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.7958333333333333,
+          "facet_recall_at_5": 0.5680555555555556,
+          "complete_evidence_hit_at_5": 0.4666666666666667,
+          "ndcg_at_5": 0.32848957769744336
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 123.06075,
+          "p95": 267.04096999999985
+        },
+        "stage_timings_ms": {
+          "dense_search_ms": {
+            "sample_size": 60,
+            "p50": 2.71095000061905,
+            "p95": 8.124945001327427
+          },
+          "query_encode_ms": {
+            "sample_size": 60,
+            "p50": 117.49635000160197,
+            "p95": 237.14449499748298
+          },
+          "query_tokenize_ms": {
+            "sample_size": 60,
+            "p50": 1.281500000914093,
+            "p95": 11.291220000930467
+          },
+          "total_query_ms": {
+            "sample_size": 60,
+            "p50": 122.35975000294275,
+            "p95": 255.4835600025399
+          }
+        },
+        "peak_memory_mb": 843.13671875,
+        "index_size_bytes": 11896583.0,
+        "rerank": null,
+        "cache": {},
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 28,
+          "failure_count": 32,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 17,
+            "fusion_truncation": 0,
+            "ranking_error": 15
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 0,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 7
+          }
+        }
+      },
+      {
+        "label": "P2-DR",
+        "complete_evidence_hit_at_5_count": 36,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.7958333333333333,
+          "facet_recall_at_5": 0.7180555555555554,
+          "complete_evidence_hit_at_5": 0.6,
+          "ndcg_at_5": 0.4998052143171727
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 8393.97985,
+          "p95": 12001.623169999999
+        },
+        "stage_timings_ms": {
+          "dense_search_ms": {
+            "sample_size": 60,
+            "p50": 2.71095000061905,
+            "p95": 8.124945001327427
+          },
+          "query_encode_ms": {
+            "sample_size": 60,
+            "p50": 117.49635000160197,
+            "p95": 237.14449499748298
+          },
+          "query_tokenize_ms": {
+            "sample_size": 60,
+            "p50": 1.281500000914093,
+            "p95": 11.291220000930467
+          },
+          "rerank_inference_ms": {
+            "sample_size": 60,
+            "p50": 7989.7413,
+            "p95": 10797.069354999996
+          },
+          "rerank_total_ms": {
+            "sample_size": 60,
+            "p50": 7991.146049999999,
+            "p95": 10798.491649999996
+          },
+          "total_query_ms": {
+            "sample_size": 60,
+            "p50": 122.35975000294275,
+            "p95": 255.4835600025399
+          }
+        },
+        "peak_memory_mb": 1156.015625,
+        "index_size_bytes": 11896583.0,
+        "rerank": {
+          "requested_pairs": 1200.0,
+          "scored_pairs": 820.0,
+          "cache_hits": 380.0,
+          "cache_conditions": {
+            "cold_fill": {
+              "sample_size": 3,
+              "latency_ms": {
+                "sample_size": 3,
+                "p50": 12561.1802,
+                "p95": 12833.42165
+              },
+              "inference_ms": {
+                "sample_size": 3,
+                "p50": 12363.4448,
+                "p95": 12508.033580000001
+              }
+            },
+            "partial_fill": {
+              "sample_size": 57,
+              "latency_ms": {
+                "sample_size": 57,
+                "p50": 7872.329699999999,
+                "p95": 10506.823139999997
+              },
+              "inference_ms": {
+                "sample_size": 57,
+                "p50": 7674.1059,
+                "p95": 10210.084459999998
+              }
+            }
+          }
+        },
+        "cache": {
+          "run_id": "p2-dense-rerank-7022306e6d4b",
+          "requested_pairs": 1200.0,
+          "scored_pairs": 820.0,
+          "cache_hits": 380.0,
+          "condition_question_counts": {
+            "cold_fill": 3,
+            "partial_fill": 57
+          },
+          "cache_conditions": {
+            "cold_fill": {
+              "sample_size": 3,
+              "latency_ms": {
+                "sample_size": 3,
+                "p50": 12561.1802,
+                "p95": 12833.42165
+              },
+              "inference_ms": {
+                "sample_size": 3,
+                "p50": 12363.4448,
+                "p95": 12508.033580000001
+              }
+            },
+            "partial_fill": {
+              "sample_size": 57,
+              "latency_ms": {
+                "sample_size": 57,
+                "p50": 7872.329699999999,
+                "p95": 10506.823139999997
+              },
+              "inference_ms": {
+                "sample_size": 57,
+                "p50": 7674.1059,
+                "p95": 10210.084459999998
+              }
+            }
+          },
+          "latency_ms": {
+            "sample_size": 60,
+            "p50": 8393.97985,
+            "p95": 12001.623169999999
+          },
+          "online_elapsed_ms": {
+            "sample_size": 60,
+            "total_ms": 522263.0557999999,
+            "p50_ms": 8393.97985,
+            "p95_ms": 12001.623169999999
+          }
+        },
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 36,
+          "failure_count": 24,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 17,
+            "fusion_truncation": 0,
+            "ranking_error": 7
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 2,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 6
+          }
+        }
+      },
+      {
+        "label": "P2-H",
+        "complete_evidence_hit_at_5_count": 33,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.8236111111111111,
+          "facet_recall_at_5": 0.6333333333333333,
+          "complete_evidence_hit_at_5": 0.55,
+          "ndcg_at_5": 0.39327993321421395
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 746.0201500000001,
+          "p95": 1133.1936249999997
+        },
+        "stage_timings_ms": {
+          "bm25_search_ms": {
+            "sample_size": 60,
+            "p50": 629.5856,
+            "p95": 839.6306499999996
+          },
+          "dense_search_ms": {
+            "sample_size": 60,
+            "p50": 2.753550001216354,
+            "p95": 4.718645006141741
+          },
+          "fusion_ms": {
+            "sample_size": 60,
+            "p50": 0.39115,
+            "p95": 0.8218599999999998
+          },
+          "query_encode_ms": {
+            "sample_size": 60,
+            "p50": 106.70760000357404,
+            "p95": 226.38653500507644
+          },
+          "query_tokenize_ms": {
+            "sample_size": 60,
+            "p50": 0.3531000002112705,
+            "p95": 3.924755002663001
+          },
+          "total_query_ms": {
+            "sample_size": 60,
+            "p50": 745.2112999999999,
+            "p95": 1131.9228699999996
+          }
+        },
+        "peak_memory_mb": 1195.3671875,
+        "index_size_bytes": 18364167.0,
+        "rerank": null,
+        "cache": {},
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 33,
+          "failure_count": 27,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 12,
+            "fusion_truncation": 5,
+            "ranking_error": 10
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 0,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 6
+          }
+        }
+      },
+      {
+        "label": "P2-HR",
+        "complete_evidence_hit_at_5_count": 39,
+        "complete_evidence_hit_at_5_denominator": 60,
+        "metrics": {
+          "facet_recall_at_20": 0.8236111111111111,
+          "facet_recall_at_5": 0.7541666666666667,
+          "complete_evidence_hit_at_5": 0.65,
+          "ndcg_at_5": 0.5362725631459359
+        },
+        "latency_ms": {
+          "sample_size": 60,
+          "p50": 747.12885,
+          "p95": 1134.1504649999997
+        },
+        "stage_timings_ms": {
+          "bm25_search_ms": {
+            "sample_size": 60,
+            "p50": 629.5856,
+            "p95": 839.6306499999996
+          },
+          "dense_search_ms": {
+            "sample_size": 60,
+            "p50": 2.753550001216354,
+            "p95": 4.718645006141741
+          },
+          "fusion_ms": {
+            "sample_size": 60,
+            "p50": 0.39115,
+            "p95": 0.8218599999999998
+          },
+          "query_encode_ms": {
+            "sample_size": 60,
+            "p50": 106.70760000357404,
+            "p95": 226.38653500507644
+          },
+          "query_tokenize_ms": {
+            "sample_size": 60,
+            "p50": 0.3531000002112705,
+            "p95": 3.924755002663001
+          },
+          "rerank_inference_ms": {
+            "sample_size": 60,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "rerank_total_ms": {
+            "sample_size": 60,
+            "p50": 1.0899,
+            "p95": 1.43731
+          },
+          "total_query_ms": {
+            "sample_size": 60,
+            "p50": 745.2112999999999,
+            "p95": 1131.9228699999996
+          }
+        },
+        "peak_memory_mb": 1156.0703125,
+        "index_size_bytes": 18364167.0,
+        "rerank": {
+          "requested_pairs": 1200.0,
+          "scored_pairs": 0.0,
+          "cache_hits": 1200.0,
+          "cache_conditions": {
+            "warm_hit": {
+              "sample_size": 60,
+              "latency_ms": {
+                "sample_size": 60,
+                "p50": 747.12885,
+                "p95": 1134.1504649999997
+              },
+              "inference_ms": {
+                "sample_size": 60,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          }
+        },
+        "cache": {
+          "run_id": "p2-hybrid-rerank-a8de85698f03",
+          "requested_pairs": 1200.0,
+          "scored_pairs": 0.0,
+          "cache_hits": 1200.0,
+          "condition_question_counts": {
+            "warm_hit": 60
+          },
+          "cache_conditions": {
+            "warm_hit": {
+              "sample_size": 60,
+              "latency_ms": {
+                "sample_size": 60,
+                "p50": 747.12885,
+                "p95": 1134.1504649999997
+              },
+              "inference_ms": {
+                "sample_size": 60,
+                "p50": 0.0,
+                "p95": 0.0
+              }
+            }
+          },
+          "latency_ms": {
+            "sample_size": 60,
+            "p50": 747.12885,
+            "p95": 1134.1504649999997
+          },
+          "online_elapsed_ms": {
+            "sample_size": 60,
+            "total_ms": 61556.235100000005,
+            "p50_ms": 747.12885,
+            "p95_ms": 1134.1504649999997
+          }
+        },
+        "failure_counts": {
+          "total_records": 60,
+          "hit_count": 39,
+          "failure_count": 21,
+          "primary_causes": {
+            "empty_result": 0,
+            "initial_recall_gap": 12,
+            "fusion_truncation": 5,
+            "ranking_error": 4
+          },
+          "secondary_causes": {
+            "evidence_redundancy": 1,
+            "chunk_truncation": 1,
+            "query_rewrite_degeneration": 4
+          }
+        }
+      }
+    ],
+    "failure_totals": {
+      "total_records": 720,
+      "failure_count": 364,
+      "primary_causes": {
+        "empty_result": 20,
+        "initial_recall_gap": 238,
+        "fusion_truncation": 14,
+        "ranking_error": 92
+      },
+      "secondary_causes": {
+        "evidence_redundancy": 7,
+        "chunk_truncation": 10,
+        "query_rewrite_degeneration": 32
+      }
+    },
+    "rerank_same_candidate_pairs": [
+      {
+        "left": "P1-B",
+        "right": "P1-BR",
+        "left_run_id": "p1-bm25-74b9d2101e74",
+        "right_run_id": "p1-bm25-rerank-68a0c5088e5c",
+        "planned_count": 60,
+        "common_valid_count": 60,
+        "unpaired_reasons": {},
+        "gained_count": 8,
+        "tied_count": 52,
+        "lost_count": 0,
+        "gained_question_ids": [
+          "DEV-005",
+          "DEV-019",
+          "DEV-026",
+          "DEV-032",
+          "DEV-033",
+          "DEV-035",
+          "DEV-051",
+          "DEV-052"
+        ],
+        "lost_question_ids": [],
+        "mean_delta": {
+          "complete_evidence_hit_at_5": 0.13333333333333333,
+          "facet_recall_at_5": 0.20833333333333334,
+          "facet_recall_at_20": 0.0,
+          "ndcg_at_5": 0.18909516616939312
+        },
+        "facet_recall_at_20_improved_count": 0,
+        "facet_recall_at_20_regressed_count": 0,
+        "facet_recall_at_20_unchanged": true,
+        "category": "rerank_same_candidates"
+      },
+      {
+        "left": "P1-D",
+        "right": "P1-DR",
+        "left_run_id": "p1-dense-824903f3f4b9",
+        "right_run_id": "p1-dense-rerank-8487f0e762ed",
+        "planned_count": 60,
+        "common_valid_count": 60,
+        "unpaired_reasons": {},
+        "gained_count": 10,
+        "tied_count": 50,
+        "lost_count": 0,
+        "gained_question_ids": [
+          "DEV-016",
+          "DEV-019",
+          "DEV-023",
+          "DEV-029",
+          "DEV-034",
+          "DEV-039",
+          "DEV-041",
+          "DEV-045",
+          "DEV-053",
+          "DEV-058"
+        ],
+        "lost_question_ids": [],
+        "mean_delta": {
+          "complete_evidence_hit_at_5": 0.16666666666666666,
+          "facet_recall_at_5": 0.16527777777777777,
+          "facet_recall_at_20": 0.0,
+          "ndcg_at_5": 0.20351617448271872
+        },
+        "facet_recall_at_20_improved_count": 0,
+        "facet_recall_at_20_regressed_count": 0,
+        "facet_recall_at_20_unchanged": true,
+        "category": "rerank_same_candidates"
+      },
+      {
+        "left": "P1-H",
+        "right": "P1-HR",
+        "left_run_id": "p1-hybrid-bafbca11bc00",
+        "right_run_id": "p1-hybrid-rerank-e50ec8cbed7c",
+        "planned_count": 60,
+        "common_valid_count": 60,
+        "unpaired_reasons": {},
+        "gained_count": 11,
+        "tied_count": 49,
+        "lost_count": 0,
+        "gained_question_ids": [
+          "DEV-007",
+          "DEV-016",
+          "DEV-019",
+          "DEV-022",
+          "DEV-023",
+          "DEV-033",
+          "DEV-034",
+          "DEV-039",
+          "DEV-045",
+          "DEV-049",
+          "DEV-053"
+        ],
+        "lost_question_ids": [],
+        "mean_delta": {
+          "complete_evidence_hit_at_5": 0.18333333333333332,
+          "facet_recall_at_5": 0.16666666666666666,
+          "facet_recall_at_20": 0.0,
+          "ndcg_at_5": 0.23571392510275577
+        },
+        "facet_recall_at_20_improved_count": 0,
+        "facet_recall_at_20_regressed_count": 0,
+        "facet_recall_at_20_unchanged": true,
+        "category": "rerank_same_candidates"
+      },
+      {
+        "left": "P2-B",
+        "right": "P2-BR",
+        "left_run_id": "p2-bm25-a71ce077db6c",
+        "right_run_id": "p2-bm25-rerank-6d34f8120cb1",
+        "planned_count": 60,
+        "common_valid_count": 60,
+        "unpaired_reasons": {},
+        "gained_count": 7,
+        "tied_count": 53,
+        "lost_count": 0,
+        "gained_question_ids": [
+          "DEV-006",
+          "DEV-018",
+          "DEV-021",
+          "DEV-027",
+          "DEV-030",
+          "DEV-032",
+          "DEV-036"
+        ],
+        "lost_question_ids": [],
+        "mean_delta": {
+          "complete_evidence_hit_at_5": 0.11666666666666667,
+          "facet_recall_at_5": 0.1722222222222222,
+          "facet_recall_at_20": 0.0,
+          "ndcg_at_5": 0.16340139710905932
+        },
+        "facet_recall_at_20_improved_count": 0,
+        "facet_recall_at_20_regressed_count": 0,
+        "facet_recall_at_20_unchanged": true,
+        "category": "rerank_same_candidates"
+      },
+      {
+        "left": "P2-D",
+        "right": "P2-DR",
+        "left_run_id": "p2-dense-bbd98ebaf7f4",
+        "right_run_id": "p2-dense-rerank-7022306e6d4b",
+        "planned_count": 60,
+        "common_valid_count": 60,
+        "unpaired_reasons": {},
+        "gained_count": 8,
+        "tied_count": 52,
+        "lost_count": 0,
+        "gained_question_ids": [
+          "DEV-006",
+          "DEV-018",
+          "DEV-027",
+          "DEV-034",
+          "DEV-039",
+          "DEV-045",
+          "DEV-052",
+          "DEV-058"
+        ],
+        "lost_question_ids": [],
+        "mean_delta": {
+          "complete_evidence_hit_at_5": 0.13333333333333333,
+          "facet_recall_at_5": 0.15,
+          "facet_recall_at_20": 0.0,
+          "ndcg_at_5": 0.17131563661972934
+        },
+        "facet_recall_at_20_improved_count": 0,
+        "facet_recall_at_20_regressed_count": 0,
+        "facet_recall_at_20_unchanged": true,
+        "category": "rerank_same_candidates"
+      },
+      {
+        "left": "P2-H",
+        "right": "P2-HR",
+        "left_run_id": "p2-hybrid-a1ac933bdb7c",
+        "right_run_id": "p2-hybrid-rerank-a8de85698f03",
+        "planned_count": 60,
+        "common_valid_count": 60,
+        "unpaired_reasons": {},
+        "gained_count": 6,
+        "tied_count": 54,
+        "lost_count": 0,
+        "gained_question_ids": [
+          "DEV-006",
+          "DEV-030",
+          "DEV-031",
+          "DEV-034",
+          "DEV-049",
+          "DEV-058"
+        ],
+        "lost_question_ids": [],
+        "mean_delta": {
+          "complete_evidence_hit_at_5": 0.1,
+          "facet_recall_at_5": 0.12083333333333333,
+          "facet_recall_at_20": 0.0,
+          "ndcg_at_5": 0.14299262993172193
+        },
+        "facet_recall_at_20_improved_count": 0,
+        "facet_recall_at_20_regressed_count": 0,
+        "facet_recall_at_20_unchanged": true,
+        "category": "rerank_same_candidates"
+      }
+    ],
+    "recall_and_fusion": {
+      "P1": {
+        "counts": {
+          "union_full": 42,
+          "union_incomplete": 18,
+          "fusion_truncated": 2,
+          "union_full_hybrid_top5_incomplete": 17,
+          "complementary": 1,
+          "hybrid_candidate_full": 40,
+          "hybrid_top5_complete": 25
+        },
+        "questions": {
+          "union_full": [
+            "DEV-001",
+            "DEV-002",
+            "DEV-003",
+            "DEV-004",
+            "DEV-005",
+            "DEV-006",
+            "DEV-007",
+            "DEV-008",
+            "DEV-011",
+            "DEV-013",
+            "DEV-014",
+            "DEV-015",
+            "DEV-016",
+            "DEV-018",
+            "DEV-019",
+            "DEV-020",
+            "DEV-021",
+            "DEV-022",
+            "DEV-023",
+            "DEV-024",
+            "DEV-026",
+            "DEV-028",
+            "DEV-029",
+            "DEV-032",
+            "DEV-033",
+            "DEV-034",
+            "DEV-035",
+            "DEV-036",
+            "DEV-037",
+            "DEV-038",
+            "DEV-039",
+            "DEV-041",
+            "DEV-042",
+            "DEV-045",
+            "DEV-046",
+            "DEV-047",
+            "DEV-048",
+            "DEV-049",
+            "DEV-051",
+            "DEV-052",
+            "DEV-053",
+            "DEV-058"
+          ],
+          "union_incomplete": [
+            "DEV-009",
+            "DEV-010",
+            "DEV-012",
+            "DEV-017",
+            "DEV-025",
+            "DEV-027",
+            "DEV-030",
+            "DEV-031",
+            "DEV-040",
+            "DEV-043",
+            "DEV-044",
+            "DEV-050",
+            "DEV-054",
+            "DEV-055",
+            "DEV-056",
+            "DEV-057",
+            "DEV-059",
+            "DEV-060"
+          ],
+          "fusion_truncated": [
+            "DEV-002",
+            "DEV-029"
+          ],
+          "union_full_hybrid_top5_incomplete": [
+            "DEV-002",
+            "DEV-006",
+            "DEV-007",
+            "DEV-011",
+            "DEV-014",
+            "DEV-016",
+            "DEV-019",
+            "DEV-022",
+            "DEV-023",
+            "DEV-029",
+            "DEV-033",
+            "DEV-034",
+            "DEV-039",
+            "DEV-045",
+            "DEV-049",
+            "DEV-053",
+            "DEV-058"
+          ],
+          "complementary": [
+            "DEV-002"
+          ],
+          "hybrid_candidate_full": [
+            "DEV-001",
+            "DEV-003",
+            "DEV-004",
+            "DEV-005",
+            "DEV-006",
+            "DEV-007",
+            "DEV-008",
+            "DEV-011",
+            "DEV-013",
+            "DEV-014",
+            "DEV-015",
+            "DEV-016",
+            "DEV-018",
+            "DEV-019",
+            "DEV-020",
+            "DEV-021",
+            "DEV-022",
+            "DEV-023",
+            "DEV-024",
+            "DEV-026",
+            "DEV-028",
+            "DEV-032",
+            "DEV-033",
+            "DEV-034",
+            "DEV-035",
+            "DEV-036",
+            "DEV-037",
+            "DEV-038",
+            "DEV-039",
+            "DEV-041",
+            "DEV-042",
+            "DEV-045",
+            "DEV-046",
+            "DEV-047",
+            "DEV-048",
+            "DEV-049",
+            "DEV-051",
+            "DEV-052",
+            "DEV-053",
+            "DEV-058"
+          ],
+          "hybrid_top5_complete": [
+            "DEV-001",
+            "DEV-003",
+            "DEV-004",
+            "DEV-005",
+            "DEV-008",
+            "DEV-013",
+            "DEV-015",
+            "DEV-018",
+            "DEV-020",
+            "DEV-021",
+            "DEV-024",
+            "DEV-026",
+            "DEV-028",
+            "DEV-032",
+            "DEV-035",
+            "DEV-036",
+            "DEV-037",
+            "DEV-038",
+            "DEV-041",
+            "DEV-042",
+            "DEV-046",
+            "DEV-047",
+            "DEV-048",
+            "DEV-051",
+            "DEV-052"
+          ]
+        },
+        "union_size": {
+          "min": 20,
+          "max": 40,
+          "mean": 29.066666666666666
+        }
+      },
+      "P2": {
+        "counts": {
+          "union_full": 48,
+          "union_incomplete": 12,
+          "fusion_truncated": 5,
+          "union_full_hybrid_top5_incomplete": 15,
+          "complementary": 0,
+          "hybrid_candidate_full": 43,
+          "hybrid_top5_complete": 33
+        },
+        "questions": {
+          "union_full": [
+            "DEV-001",
+            "DEV-003",
+            "DEV-004",
+            "DEV-005",
+            "DEV-006",
+            "DEV-007",
+            "DEV-008",
+            "DEV-009",
+            "DEV-011",
+            "DEV-012",
+            "DEV-013",
+            "DEV-014",
+            "DEV-015",
+            "DEV-016",
+            "DEV-017",
+            "DEV-018",
+            "DEV-020",
+            "DEV-021",
+            "DEV-022",
+            "DEV-023",
+            "DEV-024",
+            "DEV-026",
+            "DEV-027",
+            "DEV-028",
+            "DEV-029",
+            "DEV-030",
+            "DEV-031",
+            "DEV-032",
+            "DEV-033",
+            "DEV-034",
+            "DEV-035",
+            "DEV-036",
+            "DEV-037",
+            "DEV-038",
+            "DEV-039",
+            "DEV-041",
+            "DEV-042",
+            "DEV-044",
+            "DEV-045",
+            "DEV-046",
+            "DEV-047",
+            "DEV-048",
+            "DEV-049",
+            "DEV-051",
+            "DEV-052",
+            "DEV-053",
+            "DEV-057",
+            "DEV-058"
+          ],
+          "union_incomplete": [
+            "DEV-002",
+            "DEV-010",
+            "DEV-019",
+            "DEV-025",
+            "DEV-040",
+            "DEV-043",
+            "DEV-050",
+            "DEV-054",
+            "DEV-055",
+            "DEV-056",
+            "DEV-059",
+            "DEV-060"
+          ],
+          "fusion_truncated": [
+            "DEV-012",
+            "DEV-014",
+            "DEV-041",
+            "DEV-053",
+            "DEV-057"
+          ],
+          "union_full_hybrid_top5_incomplete": [
+            "DEV-006",
+            "DEV-009",
+            "DEV-011",
+            "DEV-012",
+            "DEV-014",
+            "DEV-023",
+            "DEV-030",
+            "DEV-031",
+            "DEV-034",
+            "DEV-041",
+            "DEV-044",
+            "DEV-049",
+            "DEV-053",
+            "DEV-057",
+            "DEV-058"
+          ],
+          "complementary": [],
+          "hybrid_candidate_full": [
+            "DEV-001",
+            "DEV-003",
+            "DEV-004",
+            "DEV-005",
+            "DEV-006",
+            "DEV-007",
+            "DEV-008",
+            "DEV-009",
+            "DEV-011",
+            "DEV-013",
+            "DEV-015",
+            "DEV-016",
+            "DEV-017",
+            "DEV-018",
+            "DEV-020",
+            "DEV-021",
+            "DEV-022",
+            "DEV-023",
+            "DEV-024",
+            "DEV-026",
+            "DEV-027",
+            "DEV-028",
+            "DEV-029",
+            "DEV-030",
+            "DEV-031",
+            "DEV-032",
+            "DEV-033",
+            "DEV-034",
+            "DEV-035",
+            "DEV-036",
+            "DEV-037",
+            "DEV-038",
+            "DEV-039",
+            "DEV-042",
+            "DEV-044",
+            "DEV-045",
+            "DEV-046",
+            "DEV-047",
+            "DEV-048",
+            "DEV-049",
+            "DEV-051",
+            "DEV-052",
+            "DEV-058"
+          ],
+          "hybrid_top5_complete": [
+            "DEV-001",
+            "DEV-003",
+            "DEV-004",
+            "DEV-005",
+            "DEV-007",
+            "DEV-008",
+            "DEV-013",
+            "DEV-015",
+            "DEV-016",
+            "DEV-017",
+            "DEV-018",
+            "DEV-020",
+            "DEV-021",
+            "DEV-022",
+            "DEV-024",
+            "DEV-026",
+            "DEV-027",
+            "DEV-028",
+            "DEV-029",
+            "DEV-032",
+            "DEV-033",
+            "DEV-035",
+            "DEV-036",
+            "DEV-037",
+            "DEV-038",
+            "DEV-039",
+            "DEV-042",
+            "DEV-045",
+            "DEV-046",
+            "DEV-047",
+            "DEV-048",
+            "DEV-051",
+            "DEV-052"
+          ]
+        },
+        "union_size": {
+          "min": 26,
+          "max": 40,
+          "mean": 33.666666666666664
+        }
+      }
+    },
+    "limitations": [
+      "开发集包含 12 道既有探索题，不是全新未见样本。",
+      "冻结标注由 AI 逐项复核 2,761/2,761 与 AI 裁决完成；独立人工盲审 0、人工抽查 0，人机一致率无样本，不是人工真值。",
+      "T11 原始运行在主仓库 CRLF 工作区执行，部分摘要记录 CRLF 原字节哈希；worktree 按 .gitattributes 为 LF。计划已核对 raw/LF/CRLF 等价并冻结规范 LF 摘要。",
+      "六组重排共用 fill 缓存，缓存条件不同，不能直接横比端到端延迟；T11 未直接测得 Hybrid 冷缓存。",
+      "所有配置 cost_usd.total=null、build_elapsed_ms 缺失；P1-B/P1-BR 有 10 条成功空结果。",
+      "开发集结果不能宣称统计显著或推广到未用题目；T13 必须使用 VAL-001～VAL-060 独立建池、复核、冻结并运行。"
+    ]
+  },
+  "inputs": {
+    "formal_evidence": {
+      "manifest_path": "data/retrieval/formal-dev-v1/manifest.json",
+      "manifest_sha256": "bf794e49f63cbad16cedbbb1b317bee18545a11df62a15bbf27f6bd56688ee6c",
+      "manifest_bytes": 256511,
+      "report_path": "data/retrieval/formal-dev-v1/reports/report-bdc8768dc6657e57/report.json",
+      "report_sha256": "83ee77de644911f5f2cf6eb08daebdebc187a71f10dde2fe6cb8157fae705a05",
+      "report_bytes": 14909335,
+      "package_version": "formal-evidence-v1",
+      "file_count": 874,
+      "total_bytes": 101293976,
+      "question_count": 60,
+      "run_count": 12,
+      "record_count": 720,
+      "pair_comparison_count": 66,
+      "expected_report_id": "bdc8768dc6657e57f5dc6f511abf006bdba0311f8c27831cb7b933d3a61f8bd2",
+      "replayed_report_id": "bdc8768dc6657e57f5dc6f511abf006bdba0311f8c27831cb7b933d3a61f8bd2",
+      "t11_card_analysis": {
+        "path": "data/retrieval/reports/t11-formal-card-analysis-bdc8768dc6657e57.json",
+        "exists": true,
+        "file_sha256": "14f0f9396a06ff6b2d998e9378c00d5b29e4c0aaab1657cee59312025ea2d128",
+        "canonical_sha256": "35e6254d41cf7517a489aec948b54ba72b1d46eb932d58232c4cb64af6abf27d",
+        "matches_rebuild": true
+      }
+    },
+    "label_freeze": {
+      "root": "data/retrieval/label-freeze-formal-dev-v2",
+      "manifest_sha256": "e98127b8f5189a4472a91de62cc686bf55c8066f60dc4b996d3b9e784ef436a8",
+      "quality_report_sha256": "a201da74fc8640bb613d70d75355c97060716964f19e0f59c976af9d71a46ff0",
+      "freeze_id": "943b7fe189b79d4d7ca47b86992a29c9df6673c0982727a624fe7bde0f72b810",
+      "annotation_version": 2,
+      "pool_version": "8855159ca16e74fe275f45c8039309b2ee9263e2992fd8eed98faf135622c4b9",
+      "review_rule_version": "evidence-review-v1",
+      "summary": {
+        "question_count": 60,
+        "total_pairs": 2761,
+        "unique_pairs": 2761,
+        "duplicate_pairs": 0,
+        "duplicate_decision_pairs": 0,
+        "duplicate_proposal_pairs": 0,
+        "positive_pairs": 264,
+        "empty_pairs": 2497,
+        "ai_item_reviewed_pairs": 2761,
+        "ai_supported_pairs": 264,
+        "ai_no_support_pairs": 2497,
+        "ai_changed_from_v2_pairs": 183,
+        "ai_changes_empty_to_support": 176,
+        "ai_changes_support_to_empty": 1,
+        "ai_changes_support_changed": 6,
+        "ai_adjudication_pairs": 1,
+        "ai_conflict_pairs": 1,
+        "new_ai_review_pairs": 2761,
+        "reused_legacy_pairs": 0,
+        "findings_total": 313,
+        "legacy_screen_accepted_pairs": 0,
+        "legacy_adjudicated_pairs": 0,
+        "legacy_reusable_pairs": 0,
+        "reused_screen_pairs": 0,
+        "user_confirmed_case_pairs": 0,
+        "user_confirmed_case_matches_t16": 0,
+        "user_confirmed_case_conflicts_t16": 0,
+        "confirmed_case_ignored_other_split": 0,
+        "equivalent_evidence_proposals": 0,
+        "equivalent_evidence_confirmed_matches": 0,
+        "equivalent_evidence_new_proposals": 0,
+        "proposals_already_in_pool": 0,
+        "proposals_new_candidates": 0,
+        "ignored_proposals": 0,
+        "new_pool_version_required": false,
+        "new_index_required": false,
+        "independent_human_blind_review_pairs": 0,
+        "human_spot_check_pairs": 0,
+        "human_ai_agreement": null,
+        "human_ai_agreement_status": "无样本",
+        "missing_questions": 0,
+        "missing_pairs": 0,
+        "pending_pairs": 0,
+        "stale_pairs": 0,
+        "unresolved_pairs": 0,
+        "missing_ideal_positive_questions": 0,
+        "uncovered_required_facets_questions": 0,
+        "completed_review_coverage": 1.0
+      },
+      "acceptance": {
+        "policy": "用户选定的 AI 判定流程：AI 负责逐项复核与争议裁决；独立人工盲审与随机抽查不作为发布条件。",
+        "ai_acceptance": "accepted",
+        "pilot_freeze_accepted": false,
+        "formal_annotation_freeze_accepted": true,
+        "accepted_for": [
+          "formal_annotation_freeze",
+          "formal_fixed_ranking_rescore"
+        ],
+        "annotation_scope": "dev",
+        "formal_selection_ready": false,
+        "formal_selection_reason": "本次冻结只覆盖当前正式划分的统一标注；默认检索路径、参数与提示词仍需 T12 决策，独立验证需 T13 单独建池、冻结并运行。",
+        "user_confirmed_case_pairs": 0,
+        "ai_item_reviewed_pairs": 2761,
+        "reused_legacy_screen_pairs": 0,
+        "independent_human_blind_review_pairs": 0,
+        "human_spot_check_pairs": 0,
+        "human_ai_agreement": null,
+        "human_ai_agreement_status": "无样本",
+        "human_review_required_for_release": false,
+        "human_spot_check_required_for_release": false
+      },
+      "limitations": {
+        "ai_item_reviewed_pairs": 2761,
+        "user_confirmed_case_pairs": 0,
+        "independent_human_blind_review_pairs": 0,
+        "human_spot_check_pairs": 0,
+        "human_ai_agreement": null,
+        "human_ai_agreement_status": "无样本"
+      }
+    },
+    "question_bank": {
+      "manifest_sha256": "549b90836b8ae395b4bb367298b0a695521a2ed443cbf1f7c4083dd34618bc05",
+      "bank_version": "retrieval-bank-v1",
+      "dev": {
+        "question_count": 60,
+        "frozen_path": "data/retrieval/frozen/retrieval-bank-v1/dev.jsonl",
+        "frozen_sha256": "076b0d4d8e12392b42754211bb6c0e3902defb224754e4c7d44a779921518151",
+        "question_file_opened": true,
+        "question_file_sha256_verified": true,
+        "paper_ids": [
+          "agentboard",
+          "anytool",
+          "osworld",
+          "promptbench",
+          "rap",
+          "reflexion",
+          "selfrag",
+          "selfrefine",
+          "swebench",
+          "webarena"
+        ],
+        "type_counts": {
+          "cross_paper": 10,
+          "experimental_result": 10,
+          "fact_lookup": 10,
+          "mechanism": 10,
+          "multi_evidence": 10,
+          "semantic_paraphrase": 10
+        },
+        "hint_counts": {
+          "explicit": 48,
+          "implicit": 12
+        }
+      },
+      "val": {
+        "question_count": 60,
+        "frozen_path": "data/retrieval/frozen/retrieval-bank-v1/val.jsonl",
+        "frozen_sha256": "f70c133d5320d72db11ac8e118f66cca74030d668a66ed988ea37837c7aced94",
+        "manifest_path": "data/retrieval/frozen/retrieval-bank-v1/val.manifest.json",
+        "question_file_opened": false,
+        "question_file_sha256_verified": false,
+        "paper_ids": [
+          "agentbench",
+          "dsagent",
+          "lats",
+          "longbench",
+          "longmemeval",
+          "memorysurvey",
+          "sweagent",
+          "toolformer",
+          "toolllm",
+          "workarena"
+        ],
+        "type_counts": {
+          "cross_paper": 10,
+          "experimental_result": 10,
+          "fact_lookup": 10,
+          "mechanism": 10,
+          "multi_evidence": 10,
+          "semantic_paraphrase": 10
+        },
+        "hint_counts": {
+          "explicit": 48,
+          "implicit": 12
+        }
+      },
+      "dev_val_paper_sets_disjoint": true,
+      "val_target_papers_subset_of_corpus": true
+    },
+    "corpus": {
+      "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "paper_count": 20,
+      "chunk_count": 2858,
+      "chunk_policy": {
+        "policy_id": "window_1000_200",
+        "method": "window",
+        "window_size": 1000,
+        "overlap": 200,
+        "step": 800,
+        "config_path": "configs/chunking.json"
+      },
+      "source_files": [
+        {
+          "role": "chunking_config",
+          "path": "configs/chunking.json",
+          "bytes": 659,
+          "raw_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+          "canonical_lf_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+          "crlf_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+            "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa"
+          ],
+          "matched_variants": [
+            "raw",
+            "lf",
+            "crlf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "bm25_config",
+          "path": "configs/bm25.json",
+          "bytes": 915,
+          "raw_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+          "canonical_lf_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+          "crlf_sha256": "edad7589ccd55e8d9a36ec916059b441f92908e7d74b5206ed4f843b2bde7a33",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362"
+          ],
+          "matched_variants": [
+            "raw",
+            "lf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "corpus_manifest",
+          "path": "corpus/manifest.json",
+          "bytes": 45387,
+          "raw_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+          "canonical_lf_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+          "crlf_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6"
+          ],
+          "matched_variants": [
+            "crlf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "chunks_jsonl",
+          "path": "corpus/chunks.jsonl",
+          "bytes": 4238771,
+          "raw_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+          "canonical_lf_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+          "crlf_sha256": "91f0563e4a5ed808854db36dc5cf4523d5e4ef0b43bba69f6811e89d0e6f25f7",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c"
+          ],
+          "matched_variants": [
+            "raw",
+            "lf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "bm25_manifest",
+          "path": "corpus/bm25_manifest.json",
+          "bytes": 2187,
+          "raw_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458",
+          "canonical_lf_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458",
+          "crlf_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+          ],
+          "matched_variants": [
+            "crlf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "papers_metadata",
+          "path": "reference/corpus/papers_meta.jsonl",
+          "bytes": 19124,
+          "raw_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+          "canonical_lf_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+          "crlf_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1"
+          ],
+          "matched_variants": [
+            "crlf"
+          ],
+          "status": "verified"
+        }
+      ],
+      "text_tree": {
+        "path": "reference/corpus/papers/text",
+        "paper_count": 20,
+        "t11_observed_raw_sha256": [
+          "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731"
+        ],
+        "manifest_normalized_lf_tree_sha256": "a744bc031859caa5b0b419c9367bc77c60ebb80d6435e8d8c2c4cbb2c5109c1c",
+        "local_status": "verified",
+        "raw_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+        "crlf_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+        "lf_tree_sha256": "a744bc031859caa5b0b419c9367bc77c60ebb80d6435e8d8c2c4cbb2c5109c1c",
+        "matches_t11": true
+      },
+      "line_ending_note": "T11 在 Windows 主仓库 c4fd3b0 运行时部分摘要记录了 CRLF 原字节哈希，部分索引路径记录了规范 LF 哈希；当前 worktree 按 .gitattributes 为 LF checkout。计划同时核对 raw/LF/CRLF 变体并冻结规范 LF 摘要，不改写 T11；这是行尾表示差异，不是内容变化。"
+    }
+  },
+  "frozen_conditions": {
+    "corpus": {
+      "paper_count": 20,
+      "chunk_count": 2858,
+      "chunk_policy": {
+        "policy_id": "window_1000_200",
+        "method": "window",
+        "window_size": 1000,
+        "overlap": 200,
+        "step": 800,
+        "config_path": "configs/chunking.json"
+      },
+      "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "source_files": [
+        {
+          "role": "chunking_config",
+          "path": "configs/chunking.json",
+          "bytes": 659,
+          "raw_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+          "canonical_lf_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+          "crlf_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+            "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa"
+          ],
+          "matched_variants": [
+            "raw",
+            "lf",
+            "crlf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "bm25_config",
+          "path": "configs/bm25.json",
+          "bytes": 915,
+          "raw_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+          "canonical_lf_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+          "crlf_sha256": "edad7589ccd55e8d9a36ec916059b441f92908e7d74b5206ed4f843b2bde7a33",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362"
+          ],
+          "matched_variants": [
+            "raw",
+            "lf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "corpus_manifest",
+          "path": "corpus/manifest.json",
+          "bytes": 45387,
+          "raw_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+          "canonical_lf_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+          "crlf_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6"
+          ],
+          "matched_variants": [
+            "crlf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "chunks_jsonl",
+          "path": "corpus/chunks.jsonl",
+          "bytes": 4238771,
+          "raw_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+          "canonical_lf_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+          "crlf_sha256": "91f0563e4a5ed808854db36dc5cf4523d5e4ef0b43bba69f6811e89d0e6f25f7",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c"
+          ],
+          "matched_variants": [
+            "raw",
+            "lf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "bm25_manifest",
+          "path": "corpus/bm25_manifest.json",
+          "bytes": 2187,
+          "raw_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458",
+          "canonical_lf_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458",
+          "crlf_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+          ],
+          "matched_variants": [
+            "crlf"
+          ],
+          "status": "verified"
+        },
+        {
+          "role": "papers_metadata",
+          "path": "reference/corpus/papers_meta.jsonl",
+          "bytes": 19124,
+          "raw_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+          "canonical_lf_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+          "crlf_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+          "line_ending_at_checkout": "lf",
+          "t11_observed_sha256": [
+            "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1"
+          ],
+          "matched_variants": [
+            "crlf"
+          ],
+          "status": "verified"
+        }
+      ],
+      "text_tree": {
+        "path": "reference/corpus/papers/text",
+        "paper_count": 20,
+        "t11_observed_raw_sha256": [
+          "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731"
+        ],
+        "manifest_normalized_lf_tree_sha256": "a744bc031859caa5b0b419c9367bc77c60ebb80d6435e8d8c2c4cbb2c5109c1c",
+        "local_status": "verified",
+        "raw_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+        "crlf_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+        "lf_tree_sha256": "a744bc031859caa5b0b419c9367bc77c60ebb80d6435e8d8c2c4cbb2c5109c1c",
+        "matches_t11": true
+      },
+      "line_ending_note": "T11 在 Windows 主仓库 c4fd3b0 运行时部分摘要记录了 CRLF 原字节哈希，部分索引路径记录了规范 LF 哈希；当前 worktree 按 .gitattributes 为 LF checkout。计划同时核对 raw/LF/CRLF 变体并冻结规范 LF 摘要，不改写 T11；这是行尾表示差异，不是内容变化。"
+    },
+    "query_protocols": {
+      "P1": {
+        "query_source": "standalone_query",
+        "rewrite": null,
+        "note": "直接使用冻结题目独立查询，不自动改写。"
+      },
+      "P2": {
+        "model": "Xenova/opus-mt-zh-en",
+        "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+        "precision": "QInt8 quantized ONNX weights",
+        "prompt_version": "p2-local-visible-v1",
+        "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+        "provider_name": "CPUExecutionProvider",
+        "intra_op_num_threads": 4,
+        "inter_op_num_threads": 1,
+        "max_input_tokens": 256,
+        "max_new_tokens": 64,
+        "decoder_strategy": "greedy",
+        "truncation": "right-drop-source-pieces",
+        "prompt_visibility": "只允许用户当前问题与 history；排除 standalone_query、paper_ids、facets、evidence、annotation 与 ranking；保留误写。",
+        "snapshot_sharing": "每题只生成一次 P2 快照，P2-H 与 P2-HR 共用同一快照。"
+      }
+    },
+    "bm25": {
+      "config": "configs/bm25.json",
+      "index_backend": "sqlite_fts5",
+      "tokenizer": "unicode61",
+      "remove_diacritics": 1,
+      "k1": 1.2,
+      "b": 0.75,
+      "idf_floor": 1e-06,
+      "query_composition": {
+        "operator": "OR",
+        "quote_tokens": true,
+        "deduplicate": true,
+        "deduplicate_order": "first occurrence preserved"
+      },
+      "ranking_rule": "score desc; chunk_id asc",
+      "index_size_bytes": 6467584,
+      "index_manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458",
+      "index_manifest_t11_observed_sha256": [
+        "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+      ],
+      "index_manifest_matched_variants": [
+        "crlf"
+      ]
+    },
+    "dense": {
+      "model": "Xenova/bge-m3",
+      "revision": "4de13258303883538bd53b696b452bf8099f0858",
+      "model_int8_sha256": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "pooling": "CLS",
+      "pooling_rule": "last_hidden_state[:, 0, :]",
+      "dimension": 1024,
+      "max_length": 8192,
+      "truncation": "输入超过 max_length 时报错，不静默截断",
+      "batch_size": 4,
+      "index_type": "FAISS IndexFlatIP",
+      "index_version": {
+        "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+        "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+        "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+        "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+        "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+        "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+        "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+        "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+      },
+      "index_size_bytes": 11896583,
+      "score_semantics": "FAISS IndexFlatIP 内积分数，越高越相似"
+    },
+    "hybrid": {
+      "rrf_k": 60,
+      "candidate_depth": 20,
+      "final_depth": 5,
+      "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc",
+      "channels": [
+        "bm25_top20",
+        "dense_top20"
+      ],
+      "weights": "等权",
+      "candidate_rule": "两路各取前20；每路每块只记首次名次；RRF 分数 = Σ 1/(60 + rank)；按 tie_breaking 排序后保留前20。",
+      "index_size_bytes": 18364167,
+      "note": "Hybrid 多出的收益是 BM25+Dense+RRF 组合与当前固定协议的结果，不能单独归因于 RRF 或关键词。"
+    },
+    "rerank": {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+      "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+      "precision": "int8",
+      "model_file": {
+        "path": "onnx/model_int8.onnx",
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      },
+      "batch_size": 1,
+      "max_length": 1024,
+      "threads": 4,
+      "input_format": "xlm-roberta-query-sep-sep-document-v1",
+      "truncation": "document-tail-first-then-query-tail-v1",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "1.0.0",
+      "inputs": [
+        "input_ids",
+        "attention_mask"
+      ],
+      "outputs": [
+        "logits"
+      ],
+      "score_semantics": "raw logits; higher is more relevant",
+      "ranking_rule": "仅重排已有前20候选；原始分数降序；同分保持原候选顺序；取前5；不做 MMR 或语义去重。",
+      "cache": {
+        "t11_mode": "fill",
+        "t11_shared_by": [
+          "P1-BR",
+          "P1-DR",
+          "P1-HR",
+          "P2-BR",
+          "P2-DR",
+          "P2-HR"
+        ],
+        "t13_plan_mode": "fill",
+        "t13_plan_cache_dir": "runs/t13/cache/rerank",
+        "t13_cache_isolation": "T13 使用独立缓存目录，不复用 T11 缓存；按题记录 cold_fill / partial_fill / warm_hit / not_applicable。",
+        "latency_rule": "端到端延迟只在相同缓存条件下比较；不得拿 T11 共享缓存延迟横比冷/热配置。"
+      }
+    },
+    "environment": {
+      "python": "3.11.15",
+      "hardware": {
+        "platform": "Windows-10-10.0.17763-SP0",
+        "machine": "AMD64",
+        "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+        "logical_cpus": 8,
+        "total_memory_bytes": 8386080768
+      },
+      "onnxruntime": "1.32.0",
+      "tokenizers": "1.0.0",
+      "dependencies_note": "沿用项目 .venv 与 requirements-dev.txt，不新增全局环境。"
+    },
+    "cost_and_budget": {
+      "t11_cost_usd": null,
+      "t11_build_elapsed_ms": null,
+      "t13_api_cost": "local offline; cost_usd.total=null",
+      "t13_planned_scored_combinations": 240,
+      "t13_planned_execution_outputs_if_counting_support": 300,
+      "t13_support_run_note": "P1-D 是 P1-DR 的 Dense 直接检索来源，计划 60 条支持运行，不计入 T13 的四个计分配置；若把支持运行计入逐题执行输出，总计 240+60=300 条，但计分组合仍为 240。",
+      "t13_support_runs": [
+        {
+          "label": "P1-D",
+          "question_count": 60,
+          "role": "P1-DR 的 Dense 直接检索来源，不计入四个计分配置"
+        }
+      ],
+      "t13_max_requested_rerank_pairs": 2400,
+      "t13_max_requested_rerank_pairs_note": "2 个重排配置（P1-DR、P2-HR）× 60 题 × 每题最多 20 个候选= 2,400 个请求重排题块对；实际计费题块对取决于缓存与空结果。"
+    }
+  },
+  "evaluation_protocol": {
+    "primary_metric": {
+      "name": "complete_evidence_hit_at_5",
+      "display_name": "Complete Evidence Hit@5",
+      "definition": "前5个最终不同块合起来覆盖全部必需要点的题数 / 共同有效题数",
+      "primary_denominator": 60
+    },
+    "secondary_metrics": [
+      {
+        "name": "facet_recall_at_5",
+        "display_name": "Facet Recall@5",
+        "definition": "前5块覆盖的要点数 / 题目必需要点总数"
+      },
+      {
+        "name": "facet_recall_at_20",
+        "display_name": "Facet Recall@20",
+        "definition": "前20候选覆盖的要点数 / 必需要点总数，用于定位召回上限"
+      },
+      {
+        "name": "ndcg_at_5",
+        "display_name": "nDCG@5",
+        "definition": "按冻结标注的理想正例计算前5名归一化折损累计增益"
+      },
+      {
+        "name": "first_complete_rank_ranking_order",
+        "display_name": "首次完整覆盖位置（实际排序顺序）",
+        "definition": "重排组用 reranked_candidates，直接组用 candidates；不混用口径"
+      }
+    ],
+    "common_valid_rule": {
+      "planned_per_config": 60,
+      "valid_statuses": [
+        "completed",
+        "completed_empty"
+      ],
+      "valid_scoring_statuses": [
+        "scored",
+        "scored_empty"
+      ],
+      "empty_result_policy": "成功空结果按 scored_empty 计有效零分，不当作执行失败。",
+      "failure_policy": "执行失败、待补和缺失不得删题或冒充有效；逐题保留失败/空结果，明确列出常见有效分母；同题配对只使用共同有效题，并记录未配对原因。",
+      "no_post_hoc_deletion": true,
+      "pairing_family": [
+        {
+          "left": "P1-B",
+          "right": "P1-DR"
+        },
+        {
+          "left": "P1-B",
+          "right": "P2-H"
+        },
+        {
+          "left": "P1-B",
+          "right": "P2-HR"
+        },
+        {
+          "left": "P1-DR",
+          "right": "P2-H"
+        },
+        {
+          "left": "P1-DR",
+          "right": "P2-HR"
+        },
+        {
+          "left": "P2-H",
+          "right": "P2-HR"
+        }
+      ]
+    },
+    "failure_cause_policy": {
+      "primary_cause_rule": "只按可观察阶段自动登记一个主因：scored_empty 或无候选→empty_result；否则先看 covered_facets_at_20 是否覆盖全部要点；Hybrid 且属于该协议 fusion_truncated 题→fusion_truncation；其余候选未覆盖→initial_recall_gap；候选已覆盖但前 5 未覆盖→ranking_error。",
+      "secondary_cause_rule": "次因仅在存在原文、排名或复核证据时登记，不把相关异常写成已证因果；evidence_redundancy 只在候选已覆盖但排序失败且前 5 有重复要点集合时登记；chunk_truncation 仅对已核实题号 DEV-025 的失败组合登记；query_rewrite_degeneration 仅对已核实改写快照失败组合登记。",
+      "not_auto_inferred": "查询错误、分块错误、标注错误与生成错误不能仅凭阶段数组自动判定；需要原题、原文位置、排名与复核证据逐例登记；生成错误只在完整问答中判定。",
+      "empty_result_warning": "scored_empty 的 missing_facets_at_5/20 可能为空数组 []，不能用该空数组判断已覆盖；计划同时记录 covered 与 uncovered_required_facets。",
+      "categories": {
+        "query": "证据支持的 query_rewrite_degeneration（次因；空结果不自动归因于查询错误）",
+        "chunk": "证据支持的 chunk_truncation（按已核实题号登记）",
+        "recall": "initial_recall_gap",
+        "fusion": "fusion_truncation",
+        "ranking": "ranking_error",
+        "redundancy": "证据支持的 evidence_redundancy（次因）",
+        "annotation": "需原文与复核证据逐例登记，不从阶段自动推断",
+        "generation": "本轮不评价完整问答生成"
+      }
+    },
+    "development_to_validation_rule": "开发集与验证集分别建池、AI 复核、冻结和计分；按同一批 60 题配对报告变化，不按有利题筛选；验证反馈若导致改参、改模型或改提示词，必须另立探索性版本。",
+    "statistical_claim_rule": "不宣称统计显著；只报告描述性配对差、失败题和成本/缓存边界。",
+    "allowed_conclusions": [
+      "在固定 VAL-001～VAL-060 与冻结 AI 标注口径下，四个配置的检索表现与配对变化。",
+      "开发集与验证集之间的描述性变化、失败类型和成本/缓存边界。",
+      "若某配置在验证集未复现开发集优势，如实报告并保留失败案例。"
+    ],
+    "forbidden_conclusions": [
+      "不能把 AI 标注或用户授权写成独立人工盲审或人工真值。",
+      "不能宣称统计显著、普遍优于其他检索模型或任意翻译模型。",
+      "不能把 Hybrid 组合收益单独归因于 RRF、关键词或 Dense。",
+      "不能把开发集结果或单题最高分当成已泛化结论。",
+      "不能声称生成回答质量；本轮只评价检索证据。",
+      "不能用 VAL 反馈调参后仍称独立验证；若调参，另立探索性版本。",
+      "不能拿 T11 共享缓存延迟或未测得的 Hybrid 冷缓存冒充 T13 实测。"
+    ]
+  },
+  "t13_experiment_card": {
+    "card_id": "T13-2026-12-22-v1",
+    "card_version": "T13-2026-12-22-v1",
+    "status": "frozen_not_run",
+    "question_split": "val",
+    "question_range": "VAL-001～VAL-060",
+    "question_count": 60,
+    "config_count": 4,
+    "planned_scored_combinations": 240,
+    "planned_support_runs": 60,
+    "planned_execution_outputs_if_counting_support": 300,
+    "planned_execution_outputs_note": "四个计分配置为 60×4=240 个计分组合；P1-D 另作 P1-DR 的 Dense 直接检索来源运行 60 题，不计分。若把支持运行计入逐题输出，总执行输出为 300 条，但 T13 计分组合仍为 240。",
+    "selected_configs": [
+      {
+        "label": "P1-B",
+        "role": "baseline",
+        "description": "P1 原问 + BM25 前 20 直接截取前 5；最简可解释基线。"
+      },
+      {
+        "label": "P1-DR",
+        "role": "low_rewrite_strong_alternative",
+        "description": "P1 原问 + Dense 前 20 + 固定重排取前 5；不使用自动改写，作为强备选；需 P1-D 直接检索作为来源运行。"
+      },
+      {
+        "label": "P2-H",
+        "role": "default_direct_control",
+        "description": "P2 自动改写 + BM25/Dense 等权 RRF 前 20 直接截取前 5；同时是 P2-HR 的同候选对照。"
+      },
+      {
+        "label": "P2-HR",
+        "role": "default_candidate",
+        "description": "P2 自动改写 + BM25/Dense 等权 RRF 前 20 + 固定重排取前 5；开发集 Complete Evidence Hit@5 最高，作为默认候选。"
+      }
+    ],
+    "support_runs": [
+      {
+        "label": "P1-D",
+        "role": "P1-DR 的 Dense 直接检索来源；不计分",
+        "question_count": 60
+      }
+    ],
+    "frozen_configurations": {
+      "P1-B": {
+        "protocol": "P1",
+        "retrieval": "bm25",
+        "rerank": false,
+        "source_run": null
+      },
+      "P1-DR": {
+        "protocol": "P1",
+        "retrieval": "dense",
+        "rerank": true,
+        "source_run": "P1-D"
+      },
+      "P2-H": {
+        "protocol": "P2",
+        "retrieval": "hybrid",
+        "rerank": false,
+        "source_run": null
+      },
+      "P2-HR": {
+        "protocol": "P2",
+        "retrieval": "hybrid",
+        "rerank": true,
+        "source_run": "P2-H"
+      }
+    },
+    "problem": "在未使用的 60 道 VAL 题（VAL-001～VAL-060）上，检验冻结的 P1-B 基线、P1-DR 低改写备选、P2-H 直接对照与 P2-HR 默认候选，在独立 VAL 候选池与 AI 标注冻结口径下是否保持开发集结论。",
+    "control_and_treatment": "P2-H 与 P2-HR 使用同一 P2 改写快照和同一 Hybrid 前 20 候选，只改变是否启用固定重排；P1-B 为 BM25 基线；P1-DR 与 P2-HR 比较的是改写+Hybrid+重排组合与无改写+Dense+重排。",
+    "single_changed_choice": "唯一预先声明为纯开关配对的是 P2-H→P2-HR：只改重排开/关；其余配对同时改变协议/检索/融合/重排中的多个成分，不能归因为单一组件。",
+    "fixed_conditions_ref": "frozen_conditions",
+    "common_valid_rule": "计划每配置 60 题；completed 或 completed_empty 且评分状态为 scored/scored_empty 计入有效；失败与待补不删题、不冒充有效；配对仅用共同有效题，并报告未配对原因。",
+    "primary_metric": "Complete Evidence Hit@5",
+    "primary_denominator": 60,
+    "secondary_metrics": [
+      "Facet Recall@5",
+      "Facet Recall@20",
+      "nDCG@5",
+      "first_complete_rank（按实际排序顺序）",
+      "在线延迟 P50/P95",
+      "峰值内存",
+      "索引字节",
+      "缓存条件与实际重排推理耗时",
+      "失败主因与证据次因"
+    ],
+    "pairing_family": [
+      {
+        "left": "P1-B",
+        "right": "P1-DR"
+      },
+      {
+        "left": "P1-B",
+        "right": "P2-H"
+      },
+      {
+        "left": "P1-B",
+        "right": "P2-HR"
+      },
+      {
+        "left": "P1-DR",
+        "right": "P2-H"
+      },
+      {
+        "left": "P1-DR",
+        "right": "P2-HR"
+      },
+      {
+        "left": "P2-H",
+        "right": "P2-HR"
+      }
+    ],
+    "annotation_plan": "只用 VAL 题及对应排名建立独立候选池；按 evidence-review-v1 做全量 AI 逐项复核、争议裁决、冻结与统一评分；不得复用 DEV 标注；报告实际 AI 量、人工量（当前独立人工盲审 0）与无样本项。",
+    "expected_evidence": [
+      "四个配置各 60 题的计划/有效/失败/空结果与四项指标。",
+      "六对配对的新增/持平/丢失题号与指标差，尤其 P2-H→P2-HR 重排配对。",
+      "按缓存条件分列的延迟、实际重排推理耗时、峰值内存与索引字节。",
+      "逐失败题的主因、证据次因与原文/排名回查。",
+      "开发集到验证集的同题/同配置变化与限制，不做显著性宣称。"
+    ],
+    "allowed_conclusions": [
+      "在固定 VAL-001～VAL-060 与冻结 AI 标注口径下，四个配置的检索表现与配对变化。",
+      "开发集与验证集之间的描述性变化、失败类型和成本/缓存边界。",
+      "若某配置在验证集未复现开发集优势，如实报告并保留失败案例。"
+    ],
+    "forbidden_conclusions": [
+      "不能把 AI 标注或用户授权写成独立人工盲审或人工真值。",
+      "不能宣称统计显著、普遍优于其他检索模型或任意翻译模型。",
+      "不能把 Hybrid 组合收益单独归因于 RRF、关键词或 Dense。",
+      "不能把开发集结果或单题最高分当成已泛化结论。",
+      "不能声称生成回答质量；本轮只评价检索证据。",
+      "不能用 VAL 反馈调参后仍称独立验证；若调参，另立探索性版本。",
+      "不能拿 T11 共享缓存延迟或未测得的 Hybrid 冷缓存冒充 T13 实测。"
+    ],
+    "planned_paths": {
+      "raw_run_root": "runs/t13",
+      "rewrite_dir": "runs/t13/rewrites",
+      "retrieval_dir": "runs/t13/retrieval",
+      "rerank_dir": "runs/t13/rerank",
+      "cache_dir": "runs/t13/cache/rerank",
+      "formal_package": "data/retrieval/formal-val-v1",
+      "report_dir": "data/retrieval/reports/",
+      "exists_at_freeze": false
+    },
+    "run_commands": {
+      "note": "以下是从项目根目录执行的 T13 命令模板，尚未运行；VAL 尚未读取。正式运行前先确认 runs/t13 为空并固定同一代码版本。代码块中的 for /d %D 是交互式 cmd 写法，另存 .bat 时改为 %%D；请在同一 cmd 窗口按段执行以保留环境变量。",
+      "prechecks": [
+        "cd /d E:\\Myagent",
+        "chcp 65001 >nul",
+        "set \"PY=E:\\Myagent\\.venv\\Scripts\\python.exe\"",
+        "\"%PY%\" -X utf8 -m myagent questions validate --split val",
+        "\"%PY%\" -X utf8 -m myagent chunks check"
+      ],
+      "setup": [
+        "if exist \"runs\\t13\" (echo [错误] runs\\t13 已存在，请先核对来源 & pause & exit)",
+        "if not exist \"runs\\t13\" mkdir \"runs\\t13\""
+      ],
+      "rewrite": [
+        "\"%PY%\" -X utf8 -m myagent rewrite-batch --backend local-onnx --questions-dir data/retrieval --split val --from-id VAL-001 --to-id VAL-060 --output-dir runs/t13/rewrites --model-dir models/opus-mt-zh-en --threads 4 --max-input-tokens 256 --max-new-tokens 64"
+      ],
+      "rewrite_discovery": [
+        "set \"REWRITE_COUNT=0\"",
+        "set \"REWRITE_RUN=\"",
+        "for /d %D in (\"runs\\t13\\rewrites\\p2-rewrite-*\") do set /a REWRITE_COUNT+=1 >nul & set \"REWRITE_RUN=%D\"",
+        "if not \"%REWRITE_COUNT%\"==\"1\" (echo [错误] 应有且仅有一个 P2 改写批次 & pause & exit)",
+        "if not exist \"%REWRITE_RUN%\\summary.json\" (echo [错误] P2 改写批次缺少 summary.json & pause & exit)"
+      ],
+      "retrieval": [
+        "\"%PY%\" -X utf8 -m myagent retrieve-batch --questions-dir data/retrieval/val --split val --from-id VAL-001 --to-id VAL-060 --chunks corpus/chunks.jsonl --chunks-manifest corpus/manifest.json --chunk-config configs/chunking.json --metadata reference/corpus/papers_meta.jsonl --text-dir reference/corpus/papers/text --config configs/bm25.json --index corpus/bm25.sqlite --index-manifest corpus/bm25_manifest.json --protocol P1 --method bm25 --output-dir runs/t13/retrieval/p1-b",
+        "\"%PY%\" -X utf8 -m myagent retrieve-batch --questions-dir data/retrieval/val --split val --from-id VAL-001 --to-id VAL-060 --chunks corpus/chunks.jsonl --chunks-manifest corpus/manifest.json --chunk-config configs/chunking.json --metadata reference/corpus/papers_meta.jsonl --text-dir reference/corpus/papers/text --config configs/bm25.json --index corpus/bm25.sqlite --index-manifest corpus/bm25_manifest.json --dense-dir .cache/dense --model-dir models/bge-m3 --protocol P1 --method dense --output-dir runs/t13/retrieval/p1-d",
+        "\"%PY%\" -X utf8 -m myagent retrieve-batch --questions-dir data/retrieval/val --split val --from-id VAL-001 --to-id VAL-060 --chunks corpus/chunks.jsonl --chunks-manifest corpus/manifest.json --chunk-config configs/chunking.json --metadata reference/corpus/papers_meta.jsonl --text-dir reference/corpus/papers/text --config configs/bm25.json --index corpus/bm25.sqlite --index-manifest corpus/bm25_manifest.json --dense-dir .cache/dense --model-dir models/bge-m3 --protocol P2 --rewrite-run-dir \"%REWRITE_RUN%\" --method hybrid --output-dir runs/t13/retrieval/p2-h"
+      ],
+      "source_discovery": [
+        "set \"N=0\"",
+        "set \"SRC_P1_D=\"",
+        "for /d %D in (\"runs\\t13\\retrieval\\p1-d\\*\") do set /a N+=1 >nul & set \"SRC_P1_D=%D\"",
+        "if not \"%N%\"==\"1\" (echo [错误] P1-D 需要且仅需要一个来源 & pause & exit)",
+        "if not exist \"%SRC_P1_D%\\summary.json\" (echo [错误] P1-D 来源缺少 summary.json & pause & exit)",
+        "set \"N=0\"",
+        "set \"SRC_P2_H=\"",
+        "for /d %D in (\"runs\\t13\\retrieval\\p2-h\\*\") do set /a N+=1 >nul & set \"SRC_P2_H=%D\"",
+        "if not \"%N%\"==\"1\" (echo [错误] P2-H 需要且仅需要一个来源 & pause & exit)",
+        "if not exist \"%SRC_P2_H%\\summary.json\" (echo [错误] P2-H 来源缺少 summary.json & pause & exit)"
+      ],
+      "rerank": [
+        "\"%PY%\" -X utf8 -m myagent rerank-batch --cache-dir runs/t13/cache/rerank --cache-mode fill --model-dir models/bge-reranker-v2-m3 --precision int8 --batch-size 1 --max-length 1024 --threads 4 --chunks corpus/chunks.jsonl --from-id VAL-001 --to-id VAL-060 --run \"%SRC_P1_D%\" --output-dir runs/t13/rerank/p1-dr",
+        "\"%PY%\" -X utf8 -m myagent rerank-batch --cache-dir runs/t13/cache/rerank --cache-mode fill --model-dir models/bge-reranker-v2-m3 --precision int8 --batch-size 1 --max-length 1024 --threads 4 --chunks corpus/chunks.jsonl --from-id VAL-001 --to-id VAL-060 --run \"%SRC_P2_H%\" --output-dir runs/t13/rerank/p2-hr"
+      ]
+    },
+    "val_read_guard": {
+      "val_question_file_opened": false,
+      "val_rankings_or_labels_read": false,
+      "validation_results_used": false,
+      "val_path_from_bank_manifest": "data/retrieval/frozen/retrieval-bank-v1/val.jsonl",
+      "val_frozen_sha256": "f70c133d5320d72db11ac8e118f66cca74030d668a66ed988ea37837c7aced94"
+    },
+    "approval": {
+      "source_quote": "把所有工单完成好，一次性完成，别再向我确认。",
+      "scope": "完成 T12 选型与验证冻结；T13 只写卡冻结，尚未运行，不读取 VAL 题目排名或标注，不编造验证结果。",
+      "constraints": [
+        "保留实验卡局限与禁止结论",
+        "T13 运行前不改模型、提示词、索引、融合、重排或缓存条件",
+        "任何验证后调参另立探索性版本"
+      ]
+    }
+  },
+  "limitations": [
+    "开发集包含 12 道既有探索题，不是全新未见样本。",
+    "冻结标注由 AI 逐项复核 2,761/2,761 与 AI 裁决完成；独立人工盲审 0、人工抽查 0，人机一致率无样本，不是人工真值。",
+    "T11 原始运行在主仓库 CRLF 工作区执行，部分摘要记录 CRLF 原字节哈希；worktree 按 .gitattributes 为 LF。计划已核对 raw/LF/CRLF 等价并冻结规范 LF 摘要。",
+    "六组重排共用 fill 缓存，缓存条件不同，不能直接横比端到端延迟；T11 未直接测得 Hybrid 冷缓存。",
+    "所有配置 cost_usd.total=null、build_elapsed_ms 缺失；P1-B/P1-BR 有 10 条成功空结果。",
+    "开发集结果不能宣称统计显著或推广到未用题目；T13 必须使用 VAL-001～VAL-060 独立建池、复核、冻结并运行。"
+  ],
+  "source_hash_audit": {
+    "status": "explained_and_verified",
+    "observed_hash_sets": {
+      "bm25_manifest_sha256": [
+        "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+      ],
+      "chunk_config_sha256": [
+        "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+        "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa"
+      ],
+      "chunks_manifest_sha256": [
+        "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6"
+      ],
+      "chunks_sha256": [
+        "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c"
+      ],
+      "config_sha256": [
+        "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362"
+      ],
+      "corpus_fingerprint_sha256": [
+        "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73"
+      ],
+      "dense_index_file_sha256": [
+        "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+      ],
+      "dense_index_manifest_sha256": [
+        "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a"
+      ],
+      "dense_index_vector_sha256": [
+        "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb"
+      ],
+      "encoder_config_sha256": [
+        "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce"
+      ],
+      "fingerprint_sha256": [
+        "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73"
+      ],
+      "index_file_sha256": [
+        "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+        "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+      ],
+      "index_fingerprint_sha256": [
+        "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c"
+      ],
+      "metadata_sha256": [
+        "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1"
+      ],
+      "text_tree_sha256": [
+        "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731"
+      ],
+      "version_sha256": [
+        "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579"
+      ]
+    },
+    "note": "T11 在 Windows 主仓库 c4fd3b0 运行时部分摘要记录了 CRLF 原字节哈希，部分索引路径记录了规范 LF 哈希；当前 worktree 按 .gitattributes 为 LF checkout。计划同时核对 raw/LF/CRLF 变体并冻结规范 LF 摘要，不改写 T11；这是行尾表示差异，不是内容变化。"
+  }
+}

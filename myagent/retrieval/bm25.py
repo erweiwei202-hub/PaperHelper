@@ -24,7 +24,7 @@ from myagent.corpus.chunking import (
     DEFAULT_CONFIG_PATH as DEFAULT_CHUNK_CONFIG_PATH,
     load_chunking_policy,
 )
-from myagent.corpus.catalog import (
+from myagent.corpus import (
     DEFAULT_METADATA_PATH,
     DEFAULT_TEXT_DIR,
     PROJECT_ROOT,
@@ -291,6 +291,48 @@ def _load_chunk_store_manifest(path: Path) -> dict[str, Any]:
             f"{paper_count} != {len(papers)}"
         )
     return payload
+
+
+def verify_chunk_store_state(
+    *,
+    chunks_path: Path = DEFAULT_CHUNKS_PATH,
+    chunks_manifest_path: Path = DEFAULT_STORE_MANIFEST_PATH,
+    chunk_config_path: Path = DEFAULT_CHUNK_CONFIG_PATH,
+    metadata_path: Path = DEFAULT_METADATA_PATH,
+    text_dir: Path = DEFAULT_TEXT_DIR,
+) -> dict[str, Any]:
+    """公开块库与语料状态校验，供检索与本地诊断复用同一口径。"""
+    return _verify_chunk_store_state(
+        chunks_path=chunks_path,
+        chunks_manifest_path=chunks_manifest_path,
+        chunk_config_path=chunk_config_path,
+        metadata_path=metadata_path,
+        text_dir=text_dir,
+    )
+
+
+def verify_index_state(
+    *,
+    config_path: Path = DEFAULT_BM25_CONFIG_PATH,
+    index_path: Path = DEFAULT_BM25_INDEX_PATH,
+    manifest_path: Path = DEFAULT_BM25_MANIFEST_PATH,
+    chunks_path: Path = DEFAULT_CHUNKS_PATH,
+    chunks_manifest_path: Path = DEFAULT_STORE_MANIFEST_PATH,
+    chunk_config_path: Path = DEFAULT_CHUNK_CONFIG_PATH,
+    metadata_path: Path = DEFAULT_METADATA_PATH,
+    text_dir: Path = DEFAULT_TEXT_DIR,
+) -> dict[str, Any]:
+    """公开 BM25 索引校验，完整核对语料、块库、配置与索引指纹。"""
+    return _verify_index_state(
+        config_path=config_path,
+        index_path=index_path,
+        manifest_path=manifest_path,
+        chunks_path=chunks_path,
+        chunks_manifest_path=chunks_manifest_path,
+        chunk_config_path=chunk_config_path,
+        metadata_path=metadata_path,
+        text_dir=text_dir,
+    )
 
 
 def _stale_chunk_store_error(detail: str) -> ValueError:
@@ -641,48 +683,6 @@ def _verify_index_state(
         "manifest": manifest,
         "state": state,
     }
-
-
-def verify_chunk_store_state(
-    *,
-    chunks_path: Path = DEFAULT_CHUNKS_PATH,
-    chunks_manifest_path: Path = DEFAULT_STORE_MANIFEST_PATH,
-    chunk_config_path: Path = DEFAULT_CHUNK_CONFIG_PATH,
-    metadata_path: Path = DEFAULT_METADATA_PATH,
-    text_dir: Path = DEFAULT_TEXT_DIR,
-) -> dict[str, Any]:
-    """公开块库与语料状态校验，供检索与本地诊断复用同一口径。"""
-    return _verify_chunk_store_state(
-        chunks_path=chunks_path,
-        chunks_manifest_path=chunks_manifest_path,
-        chunk_config_path=chunk_config_path,
-        metadata_path=metadata_path,
-        text_dir=text_dir,
-    )
-
-
-def verify_index_state(
-    *,
-    config_path: Path = DEFAULT_BM25_CONFIG_PATH,
-    index_path: Path = DEFAULT_BM25_INDEX_PATH,
-    manifest_path: Path = DEFAULT_BM25_MANIFEST_PATH,
-    chunks_path: Path = DEFAULT_CHUNKS_PATH,
-    chunks_manifest_path: Path = DEFAULT_STORE_MANIFEST_PATH,
-    chunk_config_path: Path = DEFAULT_CHUNK_CONFIG_PATH,
-    metadata_path: Path = DEFAULT_METADATA_PATH,
-    text_dir: Path = DEFAULT_TEXT_DIR,
-) -> dict[str, Any]:
-    """公开 BM25 索引校验，完整核对语料、块库、配置与索引指纹。"""
-    return _verify_index_state(
-        config_path=config_path,
-        index_path=index_path,
-        manifest_path=manifest_path,
-        chunks_path=chunks_path,
-        chunks_manifest_path=chunks_manifest_path,
-        chunk_config_path=chunk_config_path,
-        metadata_path=metadata_path,
-        text_dir=text_dir,
-    )
 
 
 def _load_verified_chunk_records(

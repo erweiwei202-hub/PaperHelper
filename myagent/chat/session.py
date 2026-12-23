@@ -1,4 +1,4 @@
-"""版本化会话存档：隔离、原子保存与历史恢复。"""
+"""版本化会话存档：按会话隔离、原子保存与恢复历史。"""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from myagent.paths import PROJECT_ROOT
-from myagent.safety import (
+from myagent.corpus import PROJECT_ROOT
+from myagent.common.safety import (
     SessionInputError,
     known_secrets,
     new_session_id,
@@ -114,7 +114,7 @@ def _validate_turn(
             session_id,
             f"第 {position} 轮 insufficient_evidence 必须是布尔值",
         )
-    for mapping_key in ("nlu", "error"):
+    for mapping_key in ("nlu", "retrieval", "error"):
         value = turn.get(mapping_key)
         if value is not None and not isinstance(value, Mapping):
             raise _corrupt_error(
@@ -274,6 +274,7 @@ class SessionStore:
             "claims": copy.deepcopy(result.get("claims", [])),
             "citations": copy.deepcopy(result.get("citations", [])),
             "nlu": copy.deepcopy(result.get("nlu")),
+            "retrieval": copy.deepcopy(result.get("retrieval")),
             "evidence": copy.deepcopy(result.get("evidence", [])),
             "rejected_claims": copy.deepcopy(result.get("rejected_claims", [])),
             "insufficient_evidence": bool(

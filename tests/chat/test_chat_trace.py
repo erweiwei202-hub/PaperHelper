@@ -54,7 +54,7 @@ class FakeModel:
     def complete_json(
         self, messages: list[dict[str, Any]], *, stage: str
     ) -> Any:
-        from myagent.chat.client import ModelResult, unknown_usage
+        from myagent.client import ModelResult, unknown_usage
 
         self.calls.append({"stage": stage, "messages": copy.deepcopy(messages)})
         response = self.responses[stage]
@@ -130,7 +130,7 @@ def generate_answer(hit: dict[str, Any]) -> dict[str, Any]:
 
 def test_chat_appends_versioned_jsonl_trace_with_layers(tmp_path: Path) -> None:
     from myagent.chat import chat
-    from myagent.chat.trace import TRACE_SCHEMA_VERSION, TraceStore
+    from myagent.trace import TRACE_SCHEMA_VERSION, TraceStore
 
     hits = [
         evidence_hit(rank, score=2.0 - rank * 0.1, line_start=40 + rank)
@@ -249,7 +249,7 @@ def test_chat_appends_versioned_jsonl_trace_with_layers(tmp_path: Path) -> None:
 
 def test_trace_marks_missing_usage_as_unknown(tmp_path: Path) -> None:
     from myagent.chat import chat
-    from myagent.chat.trace import TraceStore
+    from myagent.trace import TraceStore
 
     hit = evidence_hit(1)
     model = FakeModel({"NLU": nlu_answer(), "Generate": generate_answer(hit)})
@@ -281,7 +281,7 @@ def test_trace_records_retrieve_failure_skip_and_redacts_secrets(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from myagent.chat import chat
-    from myagent.chat.trace import TraceStore, earliest_failing_stage
+    from myagent.trace import TraceStore, earliest_failing_stage
 
     secret = "sk-issue16-secret-value"
     monkeypatch.setenv("PAPERHELPER_API_KEY", secret)
@@ -341,7 +341,7 @@ def test_trace_appends_per_session_and_isolates_sessions(
     tmp_path: Path,
 ) -> None:
     from myagent.chat import chat
-    from myagent.chat.trace import TraceStore
+    from myagent.trace import TraceStore
 
     hit = evidence_hit(1)
     trace_dir = tmp_path / "traces"
@@ -387,7 +387,7 @@ def test_trace_appends_per_session_and_isolates_sessions(
 def test_trace_store_rejects_unsupported_version_and_duplicate_turn(
     tmp_path: Path,
 ) -> None:
-    from myagent.chat.trace import TraceStore, TraceStoreError
+    from myagent.trace import TraceStore, TraceStoreError
 
     store = TraceStore(tmp_path / "traces")
     path = store.path_for("versioned")
@@ -434,7 +434,7 @@ def test_single_message_cli_without_session_is_still_traceable(
     tmp_path: Path,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.trace import TraceStore
+    from myagent.trace import TraceStore
 
     hit = evidence_hit(1)
     trace_dir = tmp_path / "traces"
@@ -463,7 +463,7 @@ def test_single_message_cli_without_session_is_still_traceable(
 
 
 def test_trace_format_locates_slowest_model_and_tool_call() -> None:
-    from myagent.chat.trace import format_trace_turn
+    from myagent.trace import format_trace_turn
 
     model_slowest = {
         "turn_id": "turn-1",
@@ -493,7 +493,7 @@ def test_trace_format_locates_slowest_model_and_tool_call() -> None:
 
 
 def test_trace_append_handles_unicode_line_separators(tmp_path: Path) -> None:
-    from myagent.chat.trace import TraceStore
+    from myagent.trace import TraceStore
 
     store = TraceStore(tmp_path / "traces")
     message = "第一行\u2028第二行\u2029第三行"
@@ -533,8 +533,8 @@ def test_trace_append_sync_and_replace_failures_preserve_old_content(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     import os
-    import myagent.chat.trace as trace_module
-    from myagent.chat.trace import TraceStore, TraceStoreError
+    import myagent.trace as trace_module
+    from myagent.trace import TraceStore, TraceStoreError
 
     store = TraceStore(tmp_path / "traces")
     first = {
@@ -610,8 +610,8 @@ def test_trace_append_partial_write_failure_leaves_no_partial_record(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     import os
-    import myagent.chat.trace as trace_module
-    from myagent.chat.trace import TraceStore, TraceStoreError
+    import myagent.trace as trace_module
+    from myagent.trace import TraceStore, TraceStoreError
 
     store = TraceStore(tmp_path / "traces")
     store.append(
@@ -679,8 +679,8 @@ def test_trace_append_partial_write_failure_leaves_no_partial_record(
 
 def test_trace_failure_rolls_back_new_session_turn(tmp_path: Path) -> None:
     from myagent.chat import chat
-    from myagent.chat.session import SessionStore
-    from myagent.chat.trace import TraceStore, TraceStoreError
+    from myagent.session import SessionStore
+    from myagent.trace import TraceStore, TraceStoreError
 
     hit = evidence_hit(1)
     session_store = SessionStore(tmp_path / "sessions")
@@ -735,8 +735,8 @@ def test_trace_failure_rolls_back_new_session_turn(tmp_path: Path) -> None:
 
 def test_session_append_failure_leaves_no_new_trace(tmp_path: Path) -> None:
     from myagent.chat import chat
-    from myagent.chat.session import SessionStore, SessionStoreError
-    from myagent.chat.trace import TraceStore
+    from myagent.session import SessionStore, SessionStoreError
+    from myagent.trace import TraceStore
 
     class FailingSessionStore(SessionStore):
         def append_result(self, session_id: str, result: Any) -> dict[str, Any]:
@@ -768,8 +768,8 @@ def test_chat_redacts_unknown_credentials_with_distinct_env_secret(
 ) -> None:
     import base64
     from myagent.chat import chat
-    from myagent.chat.session import SessionStore
-    from myagent.chat.trace import TraceStore
+    from myagent.session import SessionStore
+    from myagent.trace import TraceStore
 
     env_secret = "sk-env-known-800"
     unknown_bearer = "tok-unknown-bearer-801"
@@ -816,7 +816,7 @@ def test_chat_redacts_unknown_credentials_with_distinct_env_secret(
 
 def test_trace_append_removes_nested_sensitive_keys(tmp_path: Path) -> None:
     import base64
-    from myagent.chat.trace import TraceStore
+    from myagent.trace import TraceStore
 
     secret_basic = base64.b64encode(b"nested:secret").decode("ascii")
     store = TraceStore(tmp_path / "traces")

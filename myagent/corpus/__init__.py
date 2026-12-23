@@ -1,3 +1,13 @@
-"""论文语料、分块与证据块库。"""
+"""语料加载、分块与文本块存储。"""
 
-from myagent.corpus.catalog import *
+from __future__ import annotations
+
+from . import loader as _loader
+
+
+def __getattr__(name: str) -> object:
+    return getattr(_loader, name)
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(dir(_loader)))

@@ -1,0 +1,5532 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p1-hybrid-rerank-e50ec8cbed7c",
+  "run_version": "e50ec8cbed7c1cf9cad3b2f5373709ceaa8310fe048dadddb9a0ac215a783468",
+  "protocol": "P1",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-045",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-045.json",
+  "query": "SWE-bench 中 SWE-Llama 的训练数据是如何避免数据污染的？",
+  "query_source": "standalone_query",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1092,
+      "line_end": 1106,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6610389351844788,
+        "bm25": 13.51100170074633
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.51100170074633,
+          "raw_bm25": -13.51100170074633
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.660220205783844,
+        "bm25": 13.293049449036015
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.293049449036015,
+          "raw_bm25": -13.293049449036015
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 241,
+      "line_end": 257,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.031009615384615385,
+      "fusion_score": 0.031009615384615385,
+      "ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.614873468875885,
+        "bm25": 12.249507433872637
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.249507433872637,
+          "raw_bm25": -12.249507433872637
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l132-150:c4800-5800:4c8298268193",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 132,
+      "line_end": 150,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "4c829826819386a703b914461d15e2aaea47fa11c4795196c7441641b36db24f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.030117753623188408,
+      "fusion_score": 0.030117753623188408,
+      "ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5964357852935791,
+        "bm25": 12.561792744946295
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.561792744946295,
+          "raw_bm25": -12.561792744946295
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2664,
+      "line_end": 2684,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "a0786c32603a95c583331da2c0baf0965a961f09fa8980556441262112a40603",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.6273782253265381,
+        "bm25": 11.133049906558096
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.133049906558096,
+          "raw_bm25": -11.133049906558096
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l251-304:c11200-12200:8a6f133e7f1a",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 251,
+      "line_end": 304,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "8a6f133e7f1adce3a8154d7d9af014232f6d785070064c7a39ed32395bca41dc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.029236022193768675,
+      "fusion_score": 0.029236022193768675,
+      "ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.592612624168396,
+        "bm25": 11.977505748123244
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.977505748123244,
+          "raw_bm25": -11.977505748123244
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:5-results:l655-685:c22400-23400:8ab602c945e3",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "5 RESULTS",
+      "section_heading_line": 475,
+      "line_start": 655,
+      "line_end": 685,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "8ab602c945e39a33a9702cbf6f640387f2223fb8196867fa561dbe58f0d28d8b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.028814262023217248,
+      "fusion_score": 0.028814262023217248,
+      "ranks": {
+        "dense": 12,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5784783363342285,
+        "bm25": 11.650266901278965
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.650266901278965,
+          "raw_bm25": -11.650266901278965
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "9 REPRODUCIBILITY STATEMENT",
+      "section_heading_line": 1100,
+      "line_start": 1104,
+      "line_end": 1114,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "a1620f4d60656b3a59e87d414602117e10adaa37001585546037a1170ff40c9e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.028438886647841874,
+      "fusion_score": 0.028438886647841874,
+      "ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.601051926612854,
+        "bm25": 10.557579432098347
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.557579432098347,
+          "raw_bm25": -10.557579432098347
+        }
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 400,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.027884615384615386,
+      "fusion_score": 0.027884615384615386,
+      "ranks": {
+        "dense": 5,
+        "bm25": 20
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 20
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 20
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0125
+      },
+      "channel_raw_scores": {
+        "dense": 0.6047617197036743,
+        "bm25": 9.485996365425006
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.485996365425006,
+          "raw_bm25": -9.485996365425006
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l27-44:c800-1800:9c7055f00622",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 27,
+      "line_end": 44,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9c7055f006222c6694acb27820464e48e2730eb173042dea20b805e976220882",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.026856524873828405,
+      "fusion_score": 0.026856524873828405,
+      "ranks": {
+        "dense": 16,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5650883913040161,
+        "bm25": 10.750458950994641
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.750458950994641,
+          "raw_bm25": -10.750458950994641
+        }
+      },
+      "best_channel_rank": 13
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:5-results:l484-560:c18400-19400:e2b8117ab1a6",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "5 RESULTS",
+      "section_heading_line": 475,
+      "line_start": 484,
+      "line_end": 560,
+      "char_start": 18400,
+      "char_end": 19400,
+      "text_sha256": "e2b8117ab1a61e1cb92e8250d8ecb8b0906737d52fb0f6d61b1a55dfe8508a64",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.90930208269636
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.90930208269636,
+          "raw_bm25": -12.90930208269636
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l336-351:c12800-13800:64d79669bccd",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 336,
+      "line_end": 351,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "64d79669bccdbf3cfc60d133cf72bd0f52ac8e04e8e708b3d4a12f5b48426d3b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.601669430732727,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 120,
+      "line_end": 134,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5986095666885376,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4297-4323:c128000-129000:5f9b25e00e32",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4297,
+      "line_end": 4323,
+      "char_start": 128000,
+      "char_end": 129000,
+      "text_sha256": "5f9b25e00e32f16022aeb17784053b54b3ffc2fc62cdc5b421b3df4231828a2a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.40728861365697
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.40728861365697,
+          "raw_bm25": -11.40728861365697
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2525-2595:c83200-84200:604c99ccb228",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2525,
+      "line_end": 2595,
+      "char_start": 83200,
+      "char_end": 84200,
+      "text_sha256": "604c99ccb2280e434d80729994f1a43f7ea62c933dc162b7e5d2c0a955553392",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.337604513305482
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.337604513305482,
+          "raw_bm25": -11.337604513305482
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:3-swe-llama-fine-tuning-codellama-for-swe-bench:l291-339:c12000-13000:d8e137958ac9",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "3 SWE-LLAMA: FINE-TUNING CODELLAMA FOR SWE-BENCH",
+      "section_heading_line": 254,
+      "line_start": 291,
+      "line_end": 339,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "d8e137958ac921fbd85be65992ea8418443fa6d3049a03f163aa2ca9abe6e087",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954971313476562,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4411-4436:c132000-133000:8a161a5abe71",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4411,
+      "line_end": 4436,
+      "char_start": 132000,
+      "char_end": 133000,
+      "text_sha256": "8a161a5abe715bbe23619f461ceff3b91bee6812d6a9fddfcac3b9a1bd17c6a9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.302654785916323
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.302654785916323,
+          "raw_bm25": -11.302654785916323
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2767-2843:c88800-89800:97b61b952f5c",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2767,
+      "line_end": 2843,
+      "char_start": 88800,
+      "char_end": 89800,
+      "text_sha256": "97b61b952f5c1c14c87b91334a3c8962619123cdca358161597a27a10f221df9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.954660072787755
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.954660072787755,
+          "raw_bm25": -10.954660072787755
+        }
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1066,
+      "line_end": 1086,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.0136986301369863,
+      "fusion_score": 0.0136986301369863,
+      "ranks": {
+        "dense": 13
+      },
+      "source_ranks": {
+        "dense": 13
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5784049034118652,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 13
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4866-4893:c146400-147400:db6df6c0bf49",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4866,
+      "line_end": 4893,
+      "char_start": 146400,
+      "char_end": 147400,
+      "text_sha256": "db6df6c0bf49d30b3c88d72e64c34fab652e9cd2c28ebcc0109e7332311d9e02",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.013513513513513514,
+      "fusion_score": 0.013513513513513514,
+      "ranks": {
+        "dense": 14
+      },
+      "source_ranks": {
+        "dense": 14
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5737922191619873,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 14
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1092,
+      "line_end": 1106,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6610389351844788,
+        "bm25": 13.51100170074633
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.51100170074633,
+          "raw_bm25": -13.51100170074633
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.660220205783844,
+        "bm25": 13.293049449036015
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.293049449036015,
+          "raw_bm25": -13.293049449036015
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 241,
+      "line_end": 257,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.031009615384615385,
+      "fusion_score": 0.031009615384615385,
+      "ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.614873468875885,
+        "bm25": 12.249507433872637
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.249507433872637,
+          "raw_bm25": -12.249507433872637
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l132-150:c4800-5800:4c8298268193",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 132,
+      "line_end": 150,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "4c829826819386a703b914461d15e2aaea47fa11c4795196c7441641b36db24f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.030117753623188408,
+      "fusion_score": 0.030117753623188408,
+      "ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5964357852935791,
+        "bm25": 12.561792744946295
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.561792744946295,
+          "raw_bm25": -12.561792744946295
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2664,
+      "line_end": 2684,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "a0786c32603a95c583331da2c0baf0965a961f09fa8980556441262112a40603",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.6273782253265381,
+        "bm25": 11.133049906558096
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.133049906558096,
+          "raw_bm25": -11.133049906558096
+        }
+      },
+      "best_channel_rank": 3
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1092,
+        "line_end": 1106,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.03278688524590164,
+        "fusion_score": 0.03278688524590164,
+        "ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6610389351844788,
+          "bm25": 13.51100170074633
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.51100170074633,
+            "raw_bm25": -13.51100170074633
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "8 ETHICS STATEMENT",
+        "section_heading_line": 1081,
+        "line_start": 1084,
+        "line_end": 1094,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.03225806451612903,
+        "fusion_score": 0.03225806451612903,
+        "ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.660220205783844,
+          "bm25": 13.293049449036015
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.293049449036015,
+            "raw_bm25": -13.293049449036015
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 241,
+        "line_end": 257,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.031009615384615385,
+        "fusion_score": 0.031009615384615385,
+        "ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.614873468875885,
+          "bm25": 12.249507433872637
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.249507433872637,
+            "raw_bm25": -12.249507433872637
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l132-150:c4800-5800:4c8298268193",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 132,
+        "line_end": 150,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "4c829826819386a703b914461d15e2aaea47fa11c4795196c7441641b36db24f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.030117753623188408,
+        "fusion_score": 0.030117753623188408,
+        "ranks": {
+          "dense": 9,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5964357852935791,
+          "bm25": 12.561792744946295
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.561792744946295,
+            "raw_bm25": -12.561792744946295
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2664,
+        "line_end": 2684,
+        "char_start": 86400,
+        "char_end": 87400,
+        "text_sha256": "a0786c32603a95c583331da2c0baf0965a961f09fa8980556441262112a40603",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.029957522915269395,
+        "fusion_score": 0.029957522915269395,
+        "ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.6273782253265381,
+          "bm25": 11.133049906558096
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.133049906558096,
+            "raw_bm25": -11.133049906558096
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l251-304:c11200-12200:8a6f133e7f1a",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 251,
+        "line_end": 304,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "8a6f133e7f1adce3a8154d7d9af014232f6d785070064c7a39ed32395bca41dc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.029236022193768675,
+        "fusion_score": 0.029236022193768675,
+        "ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.592612624168396,
+          "bm25": 11.977505748123244
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.977505748123244,
+            "raw_bm25": -11.977505748123244
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:5-results:l655-685:c22400-23400:8ab602c945e3",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "5 RESULTS",
+        "section_heading_line": 475,
+        "line_start": 655,
+        "line_end": 685,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "8ab602c945e39a33a9702cbf6f640387f2223fb8196867fa561dbe58f0d28d8b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.028814262023217248,
+        "fusion_score": 0.028814262023217248,
+        "ranks": {
+          "dense": 12,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 12,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5784783363342285,
+          "bm25": 11.650266901278965
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.650266901278965,
+            "raw_bm25": -11.650266901278965
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "9 REPRODUCIBILITY STATEMENT",
+        "section_heading_line": 1100,
+        "line_start": 1104,
+        "line_end": 1114,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "a1620f4d60656b3a59e87d414602117e10adaa37001585546037a1170ff40c9e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.028438886647841874,
+        "fusion_score": 0.028438886647841874,
+        "ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.601051926612854,
+          "bm25": 10.557579432098347
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.557579432098347,
+            "raw_bm25": -10.557579432098347
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 380,
+        "line_end": 400,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.027884615384615386,
+        "fusion_score": 0.027884615384615386,
+        "ranks": {
+          "dense": 5,
+          "bm25": 20
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": 0.6047617197036743,
+          "bm25": 9.485996365425006
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.485996365425006,
+            "raw_bm25": -9.485996365425006
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l27-44:c800-1800:9c7055f00622",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 27,
+        "line_end": 44,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "9c7055f006222c6694acb27820464e48e2730eb173042dea20b805e976220882",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.026856524873828405,
+        "fusion_score": 0.026856524873828405,
+        "ranks": {
+          "dense": 16,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.5650883913040161,
+          "bm25": 10.750458950994641
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.750458950994641,
+            "raw_bm25": -10.750458950994641
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:5-results:l484-560:c18400-19400:e2b8117ab1a6",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "5 RESULTS",
+        "section_heading_line": 475,
+        "line_start": 484,
+        "line_end": 560,
+        "char_start": 18400,
+        "char_end": 19400,
+        "text_sha256": "e2b8117ab1a61e1cb92e8250d8ecb8b0906737d52fb0f6d61b1a55dfe8508a64",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.90930208269636
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.90930208269636,
+            "raw_bm25": -12.90930208269636
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l336-351:c12800-13800:64d79669bccd",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 336,
+        "line_end": 351,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "64d79669bccdbf3cfc60d133cf72bd0f52ac8e04e8e708b3d4a12f5b48426d3b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.601669430732727,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 120,
+        "line_end": 134,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5986095666885376,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4297-4323:c128000-129000:5f9b25e00e32",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4297,
+        "line_end": 4323,
+        "char_start": 128000,
+        "char_end": 129000,
+        "text_sha256": "5f9b25e00e32f16022aeb17784053b54b3ffc2fc62cdc5b421b3df4231828a2a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.40728861365697
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.40728861365697,
+            "raw_bm25": -11.40728861365697
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l2525-2595:c83200-84200:604c99ccb228",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2525,
+        "line_end": 2595,
+        "char_start": 83200,
+        "char_end": 84200,
+        "text_sha256": "604c99ccb2280e434d80729994f1a43f7ea62c933dc162b7e5d2c0a955553392",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.337604513305482
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.337604513305482,
+            "raw_bm25": -11.337604513305482
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:3-swe-llama-fine-tuning-codellama-for-swe-bench:l291-339:c12000-13000:d8e137958ac9",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "3 SWE-LLAMA: FINE-TUNING CODELLAMA FOR SWE-BENCH",
+        "section_heading_line": 254,
+        "line_start": 291,
+        "line_end": 339,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "d8e137958ac921fbd85be65992ea8418443fa6d3049a03f163aa2ca9abe6e087",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5954971313476562,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4411-4436:c132000-133000:8a161a5abe71",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4411,
+        "line_end": 4436,
+        "char_start": 132000,
+        "char_end": 133000,
+        "text_sha256": "8a161a5abe715bbe23619f461ceff3b91bee6812d6a9fddfcac3b9a1bd17c6a9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.302654785916323
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.302654785916323,
+            "raw_bm25": -11.302654785916323
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l2767-2843:c88800-89800:97b61b952f5c",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2767,
+        "line_end": 2843,
+        "char_start": 88800,
+        "char_end": 89800,
+        "text_sha256": "97b61b952f5c1c14c87b91334a3c8962619123cdca358161597a27a10f221df9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.954660072787755
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.954660072787755,
+            "raw_bm25": -10.954660072787755
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1066,
+        "line_end": 1086,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5784049034118652,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4866-4893:c146400-147400:db6df6c0bf49",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4866,
+        "line_end": 4893,
+        "char_start": 146400,
+        "char_end": 147400,
+        "text_sha256": "db6df6c0bf49d30b3c88d72e64c34fab652e9cd2c28ebcc0109e7332311d9e02",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5737922191619873,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1092,
+        "line_end": 1106,
+        "char_start": 36800,
+        "char_end": 37800,
+        "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.03278688524590164,
+        "fusion_score": 0.03278688524590164,
+        "ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6610389351844788,
+          "bm25": 13.51100170074633
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.51100170074633,
+            "raw_bm25": -13.51100170074633
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "8 ETHICS STATEMENT",
+        "section_heading_line": 1081,
+        "line_start": 1084,
+        "line_end": 1094,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.03225806451612903,
+        "fusion_score": 0.03225806451612903,
+        "ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.660220205783844,
+          "bm25": 13.293049449036015
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.293049449036015,
+            "raw_bm25": -13.293049449036015
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 241,
+        "line_end": 257,
+        "char_start": 10400,
+        "char_end": 11400,
+        "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.031009615384615385,
+        "fusion_score": 0.031009615384615385,
+        "ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.614873468875885,
+          "bm25": 12.249507433872637
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.249507433872637,
+            "raw_bm25": -12.249507433872637
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l132-150:c4800-5800:4c8298268193",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 132,
+        "line_end": 150,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "4c829826819386a703b914461d15e2aaea47fa11c4795196c7441641b36db24f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.030117753623188408,
+        "fusion_score": 0.030117753623188408,
+        "ranks": {
+          "dense": 9,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.5964357852935791,
+          "bm25": 12.561792744946295
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.561792744946295,
+            "raw_bm25": -12.561792744946295
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2664,
+        "line_end": 2684,
+        "char_start": 86400,
+        "char_end": 87400,
+        "text_sha256": "a0786c32603a95c583331da2c0baf0965a961f09fa8980556441262112a40603",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.029957522915269395,
+        "fusion_score": 0.029957522915269395,
+        "ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": 0.6273782253265381,
+          "bm25": 11.133049906558096
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.133049906558096,
+            "raw_bm25": -11.133049906558096
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l251-304:c11200-12200:8a6f133e7f1a",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 251,
+        "line_end": 304,
+        "char_start": 11200,
+        "char_end": 12200,
+        "text_sha256": "8a6f133e7f1adce3a8154d7d9af014232f6d785070064c7a39ed32395bca41dc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.029236022193768675,
+        "fusion_score": 0.029236022193768675,
+        "ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.592612624168396,
+          "bm25": 11.977505748123244
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.977505748123244,
+            "raw_bm25": -11.977505748123244
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:5-results:l655-685:c22400-23400:8ab602c945e3",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "5 RESULTS",
+        "section_heading_line": 475,
+        "line_start": 655,
+        "line_end": 685,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "8ab602c945e39a33a9702cbf6f640387f2223fb8196867fa561dbe58f0d28d8b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.028814262023217248,
+        "fusion_score": 0.028814262023217248,
+        "ranks": {
+          "dense": 12,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 12,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5784783363342285,
+          "bm25": 11.650266901278965
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.650266901278965,
+            "raw_bm25": -11.650266901278965
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "9 REPRODUCIBILITY STATEMENT",
+        "section_heading_line": 1100,
+        "line_start": 1104,
+        "line_end": 1114,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "a1620f4d60656b3a59e87d414602117e10adaa37001585546037a1170ff40c9e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.028438886647841874,
+        "fusion_score": 0.028438886647841874,
+        "ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.601051926612854,
+          "bm25": 10.557579432098347
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.557579432098347,
+            "raw_bm25": -10.557579432098347
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 380,
+        "line_end": 400,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.027884615384615386,
+        "fusion_score": 0.027884615384615386,
+        "ranks": {
+          "dense": 5,
+          "bm25": 20
+        },
+        "source_ranks": {
+          "dense": 5,
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": 0.6047617197036743,
+          "bm25": 9.485996365425006
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.485996365425006,
+            "raw_bm25": -9.485996365425006
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l27-44:c800-1800:9c7055f00622",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 27,
+        "line_end": 44,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "9c7055f006222c6694acb27820464e48e2730eb173042dea20b805e976220882",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.026856524873828405,
+        "fusion_score": 0.026856524873828405,
+        "ranks": {
+          "dense": 16,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.5650883913040161,
+          "bm25": 10.750458950994641
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.750458950994641,
+            "raw_bm25": -10.750458950994641
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:5-results:l484-560:c18400-19400:e2b8117ab1a6",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "5 RESULTS",
+        "section_heading_line": 475,
+        "line_start": 484,
+        "line_end": 560,
+        "char_start": 18400,
+        "char_end": 19400,
+        "text_sha256": "e2b8117ab1a61e1cb92e8250d8ecb8b0906737d52fb0f6d61b1a55dfe8508a64",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.90930208269636
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.90930208269636,
+            "raw_bm25": -12.90930208269636
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l336-351:c12800-13800:64d79669bccd",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 336,
+        "line_end": 351,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "64d79669bccdbf3cfc60d133cf72bd0f52ac8e04e8e708b3d4a12f5b48426d3b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.601669430732727,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 120,
+        "line_end": 134,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5986095666885376,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4297-4323:c128000-129000:5f9b25e00e32",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4297,
+        "line_end": 4323,
+        "char_start": 128000,
+        "char_end": 129000,
+        "text_sha256": "5f9b25e00e32f16022aeb17784053b54b3ffc2fc62cdc5b421b3df4231828a2a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.40728861365697
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.40728861365697,
+            "raw_bm25": -11.40728861365697
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l2525-2595:c83200-84200:604c99ccb228",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2525,
+        "line_end": 2595,
+        "char_start": 83200,
+        "char_end": 84200,
+        "text_sha256": "604c99ccb2280e434d80729994f1a43f7ea62c933dc162b7e5d2c0a955553392",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "bm25": 9
+        },
+        "source_ranks": {
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.337604513305482
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.337604513305482,
+            "raw_bm25": -11.337604513305482
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:3-swe-llama-fine-tuning-codellama-for-swe-bench:l291-339:c12000-13000:d8e137958ac9",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "3 SWE-LLAMA: FINE-TUNING CODELLAMA FOR SWE-BENCH",
+        "section_heading_line": 254,
+        "line_start": 291,
+        "line_end": 339,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "d8e137958ac921fbd85be65992ea8418443fa6d3049a03f163aa2ca9abe6e087",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5954971313476562,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4411-4436:c132000-133000:8a161a5abe71",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4411,
+        "line_end": 4436,
+        "char_start": 132000,
+        "char_end": 133000,
+        "text_sha256": "8a161a5abe715bbe23619f461ceff3b91bee6812d6a9fddfcac3b9a1bd17c6a9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 11.302654785916323
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.302654785916323,
+            "raw_bm25": -11.302654785916323
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l2767-2843:c88800-89800:97b61b952f5c",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2767,
+        "line_end": 2843,
+        "char_start": 88800,
+        "char_end": 89800,
+        "text_sha256": "97b61b952f5c1c14c87b91334a3c8962619123cdca358161597a27a10f221df9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.954660072787755
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.954660072787755,
+            "raw_bm25": -10.954660072787755
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1066,
+        "line_end": 1086,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5784049034118652,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:appendix:l4866-4893:c146400-147400:db6df6c0bf49",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 4866,
+        "line_end": 4893,
+        "char_start": 146400,
+        "char_end": 147400,
+        "text_sha256": "db6df6c0bf49d30b3c88d72e64c34fab652e9cd2c28ebcc0109e7332311d9e02",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5737922191619873,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:5-results:l545-570:c19200-20200:7ca0e668a805",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "5 RESULTS",
+        "section_heading_line": 475,
+        "line_start": 545,
+        "line_end": 570,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "7ca0e668a805f5c99c172430397914c39a69f5cf4c992954f643753bc8d42686",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.536189786161298
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.536189786161298,
+            "raw_bm25": -10.536189786161298
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l189-209:c7200-8200:e76d56fecb6f",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 189,
+        "line_end": 209,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "e76d56fecb6f3bc6661dd5314d9244a10e8b9fd7e8063ddd3dd2c1566df6e7df",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5723917484283447,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l2876-2993:c92000-93000:9213041c0570",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2876,
+        "line_end": 2993,
+        "char_start": 92000,
+        "char_end": 93000,
+        "text_sha256": "9213041c0570139e144ac6f93c06170e620b7a4bdd6340506e29d6224c74c994",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.343660689341242
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.343660689341242,
+            "raw_bm25": -10.343660689341242
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 532,
+        "line_end": 610,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5647406578063965,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l3158-3247:c99200-100200:a6d06d6b7e01",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 3158,
+        "line_end": 3247,
+        "char_start": 99200,
+        "char_end": 100200,
+        "text_sha256": "a6d06d6b7e01ecc09b222431ae369a95ed824ae695c2b49ad59dd21b60ad553b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.997084279565247
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.997084279565247,
+            "raw_bm25": -9.997084279565247
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l445-463:c20000-21000:67e671f7b5e3",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 445,
+        "line_end": 463,
+        "char_start": 20000,
+        "char_end": 21000,
+        "text_sha256": "67e671f7b5e35a9d9088c44871317950c08ac30f464fde25b0981d95675dbfd6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.77664018074156
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.77664018074156,
+            "raw_bm25": -9.77664018074156
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "2.3 FEATURES OF SWE-BENCH",
+        "section_heading_line": 216,
+        "line_start": 219,
+        "line_end": 233,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "4911e94a87c28a6bd7f175c5fe6e1af002c680d11ae2fd686939078344ea5228",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5615413784980774,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:1-introduction:l111-124:c3200-4200:dfba39c7aab7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 111,
+        "line_end": 124,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "dfba39c7aab79fffa2ba9cdf2d6edb59b914c8c4c68491ccbf17f0e66af7539d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5579565763473511,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l2975-3004:c92800-93800:61974e088f24",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2975,
+        "line_end": 3004,
+        "char_start": 92800,
+        "char_end": 93800,
+        "text_sha256": "61974e088f2427d9df0526c2b9a7f8dff92848473f299cd78cdbc1d8bd97c0c1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.732807713111152
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.732807713111152,
+            "raw_bm25": -9.732807713111152
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1046,
+        "line_end": 1060,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "3fc79fee1e07e5838d598137804ac9f816951d56d0ebea3bce910f05e4361d9f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5570647716522217,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:5-results:l545-570:c19200-20200:7ca0e668a805",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "5 RESULTS",
+        "section_heading_line": 475,
+        "line_start": 545,
+        "line_end": 570,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "7ca0e668a805f5c99c172430397914c39a69f5cf4c992954f643753bc8d42686",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.536189786161298
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.536189786161298,
+            "raw_bm25": -10.536189786161298
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l189-209:c7200-8200:e76d56fecb6f",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 189,
+        "line_end": 209,
+        "char_start": 7200,
+        "char_end": 8200,
+        "text_sha256": "e76d56fecb6f3bc6661dd5314d9244a10e8b9fd7e8063ddd3dd2c1566df6e7df",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5723917484283447,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l2876-2993:c92000-93000:9213041c0570",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2876,
+        "line_end": 2993,
+        "char_start": 92000,
+        "char_end": 93000,
+        "text_sha256": "9213041c0570139e144ac6f93c06170e620b7a4bdd6340506e29d6224c74c994",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.343660689341242
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.343660689341242,
+            "raw_bm25": -10.343660689341242
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l532-610:c21600-22600:45969863cfb2",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 532,
+        "line_end": 610,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "45969863cfb2186aaa76d39c1c8da9f829cb469ccc01a1225c4ef9e649418e97",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5647406578063965,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l3158-3247:c99200-100200:a6d06d6b7e01",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 3158,
+        "line_end": 3247,
+        "char_start": 99200,
+        "char_end": 100200,
+        "text_sha256": "a6d06d6b7e01ecc09b222431ae369a95ed824ae695c2b49ad59dd21b60ad553b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.997084279565247
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.997084279565247,
+            "raw_bm25": -9.997084279565247
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "sweagent:5-1-analysis-of-aci-design:l445-463:c20000-21000:67e671f7b5e3",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "5.1 Analysis of ACI Design",
+        "section_heading_line": 445,
+        "line_start": 445,
+        "line_end": 463,
+        "char_start": 20000,
+        "char_end": 21000,
+        "text_sha256": "67e671f7b5e35a9d9088c44871317950c08ac30f464fde25b0981d95675dbfd6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.77664018074156
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.77664018074156,
+            "raw_bm25": -9.77664018074156
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:2-3-features-of-swe-bench:l219-233:c8800-9800:4911e94a87c2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "2.3 FEATURES OF SWE-BENCH",
+        "section_heading_line": 216,
+        "line_start": 219,
+        "line_end": 233,
+        "char_start": 8800,
+        "char_end": 9800,
+        "text_sha256": "4911e94a87c28a6bd7f175c5fe6e1af002c680d11ae2fd686939078344ea5228",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5615413784980774,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:1-introduction:l111-124:c3200-4200:dfba39c7aab7",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 41,
+        "line_start": 111,
+        "line_end": 124,
+        "char_start": 3200,
+        "char_end": 4200,
+        "text_sha256": "dfba39c7aab79fffa2ba9cdf2d6edb59b914c8c4c68491ccbf17f0e66af7539d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5579565763473511,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:appendix:l2975-3004:c92800-93800:61974e088f24",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Appendix",
+        "section_heading_line": 1469,
+        "line_start": 2975,
+        "line_end": 3004,
+        "char_start": 92800,
+        "char_end": 93800,
+        "text_sha256": "61974e088f2427d9df0526c2b9a7f8dff92848473f299cd78cdbc1d8bd97c0c1",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.732807713111152
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.732807713111152,
+            "raw_bm25": -9.732807713111152
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "swebench:unknown:l1046-1060:c33600-34600:3fc79fee1e07",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1046,
+        "line_end": 1060,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "3fc79fee1e07e5838d598137804ac9f816951d56d0ebea3bce910f05e4361d9f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5570647716522217,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 141.4247
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 622.9167
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "swe",
+      "bench",
+      "中",
+      "llama",
+      "的训练数据是如何避免数据污染的"
+    ],
+    "fts_query": "\"swe\" OR \"bench\" OR \"中\" OR \"llama\" OR \"的训练数据是如何避免数据污染的\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.17440000374335796,
+    "query_encode_ms": 138.43829999677837,
+    "dense_search_ms": 2.4848999964888208,
+    "total_query_ms": 764.3915,
+    "bm25_search_ms": 622.9167,
+    "fusion_ms": 0.3431,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.0728
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 8752.803899995342,
+    "index_load_ms": 210.83570000337204,
+    "model_load_ms": 14029.778000003716,
+    "total_load_ms": 22997.941600006016
+  },
+  "elapsed_ms": 766.3012,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p1-hybrid-bafbca11bc00",
+  "source_run_version": "bafbca11bc00c4bd3e2c799b890953fbbe47187559575080f5f7ccacbb10b751",
+  "source_result_sha256": "f51033008183eb7405a0a1cc3ae153c0458ee8ddaf4ada656bb015b8d209ed68",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l336-351:c12800-13800:64d79669bccd",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 336,
+      "line_end": 351,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "64d79669bccdbf3cfc60d133cf72bd0f52ac8e04e8e708b3d4a12f5b48426d3b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.601669430732727,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": 3.4262137413024902,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1092,
+      "line_end": 1106,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6610389351844788,
+        "bm25": 13.51100170074633
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.51100170074633,
+          "raw_bm25": -13.51100170074633
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 0.4898955523967743,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2664,
+      "line_end": 2684,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "a0786c32603a95c583331da2c0baf0965a961f09fa8980556441262112a40603",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.6273782253265381,
+        "bm25": 11.133049906558096
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.133049906558096,
+          "raw_bm25": -11.133049906558096
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": -0.29077017307281494,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.660220205783844,
+        "bm25": 13.293049449036015
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.293049449036015,
+          "raw_bm25": -13.293049449036015
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": -0.7074127793312073,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:3-swe-llama-fine-tuning-codellama-for-swe-bench:l291-339:c12000-13000:d8e137958ac9",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "3 SWE-LLAMA: FINE-TUNING CODELLAMA FOR SWE-BENCH",
+      "section_heading_line": 254,
+      "line_start": 291,
+      "line_end": 339,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "d8e137958ac921fbd85be65992ea8418443fa6d3049a03f163aa2ca9abe6e087",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954971313476562,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 16,
+      "rerank_score": -1.1049609184265137,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:5-results:l655-685:c22400-23400:8ab602c945e3",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "5 RESULTS",
+      "section_heading_line": 475,
+      "line_start": 655,
+      "line_end": 685,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "8ab602c945e39a33a9702cbf6f640387f2223fb8196867fa561dbe58f0d28d8b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.028814262023217248,
+      "fusion_score": 0.028814262023217248,
+      "ranks": {
+        "dense": 12,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5784783363342285,
+        "bm25": 11.650266901278965
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.650266901278965,
+          "raw_bm25": -11.650266901278965
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 7,
+      "rerank_score": -1.4131338596343994,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "9 REPRODUCIBILITY STATEMENT",
+      "section_heading_line": 1100,
+      "line_start": 1104,
+      "line_end": 1114,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "a1620f4d60656b3a59e87d414602117e10adaa37001585546037a1170ff40c9e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.028438886647841874,
+      "fusion_score": 0.028438886647841874,
+      "ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "source_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": 14
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.013513513513513514
+      },
+      "channel_raw_scores": {
+        "dense": 0.601051926612854,
+        "bm25": 10.557579432098347
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.557579432098347,
+          "raw_bm25": -10.557579432098347
+        }
+      },
+      "best_channel_rank": 7,
+      "original_rank": 8,
+      "rerank_score": -1.9249589443206787,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l251-304:c11200-12200:8a6f133e7f1a",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 251,
+      "line_end": 304,
+      "char_start": 11200,
+      "char_end": 12200,
+      "text_sha256": "8a6f133e7f1adce3a8154d7d9af014232f6d785070064c7a39ed32395bca41dc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.029236022193768675,
+      "fusion_score": 0.029236022193768675,
+      "ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.592612624168396,
+        "bm25": 11.977505748123244
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.977505748123244,
+          "raw_bm25": -11.977505748123244
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 6,
+      "rerank_score": -2.0125298500061035,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 41,
+      "line_start": 120,
+      "line_end": 134,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "dbac21275071f9fc1a0fdcdb28b0c4d4533abd06850ae11b2bdafaa99bdcdf6e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5986095666885376,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 13,
+      "rerank_score": -2.1895103454589844,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l132-150:c4800-5800:4c8298268193",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 132,
+      "line_end": 150,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "4c829826819386a703b914461d15e2aaea47fa11c4795196c7441641b36db24f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.030117753623188408,
+      "fusion_score": 0.030117753623188408,
+      "ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": 0.5964357852935791,
+        "bm25": 12.561792744946295
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.561792744946295,
+          "raw_bm25": -12.561792744946295
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 4,
+      "rerank_score": -2.2015860080718994,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 241,
+      "line_end": 257,
+      "char_start": 10400,
+      "char_end": 11400,
+      "text_sha256": "80601f5c2eac5f81ffd6b23e43b3e00917be2590a4350bf5e0acec4b3f8c8d30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.031009615384615385,
+      "fusion_score": 0.031009615384615385,
+      "ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "source_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": 0.614873468875885,
+        "bm25": 12.249507433872637
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.249507433872637,
+          "raw_bm25": -12.249507433872637
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 3,
+      "rerank_score": -2.4825122356414795,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2767-2843:c88800-89800:97b61b952f5c",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2767,
+      "line_end": 2843,
+      "char_start": 88800,
+      "char_end": 89800,
+      "text_sha256": "97b61b952f5c1c14c87b91334a3c8962619123cdca358161597a27a10f221df9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "bm25": 12
+      },
+      "source_ranks": {
+        "bm25": 12
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 12
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.013888888888888888
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.954660072787755
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.954660072787755,
+          "raw_bm25": -10.954660072787755
+        }
+      },
+      "best_channel_rank": 12,
+      "original_rank": 18,
+      "rerank_score": -2.5162301063537598,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2525-2595:c83200-84200:604c99ccb228",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2525,
+      "line_end": 2595,
+      "char_start": 83200,
+      "char_end": 84200,
+      "text_sha256": "604c99ccb2280e434d80729994f1a43f7ea62c933dc162b7e5d2c0a955553392",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "bm25": 9
+      },
+      "source_ranks": {
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.337604513305482
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.337604513305482,
+          "raw_bm25": -11.337604513305482
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 15,
+      "rerank_score": -2.8010613918304443,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 380,
+      "line_end": 400,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "e7e210c0230eccd40cfd50b9574a734355c0c59f9c18bf1cb2c2df60108788d0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.027884615384615386,
+      "fusion_score": 0.027884615384615386,
+      "ranks": {
+        "dense": 5,
+        "bm25": 20
+      },
+      "source_ranks": {
+        "dense": 5,
+        "bm25": 20
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": 20
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0125
+      },
+      "channel_raw_scores": {
+        "dense": 0.6047617197036743,
+        "bm25": 9.485996365425006
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.485996365425006,
+          "raw_bm25": -9.485996365425006
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 9,
+      "rerank_score": -2.8627665042877197,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l27-44:c800-1800:9c7055f00622",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 27,
+      "line_end": 44,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "9c7055f006222c6694acb27820464e48e2730eb173042dea20b805e976220882",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.026856524873828405,
+      "fusion_score": 0.026856524873828405,
+      "ranks": {
+        "dense": 16,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 16,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5650883913040161,
+        "bm25": 10.750458950994641
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.750458950994641,
+          "raw_bm25": -10.750458950994641
+        }
+      },
+      "best_channel_rank": 13,
+      "original_rank": 10,
+      "rerank_score": -2.921468734741211,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:5-results:l484-560:c18400-19400:e2b8117ab1a6",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "5 RESULTS",
+      "section_heading_line": 475,
+      "line_start": 484,
+      "line_end": 560,
+      "char_start": 18400,
+      "char_end": 19400,
+      "text_sha256": "e2b8117ab1a61e1cb92e8250d8ecb8b0906737d52fb0f6d61b1a55dfe8508a64",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.90930208269636
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.90930208269636,
+          "raw_bm25": -12.90930208269636
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 11,
+      "rerank_score": -2.9287092685699463,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4866-4893:c146400-147400:db6df6c0bf49",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4866,
+      "line_end": 4893,
+      "char_start": 146400,
+      "char_end": 147400,
+      "text_sha256": "db6df6c0bf49d30b3c88d72e64c34fab652e9cd2c28ebcc0109e7332311d9e02",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.013513513513513514,
+      "fusion_score": 0.013513513513513514,
+      "ranks": {
+        "dense": 14
+      },
+      "source_ranks": {
+        "dense": 14
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5737922191619873,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 14,
+      "original_rank": 20,
+      "rerank_score": -3.0115904808044434,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4297-4323:c128000-129000:5f9b25e00e32",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4297,
+      "line_end": 4323,
+      "char_start": 128000,
+      "char_end": 129000,
+      "text_sha256": "5f9b25e00e32f16022aeb17784053b54b3ffc2fc62cdc5b421b3df4231828a2a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.40728861365697
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.40728861365697,
+          "raw_bm25": -11.40728861365697
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 14,
+      "rerank_score": -3.1876983642578125,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1066,
+      "line_end": 1086,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "2badde6e0905146886d6ac60527b7c9eeb54b9393de307bdc98d938192733ac1",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.0136986301369863,
+      "fusion_score": 0.0136986301369863,
+      "ranks": {
+        "dense": 13
+      },
+      "source_ranks": {
+        "dense": 13
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5784049034118652,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 13,
+      "original_rank": 19,
+      "rerank_score": -3.524994373321533,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l4411-4436:c132000-133000:8a161a5abe71",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 4411,
+      "line_end": 4436,
+      "char_start": 132000,
+      "char_end": 133000,
+      "text_sha256": "8a161a5abe715bbe23619f461ceff3b91bee6812d6a9fddfcac3b9a1bd17c6a9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 11.302654785916323
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.302654785916323,
+          "raw_bm25": -11.302654785916323
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 17,
+      "rerank_score": -3.868673086166382,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l336-351:c12800-13800:64d79669bccd",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 336,
+      "line_end": 351,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "64d79669bccdbf3cfc60d133cf72bd0f52ac8e04e8e708b3d4a12f5b48426d3b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.601669430732727,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": 3.4262137413024902,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1092,
+      "line_end": 1106,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6610389351844788,
+        "bm25": 13.51100170074633
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.51100170074633,
+          "raw_bm25": -13.51100170074633
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 0.4898955523967743,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2664,
+      "line_end": 2684,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "a0786c32603a95c583331da2c0baf0965a961f09fa8980556441262112a40603",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.6273782253265381,
+        "bm25": 11.133049906558096
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.133049906558096,
+          "raw_bm25": -11.133049906558096
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": -0.29077017307281494,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.660220205783844,
+        "bm25": 13.293049449036015
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.293049449036015,
+          "raw_bm25": -13.293049449036015
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": -0.7074127793312073,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:3-swe-llama-fine-tuning-codellama-for-swe-bench:l291-339:c12000-13000:d8e137958ac9",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "3 SWE-LLAMA: FINE-TUNING CODELLAMA FOR SWE-BENCH",
+      "section_heading_line": 254,
+      "line_start": 291,
+      "line_end": 339,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "d8e137958ac921fbd85be65992ea8418443fa6d3049a03f163aa2ca9abe6e087",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954971313476562,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 16,
+      "rerank_score": -1.1049609184265137,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l336-351:c12800-13800:64d79669bccd",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 336,
+      "line_end": 351,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "64d79669bccdbf3cfc60d133cf72bd0f52ac8e04e8e708b3d4a12f5b48426d3b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.601669430732727,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 12,
+      "rerank_score": 3.4262137413024902,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1092,
+      "line_end": 1106,
+      "char_start": 36800,
+      "char_end": 37800,
+      "text_sha256": "baaa52df1ab3484bda6dd9d35e7e0c52787db370b4e6f9cd905c57c5b14b536c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.6610389351844788,
+        "bm25": 13.51100170074633
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.51100170074633,
+          "raw_bm25": -13.51100170074633
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 0.4898955523967743,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Appendix",
+      "section_heading_line": 1469,
+      "line_start": 2664,
+      "line_end": 2684,
+      "char_start": 86400,
+      "char_end": 87400,
+      "text_sha256": "a0786c32603a95c583331da2c0baf0965a961f09fa8980556441262112a40603",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.029957522915269395,
+      "fusion_score": 0.029957522915269395,
+      "ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "source_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": 11
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.014084507042253521
+      },
+      "channel_raw_scores": {
+        "dense": 0.6273782253265381,
+        "bm25": 11.133049906558096
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 11.133049906558096,
+          "raw_bm25": -11.133049906558096
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 5,
+      "rerank_score": -0.29077017307281494,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "8 ETHICS STATEMENT",
+      "section_heading_line": 1081,
+      "line_start": 1084,
+      "line_end": 1094,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c9b2afd967149bfee5f4fb0173834349005556f38c5d98412f5b6c1f573a48c8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.03225806451612903,
+      "fusion_score": 0.03225806451612903,
+      "ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": 0.660220205783844,
+        "bm25": 13.293049449036015
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 13.293049449036015,
+          "raw_bm25": -13.293049449036015
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": -0.7074127793312073,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:3-swe-llama-fine-tuning-codellama-for-swe-bench:l291-339:c12000-13000:d8e137958ac9",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "3 SWE-LLAMA: FINE-TUNING CODELLAMA FOR SWE-BENCH",
+      "section_heading_line": 254,
+      "line_start": 291,
+      "line_end": 339,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "d8e137958ac921fbd85be65992ea8418443fa6d3049a03f163aa2ca9abe6e087",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5954971313476562,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 16,
+      "rerank_score": -1.1049609184265137,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.0728,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+      "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "swebench:unknown:l132-150:c4800-5800:4c8298268193",
+      "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+      "swebench:unknown:l251-304:c11200-12200:8a6f133e7f1a",
+      "swebench:5-results:l655-685:c22400-23400:8ab602c945e3",
+      "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+      "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "swebench:unknown:l27-44:c800-1800:9c7055f00622",
+      "swebench:5-results:l484-560:c18400-19400:e2b8117ab1a6",
+      "swebench:unknown:l336-351:c12800-13800:64d79669bccd",
+      "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "swebench:appendix:l4297-4323:c128000-129000:5f9b25e00e32",
+      "swebench:appendix:l2525-2595:c83200-84200:604c99ccb228",
+      "swebench:3-swe-llama-fine-tuning-codellama-for-swe-bench:l291-339:c12000-13000:d8e137958ac9",
+      "swebench:appendix:l4411-4436:c132000-133000:8a161a5abe71",
+      "swebench:appendix:l2767-2843:c88800-89800:97b61b952f5c",
+      "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "swebench:appendix:l4866-4893:c146400-147400:db6df6c0bf49"
+    ],
+    "reranked_candidate_ids": [
+      "swebench:unknown:l336-351:c12800-13800:64d79669bccd",
+      "swebench:unknown:l1092-1106:c36800-37800:baaa52df1ab3",
+      "swebench:appendix:l2664-2684:c86400-87400:a0786c32603a",
+      "swebench:8-ethics-statement:l1084-1094:c36000-37000:c9b2afd96714",
+      "swebench:3-swe-llama-fine-tuning-codellama-for-swe-bench:l291-339:c12000-13000:d8e137958ac9",
+      "swebench:5-results:l655-685:c22400-23400:8ab602c945e3",
+      "swebench:9-reproducibility-statement:l1104-1114:c37600-38600:a1620f4d6065",
+      "swebench:unknown:l251-304:c11200-12200:8a6f133e7f1a",
+      "swebench:1-introduction:l120-134:c4000-5000:dbac21275071",
+      "swebench:unknown:l132-150:c4800-5800:4c8298268193",
+      "swebench:unknown:l241-257:c10400-11400:80601f5c2eac",
+      "swebench:appendix:l2767-2843:c88800-89800:97b61b952f5c",
+      "swebench:appendix:l2525-2595:c83200-84200:604c99ccb228",
+      "sweagent:unknown:l380-400:c16000-17000:e7e210c0230e",
+      "swebench:unknown:l27-44:c800-1800:9c7055f00622",
+      "swebench:5-results:l484-560:c18400-19400:e2b8117ab1a6",
+      "swebench:appendix:l4866-4893:c146400-147400:db6df6c0bf49",
+      "swebench:appendix:l4297-4323:c128000-129000:5f9b25e00e32",
+      "swebench:unknown:l1066-1086:c35200-36200:2badde6e0905",
+      "swebench:appendix:l4411-4436:c132000-133000:8a161a5abe71"
+    ],
+    "candidate_snapshot_sha256": "ab683a85d8f31739c516e31185b0ce12535477cf0b794879f45273d3737a4b8a"
+  }
+}

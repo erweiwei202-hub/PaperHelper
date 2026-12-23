@@ -64,7 +64,7 @@ class FakeModel:
     def complete_json(
         self, messages: list[dict[str, Any]], *, stage: str
     ) -> Any:
-        from myagent.chat.client import ModelResult
+        from myagent.client import ModelResult
 
         self.calls.append({"stage": stage, "messages": copy.deepcopy(messages)})
         response = self.responses[stage]
@@ -562,7 +562,7 @@ def test_chat_locates_invalid_candidate_chunk_id_to_generate_stage() -> None:
 
 def test_chat_reports_generate_schema_and_model_failures_at_generate_stage() -> None:
     from myagent.chat import run_chat_turn
-    from myagent.chat.client import ModelResult, unknown_usage
+    from myagent.client import ModelResult, unknown_usage
 
     hit = evidence_hit(1)
     schema_model = FakeModel(
@@ -619,7 +619,7 @@ def test_chat_reports_generate_schema_and_model_failures_at_generate_stage() -> 
 
 def test_chat_reports_nlu_timeout_and_retrieve_stale_index_at_their_stages() -> None:
     from myagent.chat import run_chat_turn
-    from myagent.chat.client import ModelResult, unknown_usage
+    from myagent.client import ModelResult, unknown_usage
 
     timeout_model = FakeModel(
         {

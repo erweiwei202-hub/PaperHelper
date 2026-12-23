@@ -1,0 +1,4343 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p1-hybrid-rerank-e50ec8cbed7c",
+  "run_version": "e50ec8cbed7c1cf9cad3b2f5373709ceaa8310fe048dadddb9a0ac215a783468",
+  "protocol": "P1",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-017",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-017.json",
+  "query": "那个用语言反馈而非权重更新改进后续尝试的框架 的核心贡献是什么？",
+  "query_source": "standalone_query",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "5 Related work",
+      "section_heading_line": 730,
+      "line_start": 742,
+      "line_end": 754,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "8fc75c54eb0434c8b7467efd52b656bacdb78b79580f39e9129675fcacc66f6f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5434192419052124,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1730,
+      "line_end": 1771,
+      "char_start": 68800,
+      "char_end": 69800,
+      "text_sha256": "83d59bda57cbe88ea315dc95d451b4c422285dcceceb3c57f23911c191ac4c30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5416395664215088,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "osworld:references:l5208-5220:c170400-171400:abcbffceb3c2",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 5208,
+      "line_end": 5220,
+      "char_start": 170400,
+      "char_end": 171400,
+      "text_sha256": "abcbffceb3c2ceb6bbe52c4d6490d06a1b0b89b07d4d79a58f0571a5ae88cd33",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5319049954414368,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l150-166:c5600-6600:7b923eb921b1",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 150,
+      "line_end": 166,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "7b923eb921b19b2e6001bd51b50923a7254b0c69472240b6e32872f3ac91bbee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.529241681098938,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:appendix:l1728-1802:c60800-61800:e7ffc875d1f9",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "Appendix",
+      "section_heading_line": 1535,
+      "line_start": 1728,
+      "line_end": 1802,
+      "char_start": 60800,
+      "char_end": 61800,
+      "text_sha256": "e7ffc875d1f9b7111e8cd5c97915c98f28c1a0dfb9615c65731dcd4f660bc6ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5281607508659363,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l994-1009:c29600-30600:f532fa9f3af2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 994,
+      "line_end": 1009,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "f532fa9f3af287a03e48057f20bf74cabb7dc3d0d167b47d313b3bf89d1b6aeb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5257312059402466,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 39,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5225546956062317,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:5-related-work:l732-744:c31200-32200:891e45887e92",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "5 Related work",
+      "section_heading_line": 730,
+      "line_start": 732,
+      "line_end": 744,
+      "char_start": 31200,
+      "char_end": 32200,
+      "text_sha256": "891e45887e929e15e423d51050d37bda0722240bf1c735ebf7adc9f735d74021",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5224379301071167,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:unknown:l39-54:c2400-3400:8aa4dc380324",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 39,
+      "line_end": 54,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "8aa4dc380324789ab0029d4d9f29ea8ea7add689578115dd5e74863192c57c3e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5214813947677612,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "anytool:5-2-main-results:l832-851:c28000-29000:363a19079162",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 832,
+      "line_end": 851,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "363a190791628a6df6bf7930431f54e4be5b6ac3ec0fa468e2e2d4eaabd1d7df",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5186706781387329,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:1-introduction:l93-105:c4800-5800:583c94c0c405",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "1 Introduction",
+      "section_heading_line": 37,
+      "line_start": 93,
+      "line_end": 105,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "583c94c0c405fd340397e5a7f59139b30a7c413db233f97a72645f50226ff038",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5174363255500793,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1229-1278:c55200-56200:720f9c4d5b5a",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1229,
+      "line_end": 1278,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "720f9c4d5b5ace7cd1527cba4a1734484db5c7ce6c40195ce34b99aeee7abd34",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5167670249938965,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l829-853:c37600-38600:7c7e5821d784",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 829,
+      "line_end": 853,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "7c7e5821d784c6c8b0239063b6bbccb9cf425cca858caebf0850b19a81d4d6af",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.0136986301369863,
+      "fusion_score": 0.0136986301369863,
+      "ranks": {
+        "dense": 13
+      },
+      "source_ranks": {
+        "dense": 13
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5165550112724304,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 13
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:3-1-instantiating-self-refine:l306-334:c12800-13800:6712dfdfcdde",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "3.1 Instantiating SELF-REFINE",
+      "section_heading_line": 301,
+      "line_start": 306,
+      "line_end": 334,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "6712dfdfcdde147abbdd96cccb835ca8ecbe8cd18111e6db44325e6f8510a04a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.013513513513513514,
+      "fusion_score": 0.013513513513513514,
+      "ranks": {
+        "dense": 14
+      },
+      "source_ranks": {
+        "dense": 14
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5155048370361328,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l957-980:c34400-35400:cd83272e03e8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 957,
+      "line_end": 980,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "cd83272e03e835e2f35312db3ae31f99e4e2bd762c2aaa38e14e8b7a41a37b6c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.013333333333333334,
+      "fusion_score": 0.013333333333333334,
+      "ranks": {
+        "dense": 15
+      },
+      "source_ranks": {
+        "dense": 15
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5149437189102173,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 15
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l1812-1831:c61600-62600:171470604452",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 1812,
+      "line_end": 1831,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "1714706044521483bf87c1aca1b817e65565bb25036f1f536bae877d3597bffa",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.013157894736842105,
+      "fusion_score": 0.013157894736842105,
+      "ranks": {
+        "dense": 16
+      },
+      "source_ranks": {
+        "dense": 16
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.514187753200531,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 16
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:1-introduction:l103-115:c4000-5000:0c25fe0287ce",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 44,
+      "line_start": 103,
+      "line_end": 115,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "0c25fe0287ce8a92eb56270ce882e5b4f5faef53cca2d626f85872db0e791a69",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.012987012987012988,
+      "fusion_score": 0.012987012987012988,
+      "ranks": {
+        "dense": 17
+      },
+      "source_ranks": {
+        "dense": 17
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5130798816680908,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 17
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l312-328:c12800-13800:10ddfbbe268a",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 312,
+      "line_end": 328,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "10ddfbbe268a2e3bf3e8f4e6e546fc6fe88991ebad13f7c60bf4dc3a37bf5e3f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.01282051282051282,
+      "fusion_score": 0.01282051282051282,
+      "ranks": {
+        "dense": 18
+      },
+      "source_ranks": {
+        "dense": 18
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5130207538604736,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 18
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:references:l1412-1436:c54400-55400:6e45b8c1778d",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "References",
+      "section_heading_line": 1119,
+      "line_start": 1412,
+      "line_end": 1436,
+      "char_start": 54400,
+      "char_end": 55400,
+      "text_sha256": "6e45b8c1778d125169af00adf9996ac7a5974e10a887fadce801962390e636c9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.012658227848101266,
+      "fusion_score": 0.012658227848101266,
+      "ranks": {
+        "dense": 19
+      },
+      "source_ranks": {
+        "dense": 19
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5128451585769653,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 19
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:unknown:l1520-1547:c49600-50600:9f09b021320c",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1520,
+      "line_end": 1547,
+      "char_start": 49600,
+      "char_end": 50600,
+      "text_sha256": "9f09b021320c5284e83644251f19ba941cd476ebf4b7c47d69bfb8761f122e36",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.0125,
+      "fusion_score": 0.0125,
+      "ranks": {
+        "dense": 20
+      },
+      "source_ranks": {
+        "dense": 20
+      },
+      "channel_ranks": {
+        "dense": 20,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.0125,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5128222107887268,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 20
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "5 Related work",
+      "section_heading_line": 730,
+      "line_start": 742,
+      "line_end": 754,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "8fc75c54eb0434c8b7467efd52b656bacdb78b79580f39e9129675fcacc66f6f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5434192419052124,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1730,
+      "line_end": 1771,
+      "char_start": 68800,
+      "char_end": 69800,
+      "text_sha256": "83d59bda57cbe88ea315dc95d451b4c422285dcceceb3c57f23911c191ac4c30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5416395664215088,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "osworld:references:l5208-5220:c170400-171400:abcbffceb3c2",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 5208,
+      "line_end": 5220,
+      "char_start": 170400,
+      "char_end": 171400,
+      "text_sha256": "abcbffceb3c2ceb6bbe52c4d6490d06a1b0b89b07d4d79a58f0571a5ae88cd33",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5319049954414368,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l150-166:c5600-6600:7b923eb921b1",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 150,
+      "line_end": 166,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "7b923eb921b19b2e6001bd51b50923a7254b0c69472240b6e32872f3ac91bbee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.529241681098938,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:appendix:l1728-1802:c60800-61800:e7ffc875d1f9",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "Appendix",
+      "section_heading_line": 1535,
+      "line_start": 1728,
+      "line_end": 1802,
+      "char_start": 60800,
+      "char_end": 61800,
+      "text_sha256": "e7ffc875d1f9b7111e8cd5c97915c98f28c1a0dfb9615c65731dcd4f660bc6ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5281607508659363,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "5 Related work",
+        "section_heading_line": 730,
+        "line_start": 742,
+        "line_end": 754,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "8fc75c54eb0434c8b7467efd52b656bacdb78b79580f39e9129675fcacc66f6f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5434192419052124,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1730,
+        "line_end": 1771,
+        "char_start": 68800,
+        "char_end": 69800,
+        "text_sha256": "83d59bda57cbe88ea315dc95d451b4c422285dcceceb3c57f23911c191ac4c30",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5416395664215088,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l5208-5220:c170400-171400:abcbffceb3c2",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 5208,
+        "line_end": 5220,
+        "char_start": 170400,
+        "char_end": 171400,
+        "text_sha256": "abcbffceb3c2ceb6bbe52c4d6490d06a1b0b89b07d4d79a58f0571a5ae88cd33",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5319049954414368,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l150-166:c5600-6600:7b923eb921b1",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 150,
+        "line_end": 166,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "7b923eb921b19b2e6001bd51b50923a7254b0c69472240b6e32872f3ac91bbee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.529241681098938,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:appendix:l1728-1802:c60800-61800:e7ffc875d1f9",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Appendix",
+        "section_heading_line": 1535,
+        "line_start": 1728,
+        "line_end": 1802,
+        "char_start": 60800,
+        "char_end": 61800,
+        "text_sha256": "e7ffc875d1f9b7111e8cd5c97915c98f28c1a0dfb9615c65731dcd4f660bc6ef",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5281607508659363,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l994-1009:c29600-30600:f532fa9f3af2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 994,
+        "line_end": 1009,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "f532fa9f3af287a03e48057f20bf74cabb7dc3d0d167b47d313b3bf89d1b6aeb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5257312059402466,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 24,
+        "line_end": 39,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5225546956062317,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:5-related-work:l732-744:c31200-32200:891e45887e92",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "5 Related work",
+        "section_heading_line": 730,
+        "line_start": 732,
+        "line_end": 744,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "891e45887e929e15e423d51050d37bda0722240bf1c735ebf7adc9f735d74021",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5224379301071167,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:unknown:l39-54:c2400-3400:8aa4dc380324",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 39,
+        "line_end": 54,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "8aa4dc380324789ab0029d4d9f29ea8ea7add689578115dd5e74863192c57c3e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5214813947677612,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l832-851:c28000-29000:363a19079162",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 832,
+        "line_end": 851,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "363a190791628a6df6bf7930431f54e4be5b6ac3ec0fa468e2e2d4eaabd1d7df",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5186706781387329,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:1-introduction:l93-105:c4800-5800:583c94c0c405",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "1 Introduction",
+        "section_heading_line": 37,
+        "line_start": 93,
+        "line_end": 105,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "583c94c0c405fd340397e5a7f59139b30a7c413db233f97a72645f50226ff038",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5174363255500793,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1229-1278:c55200-56200:720f9c4d5b5a",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1229,
+        "line_end": 1278,
+        "char_start": 55200,
+        "char_end": 56200,
+        "text_sha256": "720f9c4d5b5ace7cd1527cba4a1734484db5c7ce6c40195ce34b99aeee7abd34",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5167670249938965,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l829-853:c37600-38600:7c7e5821d784",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 829,
+        "line_end": 853,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "7c7e5821d784c6c8b0239063b6bbccb9cf425cca858caebf0850b19a81d4d6af",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5165550112724304,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:3-1-instantiating-self-refine:l306-334:c12800-13800:6712dfdfcdde",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "3.1 Instantiating SELF-REFINE",
+        "section_heading_line": 301,
+        "line_start": 306,
+        "line_end": 334,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "6712dfdfcdde147abbdd96cccb835ca8ecbe8cd18111e6db44325e6f8510a04a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5155048370361328,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l957-980:c34400-35400:cd83272e03e8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 957,
+        "line_end": 980,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "cd83272e03e835e2f35312db3ae31f99e4e2bd762c2aaa38e14e8b7a41a37b6c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5149437189102173,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l1812-1831:c61600-62600:171470604452",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 1812,
+        "line_end": 1831,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "1714706044521483bf87c1aca1b817e65565bb25036f1f536bae877d3597bffa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.514187753200531,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:1-introduction:l103-115:c4000-5000:0c25fe0287ce",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 103,
+        "line_end": 115,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "0c25fe0287ce8a92eb56270ce882e5b4f5faef53cca2d626f85872db0e791a69",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5130798816680908,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l312-328:c12800-13800:10ddfbbe268a",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 312,
+        "line_end": 328,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "10ddfbbe268a2e3bf3e8f4e6e546fc6fe88991ebad13f7c60bf4dc3a37bf5e3f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5130207538604736,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:references:l1412-1436:c54400-55400:6e45b8c1778d",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "References",
+        "section_heading_line": 1119,
+        "line_start": 1412,
+        "line_end": 1436,
+        "char_start": 54400,
+        "char_end": 55400,
+        "text_sha256": "6e45b8c1778d125169af00adf9996ac7a5974e10a887fadce801962390e636c9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5128451585769653,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:unknown:l1520-1547:c49600-50600:9f09b021320c",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1520,
+        "line_end": 1547,
+        "char_start": 49600,
+        "char_end": 50600,
+        "text_sha256": "9f09b021320c5284e83644251f19ba941cd476ebf4b7c47d69bfb8761f122e36",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5128222107887268,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "5 Related work",
+        "section_heading_line": 730,
+        "line_start": 742,
+        "line_end": 754,
+        "char_start": 32000,
+        "char_end": 33000,
+        "text_sha256": "8fc75c54eb0434c8b7467efd52b656bacdb78b79580f39e9129675fcacc66f6f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.01639344262295082,
+        "fusion_score": 0.01639344262295082,
+        "ranks": {
+          "dense": 1
+        },
+        "source_ranks": {
+          "dense": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5434192419052124,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1730,
+        "line_end": 1771,
+        "char_start": 68800,
+        "char_end": 69800,
+        "text_sha256": "83d59bda57cbe88ea315dc95d451b4c422285dcceceb3c57f23911c191ac4c30",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "dense": 2
+        },
+        "source_ranks": {
+          "dense": 2
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5416395664215088,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "osworld:references:l5208-5220:c170400-171400:abcbffceb3c2",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 5208,
+        "line_end": 5220,
+        "char_start": 170400,
+        "char_end": 171400,
+        "text_sha256": "abcbffceb3c2ceb6bbe52c4d6490d06a1b0b89b07d4d79a58f0571a5ae88cd33",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5319049954414368,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l150-166:c5600-6600:7b923eb921b1",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 150,
+        "line_end": 166,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "7b923eb921b19b2e6001bd51b50923a7254b0c69472240b6e32872f3ac91bbee",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.529241681098938,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:appendix:l1728-1802:c60800-61800:e7ffc875d1f9",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Appendix",
+        "section_heading_line": 1535,
+        "line_start": 1728,
+        "line_end": 1802,
+        "char_start": 60800,
+        "char_end": 61800,
+        "text_sha256": "e7ffc875d1f9b7111e8cd5c97915c98f28c1a0dfb9615c65731dcd4f660bc6ef",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5281607508659363,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "swebench:unknown:l994-1009:c29600-30600:f532fa9f3af2",
+        "paper_id": "swebench",
+        "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 994,
+        "line_end": 1009,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "f532fa9f3af287a03e48057f20bf74cabb7dc3d0d167b47d313b3bf89d1b6aeb",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/swebench.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5257312059402466,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 24,
+        "line_end": 39,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5225546956062317,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:5-related-work:l732-744:c31200-32200:891e45887e92",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "5 Related work",
+        "section_heading_line": 730,
+        "line_start": 732,
+        "line_end": 744,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "891e45887e929e15e423d51050d37bda0722240bf1c735ebf7adc9f735d74021",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5224379301071167,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:unknown:l39-54:c2400-3400:8aa4dc380324",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 39,
+        "line_end": 54,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "8aa4dc380324789ab0029d4d9f29ea8ea7add689578115dd5e74863192c57c3e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.014492753623188406,
+        "fusion_score": 0.014492753623188406,
+        "ranks": {
+          "dense": 9
+        },
+        "source_ranks": {
+          "dense": 9
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5214813947677612,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l832-851:c28000-29000:363a19079162",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 832,
+        "line_end": 851,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "363a190791628a6df6bf7930431f54e4be5b6ac3ec0fa468e2e2d4eaabd1d7df",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5186706781387329,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:1-introduction:l93-105:c4800-5800:583c94c0c405",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "1 Introduction",
+        "section_heading_line": 37,
+        "line_start": 93,
+        "line_end": 105,
+        "char_start": 4800,
+        "char_end": 5800,
+        "text_sha256": "583c94c0c405fd340397e5a7f59139b30a7c413db233f97a72645f50226ff038",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5174363255500793,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l1229-1278:c55200-56200:720f9c4d5b5a",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 1229,
+        "line_end": 1278,
+        "char_start": 55200,
+        "char_end": 56200,
+        "text_sha256": "720f9c4d5b5ace7cd1527cba4a1734484db5c7ce6c40195ce34b99aeee7abd34",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5167670249938965,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:references:l829-853:c37600-38600:7c7e5821d784",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "References",
+        "section_heading_line": 825,
+        "line_start": 829,
+        "line_end": 853,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "7c7e5821d784c6c8b0239063b6bbccb9cf425cca858caebf0850b19a81d4d6af",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.0136986301369863,
+        "fusion_score": 0.0136986301369863,
+        "ranks": {
+          "dense": 13
+        },
+        "source_ranks": {
+          "dense": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5165550112724304,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "selfrefine:3-1-instantiating-self-refine:l306-334:c12800-13800:6712dfdfcdde",
+        "paper_id": "selfrefine",
+        "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+        "section": "3.1 Instantiating SELF-REFINE",
+        "section_heading_line": 301,
+        "line_start": 306,
+        "line_end": 334,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "6712dfdfcdde147abbdd96cccb835ca8ecbe8cd18111e6db44325e6f8510a04a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrefine.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "dense": 14
+        },
+        "source_ranks": {
+          "dense": 14
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5155048370361328,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "reflexion:unknown:l957-980:c34400-35400:cd83272e03e8",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 957,
+        "line_end": 980,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "cd83272e03e835e2f35312db3ae31f99e4e2bd762c2aaa38e14e8b7a41a37b6c",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5149437189102173,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "longmemeval:references:l1812-1831:c61600-62600:171470604452",
+        "paper_id": "longmemeval",
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section": "References",
+        "section_heading_line": 1465,
+        "line_start": 1812,
+        "line_end": 1831,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "1714706044521483bf87c1aca1b817e65565bb25036f1f536bae877d3597bffa",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/longmemeval.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.514187753200531,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:1-introduction:l103-115:c4000-5000:0c25fe0287ce",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 103,
+        "line_end": 115,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "0c25fe0287ce8a92eb56270ce882e5b4f5faef53cca2d626f85872db0e791a69",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5130798816680908,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l312-328:c12800-13800:10ddfbbe268a",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 312,
+        "line_end": 328,
+        "char_start": 12800,
+        "char_end": 13800,
+        "text_sha256": "10ddfbbe268a2e3bf3e8f4e6e546fc6fe88991ebad13f7c60bf4dc3a37bf5e3f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5130207538604736,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "selfrag:references:l1412-1436:c54400-55400:6e45b8c1778d",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "References",
+        "section_heading_line": 1119,
+        "line_start": 1412,
+        "line_end": 1436,
+        "char_start": 54400,
+        "char_end": 55400,
+        "text_sha256": "6e45b8c1778d125169af00adf9996ac7a5974e10a887fadce801962390e636c9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "dense": 19
+        },
+        "source_ranks": {
+          "dense": 19
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5128451585769653,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:unknown:l1520-1547:c49600-50600:9f09b021320c",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1520,
+        "line_end": 1547,
+        "char_start": 49600,
+        "char_end": 50600,
+        "text_sha256": "9f09b021320c5284e83644251f19ba941cd476ebf4b7c47d69bfb8761f122e36",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5128222107887268,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 0,
+        "unique": 0,
+        "used": 0
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 167.151
+    },
+    "bm25": {
+      "status": "completed_empty",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 0,
+      "elapsed_ms": 637.8664
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "那个用语言反馈而非权重更新改进后续尝试的框架",
+      "的核心贡献是什么"
+    ],
+    "fts_query": "\"那个用语言反馈而非权重更新改进后续尝试的框架\" OR \"的核心贡献是什么\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.1584999990882352,
+    "query_encode_ms": 163.14240000065183,
+    "dense_search_ms": 3.5982999979751185,
+    "total_query_ms": 805.0691,
+    "bm25_search_ms": 637.8664,
+    "fusion_ms": 0.2309,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.1555
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 8752.803899995342,
+    "index_load_ms": 210.83570000337204,
+    "model_load_ms": 14029.778000003716,
+    "total_load_ms": 22997.941600006016
+  },
+  "elapsed_ms": 806.9728,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p1-hybrid-bafbca11bc00",
+  "source_run_version": "bafbca11bc00c4bd3e2c799b890953fbbe47187559575080f5f7ccacbb10b751",
+  "source_result_sha256": "a9d912dbdc8c8b09fd172b04bde536c7f2709aad848c0ddee3bf1889833b3363",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1229-1278:c55200-56200:720f9c4d5b5a",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1229,
+      "line_end": 1278,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "720f9c4d5b5ace7cd1527cba4a1734484db5c7ce6c40195ce34b99aeee7abd34",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5167670249938965,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12,
+      "original_rank": 12,
+      "rerank_score": -1.851123571395874,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:3-1-instantiating-self-refine:l306-334:c12800-13800:6712dfdfcdde",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "3.1 Instantiating SELF-REFINE",
+      "section_heading_line": 301,
+      "line_start": 306,
+      "line_end": 334,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "6712dfdfcdde147abbdd96cccb835ca8ecbe8cd18111e6db44325e6f8510a04a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.013513513513513514,
+      "fusion_score": 0.013513513513513514,
+      "ranks": {
+        "dense": 14
+      },
+      "source_ranks": {
+        "dense": 14
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5155048370361328,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 14,
+      "original_rank": 14,
+      "rerank_score": -3.8332600593566895,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:1-introduction:l93-105:c4800-5800:583c94c0c405",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "1 Introduction",
+      "section_heading_line": 37,
+      "line_start": 93,
+      "line_end": 105,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "583c94c0c405fd340397e5a7f59139b30a7c413db233f97a72645f50226ff038",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5174363255500793,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11,
+      "original_rank": 11,
+      "rerank_score": -4.338405132293701,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1730,
+      "line_end": 1771,
+      "char_start": 68800,
+      "char_end": 69800,
+      "text_sha256": "83d59bda57cbe88ea315dc95d451b4c422285dcceceb3c57f23911c191ac4c30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5416395664215088,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": -4.691256999969482,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "5 Related work",
+      "section_heading_line": 730,
+      "line_start": 742,
+      "line_end": 754,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "8fc75c54eb0434c8b7467efd52b656bacdb78b79580f39e9129675fcacc66f6f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5434192419052124,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -4.778014659881592,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "selfrag:references:l1412-1436:c54400-55400:6e45b8c1778d",
+      "paper_id": "selfrag",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "section": "References",
+      "section_heading_line": 1119,
+      "line_start": 1412,
+      "line_end": 1436,
+      "char_start": 54400,
+      "char_end": 55400,
+      "text_sha256": "6e45b8c1778d125169af00adf9996ac7a5974e10a887fadce801962390e636c9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrag.txt",
+      "score": 0.012658227848101266,
+      "fusion_score": 0.012658227848101266,
+      "ranks": {
+        "dense": 19
+      },
+      "source_ranks": {
+        "dense": 19
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5128451585769653,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 19,
+      "original_rank": 19,
+      "rerank_score": -5.174306392669678,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l829-853:c37600-38600:7c7e5821d784",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 829,
+      "line_end": 853,
+      "char_start": 37600,
+      "char_end": 38600,
+      "text_sha256": "7c7e5821d784c6c8b0239063b6bbccb9cf425cca858caebf0850b19a81d4d6af",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.0136986301369863,
+      "fusion_score": 0.0136986301369863,
+      "ranks": {
+        "dense": 13
+      },
+      "source_ranks": {
+        "dense": 13
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5165550112724304,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 13,
+      "original_rank": 13,
+      "rerank_score": -5.191515922546387,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:5-related-work:l732-744:c31200-32200:891e45887e92",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "5 Related work",
+      "section_heading_line": 730,
+      "line_start": 732,
+      "line_end": 744,
+      "char_start": 31200,
+      "char_end": 32200,
+      "text_sha256": "891e45887e929e15e423d51050d37bda0722240bf1c735ebf7adc9f735d74021",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5224379301071167,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 8,
+      "rerank_score": -5.3556227684021,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 39,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5225546956062317,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 7,
+      "rerank_score": -5.412546634674072,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "osworld:references:l5208-5220:c170400-171400:abcbffceb3c2",
+      "paper_id": "osworld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "section": "References",
+      "section_heading_line": 1332,
+      "line_start": 5208,
+      "line_end": 5220,
+      "char_start": 170400,
+      "char_end": 171400,
+      "text_sha256": "abcbffceb3c2ceb6bbe52c4d6490d06a1b0b89b07d4d79a58f0571a5ae88cd33",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/osworld.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5319049954414368,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 3,
+      "rerank_score": -6.1450042724609375,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l312-328:c12800-13800:10ddfbbe268a",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 312,
+      "line_end": 328,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "10ddfbbe268a2e3bf3e8f4e6e546fc6fe88991ebad13f7c60bf4dc3a37bf5e3f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.01282051282051282,
+      "fusion_score": 0.01282051282051282,
+      "ranks": {
+        "dense": 18
+      },
+      "source_ranks": {
+        "dense": 18
+      },
+      "channel_ranks": {
+        "dense": 18,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01282051282051282,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5130207538604736,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 18,
+      "original_rank": 18,
+      "rerank_score": -6.663242340087891,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "reflexion:unknown:l957-980:c34400-35400:cd83272e03e8",
+      "paper_id": "reflexion",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 957,
+      "line_end": 980,
+      "char_start": 34400,
+      "char_end": 35400,
+      "text_sha256": "cd83272e03e835e2f35312db3ae31f99e4e2bd762c2aaa38e14e8b7a41a37b6c",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/reflexion.txt",
+      "score": 0.013333333333333334,
+      "fusion_score": 0.013333333333333334,
+      "ranks": {
+        "dense": 15
+      },
+      "source_ranks": {
+        "dense": 15
+      },
+      "channel_ranks": {
+        "dense": 15,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013333333333333334,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5149437189102173,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 15,
+      "original_rank": 15,
+      "rerank_score": -6.852995872497559,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "swebench:unknown:l994-1009:c29600-30600:f532fa9f3af2",
+      "paper_id": "swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 994,
+      "line_end": 1009,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "f532fa9f3af287a03e48057f20bf74cabb7dc3d0d167b47d313b3bf89d1b6aeb",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/swebench.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5257312059402466,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 6,
+      "rerank_score": -6.954044818878174,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "longmemeval:references:l1812-1831:c61600-62600:171470604452",
+      "paper_id": "longmemeval",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "section": "References",
+      "section_heading_line": 1465,
+      "line_start": 1812,
+      "line_end": 1831,
+      "char_start": 61600,
+      "char_end": 62600,
+      "text_sha256": "1714706044521483bf87c1aca1b817e65565bb25036f1f536bae877d3597bffa",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/longmemeval.txt",
+      "score": 0.013157894736842105,
+      "fusion_score": 0.013157894736842105,
+      "ranks": {
+        "dense": 16
+      },
+      "source_ranks": {
+        "dense": 16
+      },
+      "channel_ranks": {
+        "dense": 16,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013157894736842105,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.514187753200531,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 16,
+      "original_rank": 16,
+      "rerank_score": -7.08026647567749,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:appendix:l1728-1802:c60800-61800:e7ffc875d1f9",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "Appendix",
+      "section_heading_line": 1535,
+      "line_start": 1728,
+      "line_end": 1802,
+      "char_start": 60800,
+      "char_end": 61800,
+      "text_sha256": "e7ffc875d1f9b7111e8cd5c97915c98f28c1a0dfb9615c65731dcd4f660bc6ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5281607508659363,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 5,
+      "rerank_score": -7.732876777648926,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:unknown:l1520-1547:c49600-50600:9f09b021320c",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1520,
+      "line_end": 1547,
+      "char_start": 49600,
+      "char_end": 50600,
+      "text_sha256": "9f09b021320c5284e83644251f19ba941cd476ebf4b7c47d69bfb8761f122e36",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.0125,
+      "fusion_score": 0.0125,
+      "ranks": {
+        "dense": 20
+      },
+      "source_ranks": {
+        "dense": 20
+      },
+      "channel_ranks": {
+        "dense": 20,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.0125,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5128222107887268,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 20,
+      "original_rank": 20,
+      "rerank_score": -7.770233154296875,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:1-introduction:l103-115:c4000-5000:0c25fe0287ce",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 44,
+      "line_start": 103,
+      "line_end": 115,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "0c25fe0287ce8a92eb56270ce882e5b4f5faef53cca2d626f85872db0e791a69",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.012987012987012988,
+      "fusion_score": 0.012987012987012988,
+      "ranks": {
+        "dense": 17
+      },
+      "source_ranks": {
+        "dense": 17
+      },
+      "channel_ranks": {
+        "dense": 17,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.012987012987012988,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5130798816680908,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 17,
+      "original_rank": 17,
+      "rerank_score": -7.962177753448486,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "toolllm:unknown:l39-54:c2400-3400:8aa4dc380324",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 39,
+      "line_end": 54,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "8aa4dc380324789ab0029d4d9f29ea8ea7add689578115dd5e74863192c57c3e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.014492753623188406,
+      "fusion_score": 0.014492753623188406,
+      "ranks": {
+        "dense": 9
+      },
+      "source_ranks": {
+        "dense": 9
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5214813947677612,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 9,
+      "original_rank": 9,
+      "rerank_score": -8.233551979064941,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l150-166:c5600-6600:7b923eb921b1",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 150,
+      "line_end": 166,
+      "char_start": 5600,
+      "char_end": 6600,
+      "text_sha256": "7b923eb921b19b2e6001bd51b50923a7254b0c69472240b6e32872f3ac91bbee",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.529241681098938,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 4,
+      "rerank_score": -8.595937728881836,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "anytool:5-2-main-results:l832-851:c28000-29000:363a19079162",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 832,
+      "line_end": 851,
+      "char_start": 28000,
+      "char_end": 29000,
+      "text_sha256": "363a190791628a6df6bf7930431f54e4be5b6ac3ec0fa468e2e2d4eaabd1d7df",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5186706781387329,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 10,
+      "rerank_score": -9.617522239685059,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1229-1278:c55200-56200:720f9c4d5b5a",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1229,
+      "line_end": 1278,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "720f9c4d5b5ace7cd1527cba4a1734484db5c7ce6c40195ce34b99aeee7abd34",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5167670249938965,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12,
+      "original_rank": 12,
+      "rerank_score": -1.851123571395874,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:3-1-instantiating-self-refine:l306-334:c12800-13800:6712dfdfcdde",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "3.1 Instantiating SELF-REFINE",
+      "section_heading_line": 301,
+      "line_start": 306,
+      "line_end": 334,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "6712dfdfcdde147abbdd96cccb835ca8ecbe8cd18111e6db44325e6f8510a04a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.013513513513513514,
+      "fusion_score": 0.013513513513513514,
+      "ranks": {
+        "dense": 14
+      },
+      "source_ranks": {
+        "dense": 14
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5155048370361328,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 14,
+      "original_rank": 14,
+      "rerank_score": -3.8332600593566895,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:1-introduction:l93-105:c4800-5800:583c94c0c405",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "1 Introduction",
+      "section_heading_line": 37,
+      "line_start": 93,
+      "line_end": 105,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "583c94c0c405fd340397e5a7f59139b30a7c413db233f97a72645f50226ff038",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5174363255500793,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11,
+      "original_rank": 11,
+      "rerank_score": -4.338405132293701,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1730,
+      "line_end": 1771,
+      "char_start": 68800,
+      "char_end": 69800,
+      "text_sha256": "83d59bda57cbe88ea315dc95d451b4c422285dcceceb3c57f23911c191ac4c30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5416395664215088,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": -4.691256999969482,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "5 Related work",
+      "section_heading_line": 730,
+      "line_start": 742,
+      "line_end": 754,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "8fc75c54eb0434c8b7467efd52b656bacdb78b79580f39e9129675fcacc66f6f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5434192419052124,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -4.778014659881592,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1229-1278:c55200-56200:720f9c4d5b5a",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1229,
+      "line_end": 1278,
+      "char_start": 55200,
+      "char_end": 56200,
+      "text_sha256": "720f9c4d5b5ace7cd1527cba4a1734484db5c7ce6c40195ce34b99aeee7abd34",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.013888888888888888,
+      "fusion_score": 0.013888888888888888,
+      "ranks": {
+        "dense": 12
+      },
+      "source_ranks": {
+        "dense": 12
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5167670249938965,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 12,
+      "original_rank": 12,
+      "rerank_score": -1.851123571395874,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:3-1-instantiating-self-refine:l306-334:c12800-13800:6712dfdfcdde",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "3.1 Instantiating SELF-REFINE",
+      "section_heading_line": 301,
+      "line_start": 306,
+      "line_end": 334,
+      "char_start": 12800,
+      "char_end": 13800,
+      "text_sha256": "6712dfdfcdde147abbdd96cccb835ca8ecbe8cd18111e6db44325e6f8510a04a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.013513513513513514,
+      "fusion_score": 0.013513513513513514,
+      "ranks": {
+        "dense": 14
+      },
+      "source_ranks": {
+        "dense": 14
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5155048370361328,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 14,
+      "original_rank": 14,
+      "rerank_score": -3.8332600593566895,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:1-introduction:l93-105:c4800-5800:583c94c0c405",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "1 Introduction",
+      "section_heading_line": 37,
+      "line_start": 93,
+      "line_end": 105,
+      "char_start": 4800,
+      "char_end": 5800,
+      "text_sha256": "583c94c0c405fd340397e5a7f59139b30a7c413db233f97a72645f50226ff038",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.014084507042253521,
+      "fusion_score": 0.014084507042253521,
+      "ranks": {
+        "dense": 11
+      },
+      "source_ranks": {
+        "dense": 11
+      },
+      "channel_ranks": {
+        "dense": 11,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014084507042253521,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5174363255500793,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 11,
+      "original_rank": 11,
+      "rerank_score": -4.338405132293701,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "References",
+      "section_heading_line": 825,
+      "line_start": 1730,
+      "line_end": 1771,
+      "char_start": 68800,
+      "char_end": 69800,
+      "text_sha256": "83d59bda57cbe88ea315dc95d451b4c422285dcceceb3c57f23911c191ac4c30",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "dense": 2
+      },
+      "source_ranks": {
+        "dense": 2
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5416395664215088,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": -4.691256999969482,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+      "paper_id": "selfrefine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "section": "5 Related work",
+      "section_heading_line": 730,
+      "line_start": 742,
+      "line_end": 754,
+      "char_start": 32000,
+      "char_end": 33000,
+      "text_sha256": "8fc75c54eb0434c8b7467efd52b656bacdb78b79580f39e9129675fcacc66f6f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/selfrefine.txt",
+      "score": 0.01639344262295082,
+      "fusion_score": 0.01639344262295082,
+      "ranks": {
+        "dense": 1
+      },
+      "source_ranks": {
+        "dense": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5434192419052124,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": -4.778014659881592,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.1555,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+      "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+      "osworld:references:l5208-5220:c170400-171400:abcbffceb3c2",
+      "toolformer:unknown:l150-166:c5600-6600:7b923eb921b1",
+      "toolllm:appendix:l1728-1802:c60800-61800:e7ffc875d1f9",
+      "swebench:unknown:l994-1009:c29600-30600:f532fa9f3af2",
+      "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "selfrefine:5-related-work:l732-744:c31200-32200:891e45887e92",
+      "toolllm:unknown:l39-54:c2400-3400:8aa4dc380324",
+      "anytool:5-2-main-results:l832-851:c28000-29000:363a19079162",
+      "selfrefine:1-introduction:l93-105:c4800-5800:583c94c0c405",
+      "selfrefine:references:l1229-1278:c55200-56200:720f9c4d5b5a",
+      "selfrefine:references:l829-853:c37600-38600:7c7e5821d784",
+      "selfrefine:3-1-instantiating-self-refine:l306-334:c12800-13800:6712dfdfcdde",
+      "reflexion:unknown:l957-980:c34400-35400:cd83272e03e8",
+      "longmemeval:references:l1812-1831:c61600-62600:171470604452",
+      "toolllm:1-introduction:l103-115:c4000-5000:0c25fe0287ce",
+      "toolformer:unknown:l312-328:c12800-13800:10ddfbbe268a",
+      "selfrag:references:l1412-1436:c54400-55400:6e45b8c1778d",
+      "toolllm:unknown:l1520-1547:c49600-50600:9f09b021320c"
+    ],
+    "reranked_candidate_ids": [
+      "selfrefine:references:l1229-1278:c55200-56200:720f9c4d5b5a",
+      "selfrefine:3-1-instantiating-self-refine:l306-334:c12800-13800:6712dfdfcdde",
+      "selfrefine:1-introduction:l93-105:c4800-5800:583c94c0c405",
+      "selfrefine:references:l1730-1771:c68800-69800:83d59bda57cb",
+      "selfrefine:5-related-work:l742-754:c32000-33000:8fc75c54eb04",
+      "selfrag:references:l1412-1436:c54400-55400:6e45b8c1778d",
+      "selfrefine:references:l829-853:c37600-38600:7c7e5821d784",
+      "selfrefine:5-related-work:l732-744:c31200-32200:891e45887e92",
+      "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "osworld:references:l5208-5220:c170400-171400:abcbffceb3c2",
+      "toolformer:unknown:l312-328:c12800-13800:10ddfbbe268a",
+      "reflexion:unknown:l957-980:c34400-35400:cd83272e03e8",
+      "swebench:unknown:l994-1009:c29600-30600:f532fa9f3af2",
+      "longmemeval:references:l1812-1831:c61600-62600:171470604452",
+      "toolllm:appendix:l1728-1802:c60800-61800:e7ffc875d1f9",
+      "toolllm:unknown:l1520-1547:c49600-50600:9f09b021320c",
+      "toolllm:1-introduction:l103-115:c4000-5000:0c25fe0287ce",
+      "toolllm:unknown:l39-54:c2400-3400:8aa4dc380324",
+      "toolformer:unknown:l150-166:c5600-6600:7b923eb921b1",
+      "anytool:5-2-main-results:l832-851:c28000-29000:363a19079162"
+    ],
+    "candidate_snapshot_sha256": "b937bdad275e2cffa2c11bf2901da7b31f27835ad3733bc2271cf8120609cbac"
+  }
+}

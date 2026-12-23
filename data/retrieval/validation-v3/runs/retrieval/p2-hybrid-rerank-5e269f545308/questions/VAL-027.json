@@ -1,0 +1,5838 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p2-hybrid-rerank-5e269f545308",
+  "run_version": "5e269f54530872cd5624e80265d61e5a9e1cc5faa2190c50a8c4232a04bee180",
+  "protocol": "P2",
+  "method": "hybrid_rerank",
+  "question_id": "VAL-027",
+  "split": "val",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\val-v3\\val\\VAL-027.json",
+  "query": "What are the limitations of the Toolformer on sample efficiency?",
+  "query_source": "auto_rewrite",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "3914630534688e68ee03a5c5e0be936650716f2aeff13c8ee1cae3ed0702e458"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "004d7f7dc2a39f0613a776a1050c7dee7ef03221f61a4389cda27fa6362bbafe",
+    "chunk_config_sha256": "80f1426b7b1e9d268fb65bc11249a710ea26432bce449120b2f82e9e9d055027",
+    "metadata_sha256": "59f1c2eb17d2b3d5ea454a5ba3273cf470eea27990788ceed414d10859a2110a",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "rewrite_snapshot": {
+    "path": "rewrites/p2-rewrite-a78eac206c65/questions/VAL-027.json",
+    "sha256": "87b3661f87b867b401a039b0512aaac529359a70b3d176c701cf56b09f4c1f81",
+    "run_id": "p2-rewrite-a78eac206c65",
+    "run_version": "a78eac206c650021efa39ecfd30db95d95a5661d645e630eea64afe527e474cb",
+    "question_id": "VAL-027",
+    "question_version": 1,
+    "visible_input_sha256": "175e14a5e975dfbb063941d93ac53e3975ca409e6e73f25e692a41be55e97664",
+    "model": "Xenova/opus-mt-zh-en",
+    "model_identity": {
+      "cost_model": "local_offline_no_api_price",
+      "decoder_strategy": "greedy",
+      "files": {
+        "config.json": {
+          "sha256": "293d318fce41dbf04114eac45037bb88a32d7c4ee21011a75e24a8b98ca45ad1",
+          "size": 1389
+        },
+        "generation_config.json": {
+          "sha256": "8dc29fef0fe82109f94ef3c2e6ea6bded3215d357b226c34cf7b4630726766c9",
+          "size": 293
+        },
+        "onnx/decoder_model_merged_quantized.onnx": {
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+          "size": 60212804
+        },
+        "onnx/encoder_model_quantized.onnx": {
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99",
+          "size": 52899742
+        },
+        "quantize_config.json": {
+          "sha256": "c4778282349f504c7075f51468ca181d88580fbdc149ed9fcb921db61be4a2eb",
+          "size": 3124
+        },
+        "source.spm": {
+          "sha256": "e27a3a1b539f4959ec72ea60e453f49156289f95d4e6000b29332efc45616203",
+          "size": 804677
+        },
+        "special_tokens_map.json": {
+          "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+          "size": 74
+        },
+        "target.spm": {
+          "sha256": "6a881f4717cd7265f53fea54fd3dc689c767c05338fac7a4590f3088cb2d7855",
+          "size": 806530
+        },
+        "tokenizer.json": {
+          "sha256": "b306d0301cf280bfd647d7067b5ade2a97b987e6d678df110703c002433643ff",
+          "size": 6381339
+        },
+        "tokenizer_config.json": {
+          "sha256": "08849acc0a539c4749d8665e9d6217735503a97871ccebeea8a762d5fba1acf7",
+          "size": 282
+        },
+        "vocab.json": {
+          "sha256": "08a119a1defd522fa047cb5e3bfe3e89633e96caa38ced0dc9cee7ef1021a011",
+          "size": 1747906
+        }
+      },
+      "input_format": "sentencepiece-source-shared-vocab-v1",
+      "input_rendering": "history-then-question-newline-v1",
+      "inter_op_num_threads": 1,
+      "intra_op_num_threads": 4,
+      "max_input_tokens": 256,
+      "max_new_tokens": 64,
+      "model": "Xenova/opus-mt-zh-en",
+      "onnxruntime_version": "1.32.0",
+      "output_adapter": "json-envelope-v1",
+      "output_format": "sentencepiece-target-metaspace-v1",
+      "precision": "QInt8 quantized ONNX weights",
+      "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+      "prompt_version": "p2-local-visible-v1",
+      "provider": "local_onnx_seq2seq",
+      "provider_name": "CPUExecutionProvider",
+      "revision": "39d480d52a9ea3065a1f117adfe4dbc55de10e6f",
+      "truncation": "right-drop-source-pieces"
+    },
+    "prompt_version": "p2-local-visible-v1",
+    "prompt_sha256": "ec84c4fac9626b8c1b854c8e81a696c442c6efefcb2a1d688f18b22b40f91c98",
+    "attempt": 1
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 870,
+      "line_end": 884,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975391268730164,
+        "bm25": 14.0651049803813
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.0651049803813,
+          "raw_bm25": -14.0651049803813
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 39,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5955860018730164,
+        "bm25": 9.388792580097451
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.388792580097451,
+          "raw_bm25": -9.388792580097451
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 709,
+      "line_end": 794,
+      "char_start": 27200,
+      "char_end": 28200,
+      "text_sha256": "9e776d01b07c4dbc603ecbb5a21c55e6104f427d427cac4d5725c248a863aa26",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.02904040404040404,
+      "fusion_score": 0.02904040404040404,
+      "ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5446513891220093,
+        "bm25": 9.533165590172349
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.533165590172349,
+          "raw_bm25": -9.533165590172349
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 37,
+      "line_end": 50,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "206d3ef489eb0d36db2ff36d745b30a590e73f8b40559a729239552a40c72b3f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.027479766610201392,
+      "fusion_score": 0.027479766610201392,
+      "ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5477458834648132,
+        "bm25": 7.792049885579304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.792049885579304,
+          "raw_bm25": -7.792049885579304
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l46-62:c2400-3400:67e1d5ee6be0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 46,
+      "line_end": 62,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "67e1d5ee6be0f2b4dd8fc859fb671ef7a4e63d1dc2890b8058254a79d284dbb2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.0273972602739726,
+      "fusion_score": 0.0273972602739726,
+      "ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5440123081207275,
+        "bm25": 8.125744470731359
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.125744470731359,
+          "raw_bm25": -8.125744470731359
+        }
+      },
+      "best_channel_rank": 13
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 27,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "1b3818fc0c62ec923fb34e20c4effb5184fb023061bbe42c0dfe323977fbc23b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.02715098147128967,
+      "fusion_score": 0.02715098147128967,
+      "ranks": {
+        "dense": 19,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.5223406553268433,
+        "bm25": 8.838464750139932
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.838464750139932,
+          "raw_bm25": -8.838464750139932
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l449-512:c19200-20200:0d6eb5f1036a",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 449,
+      "line_end": 512,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "0d6eb5f1036aa8ca9d195b2dcfb487595213e69d54fe629de783d42beaf3130a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.026013513513513515,
+      "fusion_score": 0.026013513513513515,
+      "ranks": {
+        "dense": 14,
+        "bm25": 20
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 20
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 20
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.0125
+      },
+      "channel_raw_scores": {
+        "dense": 0.5423934459686279,
+        "bm25": 7.564913019110479
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.564913019110479,
+          "raw_bm25": -7.564913019110479
+        }
+      },
+      "best_channel_rank": 14
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l74-141:c4000-5000:cc42e1464deb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 74,
+      "line_end": 141,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "cc42e1464deb04619bdd768e3892627a2d5c5721bf21a08950d0cb7a4941ad0e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.081414204026068
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.081414204026068,
+          "raw_bm25": -12.081414204026068
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1162-1184:c43200-44200:c374388c744c",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1162,
+      "line_end": 1184,
+      "char_start": 43200,
+      "char_end": 44200,
+      "text_sha256": "c374388c744c123e14c716a83aa634146915a6d29f513fa5f82e46f890b0003a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.791860667124272
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.791860667124272,
+          "raw_bm25": -10.791860667124272
+        }
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l561-668:c24000-25000:2b58ba99cbab",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 561,
+      "line_end": 668,
+      "char_start": 24000,
+      "char_end": 25000,
+      "text_sha256": "2b58ba99cbab3d2c42980e7e9c91989e34b4503aea62d1cfbbec8c216ebf0eaf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5721455812454224,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.71173723215577
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.71173723215577,
+          "raw_bm25": -9.71173723215577
+        }
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l632-692:c24800-25800:98d7ad6e98bb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 632,
+      "line_end": 692,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "98d7ad6e98bb8bd89511ff9221ba5bb7614f466b0d6f9137847efd357c8b6f48",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5619426965713501,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12056,
+      "line_end": 12072,
+      "char_start": 293600,
+      "char_end": 294600,
+      "text_sha256": "d24c8c960ced145c56468f1940f19ee5b6f3ae3145c3ebd4065a51df2206da1e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.697405115423756
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.697405115423756,
+          "raw_bm25": -9.697405115423756
+        }
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 549,
+      "line_end": 585,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5607564449310303,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l528-540:c21600-22600:8df045ad9c85",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 528,
+      "line_end": 540,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "8df045ad9c8563be8463b5807227332fffa9163bb5551018d0f363453e3b26cd",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5569535493850708,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.4 Scaling Laws",
+      "section_heading_line": 818,
+      "line_start": 825,
+      "line_end": 839,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5526723265647888,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l690-700:c25600-26600:c33201402751",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 690,
+      "line_end": 700,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "c332014027514352c0a5fdd49993c0abb91444f089815c4c3af103f6ca9140ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5485453009605408,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 889,
+      "line_end": 906,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.209216871544303
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.209216871544303,
+          "raw_bm25": -9.209216871544303
+        }
+      },
+      "best_channel_rank": 8
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1711-1736:c62400-63400:f0f4e1fc7e47",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1711,
+      "line_end": 1736,
+      "char_start": 62400,
+      "char_end": 63400,
+      "text_sha256": "f0f4e1fc7e47944dc4adf9e3c2f0f8553a2ffcac2742dbfc114c9aea97b70106",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.636420572606559
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.636420572606559,
+          "raw_bm25": -8.636420572606559
+        }
+      },
+      "best_channel_rank": 10
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.547594428062439,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 870,
+      "line_end": 884,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975391268730164,
+        "bm25": 14.0651049803813
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.0651049803813,
+          "raw_bm25": -14.0651049803813
+        }
+      },
+      "best_channel_rank": 1
+    },
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 39,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5955860018730164,
+        "bm25": 9.388792580097451
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.388792580097451,
+          "raw_bm25": -9.388792580097451
+        }
+      },
+      "best_channel_rank": 2
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 709,
+      "line_end": 794,
+      "char_start": 27200,
+      "char_end": 28200,
+      "text_sha256": "9e776d01b07c4dbc603ecbb5a21c55e6104f427d427cac4d5725c248a863aa26",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.02904040404040404,
+      "fusion_score": 0.02904040404040404,
+      "ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5446513891220093,
+        "bm25": 9.533165590172349
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.533165590172349,
+          "raw_bm25": -9.533165590172349
+        }
+      },
+      "best_channel_rank": 6
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 37,
+      "line_end": 50,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "206d3ef489eb0d36db2ff36d745b30a590e73f8b40559a729239552a40c72b3f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.027479766610201392,
+      "fusion_score": 0.027479766610201392,
+      "ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5477458834648132,
+        "bm25": 7.792049885579304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.792049885579304,
+          "raw_bm25": -7.792049885579304
+        }
+      },
+      "best_channel_rank": 9
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l46-62:c2400-3400:67e1d5ee6be0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 46,
+      "line_end": 62,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "67e1d5ee6be0f2b4dd8fc859fb671ef7a4e63d1dc2890b8058254a79d284dbb2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.0273972602739726,
+      "fusion_score": 0.0273972602739726,
+      "ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5440123081207275,
+        "bm25": 8.125744470731359
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.125744470731359,
+          "raw_bm25": -8.125744470731359
+        }
+      },
+      "best_channel_rank": 13
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 870,
+        "line_end": 884,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.03278688524590164,
+        "fusion_score": 0.03278688524590164,
+        "ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.5975391268730164,
+          "bm25": 14.0651049803813
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.0651049803813,
+            "raw_bm25": -14.0651049803813
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 24,
+        "line_end": 39,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.031054405392392875,
+        "fusion_score": 0.031054405392392875,
+        "ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5955860018730164,
+          "bm25": 9.388792580097451
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.388792580097451,
+            "raw_bm25": -9.388792580097451
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 709,
+        "line_end": 794,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "9e776d01b07c4dbc603ecbb5a21c55e6104f427d427cac4d5725c248a863aa26",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.02904040404040404,
+        "fusion_score": 0.02904040404040404,
+        "ranks": {
+          "dense": 12,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 12,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.5446513891220093,
+          "bm25": 9.533165590172349
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.533165590172349,
+            "raw_bm25": -9.533165590172349
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 37,
+        "line_end": 50,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "206d3ef489eb0d36db2ff36d745b30a590e73f8b40559a729239552a40c72b3f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.027479766610201392,
+        "fusion_score": 0.027479766610201392,
+        "ranks": {
+          "dense": 9,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.5477458834648132,
+          "bm25": 7.792049885579304
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.792049885579304,
+            "raw_bm25": -7.792049885579304
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:1-introduction:l46-62:c2400-3400:67e1d5ee6be0",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 46,
+        "line_end": 62,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "67e1d5ee6be0f2b4dd8fc859fb671ef7a4e63d1dc2890b8058254a79d284dbb2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.0273972602739726,
+        "fusion_score": 0.0273972602739726,
+        "ranks": {
+          "dense": 13,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.5440123081207275,
+          "bm25": 8.125744470731359
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.125744470731359,
+            "raw_bm25": -8.125744470731359
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 27,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "1b3818fc0c62ec923fb34e20c4effb5184fb023061bbe42c0dfe323977fbc23b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.02715098147128967,
+        "fusion_score": 0.02715098147128967,
+        "ranks": {
+          "dense": 19,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.5223406553268433,
+          "bm25": 8.838464750139932
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.838464750139932,
+            "raw_bm25": -8.838464750139932
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l449-512:c19200-20200:0d6eb5f1036a",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 449,
+        "line_end": 512,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "0d6eb5f1036aa8ca9d195b2dcfb487595213e69d54fe629de783d42beaf3130a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.026013513513513515,
+        "fusion_score": 0.026013513513513515,
+        "ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": 0.5423934459686279,
+          "bm25": 7.564913019110479
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.564913019110479,
+            "raw_bm25": -7.564913019110479
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:1-introduction:l74-141:c4000-5000:cc42e1464deb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 74,
+        "line_end": 141,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "cc42e1464deb04619bdd768e3892627a2d5c5721bf21a08950d0cb7a4941ad0e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.081414204026068
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.081414204026068,
+            "raw_bm25": -12.081414204026068
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "lats:6-conclusion:l1162-1184:c43200-44200:c374388c744c",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "6 Conclusion",
+        "section_heading_line": 1140,
+        "line_start": 1162,
+        "line_end": 1184,
+        "char_start": 43200,
+        "char_end": 44200,
+        "text_sha256": "c374388c744c123e14c716a83aa634146915a6d29f513fa5f82e46f890b0003a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.791860667124272
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.791860667124272,
+            "raw_bm25": -10.791860667124272
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l561-668:c24000-25000:2b58ba99cbab",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 561,
+        "line_end": 668,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "2b58ba99cbab3d2c42980e7e9c91989e34b4503aea62d1cfbbec8c216ebf0eaf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5721455812454224,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "6 Conclusion",
+        "section_heading_line": 1140,
+        "line_start": 1146,
+        "line_end": 1165,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.71173723215577
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.71173723215577,
+            "raw_bm25": -9.71173723215577
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l632-692:c24800-25800:98d7ad6e98bb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 632,
+        "line_end": 692,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "98d7ad6e98bb8bd89511ff9221ba5bb7614f466b0d6f9137847efd357c8b6f48",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5619426965713501,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12056,
+        "line_end": 12072,
+        "char_start": 293600,
+        "char_end": 294600,
+        "text_sha256": "d24c8c960ced145c56468f1940f19ee5b6f3ae3145c3ebd4065a51df2206da1e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.697405115423756
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.697405115423756,
+            "raw_bm25": -9.697405115423756
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 549,
+        "line_end": 585,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5607564449310303,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l528-540:c21600-22600:8df045ad9c85",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 528,
+        "line_end": 540,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "8df045ad9c8563be8463b5807227332fffa9163bb5551018d0f363453e3b26cd",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5569535493850708,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.4 Scaling Laws",
+        "section_heading_line": 818,
+        "line_start": 825,
+        "line_end": 839,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5526723265647888,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l690-700:c25600-26600:c33201402751",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 690,
+        "line_end": 700,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "c332014027514352c0a5fdd49993c0abb91444f089815c4c3af103f6ca9140ef",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5485453009605408,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 889,
+        "line_end": 906,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.209216871544303
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.209216871544303,
+            "raw_bm25": -9.209216871544303
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1711-1736:c62400-63400:f0f4e1fc7e47",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1711,
+        "line_end": 1736,
+        "char_start": 62400,
+        "char_end": 63400,
+        "text_sha256": "f0f4e1fc7e47944dc4adf9e3c2f0f8553a2ffcac2742dbfc114c9aea97b70106",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.636420572606559
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.636420572606559,
+            "raw_bm25": -8.636420572606559
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 897,
+        "line_end": 922,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.547594428062439,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 870,
+        "line_end": 884,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.03278688524590164,
+        "fusion_score": 0.03278688524590164,
+        "ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.5975391268730164,
+          "bm25": 14.0651049803813
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.0651049803813,
+            "raw_bm25": -14.0651049803813
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 24,
+        "line_end": 39,
+        "char_start": 800,
+        "char_end": 1800,
+        "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.031054405392392875,
+        "fusion_score": 0.031054405392392875,
+        "ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": 0.5955860018730164,
+          "bm25": 9.388792580097451
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.388792580097451,
+            "raw_bm25": -9.388792580097451
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 709,
+        "line_end": 794,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "9e776d01b07c4dbc603ecbb5a21c55e6104f427d427cac4d5725c248a863aa26",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.02904040404040404,
+        "fusion_score": 0.02904040404040404,
+        "ranks": {
+          "dense": 12,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 12,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.5446513891220093,
+          "bm25": 9.533165590172349
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.533165590172349,
+            "raw_bm25": -9.533165590172349
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 37,
+        "line_end": 50,
+        "char_start": 1600,
+        "char_end": 2600,
+        "text_sha256": "206d3ef489eb0d36db2ff36d745b30a590e73f8b40559a729239552a40c72b3f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.027479766610201392,
+        "fusion_score": 0.027479766610201392,
+        "ranks": {
+          "dense": 9,
+          "bm25": 17
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": 0.5477458834648132,
+          "bm25": 7.792049885579304
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.792049885579304,
+            "raw_bm25": -7.792049885579304
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:1-introduction:l46-62:c2400-3400:67e1d5ee6be0",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 46,
+        "line_end": 62,
+        "char_start": 2400,
+        "char_end": 3400,
+        "text_sha256": "67e1d5ee6be0f2b4dd8fc859fb671ef7a4e63d1dc2890b8058254a79d284dbb2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.0273972602739726,
+        "fusion_score": 0.0273972602739726,
+        "ranks": {
+          "dense": 13,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.5440123081207275,
+          "bm25": 8.125744470731359
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.125744470731359,
+            "raw_bm25": -8.125744470731359
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 27,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "1b3818fc0c62ec923fb34e20c4effb5184fb023061bbe42c0dfe323977fbc23b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.02715098147128967,
+        "fusion_score": 0.02715098147128967,
+        "ranks": {
+          "dense": 19,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.5223406553268433,
+          "bm25": 8.838464750139932
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.838464750139932,
+            "raw_bm25": -8.838464750139932
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l449-512:c19200-20200:0d6eb5f1036a",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 449,
+        "line_end": 512,
+        "char_start": 19200,
+        "char_end": 20200,
+        "text_sha256": "0d6eb5f1036aa8ca9d195b2dcfb487595213e69d54fe629de783d42beaf3130a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.026013513513513515,
+        "fusion_score": 0.026013513513513515,
+        "ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": 0.5423934459686279,
+          "bm25": 7.564913019110479
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.564913019110479,
+            "raw_bm25": -7.564913019110479
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:1-introduction:l74-141:c4000-5000:cc42e1464deb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "1 Introduction",
+        "section_heading_line": 33,
+        "line_start": 74,
+        "line_end": 141,
+        "char_start": 4000,
+        "char_end": 5000,
+        "text_sha256": "cc42e1464deb04619bdd768e3892627a2d5c5721bf21a08950d0cb7a4941ad0e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.016129032258064516,
+        "fusion_score": 0.016129032258064516,
+        "ranks": {
+          "bm25": 2
+        },
+        "source_ranks": {
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.081414204026068
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.081414204026068,
+            "raw_bm25": -12.081414204026068
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "lats:6-conclusion:l1162-1184:c43200-44200:c374388c744c",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "6 Conclusion",
+        "section_heading_line": 1140,
+        "line_start": 1162,
+        "line_end": 1184,
+        "char_start": 43200,
+        "char_end": 44200,
+        "text_sha256": "c374388c744c123e14c716a83aa634146915a6d29f513fa5f82e46f890b0003a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "bm25": 3
+        },
+        "source_ranks": {
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.791860667124272
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.791860667124272,
+            "raw_bm25": -10.791860667124272
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l561-668:c24000-25000:2b58ba99cbab",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 561,
+        "line_end": 668,
+        "char_start": 24000,
+        "char_end": 25000,
+        "text_sha256": "2b58ba99cbab3d2c42980e7e9c91989e34b4503aea62d1cfbbec8c216ebf0eaf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015873015873015872,
+        "fusion_score": 0.015873015873015872,
+        "ranks": {
+          "dense": 3
+        },
+        "source_ranks": {
+          "dense": 3
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5721455812454224,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "6 Conclusion",
+        "section_heading_line": 1140,
+        "line_start": 1146,
+        "line_end": 1165,
+        "char_start": 42400,
+        "char_end": 43400,
+        "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "bm25": 4
+        },
+        "source_ranks": {
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.71173723215577
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.71173723215577,
+            "raw_bm25": -9.71173723215577
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l632-692:c24800-25800:98d7ad6e98bb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 632,
+        "line_end": 692,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "98d7ad6e98bb8bd89511ff9221ba5bb7614f466b0d6f9137847efd357c8b6f48",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015625,
+        "fusion_score": 0.015625,
+        "ranks": {
+          "dense": 4
+        },
+        "source_ranks": {
+          "dense": 4
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5619426965713501,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+        "paper_id": "sweagent",
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "section": "Appendix",
+        "section_heading_line": 1520,
+        "line_start": 12056,
+        "line_end": 12072,
+        "char_start": 293600,
+        "char_end": 294600,
+        "text_sha256": "d24c8c960ced145c56468f1940f19ee5b6f3ae3145c3ebd4065a51df2206da1e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/sweagent.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "bm25": 5
+        },
+        "source_ranks": {
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.697405115423756
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.697405115423756,
+            "raw_bm25": -9.697405115423756
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 549,
+        "line_end": 585,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5607564449310303,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l528-540:c21600-22600:8df045ad9c85",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 528,
+        "line_end": 540,
+        "char_start": 21600,
+        "char_end": 22600,
+        "text_sha256": "8df045ad9c8563be8463b5807227332fffa9163bb5551018d0f363453e3b26cd",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.015151515151515152,
+        "fusion_score": 0.015151515151515152,
+        "ranks": {
+          "dense": 6
+        },
+        "source_ranks": {
+          "dense": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5569535493850708,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.4 Scaling Laws",
+        "section_heading_line": 818,
+        "line_start": 825,
+        "line_end": 839,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5526723265647888,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l690-700:c25600-26600:c33201402751",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 690,
+        "line_end": 700,
+        "char_start": 25600,
+        "char_end": 26600,
+        "text_sha256": "c332014027514352c0a5fdd49993c0abb91444f089815c4c3af103f6ca9140ef",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "dense": 8
+        },
+        "source_ranks": {
+          "dense": 8
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5485453009605408,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 889,
+        "line_end": 906,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014705882352941176,
+        "fusion_score": 0.014705882352941176,
+        "ranks": {
+          "bm25": 8
+        },
+        "source_ranks": {
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 9.209216871544303
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 9.209216871544303,
+            "raw_bm25": -9.209216871544303
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "lats:references:l1711-1736:c62400-63400:f0f4e1fc7e47",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1711,
+        "line_end": 1736,
+        "char_start": 62400,
+        "char_end": 63400,
+        "text_sha256": "f0f4e1fc7e47944dc4adf9e3c2f0f8553a2ffcac2742dbfc114c9aea97b70106",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "bm25": 10
+        },
+        "source_ranks": {
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.636420572606559
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.636420572606559,
+            "raw_bm25": -8.636420572606559
+          }
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 897,
+        "line_end": 922,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014285714285714285,
+        "fusion_score": 0.014285714285714285,
+        "ranks": {
+          "dense": 10
+        },
+        "source_ranks": {
+          "dense": 10
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.547594428062439,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 10
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1691,
+        "line_end": 1717,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.35429450428412
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.35429450428412,
+            "raw_bm25": -8.35429450428412
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "6 Limitations",
+        "section_heading_line": 878,
+        "line_start": 882,
+        "line_end": 891,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5463941097259521,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l4849-4859:c145600-146600:6a5fbace65b7",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 4849,
+        "line_end": 4859,
+        "char_start": 145600,
+        "char_end": 146600,
+        "text_sha256": "6a5fbace65b7591830b4a3997f57667a9f790e5bf841169a08fc347aa9c302d9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.290669169543936
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.290669169543936,
+            "raw_bm25": -8.290669169543936
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l2214-2231:c72800-73800:c2a3a82f788f",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 2214,
+        "line_end": 2231,
+        "char_start": 72800,
+        "char_end": 73800,
+        "text_sha256": "c2a3a82f788ff01064076fbd28a911107d2ab21f21e72156ad50ff204843c177",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.108687881472317
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.108687881472317,
+            "raw_bm25": -8.108687881472317
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l932-947:c32800-33800:5e50c699fd82",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 932,
+        "line_end": 947,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "5e50c699fd82972c8e6a731b4759bb57f9e082d3539f2e99c83c8ef652144e84",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.963210414464605
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.963210414464605,
+            "raw_bm25": -7.963210414464605
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l791-805:c28000-29000:927abf8fd678",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 791,
+        "line_end": 805,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "927abf8fd6788bcae91a7bb2524d64394c7c5a5f93127208e5c3858f918728d5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5400913953781128,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l4858-4867:c146400-147400:79a3c787271d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 4858,
+        "line_end": 4867,
+        "char_start": 146400,
+        "char_end": 147400,
+        "text_sha256": "79a3c787271dd7314c77523e86b6596e0bda4af49082ed3144e09a3fb91c355d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.8677653626234685
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.8677653626234685,
+            "raw_bm25": -7.8677653626234685
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l800-815:c28800-29800:54006bc42b5e",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 800,
+        "line_end": 815,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "54006bc42b5ec472f1d7dc75b43ab30517e60c74bb2c13b05a292ab273e45fda",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5371490716934204,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l520-530:c20800-21800:34fc5a9bcfff",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 520,
+        "line_end": 530,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "34fc5a9bcfffdf13a5c2dfce7e5ad12a7d829c48d893e13424f661b9b051f462",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.531944990158081,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:unknown:l594-609:c27200-28200:0400153de939",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 594,
+        "line_end": 609,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "0400153de939691a980d5145d94684139faf3b800b8b4becb077335a60e37871",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.684622479914969
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.684622479914969,
+            "raw_bm25": -7.684622479914969
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l538-551:c22400-23400:bb01202b1067",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 538,
+        "line_end": 551,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "bb01202b1067342e18625a8dec3397f8b58a8ab503bcad61bf9021303cb1d533",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5227305293083191,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l4707-4735:c136800-137800:a249e3fedf92",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 4707,
+        "line_end": 4735,
+        "char_start": 136800,
+        "char_end": 137800,
+        "text_sha256": "a249e3fedf9261783bbfe66483a0f3d902366ab1df302e84bd723d97542cec87",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.6337835098321385
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.6337835098321385,
+            "raw_bm25": -7.6337835098321385
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l436-451:c18400-19400:e67300d5a899",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 436,
+        "line_end": 451,
+        "char_start": 18400,
+        "char_end": 19400,
+        "text_sha256": "e67300d5a8991380098a8322bd7424d4fc8fbf18d24e90f80167f306fe663097",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5197086334228516,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "lats:references:l1691-1717:c61600-62600:5e1fbdb92ea5",
+        "paper_id": "lats",
+        "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+        "section": "References",
+        "section_heading_line": 1207,
+        "line_start": 1691,
+        "line_end": 1717,
+        "char_start": 61600,
+        "char_end": 62600,
+        "text_sha256": "5e1fbdb92ea5ade7c5c6a800f1065c818671450f16772ab57e1e6b1e4a273801",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/lats.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.35429450428412
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.35429450428412,
+            "raw_bm25": -8.35429450428412
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:6-limitations:l882-891:c34400-35400:13e7e7726cfb",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "6 Limitations",
+        "section_heading_line": 878,
+        "line_start": 882,
+        "line_end": 891,
+        "char_start": 34400,
+        "char_end": 35400,
+        "text_sha256": "13e7e7726cfbd2a8a9eb90bb552845565a8eb6d5e2b2698c7f03fd482dd87876",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "dense": 11
+        },
+        "source_ranks": {
+          "dense": 11
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5463941097259521,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l4849-4859:c145600-146600:6a5fbace65b7",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 4849,
+        "line_end": 4859,
+        "char_start": 145600,
+        "char_end": 146600,
+        "text_sha256": "6a5fbace65b7591830b4a3997f57667a9f790e5bf841169a08fc347aa9c302d9",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "bm25": 12
+        },
+        "source_ranks": {
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.290669169543936
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.290669169543936,
+            "raw_bm25": -8.290669169543936
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "agentbench:appendix:l2214-2231:c72800-73800:c2a3a82f788f",
+        "paper_id": "agentbench",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "section": "Appendix",
+        "section_heading_line": 1956,
+        "line_start": 2214,
+        "line_end": 2231,
+        "char_start": 72800,
+        "char_end": 73800,
+        "text_sha256": "c2a3a82f788ff01064076fbd28a911107d2ab21f21e72156ad50ff204843c177",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/agentbench.txt",
+        "score": 0.013513513513513514,
+        "fusion_score": 0.013513513513513514,
+        "ranks": {
+          "bm25": 14
+        },
+        "source_ranks": {
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 8.108687881472317
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 8.108687881472317,
+            "raw_bm25": -8.108687881472317
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "reflexion:unknown:l932-947:c32800-33800:5e50c699fd82",
+        "paper_id": "reflexion",
+        "title": "Reflexion: language agents with verbal reinforcement learning",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 932,
+        "line_end": 947,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "5e50c699fd82972c8e6a731b4759bb57f9e082d3539f2e99c83c8ef652144e84",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/reflexion.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.963210414464605
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.963210414464605,
+            "raw_bm25": -7.963210414464605
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 26,
+        "fusion_rank": 26,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l791-805:c28000-29000:927abf8fd678",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 791,
+        "line_end": 805,
+        "char_start": 28000,
+        "char_end": 29000,
+        "text_sha256": "927abf8fd6788bcae91a7bb2524d64394c7c5a5f93127208e5c3858f918728d5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5400913953781128,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 27,
+        "fusion_rank": 27,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l4858-4867:c146400-147400:79a3c787271d",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 4858,
+        "line_end": 4867,
+        "char_start": 146400,
+        "char_end": 147400,
+        "text_sha256": "79a3c787271dd7314c77523e86b6596e0bda4af49082ed3144e09a3fb91c355d",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "bm25": 16
+        },
+        "source_ranks": {
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.8677653626234685
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.8677653626234685,
+            "raw_bm25": -7.8677653626234685
+          }
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 28,
+        "fusion_rank": 28,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:unknown:l800-815:c28800-29800:54006bc42b5e",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 800,
+        "line_end": 815,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "54006bc42b5ec472f1d7dc75b43ab30517e60c74bb2c13b05a292ab273e45fda",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.013157894736842105,
+        "fusion_score": 0.013157894736842105,
+        "ranks": {
+          "dense": 16
+        },
+        "source_ranks": {
+          "dense": 16
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5371490716934204,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 16
+      },
+      {
+        "rank": 29,
+        "fusion_rank": 29,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l520-530:c20800-21800:34fc5a9bcfff",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 520,
+        "line_end": 530,
+        "char_start": 20800,
+        "char_end": 21800,
+        "text_sha256": "34fc5a9bcfffdf13a5c2dfce7e5ad12a7d829c48d893e13424f661b9b051f462",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "dense": 17
+        },
+        "source_ranks": {
+          "dense": 17
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.531944990158081,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 30,
+        "fusion_rank": 30,
+        "retained_in_top20": false,
+        "chunk_id": "selfrag:unknown:l594-609:c27200-28200:0400153de939",
+        "paper_id": "selfrag",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 594,
+        "line_end": 609,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "0400153de939691a980d5145d94684139faf3b800b8b4becb077335a60e37871",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/selfrag.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.684622479914969
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.684622479914969,
+            "raw_bm25": -7.684622479914969
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 31,
+        "fusion_rank": 31,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l538-551:c22400-23400:bb01202b1067",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 538,
+        "line_end": 551,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "bb01202b1067342e18625a8dec3397f8b58a8ab503bcad61bf9021303cb1d533",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5227305293083191,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 32,
+        "fusion_rank": 32,
+        "retained_in_top20": false,
+        "chunk_id": "osworld:references:l4707-4735:c136800-137800:a249e3fedf92",
+        "paper_id": "osworld",
+        "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+        "section": "References",
+        "section_heading_line": 1332,
+        "line_start": 4707,
+        "line_end": 4735,
+        "char_start": 136800,
+        "char_end": 137800,
+        "text_sha256": "a249e3fedf9261783bbfe66483a0f3d902366ab1df302e84bd723d97542cec87",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/osworld.txt",
+        "score": 0.012658227848101266,
+        "fusion_score": 0.012658227848101266,
+        "ranks": {
+          "bm25": 19
+        },
+        "source_ranks": {
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 7.6337835098321385
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 7.6337835098321385,
+            "raw_bm25": -7.6337835098321385
+          }
+        },
+        "best_channel_rank": 19
+      },
+      {
+        "rank": 33,
+        "fusion_rank": 33,
+        "retained_in_top20": false,
+        "chunk_id": "toolformer:4-2-downstream-tasks:l436-451:c18400-19400:e67300d5a899",
+        "paper_id": "toolformer",
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "section": "4.2 Downstream Tasks",
+        "section_heading_line": 434,
+        "line_start": 436,
+        "line_end": 451,
+        "char_start": 18400,
+        "char_end": 19400,
+        "text_sha256": "e67300d5a8991380098a8322bd7424d4fc8fbf18d24e90f80167f306fe663097",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolformer.txt",
+        "score": 0.0125,
+        "fusion_score": 0.0125,
+        "ranks": {
+          "dense": 20
+        },
+        "source_ranks": {
+          "dense": 20
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.5197086334228516,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 20
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 28.9018
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 180.4122
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "what",
+      "are",
+      "the",
+      "limitations",
+      "of",
+      "toolformer",
+      "on",
+      "sample",
+      "efficiency"
+    ],
+    "fts_query": "\"what\" OR \"are\" OR \"the\" OR \"limitations\" OR \"of\" OR \"toolformer\" OR \"on\" OR \"sample\" OR \"efficiency\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.09639999916544184,
+    "query_encode_ms": 27.25060000375379,
+    "dense_search_ms": 1.4603999952669255,
+    "total_query_ms": 209.3344,
+    "bm25_search_ms": 180.4122,
+    "fusion_ms": 0.1293,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.7744
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1342.7327999961562,
+    "index_load_ms": 53.000100000645034,
+    "model_load_ms": 3301.6746000066632,
+    "total_load_ms": 4698.741399995924
+  },
+  "elapsed_ms": 211.4928,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p2-hybrid-7f7797ca9210",
+  "source_run_version": "7f7797ca9210638344380710d35c79aff8016734a80baa1f5ded06d0a49d8828",
+  "source_result_sha256": "dd4ff30ab32ad712a2831bb51e1818372aefcfad0cb849299310a907f85548a1",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 39,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5955860018730164,
+        "bm25": 9.388792580097451
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.388792580097451,
+          "raw_bm25": -9.388792580097451
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": 1.818940281867981,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 870,
+      "line_end": 884,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975391268730164,
+        "bm25": 14.0651049803813
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.0651049803813,
+          "raw_bm25": -14.0651049803813
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 1.5762056112289429,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 889,
+      "line_end": 906,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.209216871544303
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.209216871544303,
+          "raw_bm25": -9.209216871544303
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 18,
+      "rerank_score": 1.1225945949554443,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 37,
+      "line_end": 50,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "206d3ef489eb0d36db2ff36d745b30a590e73f8b40559a729239552a40c72b3f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.027479766610201392,
+      "fusion_score": 0.027479766610201392,
+      "ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5477458834648132,
+        "bm25": 7.792049885579304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.792049885579304,
+          "raw_bm25": -7.792049885579304
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 4,
+      "rerank_score": 0.7449601292610168,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.547594428062439,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": 0.4336162507534027,
+      "reranked_rank": 5
+    },
+    {
+      "rank": 17,
+      "fusion_rank": 17,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l690-700:c25600-26600:c33201402751",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 690,
+      "line_end": 700,
+      "char_start": 25600,
+      "char_end": 26600,
+      "text_sha256": "c332014027514352c0a5fdd49993c0abb91444f089815c4c3af103f6ca9140ef",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "dense": 8
+      },
+      "source_ranks": {
+        "dense": 8
+      },
+      "channel_ranks": {
+        "dense": 8,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014705882352941176,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5485453009605408,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 8,
+      "original_rank": 17,
+      "rerank_score": -0.33880746364593506,
+      "reranked_rank": 6
+    },
+    {
+      "rank": 12,
+      "fusion_rank": 12,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l632-692:c24800-25800:98d7ad6e98bb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 632,
+      "line_end": 692,
+      "char_start": 24800,
+      "char_end": 25800,
+      "text_sha256": "98d7ad6e98bb8bd89511ff9221ba5bb7614f466b0d6f9137847efd357c8b6f48",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "dense": 4
+      },
+      "source_ranks": {
+        "dense": 4
+      },
+      "channel_ranks": {
+        "dense": 4,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015625,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5619426965713501,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 4,
+      "original_rank": 12,
+      "rerank_score": -0.6809402108192444,
+      "reranked_rank": 7
+    },
+    {
+      "rank": 5,
+      "fusion_rank": 5,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l46-62:c2400-3400:67e1d5ee6be0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 46,
+      "line_end": 62,
+      "char_start": 2400,
+      "char_end": 3400,
+      "text_sha256": "67e1d5ee6be0f2b4dd8fc859fb671ef7a4e63d1dc2890b8058254a79d284dbb2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.0273972602739726,
+      "fusion_score": 0.0273972602739726,
+      "ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "source_ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "channel_ranks": {
+        "dense": 13,
+        "bm25": 13
+      },
+      "channel_contributions": {
+        "dense": 0.0136986301369863,
+        "bm25": 0.0136986301369863
+      },
+      "channel_raw_scores": {
+        "dense": 0.5440123081207275,
+        "bm25": 8.125744470731359
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.125744470731359,
+          "raw_bm25": -8.125744470731359
+        }
+      },
+      "best_channel_rank": 13,
+      "original_rank": 5,
+      "rerank_score": -1.2777634859085083,
+      "reranked_rank": 8
+    },
+    {
+      "rank": 15,
+      "fusion_rank": 15,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l528-540:c21600-22600:8df045ad9c85",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 528,
+      "line_end": 540,
+      "char_start": 21600,
+      "char_end": 22600,
+      "text_sha256": "8df045ad9c8563be8463b5807227332fffa9163bb5551018d0f363453e3b26cd",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015151515151515152,
+      "fusion_score": 0.015151515151515152,
+      "ranks": {
+        "dense": 6
+      },
+      "source_ranks": {
+        "dense": 6
+      },
+      "channel_ranks": {
+        "dense": 6,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015151515151515152,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5569535493850708,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 6,
+      "original_rank": 15,
+      "rerank_score": -1.4653184413909912,
+      "reranked_rank": 9
+    },
+    {
+      "rank": 10,
+      "fusion_rank": 10,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l561-668:c24000-25000:2b58ba99cbab",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 561,
+      "line_end": 668,
+      "char_start": 24000,
+      "char_end": 25000,
+      "text_sha256": "2b58ba99cbab3d2c42980e7e9c91989e34b4503aea62d1cfbbec8c216ebf0eaf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "dense": 3
+      },
+      "source_ranks": {
+        "dense": 3
+      },
+      "channel_ranks": {
+        "dense": 3,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015873015873015872,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5721455812454224,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 3,
+      "original_rank": 10,
+      "rerank_score": -1.6038932800292969,
+      "reranked_rank": 10
+    },
+    {
+      "rank": 14,
+      "fusion_rank": 14,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 549,
+      "line_end": 585,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "906c66fc47f0eff088601d019a644ed32b06936773fbadca601f5ce218cfe8e9",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "dense": 5
+      },
+      "source_ranks": {
+        "dense": 5
+      },
+      "channel_ranks": {
+        "dense": 5,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.015384615384615385,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5607564449310303,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 5,
+      "original_rank": 14,
+      "rerank_score": -1.674498438835144,
+      "reranked_rank": 11
+    },
+    {
+      "rank": 16,
+      "fusion_rank": 16,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.4 Scaling Laws",
+      "section_heading_line": 818,
+      "line_start": 825,
+      "line_end": 839,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "d02c6e1f23c82c27db5b210169044d2fe221dd10f1e78232a243c1deb3f64580",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014925373134328358,
+      "fusion_score": 0.014925373134328358,
+      "ranks": {
+        "dense": 7
+      },
+      "source_ranks": {
+        "dense": 7
+      },
+      "channel_ranks": {
+        "dense": 7,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014925373134328358,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.5526723265647888,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 7,
+      "original_rank": 16,
+      "rerank_score": -1.741850733757019,
+      "reranked_rank": 12
+    },
+    {
+      "rank": 3,
+      "fusion_rank": 3,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 709,
+      "line_end": 794,
+      "char_start": 27200,
+      "char_end": 28200,
+      "text_sha256": "9e776d01b07c4dbc603ecbb5a21c55e6104f427d427cac4d5725c248a863aa26",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.02904040404040404,
+      "fusion_score": 0.02904040404040404,
+      "ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "source_ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "channel_ranks": {
+        "dense": 12,
+        "bm25": 6
+      },
+      "channel_contributions": {
+        "dense": 0.013888888888888888,
+        "bm25": 0.015151515151515152
+      },
+      "channel_raw_scores": {
+        "dense": 0.5446513891220093,
+        "bm25": 9.533165590172349
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.533165590172349,
+          "raw_bm25": -9.533165590172349
+        }
+      },
+      "best_channel_rank": 6,
+      "original_rank": 3,
+      "rerank_score": -1.7715661525726318,
+      "reranked_rank": 13
+    },
+    {
+      "rank": 7,
+      "fusion_rank": 7,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:4-2-downstream-tasks:l449-512:c19200-20200:0d6eb5f1036a",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "4.2 Downstream Tasks",
+      "section_heading_line": 434,
+      "line_start": 449,
+      "line_end": 512,
+      "char_start": 19200,
+      "char_end": 20200,
+      "text_sha256": "0d6eb5f1036aa8ca9d195b2dcfb487595213e69d54fe629de783d42beaf3130a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.026013513513513515,
+      "fusion_score": 0.026013513513513515,
+      "ranks": {
+        "dense": 14,
+        "bm25": 20
+      },
+      "source_ranks": {
+        "dense": 14,
+        "bm25": 20
+      },
+      "channel_ranks": {
+        "dense": 14,
+        "bm25": 20
+      },
+      "channel_contributions": {
+        "dense": 0.013513513513513514,
+        "bm25": 0.0125
+      },
+      "channel_raw_scores": {
+        "dense": 0.5423934459686279,
+        "bm25": 7.564913019110479
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.564913019110479,
+          "raw_bm25": -7.564913019110479
+        }
+      },
+      "best_channel_rank": 14,
+      "original_rank": 7,
+      "rerank_score": -1.8562519550323486,
+      "reranked_rank": 14
+    },
+    {
+      "rank": 8,
+      "fusion_rank": 8,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l74-141:c4000-5000:cc42e1464deb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 74,
+      "line_end": 141,
+      "char_start": 4000,
+      "char_end": 5000,
+      "text_sha256": "cc42e1464deb04619bdd768e3892627a2d5c5721bf21a08950d0cb7a4941ad0e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.016129032258064516,
+      "fusion_score": 0.016129032258064516,
+      "ranks": {
+        "bm25": 2
+      },
+      "source_ranks": {
+        "bm25": 2
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 2
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.016129032258064516
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 12.081414204026068
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 12.081414204026068,
+          "raw_bm25": -12.081414204026068
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 8,
+      "rerank_score": -1.903847336769104,
+      "reranked_rank": 15
+    },
+    {
+      "rank": 6,
+      "fusion_rank": 6,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 27,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "1b3818fc0c62ec923fb34e20c4effb5184fb023061bbe42c0dfe323977fbc23b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.02715098147128967,
+      "fusion_score": 0.02715098147128967,
+      "ranks": {
+        "dense": 19,
+        "bm25": 9
+      },
+      "source_ranks": {
+        "dense": 19,
+        "bm25": 9
+      },
+      "channel_ranks": {
+        "dense": 19,
+        "bm25": 9
+      },
+      "channel_contributions": {
+        "dense": 0.012658227848101266,
+        "bm25": 0.014492753623188406
+      },
+      "channel_raw_scores": {
+        "dense": 0.5223406553268433,
+        "bm25": 8.838464750139932
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.838464750139932,
+          "raw_bm25": -8.838464750139932
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 6,
+      "rerank_score": -2.9958431720733643,
+      "reranked_rank": 16
+    },
+    {
+      "rank": 19,
+      "fusion_rank": 19,
+      "retained_in_top20": true,
+      "chunk_id": "lats:references:l1711-1736:c62400-63400:f0f4e1fc7e47",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "References",
+      "section_heading_line": 1207,
+      "line_start": 1711,
+      "line_end": 1736,
+      "char_start": 62400,
+      "char_end": 63400,
+      "text_sha256": "f0f4e1fc7e47944dc4adf9e3c2f0f8553a2ffcac2742dbfc114c9aea97b70106",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "bm25": 10
+      },
+      "source_ranks": {
+        "bm25": 10
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 10
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014285714285714285
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 8.636420572606559
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 8.636420572606559,
+          "raw_bm25": -8.636420572606559
+        }
+      },
+      "best_channel_rank": 10,
+      "original_rank": 19,
+      "rerank_score": -5.0312652587890625,
+      "reranked_rank": 17
+    },
+    {
+      "rank": 13,
+      "fusion_rank": 13,
+      "retained_in_top20": true,
+      "chunk_id": "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+      "paper_id": "sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "section": "Appendix",
+      "section_heading_line": 1520,
+      "line_start": 12056,
+      "line_end": 12072,
+      "char_start": 293600,
+      "char_end": 294600,
+      "text_sha256": "d24c8c960ced145c56468f1940f19ee5b6f3ae3145c3ebd4065a51df2206da1e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/sweagent.txt",
+      "score": 0.015384615384615385,
+      "fusion_score": 0.015384615384615385,
+      "ranks": {
+        "bm25": 5
+      },
+      "source_ranks": {
+        "bm25": 5
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 5
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015384615384615385
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.697405115423756
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.697405115423756,
+          "raw_bm25": -9.697405115423756
+        }
+      },
+      "best_channel_rank": 5,
+      "original_rank": 13,
+      "rerank_score": -5.417222499847412,
+      "reranked_rank": 18
+    },
+    {
+      "rank": 11,
+      "fusion_rank": 11,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1146,
+      "line_end": 1165,
+      "char_start": 42400,
+      "char_end": 43400,
+      "text_sha256": "0ea292d86848124f60253078e32a7e3b106a5e15197c145a4974e7ee64ce29cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015625,
+      "fusion_score": 0.015625,
+      "ranks": {
+        "bm25": 4
+      },
+      "source_ranks": {
+        "bm25": 4
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 4
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015625
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.71173723215577
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.71173723215577,
+          "raw_bm25": -9.71173723215577
+        }
+      },
+      "best_channel_rank": 4,
+      "original_rank": 11,
+      "rerank_score": -5.536080837249756,
+      "reranked_rank": 19
+    },
+    {
+      "rank": 9,
+      "fusion_rank": 9,
+      "retained_in_top20": true,
+      "chunk_id": "lats:6-conclusion:l1162-1184:c43200-44200:c374388c744c",
+      "paper_id": "lats",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "section": "6 Conclusion",
+      "section_heading_line": 1140,
+      "line_start": 1162,
+      "line_end": 1184,
+      "char_start": 43200,
+      "char_end": 44200,
+      "text_sha256": "c374388c744c123e14c716a83aa634146915a6d29f513fa5f82e46f890b0003a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/lats.txt",
+      "score": 0.015873015873015872,
+      "fusion_score": 0.015873015873015872,
+      "ranks": {
+        "bm25": 3
+      },
+      "source_ranks": {
+        "bm25": 3
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 3
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.015873015873015872
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 10.791860667124272
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 10.791860667124272,
+          "raw_bm25": -10.791860667124272
+        }
+      },
+      "best_channel_rank": 3,
+      "original_rank": 9,
+      "rerank_score": -5.769069194793701,
+      "reranked_rank": 20
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 39,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5955860018730164,
+        "bm25": 9.388792580097451
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.388792580097451,
+          "raw_bm25": -9.388792580097451
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": 1.818940281867981,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 870,
+      "line_end": 884,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975391268730164,
+        "bm25": 14.0651049803813
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.0651049803813,
+          "raw_bm25": -14.0651049803813
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 1.5762056112289429,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 889,
+      "line_end": 906,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.209216871544303
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.209216871544303,
+          "raw_bm25": -9.209216871544303
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 18,
+      "rerank_score": 1.1225945949554443,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 37,
+      "line_end": 50,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "206d3ef489eb0d36db2ff36d745b30a590e73f8b40559a729239552a40c72b3f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.027479766610201392,
+      "fusion_score": 0.027479766610201392,
+      "ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5477458834648132,
+        "bm25": 7.792049885579304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.792049885579304,
+          "raw_bm25": -7.792049885579304
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 4,
+      "rerank_score": 0.7449601292610168,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.547594428062439,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": 0.4336162507534027,
+      "reranked_rank": 5
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 2,
+      "fusion_rank": 2,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 24,
+      "line_end": 39,
+      "char_start": 800,
+      "char_end": 1800,
+      "text_sha256": "c0eb15c79fce4667c9b324426878115e593b1b7ac5b35d0dfe22d102312d75cf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.031054405392392875,
+      "fusion_score": 0.031054405392392875,
+      "ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "source_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_ranks": {
+        "dense": 2,
+        "bm25": 7
+      },
+      "channel_contributions": {
+        "dense": 0.016129032258064516,
+        "bm25": 0.014925373134328358
+      },
+      "channel_raw_scores": {
+        "dense": 0.5955860018730164,
+        "bm25": 9.388792580097451
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.388792580097451,
+          "raw_bm25": -9.388792580097451
+        }
+      },
+      "best_channel_rank": 2,
+      "original_rank": 2,
+      "rerank_score": 1.818940281867981,
+      "reranked_rank": 1
+    },
+    {
+      "rank": 1,
+      "fusion_rank": 1,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 870,
+      "line_end": 884,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "1db4d26a4cc8761d1ad4f2d11b7963cb7f37910c339e3456b747a79c1d28f885",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.03278688524590164,
+      "fusion_score": 0.03278688524590164,
+      "ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "source_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_ranks": {
+        "dense": 1,
+        "bm25": 1
+      },
+      "channel_contributions": {
+        "dense": 0.01639344262295082,
+        "bm25": 0.01639344262295082
+      },
+      "channel_raw_scores": {
+        "dense": 0.5975391268730164,
+        "bm25": 14.0651049803813
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 14.0651049803813,
+          "raw_bm25": -14.0651049803813
+        }
+      },
+      "best_channel_rank": 1,
+      "original_rank": 1,
+      "rerank_score": 1.5762056112289429,
+      "reranked_rank": 2
+    },
+    {
+      "rank": 18,
+      "fusion_rank": 18,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 889,
+      "line_end": 906,
+      "char_start": 35200,
+      "char_end": 36200,
+      "text_sha256": "4c17f1531981325e181006f6925f2abc66b1a2cd29ff9cf9160475620737f0a3",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014705882352941176,
+      "fusion_score": 0.014705882352941176,
+      "ranks": {
+        "bm25": 8
+      },
+      "source_ranks": {
+        "bm25": 8
+      },
+      "channel_ranks": {
+        "dense": null,
+        "bm25": 8
+      },
+      "channel_contributions": {
+        "dense": 0.0,
+        "bm25": 0.014705882352941176
+      },
+      "channel_raw_scores": {
+        "dense": null,
+        "bm25": 9.209216871544303
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 9.209216871544303,
+          "raw_bm25": -9.209216871544303
+        }
+      },
+      "best_channel_rank": 8,
+      "original_rank": 18,
+      "rerank_score": 1.1225945949554443,
+      "reranked_rank": 3
+    },
+    {
+      "rank": 4,
+      "fusion_rank": 4,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "1 Introduction",
+      "section_heading_line": 33,
+      "line_start": 37,
+      "line_end": 50,
+      "char_start": 1600,
+      "char_end": 2600,
+      "text_sha256": "206d3ef489eb0d36db2ff36d745b30a590e73f8b40559a729239552a40c72b3f",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.027479766610201392,
+      "fusion_score": 0.027479766610201392,
+      "ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "source_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_ranks": {
+        "dense": 9,
+        "bm25": 17
+      },
+      "channel_contributions": {
+        "dense": 0.014492753623188406,
+        "bm25": 0.012987012987012988
+      },
+      "channel_raw_scores": {
+        "dense": 0.5477458834648132,
+        "bm25": 7.792049885579304
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": {
+          "reported_score": 7.792049885579304,
+          "raw_bm25": -7.792049885579304
+        }
+      },
+      "best_channel_rank": 9,
+      "original_rank": 4,
+      "rerank_score": 0.7449601292610168,
+      "reranked_rank": 4
+    },
+    {
+      "rank": 20,
+      "fusion_rank": 20,
+      "retained_in_top20": true,
+      "chunk_id": "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "paper_id": "toolformer",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 897,
+      "line_end": 922,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "bded80d8228f92f83626e3b13046b472479898cc1c68e710da98a6df2249dee5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolformer.txt",
+      "score": 0.014285714285714285,
+      "fusion_score": 0.014285714285714285,
+      "ranks": {
+        "dense": 10
+      },
+      "source_ranks": {
+        "dense": 10
+      },
+      "channel_ranks": {
+        "dense": 10,
+        "bm25": null
+      },
+      "channel_contributions": {
+        "dense": 0.014285714285714285,
+        "bm25": 0.0
+      },
+      "channel_raw_scores": {
+        "dense": 0.547594428062439,
+        "bm25": null
+      },
+      "channel_score_details": {
+        "dense": null,
+        "bm25": null
+      },
+      "best_channel_rank": 10,
+      "original_rank": 20,
+      "rerank_score": 0.4336162507534027,
+      "reranked_rank": 5
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.7744,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+      "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+      "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+      "toolformer:1-introduction:l46-62:c2400-3400:67e1d5ee6be0",
+      "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62",
+      "toolformer:4-2-downstream-tasks:l449-512:c19200-20200:0d6eb5f1036a",
+      "toolformer:1-introduction:l74-141:c4000-5000:cc42e1464deb",
+      "lats:6-conclusion:l1162-1184:c43200-44200:c374388c744c",
+      "toolformer:4-2-downstream-tasks:l561-668:c24000-25000:2b58ba99cbab",
+      "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "toolformer:4-2-downstream-tasks:l632-692:c24800-25800:98d7ad6e98bb",
+      "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+      "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "toolformer:4-2-downstream-tasks:l528-540:c21600-22600:8df045ad9c85",
+      "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "toolformer:4-2-downstream-tasks:l690-700:c25600-26600:c33201402751",
+      "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "lats:references:l1711-1736:c62400-63400:f0f4e1fc7e47",
+      "toolformer:unknown:l897-922:c36000-37000:bded80d8228f"
+    ],
+    "reranked_candidate_ids": [
+      "toolformer:unknown:l24-39:c800-1800:c0eb15c79fce",
+      "toolformer:unknown:l870-884:c33600-34600:1db4d26a4cc8",
+      "toolformer:unknown:l889-906:c35200-36200:4c17f1531981",
+      "toolformer:1-introduction:l37-50:c1600-2600:206d3ef489eb",
+      "toolformer:unknown:l897-922:c36000-37000:bded80d8228f",
+      "toolformer:4-2-downstream-tasks:l690-700:c25600-26600:c33201402751",
+      "toolformer:4-2-downstream-tasks:l632-692:c24800-25800:98d7ad6e98bb",
+      "toolformer:1-introduction:l46-62:c2400-3400:67e1d5ee6be0",
+      "toolformer:4-2-downstream-tasks:l528-540:c21600-22600:8df045ad9c85",
+      "toolformer:4-2-downstream-tasks:l561-668:c24000-25000:2b58ba99cbab",
+      "toolformer:4-2-downstream-tasks:l549-585:c23200-24200:906c66fc47f0",
+      "toolformer:4-4-scaling-laws:l825-839:c30400-31400:d02c6e1f23c8",
+      "toolformer:4-2-downstream-tasks:l709-794:c27200-28200:9e776d01b07c",
+      "toolformer:4-2-downstream-tasks:l449-512:c19200-20200:0d6eb5f1036a",
+      "toolformer:1-introduction:l74-141:c4000-5000:cc42e1464deb",
+      "toolformer:unknown:l1-27:c0-1000:1b3818fc0c62",
+      "lats:references:l1711-1736:c62400-63400:f0f4e1fc7e47",
+      "sweagent:appendix:l12056-12072:c293600-294600:d24c8c960ced",
+      "lats:6-conclusion:l1146-1165:c42400-43400:0ea292d86848",
+      "lats:6-conclusion:l1162-1184:c43200-44200:c374388c744c"
+    ],
+    "candidate_snapshot_sha256": "967ad746666a53d1fafed2775f53df335cff43abb6b09eae586a577c2dd86dce"
+  }
+}

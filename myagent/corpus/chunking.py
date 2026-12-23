@@ -1,4 +1,4 @@
-"""论文文本清洗、段落对齐与分块策略。"""
+"""论文文本清洗与分块。"""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from myagent.paths import PROJECT_ROOT
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_TEXT_DIR = PROJECT_ROOT / "reference" / "corpus" / "papers" / "text"
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "chunking.json"
 DEFAULT_WINDOW_SIZE = 1000

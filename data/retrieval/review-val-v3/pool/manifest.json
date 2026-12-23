@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "pool_version": "908e594f70c49633b9e29dc983dee32851cfc4c1fbd3bd5e3779b85edc49448e",
+  "pool_path": "data\\retrieval\\review-val-v3\\pool\\pool.json",
+  "question_count": 60,
+  "candidate_rows": 4580,
+  "deduplicated_candidates": 2220,
+  "initial_positives_outside_pool": 22,
+  "source_runs": [
+    {
+      "run_dir": "E:\\Myagent\\runs\\t13-v3\\retrieval\\p1-b\\p1-bm25-99b00d58e3e9",
+      "run_id": "p1-bm25-99b00d58e3e9",
+      "run_version": "99b00d58e3e9339bee84cadb560fcefe6462ca4bd0d182e40fcb20fcfddfe8ef",
+      "protocol": "P1",
+      "method": "bm25"
+    },
+    {
+      "run_dir": "E:\\Myagent\\runs\\t13-v3\\rerank\\p1-dr\\p1-dense-rerank-875d72536bba",
+      "run_id": "p1-dense-rerank-875d72536bba",
+      "run_version": "875d72536bbac96062ecd283dc9e5d87cc9d153e926cb205c8b1398a9dc72819",
+      "protocol": "P1",
+      "method": "dense_rerank"
+    },
+    {
+      "run_dir": "E:\\Myagent\\runs\\t13-v3\\retrieval\\p2-h\\p2-hybrid-7f7797ca9210",
+      "run_id": "p2-hybrid-7f7797ca9210",
+      "run_version": "7f7797ca9210638344380710d35c79aff8016734a80baa1f5ded06d0a49d8828",
+      "protocol": "P2",
+      "method": "hybrid"
+    },
+    {
+      "run_dir": "E:\\Myagent\\runs\\t13-v3\\rerank\\p2-hr\\p2-hybrid-rerank-5e269f545308",
+      "run_id": "p2-hybrid-rerank-5e269f545308",
+      "run_version": "5e269f54530872cd5624e80265d61e5a9e1cc5faa2190c50a8c4232a04bee180",
+      "protocol": "P2",
+      "method": "hybrid_rerank"
+    }
+  ],
+  "derived_from_pool_version": "6e5c40ac06367ac633347c2e35b635e3796ab7a7adbd01329c2709e3d52a924d",
+  "amendments": [
+    {
+      "amendment_id": "val-030-parametric-memory-adjacent-v1",
+      "created_at": "2026-12-22T17:25:36.074253+08:00",
+      "trigger": "T13 v3 候选池与题面映射核对：原块截断或缺少对应要点可见正文",
+      "source_pool_version": "6e5c40ac06367ac633347c2e35b635e3796ab7a7adbd01329c2709e3d52a924d",
+      "question_id": "VAL-030",
+      "chunk_id": "memorysurvey:8-1-more-advances-in-parametric-memory:l2575-2585:c102400-103400:e54c3c73d573",
+      "source_chunk": {
+        "paper_id": "memorysurvey",
+        "line_start": 2575,
+        "line_end": 2585,
+        "char_start": 102400,
+        "char_end": 103400,
+        "text_sha256": "e54c3c73d5733d51bebc2d6c2fb6e3651ab491b9b188b0dfbc5d21ea61428bb7"
+      },
+      "initial_facets": [
+        "F1"
+      ],
+      "initial_positive": true,
+      "review_required": true,
+      "reason": "v3 候选池核对发现 VAL-030 原映射块在参数化记忆的优势段前截断；相邻重叠块 l2575-2585 含参数化记忆更高信息密度、更丰富表达空间等可见正文，补入为 F1 的池外初始正向候选。该块不在四个计分运行的候选中，最终是否支持 F1 由盲审裁决，不在复核前计作最终支持。",
+      "formal_runs_checked": 4,
+      "runs_containing_chunk": [],
+      "expected_score_impact": "不改变四个计分运行已有候选、前 20、前 5 或完整命中；新增块作为池外初始正向候选，只影响理想正例分母与要点覆盖目标，最终支持与否由盲审裁决后统一重算。"
+    },
+    {
+      "amendment_id": "val-042-toolllm-training-adjacent-v1",
+      "created_at": "2026-12-22T17:25:36.074253+08:00",
+      "trigger": "T13 v3 候选池与题面映射核对：原块截断或缺少对应要点可见正文",
+      "source_pool_version": "6e5c40ac06367ac633347c2e35b635e3796ab7a7adbd01329c2709e3d52a924d",
+      "question_id": "VAL-042",
+      "chunk_id": "toolllm:3-1-preliminary-experiments:l750-835:c24800-25800:e79b3adfb38b",
+      "source_chunk": {
+        "paper_id": "toolllm",
+        "line_start": 750,
+        "line_end": 835,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "e79b3adfb38b0cdb6441e48c4bf92c463f7a22957e01cddba4673b5c82f625fb"
+      },
+      "initial_facets": [
+        "F2"
+      ],
+      "initial_positive": true,
+      "review_required": true,
+      "reason": "v3 候选池核对发现 VAL-042 原映射块在 API 检索器对比学习训练句前截断；相邻重叠块 l750-835 完整包含“把相关 API 作为正例、采样其他 API 作为负例进行对比学习”的可见正文，补入为 F2 的池外初始正向候选。该块不在四个计分运行的候选中，最终是否支持 F2 由盲审裁决。",
+      "formal_runs_checked": 4,
+      "runs_containing_chunk": [],
+      "expected_score_impact": "不改变四个计分运行已有候选、前 20、前 5 或完整命中；新增块作为池外初始正向候选，只影响理想正例分母与要点覆盖目标，最终支持与否由盲审裁决后统一重算。"
+    },
+    {
+      "amendment_id": "val-050-rationality-adjacent-v1",
+      "created_at": "2026-12-22T17:25:36.074253+08:00",
+      "trigger": "T13 v3 候选池与题面映射核对：原块截断或缺少对应要点可见正文",
+      "source_pool_version": "6e5c40ac06367ac633347c2e35b635e3796ab7a7adbd01329c2709e3d52a924d",
+      "question_id": "VAL-050",
+      "chunk_id": "memorysurvey:6-1-1-subjective-evaluation:l2046-2057:c74400-75400:57ddb5b8dc63",
+      "source_chunk": {
+        "paper_id": "memorysurvey",
+        "line_start": 2046,
+        "line_end": 2057,
+        "char_start": 74400,
+        "char_end": 75400,
+        "text_sha256": "57ddb5b8dc63236700fd38f6860310c8346dee0f15833039e122887bed9b827b"
+      },
+      "initial_facets": [
+        "F1"
+      ],
+      "initial_positive": true,
+      "review_required": true,
+      "reason": "v2 已将 VAL-050 F1 按原文字面改为“连贯性（Coherence）和合理性（Rationality）”；原映射块在 Rationality 段前截断，相邻重叠块 l2046-2057 含 Rationality 定义及主观评价相关正文，补入为 F1 的池外初始正向候选。该块不在四个计分运行的候选中，最终是否支持 F1 由盲审裁决。",
+      "formal_runs_checked": 4,
+      "runs_containing_chunk": [],
+      "expected_score_impact": "不改变四个计分运行已有候选、前 20、前 5 或完整命中；新增块作为池外初始正向候选，只影响理想正例分母与要点覆盖目标，最终支持与否由盲审裁决后统一重算。"
+    },
+    {
+      "amendment_id": "val-057-toolllm-training-adjacent-v1",
+      "created_at": "2026-12-22T17:25:36.074253+08:00",
+      "trigger": "T13 v3 候选池与题面映射核对：原块截断或缺少对应要点可见正文",
+      "source_pool_version": "6e5c40ac06367ac633347c2e35b635e3796ab7a7adbd01329c2709e3d52a924d",
+      "question_id": "VAL-057",
+      "chunk_id": "toolllm:3-1-preliminary-experiments:l750-835:c24800-25800:e79b3adfb38b",
+      "source_chunk": {
+        "paper_id": "toolllm",
+        "line_start": 750,
+        "line_end": 835,
+        "char_start": 24800,
+        "char_end": 25800,
+        "text_sha256": "e79b3adfb38b0cdb6441e48c4bf92c463f7a22957e01cddba4673b5c82f625fb"
+      },
+      "initial_facets": [
+        "F1"
+      ],
+      "initial_positive": true,
+      "review_required": true,
+      "reason": "v3 候选池核对发现 VAL-057 原映射块在 API 检索器训练句前截断；相邻重叠块 l750-835 含两个嵌入相似度与正负例对比学习的可见正文，补入为 F1 的池外初始正向候选。该块不在四个计分运行的候选中，是否足以支持完整 F1 由盲审裁决。",
+      "formal_runs_checked": 4,
+      "runs_containing_chunk": [],
+      "expected_score_impact": "不改变四个计分运行已有候选、前 20、前 5 或完整命中；新增块作为池外初始正向候选，只影响理想正例分母与要点覆盖目标，最终支持与否由盲审裁决后统一重算。"
+    }
+  ]
+}

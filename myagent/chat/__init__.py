@@ -1,11 +1,13 @@
-"""论文问答流程、会话存档与轮次追踪。"""
+"""固定流程论文问答基线。"""
 
-from myagent.chat.conversation import chat
-from myagent.chat.pipeline import (
-    ChatInputError,
-    run_chat_turn,
-)
-from myagent.chat.presentation import (
-    format_chat_error,
-    format_chat_result,
-)
+from __future__ import annotations
+
+from . import pipeline as _pipeline
+
+
+def __getattr__(name: str) -> object:
+    return getattr(_pipeline, name)
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(dir(_pipeline)))

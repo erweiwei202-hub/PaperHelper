@@ -1,4 +1,4 @@
-"""版本化轮次追踪：追加 JSONL、恢复查看与脱敏。"""
+"""版本化轮次追踪：按会话追加 JSONL 记录，支持重启查看与脱敏。"""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from myagent.paths import PROJECT_ROOT
-from myagent.safety import (
+from myagent.corpus import PROJECT_ROOT
+from myagent.common.safety import (
     known_secrets,
     normalize_session_id,
     safe_storage_path,
@@ -159,6 +159,7 @@ def build_trace_record(
             "history_message_count": history_message_count,
         },
         "nlu": copy.deepcopy(result.get("nlu")),
+        "retrieval": copy.deepcopy(result.get("retrieval")),
         "stages": stages,
         "trace": copy.deepcopy(stages),
         "evidence": copy.deepcopy(result.get("evidence", [])),
@@ -369,7 +370,10 @@ def _stage_input_summary(stage: Mapping[str, Any]) -> str | None:
             f"历史消息数={history_count}"
         )
     if name == "Retrieve":
+        strategy = payload.get("strategy")
+        strategy_text = f"策略={strategy}；" if strategy else ""
         return (
+            f"{strategy_text}"
             f"工具={payload.get('tool')}；"
             f"查询={_truncate(payload.get('query'))}；"
             f"top_k={payload.get('top_k')}"
@@ -408,7 +412,16 @@ def _stage_output_summary(stage: Mapping[str, Any]) -> str | None:
             if isinstance(hits, list)
             else ""
         )
+        strategy = payload.get("strategy_label") or payload.get("strategy")
+        strategy_text = f"策略={strategy}；" if strategy else ""
+        change_summary = payload.get("candidate_change_summary")
+        change_text = (
+            f"候选变化={_truncate(change_summary, 240)}；"
+            if change_summary
+            else ""
+        )
         return (
+            f"{strategy_text}{change_text}"
             f"命中数={payload.get('hit_count', 0)}；"
             f"chunk_ids={_truncate(hit_ids, 240) or '（无）'}"
         )
@@ -492,6 +505,61 @@ def format_trace_turn(record: Mapping[str, Any]) -> str:
             f"独立查询={nlu.get('standalone_query')}；"
             f"检索查询={nlu.get('retrieval_query')}；实体={entity_text}"
         )
+    retrieval = record.get("retrieval")
+    if isinstance(retrieval, Mapping) and retrieval.get("strategy"):
+        strategy = retrieval.get("strategy")
+        label = retrieval.get("strategy_label") or strategy
+        lines.append(
+            f"  检索策略：{label}（{strategy}）；"
+            f"有效查询={retrieval.get('effective_query')}"
+        )
+        changes = retrieval.get("candidate_changes")
+        rerank = retrieval.get("rerank")
+        if isinstance(changes, Mapping):
+            rerank_enabled = (
+                isinstance(rerank, Mapping)
+                and bool(rerank.get("enabled"))
+                and rerank.get("status")
+                not in {"not_enabled", "not_applicable"}
+            )
+            parts = [f"基础候选={changes.get('candidate_count')}"]
+            if rerank_enabled:
+                parts.append(
+                    "重排="
+                    f"{changes.get('candidate_count')}"
+                    "（候选集"
+                    + (
+                        "保持"
+                        if changes.get("candidate_set_preserved")
+                        else "改变"
+                    )
+                    + "）"
+                )
+            else:
+                parts.append("未重排")
+            parts.append(f"最终={changes.get('final_count')}")
+            entered = changes.get("entered_top_k")
+            left = changes.get("left_top_k")
+            if isinstance(entered, list) and entered:
+                parts.append(
+                    "进入前5="
+                    + "、".join(
+                        f"{item.get('chunk_id')}@{item.get('candidate_rank')}"
+                        f"→{item.get('final_rank')}"
+                        for item in entered[:5]
+                        if isinstance(item, Mapping)
+                    )
+                )
+            if isinstance(left, list) and left:
+                parts.append(
+                    "离开前5="
+                    + "、".join(
+                        f"{item.get('chunk_id')}@{item.get('candidate_rank')}"
+                        for item in left[:5]
+                        if isinstance(item, Mapping)
+                    )
+                )
+            lines.append("  候选变化：" + "；".join(parts))
 
     stages = record.get("stages")
     if not isinstance(stages, list):

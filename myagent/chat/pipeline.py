@@ -1,26 +1,31 @@
-"""论文问答的三段式管线、模型调用和引用校验。"""
+"""单轮论文问答编排：NLU → Retrieve → Generate 与引用校验。"""
 
 from __future__ import annotations
 
 import copy
 import inspect
 import json
+import os
+import tempfile
 import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from myagent.chat.client import (
+from myagent.llm.client import (
     ModelResult,
     OpenAICompatibleClient,
     load_model_config,
     unknown_usage,
 )
-from myagent.retrieval import DEFAULT_TOP_K, PaperRetriever
-from myagent.safety import known_secrets, sanitize_value
+from myagent.retrieval.base import DEFAULT_TOP_K
+from myagent.common.safety import known_secrets, sanitize_value
 from myagent.chat.session import (
+    SessionInputError,
     SessionStore,
+    new_session_id,
+    normalize_session_id,
 )
 from myagent.chat.trace import TraceStore
 
@@ -508,6 +513,199 @@ def _normalize_evidence(
     return normalized
 
 
+def _compact_candidate(item: Any) -> dict[str, Any]:
+    """压缩候选元数据，保留回查与排序来源，不重复存储完整正文。"""
+    if not isinstance(item, Mapping):
+        return {}
+    keep = (
+        "rank",
+        "original_rank",
+        "reranked_rank",
+        "score",
+        "retrieval_score",
+        "rerank_score",
+        "chunk_id",
+        "paper_id",
+        "title",
+        "section",
+        "line_start",
+        "line_end",
+        "source_path",
+        "text_sha256",
+        "text_chars",
+        "snippet",
+        "source_ranks",
+        "ranks",
+        "fusion_score",
+        "channel_ranks",
+        "channel_raw_scores",
+    )
+    compact = {
+        key: copy.deepcopy(item[key])
+        for key in keep
+        if key in item
+    }
+    if "snippet" not in compact and isinstance(item.get("text"), str):
+        text = str(item["text"])
+        compact["snippet"] = text[:320] + ("…" if len(text) > 320 else "")
+    return compact
+
+
+def _fallback_candidate_changes(
+    candidates: Sequence[Mapping[str, Any]],
+    evidence: Sequence[Mapping[str, Any]],
+    *,
+    top_k: int,
+) -> dict[str, Any]:
+    candidate_ids = [str(item["chunk_id"]) for item in candidates]
+    evidence_ids = [str(item["chunk_id"]) for item in evidence]
+    evidence_set = set(evidence_ids)
+    return {
+        "candidate_depth": None,
+        "candidate_count": len(candidates),
+        "final_depth": top_k,
+        "final_count": len(evidence),
+        "candidate_set_preserved": True,
+        "before_top_k": candidate_ids[:top_k],
+        "after_top_k": evidence_ids,
+        "entered_top_k": [],
+        "left_top_k": [],
+        "rank_changes": [],
+        "truncated_candidate_ids": [
+            chunk_id
+            for chunk_id in candidate_ids
+            if chunk_id not in evidence_set
+        ],
+    }
+
+
+def _build_retrieval_summary(
+    raw_retrieval: Any,
+    evidence: Sequence[Mapping[str, Any]],
+    *,
+    query: str,
+    top_k: int,
+) -> dict[str, Any]:
+    raw = (
+        dict(raw_retrieval)
+        if isinstance(raw_retrieval, Mapping)
+        else {}
+    )
+    raw_candidates = raw.get("candidates")
+    if isinstance(raw_candidates, list):
+        candidates = [
+            _compact_candidate(item) for item in raw_candidates
+        ]
+        candidates = [item for item in candidates if item]
+    else:
+        candidates = [_compact_candidate(item) for item in evidence]
+    raw_reranked = raw.get("reranked_candidates")
+    reranked = (
+        [
+            _compact_candidate(item)
+            for item in raw_reranked
+            if isinstance(item, Mapping)
+        ]
+        if isinstance(raw_reranked, list)
+        else []
+    )
+    raw_changes = raw.get("candidate_changes")
+    if isinstance(raw_changes, Mapping):
+        candidate_changes = copy.deepcopy(dict(raw_changes))
+    else:
+        candidate_changes = _fallback_candidate_changes(
+            candidates, evidence, top_k=top_k
+        )
+    resources = (
+        copy.deepcopy(dict(raw["resource_identity"]))
+        if isinstance(raw.get("resource_identity"), Mapping)
+        else {}
+    )
+    for key in (
+        "index_fingerprint_sha256",
+        "corpus_fingerprint_sha256",
+        "config_sha256",
+    ):
+        if raw.get(key) is not None and key not in resources:
+            resources[key] = copy.deepcopy(raw[key])
+    strategy = raw.get("strategy")
+    label = raw.get("strategy_label") or strategy
+    return {
+        "strategy": strategy,
+        "strategy_label": label,
+        "strategy_description": raw.get("strategy_description"),
+        "strategy_components": copy.deepcopy(
+            raw.get("strategy_components")
+        ),
+        "effective_query": raw.get("effective_query") or query,
+        "query_source": "nlu.retrieval_query",
+        "candidate_depth": raw.get("candidate_depth"),
+        "final_depth": raw.get("final_depth", top_k),
+        "candidate_count": len(candidates),
+        "status": raw.get("status"),
+        "candidates": candidates,
+        "reranked_candidates": reranked,
+        "candidate_changes": candidate_changes,
+        "rerank": copy.deepcopy(raw.get("rerank")),
+        "channel_status": copy.deepcopy(raw.get("channel_status")),
+        "resource_identity": resources,
+        "timings_ms": copy.deepcopy(raw.get("timings_ms")),
+        "final_chunk_ids": [
+            str(item["chunk_id"]) for item in evidence
+        ],
+    }
+
+
+def _format_candidate_change_line(retrieval: Mapping[str, Any]) -> str | None:
+    changes = retrieval.get("candidate_changes")
+    if not isinstance(changes, Mapping):
+        return None
+    candidate_count = changes.get("candidate_count")
+    final_count = changes.get("final_count")
+    rerank = retrieval.get("rerank")
+    rerank_enabled = (
+        isinstance(rerank, Mapping)
+        and bool(rerank.get("enabled"))
+        and rerank.get("status") not in {"not_enabled", "not_applicable"}
+    )
+    parts = [f"基础候选 {candidate_count}"]
+    if rerank_enabled:
+        preserved = changes.get("candidate_set_preserved")
+        preserved_text = "候选集保持一致" if preserved else "候选集改变"
+        parts.append(f"重排 {candidate_count}（{preserved_text}）")
+    else:
+        parts.append("未重排")
+    parts.append(f"最终 {final_count}")
+    summary = " → ".join(parts)
+    entered = changes.get("entered_top_k")
+    left = changes.get("left_top_k")
+    if isinstance(entered, list) and entered:
+        details = []
+        for item in entered[:5]:
+            if not isinstance(item, Mapping):
+                continue
+            details.append(
+                f"{item.get('chunk_id')}@"
+                f"{item.get('candidate_rank')}→{item.get('final_rank')}"
+            )
+        if len(entered) > 5:
+            details.append(f"等 {len(entered)} 个")
+        summary += "；进入前5：" + "、".join(details)
+    if isinstance(left, list) and left:
+        details = []
+        for item in left[:5]:
+            if not isinstance(item, Mapping):
+                continue
+            details.append(
+                f"{item.get('chunk_id')}@"
+                f"{item.get('candidate_rank')}"
+            )
+        if len(left) > 5:
+            details.append(f"等 {len(left)} 个")
+        summary += "；离开前5：" + "、".join(details)
+    return summary
+
+
 def _citation_from_lookup(
     chunk_id: str, lookup: Any
 ) -> dict[str, Any]:
@@ -853,8 +1051,6 @@ def run_chat_turn(
         or trace_store is not None
         or trace_dir is not None
     ):
-        from myagent.chat.conversation import chat
-
         return chat(
             message,
             model=model,
@@ -882,7 +1078,9 @@ def run_chat_turn(
     if model is None:
         model = OpenAICompatibleClient(load_model_config())
     if retriever is None:
-        retriever = PaperRetriever()
+        from myagent.retrieval_strategy import StrategyRetriever
+
+        retriever = StrategyRetriever()
 
     secrets = _known_secrets(model)
     turn_id = turn_id or f"turn-{uuid.uuid4().hex}"
@@ -901,6 +1099,7 @@ def run_chat_turn(
         "action": "answer",
         "message": cleaned_message,
         "nlu": None,
+        "retrieval": None,
         "evidence": [],
         "answer": "",
         "claims": [],
@@ -994,7 +1193,9 @@ def run_chat_turn(
     retrieve_input = {
         "tool": "search_papers",
         "query": nlu["retrieval_query"],
+        "effective_query": nlu["retrieval_query"],
         "top_k": top_k,
+        "strategy": getattr(retriever, "strategy", None),
     }
     retrieve_trace: dict[str, Any] = {
         "stage": "Retrieve",
@@ -1012,6 +1213,12 @@ def run_chat_turn(
             nlu["retrieval_query"], top_k=top_k
         )
         evidence = _normalize_evidence(raw_retrieval, top_k=top_k)
+        retrieval_summary = _build_retrieval_summary(
+            raw_retrieval,
+            evidence,
+            query=nlu["retrieval_query"],
+            top_k=top_k,
+        )
     except Exception as error:
         retrieve_elapsed_ms = (time.monotonic() - retrieve_start) * 1000
         retrieve_trace["status"] = "error"
@@ -1051,9 +1258,21 @@ def run_chat_turn(
         return finish()
     retrieve_elapsed_ms = (time.monotonic() - retrieve_start) * 1000
     retrieve_trace["elapsed_ms"] = round(retrieve_elapsed_ms, 3)
+    change_line = _format_candidate_change_line(retrieval_summary)
     retrieve_trace["output"] = {
         "hit_count": len(evidence),
         "hits": copy.deepcopy(evidence),
+        "strategy": retrieval_summary.get("strategy"),
+        "strategy_label": retrieval_summary.get("strategy_label"),
+        "effective_query": retrieval_summary.get("effective_query"),
+        "query_source": retrieval_summary.get("query_source"),
+        "candidate_count": retrieval_summary.get("candidate_count"),
+        "candidate_changes": copy.deepcopy(
+            retrieval_summary.get("candidate_changes")
+        ),
+        "rerank": copy.deepcopy(retrieval_summary.get("rerank")),
+        "candidate_change_summary": change_line,
+        "retrieval": copy.deepcopy(retrieval_summary),
     }
     tool_calls.append(
         _tool_call_record(
@@ -1070,10 +1289,19 @@ def run_chat_turn(
                 "hit_count": len(evidence),
                 "chunk_ids": [hit["chunk_id"] for hit in evidence],
                 "top_score": evidence[0]["score"] if evidence else None,
+                "strategy": retrieval_summary.get("strategy"),
+                "effective_query": retrieval_summary.get(
+                    "effective_query"
+                ),
+                "candidate_count": retrieval_summary.get(
+                    "candidate_count"
+                ),
+                "candidate_change_summary": change_line,
             },
         )
     )
     trace.append(retrieve_trace)
+    result["retrieval"] = retrieval_summary
     result["evidence"] = evidence
 
     generate_started_at = _utc_now()
@@ -1215,3 +1443,288 @@ def run_chat_turn(
     else:
         result["action"] = "answer"
     return finish()
+
+
+def chat(
+    message: str,
+    *,
+    model: Any = None,
+    retriever: Any = None,
+    history: Sequence[Mapping[str, Any]] | None = None,
+    session_id: str | None = None,
+    session_store: SessionStore | None = None,
+    session_dir: Path | str | None = None,
+    trace_store: TraceStore | None = None,
+    trace_dir: Path | str | None = None,
+    top_k: int = DEFAULT_TOP_K,
+    turn_id: str | None = None,
+) -> dict[str, Any]:
+    """`chat` 入口：执行三段问答，并可选写入会话存档与追踪 JSONL。"""
+    if session_store is None and session_dir is not None:
+        session_store = SessionStore(session_dir)
+    if trace_store is None and trace_dir is not None:
+        trace_store = TraceStore(trace_dir)
+    if session_store is not None:
+        if history is not None:
+            raise ChatInputError("使用会话存档时不能同时传入 history。")
+        if session_id is None:
+            resolved_session_id = new_session_id()
+        else:
+            try:
+                resolved_session_id = normalize_session_id(session_id)
+            except SessionInputError as error:
+                raise ChatInputError(str(error)) from error
+        session = session_store.load(resolved_session_id)
+        stored_history = session_store.history_for(session)
+        result = run_chat_turn(
+            message,
+            model=model,
+            retriever=retriever,
+            history=stored_history,
+            session_id=resolved_session_id,
+            top_k=top_k,
+            turn_id=turn_id,
+        )
+        session_path = session_store.path_for(resolved_session_id)
+        session_snapshot = _capture_file_snapshot(session_path)
+        trace_path: Path | None = None
+        trace_snapshot: tuple[bool | None, bytes | None] | None = None
+        if trace_store is not None:
+            trace_path = trace_store.path_for(resolved_session_id)
+            trace_snapshot = _capture_file_snapshot(trace_path)
+        try:
+            session_store.append_result(resolved_session_id, result)
+            if trace_store is not None:
+                trace_store.append_result(resolved_session_id, result)
+        except Exception as error:
+            rollback_problems: list[str] = []
+            for path, snapshot in (
+                (session_path, session_snapshot),
+                (
+                    trace_path,
+                    trace_snapshot,
+                ),
+            ):
+                if path is None or snapshot is None:
+                    continue
+                try:
+                    _restore_if_changed(path, *snapshot)
+                except OSError as rollback_error:
+                    rollback_problems.append(
+                        f"{path}：{rollback_error}"
+                    )
+            if rollback_problems:
+                note = "；回滚失败：" + "；".join(rollback_problems)
+                if hasattr(error, "message"):
+                    error.message = f"{error.message}{note}"
+                error.args = (f"{error}{note}",)
+            raise
+        return result
+    trace_session_id = session_id
+    if trace_store is not None:
+        if trace_session_id is None:
+            trace_session_id = new_session_id()
+        else:
+            try:
+                trace_session_id = normalize_session_id(trace_session_id)
+            except SessionInputError as error:
+                raise ChatInputError(str(error)) from error
+    result = run_chat_turn(
+        message,
+        model=model,
+        retriever=retriever,
+        history=history,
+        session_id=trace_session_id,
+        top_k=top_k,
+        turn_id=turn_id,
+    )
+    if trace_store is not None and trace_session_id is not None:
+        trace_store.append_result(trace_session_id, result)
+    return result
+
+
+def _capture_file_snapshot(
+    path: Path,
+) -> tuple[bool | None, bytes | None]:
+    try:
+        return True, path.read_bytes()
+    except FileNotFoundError:
+        return False, None
+    except OSError:
+        return None, None
+
+
+def _restore_if_changed(
+    path: Path, existed: bool | None, content: bytes | None
+) -> None:
+    if existed is None:
+        return
+    if existed and content is not None:
+        try:
+            if path.exists() and path.read_bytes() == content:
+                return
+        except OSError:
+            pass
+    else:
+        try:
+            if not path.exists():
+                return
+        except OSError:
+            pass
+    _restore_file_snapshot(path, existed, content)
+
+
+def _restore_file_snapshot(
+    path: Path, existed: bool | None, content: bytes | None
+) -> None:
+    if existed is None:
+        return
+    if not existed:
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            return
+        return
+    if content is None:
+        return
+    fd: int | None = None
+    temp_path: str | None = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, temp_path = tempfile.mkstemp(
+            prefix=f".{path.name}.",
+            suffix=".rollback",
+            dir=str(path.parent),
+        )
+        with os.fdopen(fd, "wb") as handle:
+            fd = None
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_path, path)
+        temp_path = None
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        if temp_path is not None:
+            try:
+                os.unlink(temp_path)
+            except OSError:
+                pass
+
+
+def format_chat_result(result: Mapping[str, Any]) -> str:
+    """把单轮结果渲染为终端可读文本。"""
+    lines: list[str] = []
+    if result.get("session_id"):
+        lines.append(f"会话：{result['session_id']}")
+        lines.append(f"轮次：{result['turn_id']}")
+    nlu = result.get("nlu")
+    if isinstance(nlu, Mapping):
+        lines.append(
+            f"NLU：intent={nlu['intent']}；"
+            f"standalone_query={nlu['standalone_query']}"
+        )
+        if nlu.get("retrieval_query"):
+            lines.append(f"检索查询：{nlu['retrieval_query']}")
+    retrieval = result.get("retrieval")
+    if isinstance(retrieval, Mapping) and retrieval.get("strategy"):
+        strategy = retrieval.get("strategy")
+        label = retrieval.get("strategy_label") or strategy
+        lines.append(f"检索策略：{label}（{strategy}）")
+        lines.append(
+            f"有效查询：{retrieval.get('effective_query', '')}"
+        )
+        change_line = _format_candidate_change_line(retrieval)
+        if change_line:
+            lines.append(f"候选变化：{change_line}")
+        rerank = retrieval.get("rerank")
+        if (
+            isinstance(rerank, Mapping)
+            and rerank.get("enabled")
+            and rerank.get("status") not in {"not_enabled", "not_applicable"}
+        ):
+            model = (rerank.get("reranker") or {}).get("model")
+            model_text = f"{model}；" if model else ""
+            lines.append(
+                f"重排：{model_text}"
+                f"实际打分 {rerank.get('scored_pairs', 0)} 对；"
+                f"耗时 {rerank.get('inference_ms', 0)}ms"
+            )
+    action = result.get("action")
+    if action == "clarify":
+        lines.append(f"需要澄清：{result['answer']}")
+    elif action == "out_of_scope":
+        lines.append(f"超出范围：{result['answer']}")
+    else:
+        lines.append("回答：")
+        lines.append(str(result["answer"]))
+
+    claims = result.get("claims") or []
+    if claims:
+        lines.append("")
+        lines.append("结论与引用：")
+        for index, claim in enumerate(claims, start=1):
+            ids = "、".join(claim.get("chunk_ids", []))
+            lines.append(f"{index}. {claim['text']} [{ids}]")
+
+    rejected = result.get("rejected_claims") or []
+    if rejected:
+        lines.append("")
+        lines.append(
+            f"引用校验：已拒绝 {len(rejected)} 条缺少引用或候选外 ID 的结论。"
+        )
+
+    citations = result.get("citations") or []
+    if citations:
+        lines.append("")
+        lines.append("引用来源：")
+        for citation in citations:
+            lines.append(f"- 块 ID：{citation['chunk_id']}")
+            lines.append(
+                f"  论文：{citation['paper_id']}（{citation.get('title', '')}）"
+            )
+            lines.append(f"  章节：{citation['section']}")
+            lines.append(
+                f"  原始行号：{citation['line_start']}-{citation['line_end']}"
+            )
+            excerpt = _citation_excerpt(citation)
+            if excerpt:
+                lines.append(f"  原文摘录：{excerpt}")
+            if citation.get("source_path"):
+                lines.append(f"  来源：{citation['source_path']}")
+    if result.get("insufficient_evidence"):
+        lines.append("")
+        lines.append("证据状态：证据不足，请补充条件或核对缺口。")
+    return "\n".join(lines)
+
+
+def _citation_excerpt(
+    citation: Mapping[str, Any], *, limit: int = 180
+) -> str | None:
+    source_lines = citation.get("source_lines")
+    if not isinstance(source_lines, list):
+        return None
+    pieces = [
+        str(item.get("text", "")).strip()
+        for item in source_lines
+        if isinstance(item, Mapping) and str(item.get("text", "")).strip()
+    ]
+    if not pieces:
+        return None
+    joined = " ".join(" ".join(pieces).split())
+    if len(joined) <= limit:
+        return joined
+    return joined[: limit - 1] + "…"
+
+
+def format_chat_error(result: Mapping[str, Any]) -> str:
+    """把失败结果格式化为带最早出错阶段的信息。"""
+    error = result.get("error") or {}
+    stage = error.get("stage", "未知")
+    kind = error.get("kind", "unknown")
+    message = error.get("message", "未知错误")
+    return f"错误环节：{stage}；错误类型：{kind}；{message}"

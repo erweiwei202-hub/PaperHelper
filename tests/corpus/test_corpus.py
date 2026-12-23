@@ -1,5 +1,3 @@
-"""语料校验与开发集/验证集划分回归测试。"""
-
 import hashlib
 import json
 import subprocess

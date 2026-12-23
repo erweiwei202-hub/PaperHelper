@@ -18,7 +18,7 @@ def run_cli(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def test_query_tokenizer_and_fts5_composition_follow_documented_rules() -> None:
-    from myagent.retrieval.bm25 import compose_fts5_query, tokenize_query
+    from myagent.bm25 import compose_fts5_query, tokenize_query
 
     assert tokenize_query("memory memory") == ["memory"]
     assert tokenize_query("episodic memory") == ["episodic", "memory"]
@@ -62,7 +62,7 @@ def write_toy_corpus(
     window_size: int = 1000,
     overlap: int = 200,
 ) -> tuple[Path, Path, Path, Path, Path]:
-    from myagent.corpus.chunk_store import build_chunk_store
+    from myagent.chunk_store import build_chunk_store
 
     metadata_path = tmp_path / "papers_meta.jsonl"
     text_dir = tmp_path / "text"
@@ -105,7 +105,7 @@ def write_toy_corpus(
 def index_toy_corpus(
     tmp_path: Path,
 ) -> tuple[dict[str, object], dict[str, object], dict[str, object]]:
-    from myagent.retrieval.bm25 import build_bm25_index, search_bm25
+    from myagent.bm25 import build_bm25_index, search_bm25
 
     texts = {
         "toy-a": ("Doc A", "episodic memory memory\n"),
@@ -157,7 +157,7 @@ def index_toy_corpus(
 def test_build_and_search_bm25_index_on_six_document_toy_corpus(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.bm25 import search_bm25
+    from myagent.bm25 import search_bm25
 
     manifest, first, paths = index_toy_corpus(tmp_path)
 
@@ -224,7 +224,7 @@ def test_build_and_search_bm25_index_on_six_document_toy_corpus(
 
 
 def test_search_finds_empty_results_and_tie_breaks_by_chunk_id(tmp_path: Path) -> None:
-    from myagent.retrieval.bm25 import build_bm25_index, search_bm25
+    from myagent.bm25 import build_bm25_index, search_bm25
 
     texts = {
         "tie-b": ("Tie B", "memory memory buffer\n"),
@@ -281,7 +281,7 @@ def test_search_finds_empty_results_and_tie_breaks_by_chunk_id(tmp_path: Path) -
 def test_search_rejects_stale_index_when_chunk_config_or_text_changes(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.bm25 import search_bm25
+    from myagent.bm25 import search_bm25
 
     manifest, _, paths = index_toy_corpus(tmp_path)
     original_index = Path(paths["index_path"]).read_bytes()
@@ -325,7 +325,7 @@ def test_search_rejects_stale_index_when_chunk_config_or_text_changes(
 def test_search_rejects_stale_index_when_bm25_config_changes(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.bm25 import search_bm25
+    from myagent.bm25 import search_bm25
 
     _, _, paths = index_toy_corpus(tmp_path)
     config_path = Path(paths["config_path"])
@@ -349,8 +349,8 @@ def test_search_rejects_stale_index_when_bm25_config_changes(
 def test_search_rejects_index_after_chunk_store_rebuilt_with_new_config(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.bm25 import search_bm25
-    from myagent.corpus.chunk_store import build_chunk_store
+    from myagent.bm25 import search_bm25
+    from myagent.chunk_store import build_chunk_store
 
     _, _, paths = index_toy_corpus(tmp_path)
     chunk_config = Path(paths["chunk_config_path"])
@@ -382,7 +382,7 @@ def test_search_rejects_index_after_chunk_store_rebuilt_with_new_config(
 def test_search_rejects_missing_incompatible_or_tampered_index(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.bm25 import search_bm25
+    from myagent.bm25 import search_bm25
 
     _, _, paths = index_toy_corpus(tmp_path)
 
@@ -431,7 +431,7 @@ def test_search_rejects_missing_incompatible_or_tampered_index(
 def test_build_refuses_stale_chunk_store_without_touching_existing_outputs(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.bm25 import build_bm25_index
+    from myagent.bm25 import build_bm25_index
 
     _, _, paths = index_toy_corpus(tmp_path)
     original_index = Path(paths["index_path"]).read_bytes()
@@ -582,7 +582,7 @@ def test_bm25_cli_build_search_empty_error_and_phrase_default(tmp_path: Path) ->
 def test_toy_bm25_report_reproduces_hand_calculation_and_rank_change(
     tmp_path: Path,
 ) -> None:
-    from myagent.evaluation.toy_bm25 import build_toy_bm25_report
+    from myagent.toy_bm25 import build_toy_bm25_report
 
     report = build_toy_bm25_report()
     assert report["schema_version"] == 1
@@ -700,7 +700,7 @@ def test_toy_bm25_report_reproduces_hand_calculation_and_rank_change(
 def test_project_bm25_index_builds_repeatably_and_ranks_required_queries(
     tmp_path: Path,
 ) -> None:
-    from myagent.retrieval.bm25 import build_bm25_index, search_bm25
+    from myagent.bm25 import build_bm25_index, search_bm25
 
     first_index = tmp_path / "first" / "bm25.sqlite"
     first_manifest_path = tmp_path / "first" / "bm25_manifest.json"

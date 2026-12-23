@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p1-dense-rerank-01191ccd5793",
+  "run_version": "01191ccd57932232a2479834f01db67ab5deeaa60d20a892f32896c85be5a851",
+  "protocol": "P1",
+  "method": "dense_rerank",
+  "base_method": "dense",
+  "rerank_enabled": true,
+  "source_run": {
+    "run_id": "p1-dense-58e07d6a4415",
+    "run_version": "58e07d6a441575f5e50256a11c24f6490fc2c88766c67938fe4a62afa6b5f816",
+    "summary_path": "runs\\retrieval\\p1-dense-58e07d6a4415\\summary.json",
+    "summary_sha256": "ca8ae0fcadd3c28c69dd35374c5be4907e29efb5969f340acd4061a0f5cc0cbb"
+  },
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "cache": {
+    "mode": "fill",
+    "identity": {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+      "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+      "precision": "int8",
+      "files": {
+        "config.json": {
+          "size": 848,
+          "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+        },
+        "quantize_config.json": {
+          "size": 310,
+          "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+        },
+        "special_tokens_map.json": {
+          "size": 964,
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        "tokenizer.json": {
+          "size": 17082900,
+          "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+        },
+        "tokenizer_config.json": {
+          "size": 1203,
+          "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+        },
+        "onnx/model_int8.onnx": {
+          "size": 570727094,
+          "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+        }
+      },
+      "max_length": 1024,
+      "batch_size": 1,
+      "input_format": "xlm-roberta-query-sep-sep-document-v1",
+      "truncation": "document-tail-first-then-query-tail-v1",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "1.0.0",
+      "inputs": [
+        "input_ids",
+        "attention_mask"
+      ],
+      "score_semantics": "raw logits; higher is more relevant"
+    }
+  },
+  "warmup": {
+    "pairs": 1,
+    "elapsed_ms": 31.2179,
+    "input_tokens": 12,
+    "score": -2.125643730163574
+  },
+  "runtime": {
+    "hardware": {
+      "platform": "Windows-10-10.0.17763-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+      "logical_cpus": 8,
+      "total_memory_bytes": 8386080768
+    },
+    "peak_working_set_bytes": 1211666432,
+    "peak_working_set_error": null,
+    "online_elapsed_ms": {
+      "sample_size": 12,
+      "total_ms": 99229.8943,
+      "p50_ms": 8839.03885,
+      "p95_ms": 11835.015215
+    }
+  },
+  "index_size_bytes": 11896583,
+  "build_elapsed_ms": null,
+  "rewrite": null,
+  "planned": 12,
+  "planned_question_ids": [
+    "DEV-001",
+    "DEV-002",
+    "DEV-003",
+    "DEV-004",
+    "DEV-005",
+    "DEV-006",
+    "DEV-007",
+    "DEV-008",
+    "DEV-009",
+    "DEV-010",
+    "DEV-011",
+    "DEV-012"
+  ],
+  "completed": 12,
+  "empty": 0,
+  "failed": 0,
+  "pending": 0,
+  "processed_this_run": 12,
+  "reused_this_run": 0,
+  "questions": [
+    {
+      "question_id": "DEV-001",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-001.json"
+    },
+    {
+      "question_id": "DEV-002",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-002.json"
+    },
+    {
+      "question_id": "DEV-003",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-003.json"
+    },
+    {
+      "question_id": "DEV-004",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-004.json"
+    },
+    {
+      "question_id": "DEV-005",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-005.json"
+    },
+    {
+      "question_id": "DEV-006",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-006.json"
+    },
+    {
+      "question_id": "DEV-007",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-007.json"
+    },
+    {
+      "question_id": "DEV-008",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-008.json"
+    },
+    {
+      "question_id": "DEV-009",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-009.json"
+    },
+    {
+      "question_id": "DEV-010",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-010.json"
+    },
+    {
+      "question_id": "DEV-011",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-011.json"
+    },
+    {
+      "question_id": "DEV-012",
+      "status": "completed",
+      "error_type": null,
+      "result_path": "runs\\retrieval\\p1-dense-rerank-01191ccd5793\\questions\\DEV-012.json"
+    }
+  ]
+}

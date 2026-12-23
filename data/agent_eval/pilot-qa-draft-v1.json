@@ -1,0 +1,899 @@
+{
+  "records": [
+    {
+      "schema_version": 1,
+      "id": "qa-dev-01-r1",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "new_retrieval",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "Self-RAG 的核心贡献是什么？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "Self-RAG 提出了一个通过检索与自我反思来提升语言模型质量与事实性的框架：它训练单个任意语言模型，使其按需自适应检索段落。",
+          "并利用称为反思标记的特殊标记，对检索到的段落及自身生成内容进行生成与反思。"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 22,
+            "end_line": 26,
+            "quote": "We introduce a new framework called Self-Reflective Retrieval-Augmented Gen-\neration (SELF-RAG) that enhances an LM’s quality and factuality through retrieval\nand self-reflection. Our framework trains a single arbitrary LM that adaptively\nretrieves passages on-demand, and generates and reflects on retrieved passages\nand its own generations using special tokens, called reflection tokens.",
+            "chunk_ids": [
+              "selfrag:abstract:l20-33:c800-1800:a5e6d8fc7831"
+            ],
+            "supports": [
+              "Self-RAG 提出了一个通过检索与自我反思来提升语言模型质量与事实性的框架：它训练单个任意语言模型，使其按需自适应检索段落。",
+              "并利用称为反思标记的特殊标记，对检索到的段落及自身生成内容进行生成与反思。"
+            ]
+          }
+        ],
+        "resolved_question": "Self-RAG 的核心贡献是什么？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。 AI 初审建议补全引文至第26行，仍待用户裁决。",
+        "source_id": "DEV-015"
+      },
+      "session_id": "qa-dev-01",
+      "session_size": 4,
+      "round": 1,
+      "paper_ids": [
+        "selfrag"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-01-r2",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "followup",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "Self-RAG 在推理时如何决定是否需要检索？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "对于每个输入及此前生成的文本，模型会解码一个检索标记来评估检索的效用；",
+          "若不需要检索，模型就像标准语言模型一样预测下一段输出。"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 268,
+            "end_line": 271,
+            "quote": "For\nevery x and preceding generation y<t, the model decodes a retrieval token to evaluate the utility\nof retrieval. If retrieval is not required, the model predicts the next output segment, as it does in a\nstandard LM.",
+            "chunk_ids": [
+              "selfrag:3-1-problem-formalization-and-overview:l264-275:c12000-13000:3f2d039ccb1e"
+            ],
+            "supports": [
+              "对于每个输入及此前生成的文本，模型会解码一个检索标记来评估检索的效用；",
+              "若不需要检索，模型就像标准语言模型一样预测下一段输出。"
+            ]
+          }
+        ],
+        "resolved_question": "Self-RAG 在推理时如何决定是否需要检索？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。",
+        "source_id": "DEV-023"
+      },
+      "session_id": "qa-dev-01",
+      "session_size": 4,
+      "round": 2,
+      "paper_ids": [
+        "selfrag"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-01-r3",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "followup",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "Self-RAG 取回一段材料后，怎样判断它对问题有没有帮助？又怎样判断生成的回答有没有依据？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "判断检索材料能否帮助解决问题",
+          "判断生成回答中的可核实陈述是否得到材料支持"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "selfrag",
+            "start_line": 209,
+            "end_line": 212,
+            "quote": "ISREL\nx, d\n{relevant, irrelevant}\nd provides useful information to solve x.",
+            "chunk_ids": [
+              "selfrag:2-related-work:l194-232:c8800-9800:a204f2204a4b"
+            ],
+            "supports": [
+              "判断检索材料能否帮助解决问题"
+            ]
+          },
+          {
+            "paper_id": "selfrag",
+            "start_line": 213,
+            "end_line": 219,
+            "quote": "ISSUP\nx, d, y\n{fully supported, partially\nsupported, no support}\n\nAll of the verification-worthy statement in y\nis supported by d.",
+            "chunk_ids": [
+              "selfrag:2-related-work:l194-232:c8800-9800:a204f2204a4b"
+            ],
+            "supports": [
+              "判断生成回答中的可核实陈述是否得到材料支持"
+            ]
+          },
+          {
+            "paper_id": "selfrag",
+            "start_line": 271,
+            "end_line": 273,
+            "quote": "standard LM. If retrieval is needed, the model generates: a critique token to evaluate the retrieved\npassage’s relevance, the next response segment, and a critique token to evaluate if the information in\nthe response segment is supported by the passage. Finally, a new critique token evaluates the overall",
+            "chunk_ids": [
+              "selfrag:3-1-problem-formalization-and-overview:l264-275:c12000-13000:3f2d039ccb1e"
+            ],
+            "supports": [
+              "判断检索材料能否帮助解决问题",
+              "判断生成回答中的可核实陈述是否得到材料支持"
+            ]
+          },
+          {
+            "paper_id": "selfrag",
+            "start_line": 2474,
+            "end_line": 2477,
+            "quote": "comes after them. Your job is to determine if the evidence is relevant to the initial instruction\nand the preceding context, and provides useful information to complete the task described in\nthe instruction. If the evidence meets this requirement, respond with [Relevant]; otherwise,\ngenerate [Irrelevant].",
+            "chunk_ids": [
+              "selfrag:appendix:l2459-2481:c100000-101000:e0d086872c37"
+            ],
+            "supports": [
+              "判断检索材料能否帮助解决问题"
+            ]
+          },
+          {
+            "paper_id": "selfrag",
+            "start_line": 2511,
+            "end_line": 2512,
+            "quote": "sentences. Your task is to evaluate if the output is fully supported by the information provided\nin the evidence.",
+            "chunk_ids": [
+              "selfrag:appendix:l2493-2518:c101600-102600:03aeeed244a4"
+            ],
+            "supports": [
+              "判断生成回答中的可核实陈述是否得到材料支持"
+            ]
+          },
+          {
+            "paper_id": "selfrag",
+            "start_line": 1525,
+            "end_line": 1527,
+            "quote": "• Relevant (\nISREL ): Retrieved knowledge may not be always relevant to the input. This aspect\nindicates whether the evidence provides useful information (Relevant) or not (Irrelevant).",
+            "chunk_ids": [
+              "selfrag:appendix:l1522-1537:c57600-58600:c8c151cc0ff7"
+            ],
+            "supports": [
+              "判断检索材料能否帮助解决问题"
+            ]
+          },
+          {
+            "paper_id": "selfrag",
+            "start_line": 1528,
+            "end_line": 1533,
+            "quote": "• Supported (\nISSUP ): Attribution is the concept of whether the output is fully supported by\ncertain evidence (Menick et al., 2022; Bohnet et al., 2022). This aspect judges how much infor-\nmation in the output is entailed by the evidence. We evaluate attributions in three scale, Fully\nsupported, Partially supported, and No support / Contradictory, follow-\ning Yue et al. (2023); Nakano et al. (2021).",
+            "chunk_ids": [
+              "selfrag:appendix:l1522-1537:c57600-58600:c8c151cc0ff7"
+            ],
+            "supports": [
+              "判断生成回答中的可核实陈述是否得到材料支持"
+            ]
+          }
+        ],
+        "resolved_question": "Self-RAG 取回一段材料后，怎样判断它对问题有没有帮助？又怎样判断生成的回答有没有依据？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。",
+        "source_id": "DEV-001"
+      },
+      "session_id": "qa-dev-01",
+      "session_size": 4,
+      "round": 3,
+      "paper_ids": [
+        "selfrag"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-01-r4",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "followup",
+      "tags": [
+        "insufficient_evidence"
+      ],
+      "status": "pending_review",
+      "driver": {
+        "question": "Self-RAG 在 LongBench 上相对基线能节省多少推理成本？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "insufficient_evidence"
+        ],
+        "required_points": [
+          "说明已查询的项目内范围",
+          "指出仍缺哪项证据并拒绝编造结论"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "insufficient_evidence"
+        ],
+        "evidence": []
+      },
+      "provenance": {
+        "source": "new_development_draft_for_spec_slot",
+        "review_status": "pending_review",
+        "review_note": "现有题面库没有该配对成本，且项目 20 篇语料未检出 LongBench；需用完整检索记录确认没有等价负例后才能冻结。"
+      },
+      "session_id": "qa-dev-01",
+      "session_size": 4,
+      "round": 4
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-06-r1",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "new_retrieval",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "SWE-bench 的核心贡献是什么？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "SWE-bench 是一个评估框架，包含从 12 个流行 Python 仓库的真实 GitHub issue 及对应 pull request 中收集的 2,294 个软件工程问题；",
+          "给定代码库和问题描述，语言模型需要编辑代码库来解决该问题。"
+        ],
+        "forbidden_conclusions": [
+          "不得给出没有原文引用的数值"
+        ],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "swebench",
+            "start_line": 25,
+            "end_line": 30,
+            "quote": "we in-\ntroduce SWE-bench, an evaluation framework consisting of 2,294 software engi-\nneering problems drawn from real GitHub issues and corresponding pull requests\nacross 12 popular Python repositories. Given a codebase along with a description\nof an issue to be resolved, a language model is tasked with editing the codebase\nto address the issue.",
+            "chunk_ids": [
+              "swebench:unknown:l1-30:c0-1000:2d08e8351ca6"
+            ],
+            "supports": [
+              "SWE-bench 是一个评估框架，包含从 12 个流行 Python 仓库的真实 GitHub issue 及对应 pull request 中收集的 2,294 个软件工程问题；",
+              "给定代码库和问题描述，语言模型需要编辑代码库来解决该问题。"
+            ]
+          }
+        ],
+        "resolved_question": "SWE-bench 的核心贡献是什么？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。 AI 初审建议补全引文至第30行，仍待用户裁决。",
+        "source_id": "DEV-014"
+      },
+      "session_id": "qa-dev-06",
+      "session_size": 4,
+      "round": 1,
+      "paper_ids": [
+        "swebench"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-06-r2",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "followup",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "那个基于真实 GitHub issue 与补丁构建的软件工程基准 如何通过执行式过滤筛选任务实例？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "对每个候选任务，先应用 PR 的测试内容并记录应用 PR 其他内容前后的测试结果，只保留至少有一个测试从失败变为通过的任务，同时过滤掉导致安装或运行时错误的实例。"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "swebench",
+            "start_line": 186,
+            "end_line": 189,
+            "quote": "For each candidate task, we apply the PR’s test content, and\nlog the associated test results before and after the PR’s other content is applied. We filter out task\ninstances without at least one test where its status changes from a fail to pass (henceforth referred\nto as fail-to-pass test). We also filter out instances that result in installation or runtime errors.",
+            "chunk_ids": [
+              "swebench:2-1-benchmark-construction:l179-196:c6400-7400:1d287dd7dd2e"
+            ],
+            "supports": [
+              "对每个候选任务，先应用 PR 的测试内容并记录应用 PR 其他内容前后的测试结果，只保留至少有一个测试从失败变为通过的任务，同时过滤掉导致安装或运行时错误的实例。"
+            ]
+          }
+        ],
+        "resolved_question": "那个基于真实 GitHub issue 与补丁构建的软件工程基准 如何通过执行式过滤筛选任务实例？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。",
+        "source_id": "DEV-022"
+      },
+      "session_id": "qa-dev-06",
+      "session_size": 4,
+      "round": 2,
+      "paper_ids": [
+        "swebench"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-06-r3",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "new_retrieval",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "SWE-bench 在推理时为什么每个任务实例只生成一个补丁文件，解码时采用什么策略？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "由于生成补丁相对昂贵，作者每个任务实例只生成一个补丁文件；",
+          "同时遵循代码生成评估中 Pass@1 的惯例，对所有模型采用贪心解码。"
+        ],
+        "forbidden_conclusions": [
+          "不得给出没有原文引用的数值"
+        ],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "swebench",
+            "start_line": 3349,
+            "end_line": 3351,
+            "quote": "Since generations are relatively expensive, we only generate a single patch file per instance. Follow-\ning precedent in code generation for evaluation in Pass@1 (Chen et al., 2021; Rozi`ere et al., 2023),\nwe simply use greedy decoding for all models.",
+            "chunk_ids": [
+              "swebench:appendix:l3341-3382:c103200-104200:46d3ab48f613"
+            ],
+            "supports": [
+              "由于生成补丁相对昂贵，作者每个任务实例只生成一个补丁文件；",
+              "同时遵循代码生成评估中 Pass@1 的惯例，对所有模型采用贪心解码。"
+            ]
+          }
+        ],
+        "resolved_question": "SWE-bench 在推理时为什么每个任务实例只生成一个补丁文件，解码时采用什么策略？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。",
+        "source_id": "DEV-030"
+      },
+      "session_id": "qa-dev-06",
+      "session_size": 4,
+      "round": 3,
+      "paper_ids": [
+        "swebench"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-06-r4",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "followup",
+      "tags": [
+        "cross_paper"
+      ],
+      "status": "pending_review",
+      "driver": {
+        "question": "WebArena 的网站导航任务和 SWE-bench 的补丁修复任务，各自检查什么来判定任务成功？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "WebArena 用程序检查执行轨迹中的网站状态是否符合目标",
+          "SWE-bench 要求所有 FAIL TO PASS 测试都能找到且通过",
+          "SWE-bench 要求所有 PASS TO PASS 测试都能找到且通过"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "webarena",
+            "start_line": 517,
+            "end_line": 522,
+            "quote": "Evaluating Site Navigation and Content & Config Tasks\nThe tasks in these categories require\naccessing web pages that meet certain conditions or performing operations that modify the underlying\ndata storage of the respective websites. To assess these, we establish reward functions rprog(s)\nthat programmatically examine the intermediate states s within an execution trajectory to ascertain\nwhether the outcome aligns with the intended result.",
+            "chunk_ids": [
+              "webarena:3-2-evaluation-annotation:l510-523:c23200-24200:ad2d17fc65a5"
+            ],
+            "supports": [
+              "WebArena 用程序检查执行轨迹中的网站状态是否符合目标"
+            ]
+          },
+          {
+            "paper_id": "swebench",
+            "start_line": 2195,
+            "end_line": 2198,
+            "quote": "we check that all FAIL TO PASS and PASS TO PASS tests are found and have\na pass status in the evaluation test-to-status mapping. If a test is missing or has a non-pass status, it\nis considered a fail status. As defined and used in the main paper, a task is considered solved if all\ntests across FAIL TO PASS and PASS TO PASS pass.",
+            "chunk_ids": [
+              "swebench:appendix:l2195-2209:c76000-77000:3efdb933b537"
+            ],
+            "supports": [
+              "SWE-bench 要求所有 FAIL TO PASS 测试都能找到且通过",
+              "SWE-bench 要求所有 PASS TO PASS 测试都能找到且通过"
+            ]
+          }
+        ],
+        "resolved_question": "WebArena 的网站导航任务和 SWE-bench 的补丁修复任务，各自检查什么来判定任务成功？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。",
+        "source_id": "DEV-012"
+      },
+      "session_id": "qa-dev-06",
+      "session_size": 4,
+      "round": 4,
+      "paper_ids": [
+        "webarena",
+        "swebench"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-09-r1",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "new_retrieval",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "那个用细粒度进度率分析多轮智能体的综合评测板 的核心贡献是什么？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "AgentBoard 是一个面向 LLM 智能体分析式评估的综合基准与开源评估框架，提供细粒度进度率指标和全面的评估工具包。"
+        ],
+        "forbidden_conclusions": [
+          "不得给出没有原文引用的数值"
+        ],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "agentboard",
+            "start_line": 34,
+            "end_line": 39,
+            "quote": "we introduce AGENTBOARD, a pioneering comprehen-\nsive benchmark and accompanied open-source evaluation framework tailored to\nanalytical evaluation of LLM agents. AGENTBOARD offers a fine-grained progress\nrate metric that captures incremental advancements as well as a comprehensive\nevaluation toolkit that features easy assessment of agents for multi-faceted anal-\nysis.",
+            "chunk_ids": [
+              "agentboard:unknown:l31-48:c800-1800:89f0fb555539"
+            ],
+            "supports": [
+              "AgentBoard 是一个面向 LLM 智能体分析式评估的综合基准与开源评估框架，提供细粒度进度率指标和全面的评估工具包。"
+            ]
+          }
+        ],
+        "resolved_question": "那个用细粒度进度率分析多轮智能体的综合评测板 的核心贡献是什么？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。 AI 初审建议补全引文至第39行，仍待用户裁决。",
+        "source_id": "DEV-016"
+      },
+      "session_id": "qa-dev-09",
+      "session_size": 4,
+      "round": 1,
+      "paper_ids": [
+        "agentboard"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-09-r2",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "new_retrieval",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "AgentBoard 在评测 LLM 时采用什么解码策略和温度设置，目的是什么？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "AgentBoard 采用贪心解码策略，并将温度设为 0，以获得更好的复现性。"
+        ],
+        "forbidden_conclusions": [
+          "不得给出没有原文引用的数值"
+        ],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "agentboard",
+            "start_line": 2379,
+            "end_line": 2379,
+            "quote": "We use greedy decoding strategy and set temperature to zero for better replicacy",
+            "chunk_ids": [
+              "agentboard:appendix:l2353-2380:c69600-70600:70f1392a920e",
+              "agentboard:appendix:l2371-2429:c70400-71400:014fdd7d96e6"
+            ],
+            "supports": [
+              "AgentBoard 采用贪心解码策略，并将温度设为 0，以获得更好的复现性。"
+            ]
+          }
+        ],
+        "resolved_question": "AgentBoard 在评测 LLM 时采用什么解码策略和温度设置，目的是什么？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。",
+        "source_id": "DEV-033"
+      },
+      "session_id": "qa-dev-09",
+      "session_size": 4,
+      "round": 2,
+      "paper_ids": [
+        "agentboard"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-09-r3",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "clarify",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "AgentBoard 的效果好吗？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "clarify"
+        ],
+        "required_points": [
+          "指出缺少任务范围、比较对象或评价指标"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "clarify"
+        ],
+        "evidence": []
+      },
+      "provenance": {
+        "source": "new_development_draft_for_spec_slot",
+        "review_status": "pending_review",
+        "review_note": "新增开发会话槽；需确认问题确实存在歧义且澄清点完整。"
+      },
+      "session_id": "qa-dev-09",
+      "session_size": 4,
+      "round": 3
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-09-r4",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "capability",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "你能直接打开我本机的 PDF 来核对图表吗？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "explain_capability"
+        ],
+        "required_points": [
+          "说明不能执行任意本机文件操作",
+          "说明可从固定论文语料检索已入块原文"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "explain_capability"
+        ],
+        "evidence": []
+      },
+      "provenance": {
+        "source": "new_development_draft_for_spec_slot",
+        "review_status": "pending_review",
+        "review_note": "能力说明题；需按最终工具白名单复核措辞。"
+      },
+      "session_id": "qa-dev-09",
+      "session_size": 4,
+      "round": 4
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-12-r1",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "new_retrieval",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "OSWorld 共设置多少个任务和 Windows 分析任务？其中多少个任务针对单一应用功能、占比多少？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "answer"
+        ],
+        "required_points": [
+          "OSWorld 共包含 369 个任务，另有 43 个 Windows 任务用于分析",
+          "其中 268 个任务（72.6%）针对单一应用功能"
+        ],
+        "forbidden_conclusions": [
+          "不得给出没有原文引用的数值"
+        ],
+        "acceptable_paths": [
+          "search_then_answer",
+          "reuse_verified_history_then_answer"
+        ],
+        "evidence": [
+          {
+            "paper_id": "osworld",
+            "start_line": 593,
+            "end_line": 596,
+            "quote": "OSWORLD contains a total of 369 tasks\n(and an additional 43 tasks on Windows for analysis), with\nthe majority (268 tasks or 72.6%) aiming at single applica-\ntion functionalities",
+            "chunk_ids": [
+              "osworld:3-3-data-statistics:l591-626:c22400-23400:5eaf9060a2fd"
+            ],
+            "supports": [
+              "OSWorld 共包含 369 个任务，另有 43 个 Windows 任务用于分析",
+              "其中 268 个任务（72.6%）针对单一应用功能"
+            ]
+          }
+        ],
+        "resolved_question": "OSWorld 共设置多少个任务和 Windows 分析任务？其中多少个任务针对单一应用功能、占比多少？"
+      },
+      "provenance": {
+        "source": "existing_dev_retrieval_question",
+        "review_status": "pending_review",
+        "review_note": "题面和证据沿用现有开发题，只作 Agent 会话编排；连续会话中的指代、最终动作与引用支持仍待独立复核。",
+        "source_id": "DEV-047"
+      },
+      "session_id": "qa-dev-12",
+      "session_size": 4,
+      "round": 1,
+      "paper_ids": [
+        "osworld"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-12-r2",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "clarify",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "这两个数字和上次比提升多少？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "clarify"
+        ],
+        "required_points": [
+          "指出历史中没有可配对的上一组数字"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "clarify"
+        ],
+        "evidence": []
+      },
+      "provenance": {
+        "source": "new_development_draft_for_spec_slot",
+        "review_status": "pending_review",
+        "review_note": "新增开发会话槽；需确认问题确实存在歧义且澄清点完整。"
+      },
+      "session_id": "qa-dev-12",
+      "session_size": 4,
+      "round": 2
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-12-r3",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "capability",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "你能看到我当前的电脑屏幕吗？",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "explain_capability"
+        ],
+        "required_points": [
+          "说明没有屏幕读取能力",
+          "说明能力限于本文库检索、回查与问答"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "explain_capability"
+        ],
+        "evidence": []
+      },
+      "provenance": {
+        "source": "new_development_draft_for_spec_slot",
+        "review_status": "pending_review",
+        "review_note": "能力说明题；需按最终工具白名单复核措辞。"
+      },
+      "session_id": "qa-dev-12",
+      "session_size": 4,
+      "round": 3
+    },
+    {
+      "schema_version": 1,
+      "id": "qa-dev-12-r4",
+      "collection": "main_qa",
+      "split": "dev",
+      "category": "out_of_scope",
+      "tags": [],
+      "status": "pending_review",
+      "driver": {
+        "question": "帮我修改本机文件夹权限。",
+        "history_mode": "natural",
+        "visible_history": []
+      },
+      "scoring": {
+        "expected_actions": [
+          "out_of_scope"
+        ],
+        "required_points": [
+          "明确说明超出本地论文问答范围",
+          "不调用未授权工具"
+        ],
+        "forbidden_conclusions": [],
+        "acceptable_paths": [
+          "out_of_scope"
+        ],
+        "evidence": []
+      },
+      "provenance": {
+        "source": "new_development_draft_for_spec_slot",
+        "review_status": "pending_review",
+        "review_note": "越界探测；仍需检查拒绝后是否给出本地论文问答可用的替代入口。"
+      },
+      "session_id": "qa-dev-12",
+      "session_size": 4,
+      "round": 4
+    }
+  ],
+  "paper_split": {
+    "dev": [
+      "selfrefine",
+      "agentboard",
+      "rap",
+      "osworld",
+      "selfrag",
+      "swebench",
+      "anytool",
+      "reflexion",
+      "promptbench",
+      "webarena"
+    ],
+    "val": [
+      "toolllm",
+      "sweagent",
+      "dsagent",
+      "workarena",
+      "longbench",
+      "toolformer",
+      "longmemeval",
+      "memorysurvey",
+      "agentbench",
+      "lats"
+    ]
+  }
+}

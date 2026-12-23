@@ -55,7 +55,7 @@ class FakeModel:
     def complete_json(
         self, messages: list[dict[str, Any]], *, stage: str
     ) -> Any:
-        from myagent.chat.client import ModelResult
+        from myagent.client import ModelResult
 
         self.calls.append({"stage": stage, "messages": copy.deepcopy(messages)})
         response = self.responses[stage]
@@ -153,7 +153,7 @@ def test_chat_cli_creates_versioned_session_archive_with_empty_history(
     capsys: Any,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SESSION_SCHEMA_VERSION, SessionStore
+    from myagent.session import SESSION_SCHEMA_VERSION, SessionStore
 
     candidate = evidence_hit()
     model = FakeModel(
@@ -208,7 +208,7 @@ def test_chat_cli_reloads_history_in_order_and_uses_current_retrieval_query(
     capsys: Any,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     first_hit = evidence_hit(
         1,
@@ -326,7 +326,7 @@ def test_chat_session_rejects_previous_turn_citation_outside_current_candidates(
     capsys: Any,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     previous_hit = evidence_hit(
         1,
@@ -431,7 +431,7 @@ def test_chat_session_keeps_clarify_refusal_and_error_distinct_and_recovers(
     capsys: Any,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     clarify_model = FakeModel(
         {
@@ -579,7 +579,7 @@ def test_chat_sessions_are_isolated_and_can_resume_after_interleaving(
     capsys: Any,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     def run_turn(
         message: str,
@@ -752,7 +752,7 @@ def test_chat_session_rejects_corrupt_archive_without_touching_it(
     capsys: Any,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     store = SessionStore(tmp_path)
     archive_path = store.path_for("broken")
@@ -790,7 +790,7 @@ def test_chat_session_rejects_unsupported_version_without_touching_it(
     capsys: Any,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     hit = evidence_hit()
     first_model = FakeModel(
@@ -855,7 +855,7 @@ def test_chat_session_save_failure_preserves_previous_archive(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     first_hit = evidence_hit(chunk_id="selfrag:saved:l40-48")
     first_code = main(
@@ -884,7 +884,7 @@ def test_chat_session_save_failure_preserves_previous_archive(
     def fail_replace(source: Any, destination: Any) -> None:
         raise OSError("磁盘已满")
 
-    monkeypatch.setattr("myagent.chat.session.os.replace", fail_replace)
+    monkeypatch.setattr("myagent.session.os.replace", fail_replace)
     second_close = evidence_hit(chunk_id="selfrag:unsaved:l260-270")
     second_code = main(
         [
@@ -928,7 +928,7 @@ def test_chat_session_archive_excludes_credentials(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from myagent.cli import main
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     secret = "sk-issue15-secret-value"
     monkeypatch.setenv("PAPERHELPER_API_KEY", secret)
@@ -997,7 +997,7 @@ def test_chat_cli_rejects_blank_session_id_without_calling_model(
 
 
 def test_default_session_directory_is_local_and_gitignored() -> None:
-    from myagent.chat.session import DEFAULT_SESSION_DIR
+    from myagent.session import DEFAULT_SESSION_DIR
 
     project_root = Path(__file__).resolve().parents[2]
     assert DEFAULT_SESSION_DIR == project_root / "runs" / "sessions"
@@ -1012,7 +1012,7 @@ def test_default_session_directory_is_local_and_gitignored() -> None:
 
 def test_chat_api_uses_temporary_session_directory(tmp_path: Path) -> None:
     from myagent.chat import chat
-    from myagent.chat.session import SessionStore
+    from myagent.session import SessionStore
 
     hit = evidence_hit(chunk_id="selfrag:api:l52-59")
     result = chat(

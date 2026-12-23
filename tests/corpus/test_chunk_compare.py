@@ -49,8 +49,8 @@ def test_t05_facts_artifact_has_five_ai_proposed_facts_with_honest_review() -> N
 
 
 def test_duplicate_complete_blocks_are_counted_in_overlap_region() -> None:
-    from myagent.corpus.chunking import ChunkingPolicy, chunk_document, clean_document
-    from myagent.corpus.chunk_compare import summarize_chunks
+    from myagent.chunking import ChunkingPolicy, chunk_document, clean_document
+    from myagent.chunk_compare import summarize_chunks
 
     document = clean_document("toy", "XX alpha beta YY\n")
     chunks = chunk_document(
@@ -70,7 +70,7 @@ def test_duplicate_complete_blocks_are_counted_in_overlap_region() -> None:
 def test_live_comparison_reproduces_exploration_counts_and_decisive_cases(
     tmp_path: Path,
 ) -> None:
-    from myagent.corpus.chunk_compare import run_chunk_comparison
+    from myagent.chunk_compare import run_chunk_comparison
 
     report = run_chunk_comparison(output_path=tmp_path / "comparison.json")
 

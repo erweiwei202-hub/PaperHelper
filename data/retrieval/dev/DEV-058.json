@@ -1,0 +1,93 @@
+{
+  "id": "DEV-058",
+  "split": "dev",
+  "type": "cross_paper",
+  "question": "Reflexion 和 RAP 的框架分别由哪些核心模块组成，行动是怎样建模的？",
+  "standalone_query": "Reflexion 和 RAP 的框架分别由哪些核心模块组成，行动是怎样建模的？",
+  "paper_ids": [
+    "reflexion",
+    "rap"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": true,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "Reflexion 的模块化框架包含三个模型：生成文本和动作的 Actor、为 Actor 输出打分的 Evaluator。；以及生成口头强化线索以帮助 Actor 自我改进的 Self-Reflection 模型。",
+    "F2": "RAP 及其基线默认使用 LLaMA-33B 作为基础 LLM，采样温度为 0.8。"
+  },
+  "evidence": [
+    {
+      "paper_id": "reflexion",
+      "start_line": 386,
+      "end_line": 389,
+      "quote": "We develop a modular formulation for Reflexion, utilizing three distinct models: an Actor, denoted as\nMa, which generates text and actions; an Evaluator model, represented by Me, that scores the outputs\nproduced by Ma; and a Self-Reflection model, denoted as Msr, which generates verbal reinforcement\ncues to assist the Actor in self-improvement.",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "reflexion:unknown:l377-390:c10400-11400:6f0d43b15711"
+      ]
+    },
+    {
+      "paper_id": "rap",
+      "start_line": 762,
+      "end_line": 765,
+      "quote": "By default, we use\nthe LLaMA-33B model (Touvron et al., 2023a) as\nthe base LLM for both our methods and baselines,\nwith a sampling temperature of 0.8.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "rap:unknown:l745-771:c22400-23400:dd8211cc1ffb"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

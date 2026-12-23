@@ -1,0 +1,93 @@
+{
+  "id": "DEV-055",
+  "split": "dev",
+  "type": "cross_paper",
+  "question": "OSWorld 和 AnyTool 分别如何表示任务环境或可用工具的结构？",
+  "standalone_query": "OSWorld 和 AnyTool 分别如何表示任务环境或可用工具的结构？",
+  "paper_ids": [
+    "osworld",
+    "anytool"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": false,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "OSWorld 将自主数字智能体任务形式化为目标增强的部分可观测马尔可夫决策过程（GA-POMDP）。；包含状态空间、观测空间、动作空间、转移函数、观测函数、奖励函数、折扣因子、初始状态分布、目标及目标分布等要素。",
+    "F2": "AnyTool 的 API 检索器构建分层结构，以缩小每个智能体的搜索范围；分层检索帮助克服语言模型最大上下文长度的限制"
+  },
+  "evidence": [
+    {
+      "paper_id": "osworld",
+      "start_line": 262,
+      "end_line": 263,
+      "quote": "An autonomous digital agent task can be formalized as a Goal-Augmented Partially Observable\nMarkov Decision Process (GA-POMDP)",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "osworld:unknown:l249-266:c8800-9800:512458cec6da"
+      ]
+    },
+    {
+      "paper_id": "anytool",
+      "start_line": 210,
+      "end_line": 213,
+      "quote": "Rapid API into our hierarchical\nstructure. Consequently, this significantly reduces the search\nscope for each agent and overcomes constraints related to\nthe maximum context length in LLMs.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "anytool:1-introduction:l194-218:c5600-6600:c4617761f8ac"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

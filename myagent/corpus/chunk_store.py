@@ -21,7 +21,7 @@ from myagent.corpus.chunking import (
     clean_document,
     load_chunking_policy,
 )
-from myagent.corpus.catalog import (
+from myagent.corpus import (
     DEFAULT_METADATA_PATH,
     PROJECT_ROOT,
     display_path,

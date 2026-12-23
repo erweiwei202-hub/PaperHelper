@@ -1,0 +1,127 @@
+{
+  "id": "DEV-008",
+  "split": "dev",
+  "type": "experimental_result",
+  "question": "SWE-bench 表 14 里，Claude 2 在 BM25 13k 条件下的 Patch Fix % 是多少？这个百分比的分子和分母分别数什么？",
+  "standalone_query": "SWE-bench 表 14 里，Claude 2 在 BM25 13k 条件下的 Patch Fix % 是多少？这个百分比的分子和分母分别数什么？",
+  "paper_ids": [
+    "swebench"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "multi_chunk",
+  "requires_numeric": true,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "Claude 2 在 BM25 13k 条件下的 Patch Fix % 为 30.57%",
+    "F2": "分子统计经过生成后修复才成功应用的补丁",
+    "F3": "分母统计所有成功应用的补丁，包括经过修复才成功应用的补丁"
+  },
+  "evidence": [
+    {
+      "paper_id": "swebench",
+      "start_line": 2500,
+      "end_line": 2530,
+      "editor_start_line": 2471,
+      "editor_end_line": 2501,
+      "quote": "Model\nRetrieval Setting\nGenerations\nApplies\nFixed\nPatch Fix %\n\nChatGPT-3.5\nBM25 13k\n2,270\n604\n363\n60.1%\nChatGPT-3.5\n“Oracle”\n1,262\n500\n222\n44.4%\nChatGPT-3.5\n“Oracle”-collapsed\n1,811\n939\n420\n44.73%\nClaude 2\nBM25 13k\n2,281\n988\n302\n30.57%",
+      "facets": [
+        "F1",
+        "F3"
+      ],
+      "mapped_chunk_ids": [
+        "swebench:appendix:l2482-2556:c82400-83400:978e8fcca4cf"
+      ]
+    },
+    {
+      "paper_id": "swebench",
+      "start_line": 2462,
+      "end_line": 2465,
+      "editor_start_line": 2433,
+      "editor_end_line": 2436,
+      "quote": "Patch Fix Rate. We present Table 14, which presents summary statistics of how many task instances\neach model generated patches for (out of 2294), how many of these patches applied successfully,\nand how many of the successfully applied patches required undergoing the patch fixing procedure\nintroduced in Appendix A.4.",
+      "facets": [
+        "F2",
+        "F3"
+      ],
+      "mapped_chunk_ids": [
+        "swebench:appendix:l2439-2465:c80800-81800:c49a28d0b429"
+      ]
+    },
+    {
+      "paper_id": "swebench",
+      "start_line": 2586,
+      "end_line": 2588,
+      "editor_start_line": 2557,
+      "editor_end_line": 2559,
+      "quote": "Table 14: Statistics for how many patches for 2,294 task instances were generated, applied suc-\ncessfully, and required a post-generation fix to apply successfully for each [model, retrieval setting]\ncombination during evaluation.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "swebench:appendix:l2525-2595:c83200-84200:604c99ccb228"
+      ]
+    }
+  ],
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": true,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "provenance": {
+    "question_origin": "confirmed_v1_initial_set",
+    "locator_note": "首批 12 题沿用已确认题意、要点与项目内证据，并补充当前块映射和覆盖判例。"
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_all_evidence",
+      "evidence_indices": [
+        0,
+        1,
+        2
+      ],
+      "facets": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "complete": true
+    },
+    {
+      "name": "only_evidence_0",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1",
+        "F3"
+      ],
+      "complete": false
+    },
+    {
+      "name": "only_evidence_1",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2",
+        "F3"
+      ],
+      "complete": false
+    },
+    {
+      "name": "only_evidence_2",
+      "evidence_indices": [
+        2
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

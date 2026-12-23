@@ -1,0 +1,3520 @@
+{
+  "schema_version": 1,
+  "runner_version": "retrieval-rerank-batch-v1",
+  "run_id": "p1-hybrid-rerank-02d97feb8b55",
+  "run_version": "02d97feb8b559fc48845015abb66f3b69d5c42838c6d6b732a13a565084d04d7",
+  "protocol": "P1",
+  "method": "hybrid_rerank",
+  "question_id": "DEV-003",
+  "split": "dev",
+  "question_version": 1,
+  "question_source_path": "data\\retrieval\\dev\\DEV-003.json",
+  "query": "AnyTool 实验中采用 DFSDT 的求解器最多可以调用几次 API？整个系统的 token 上限是多少？",
+  "query_source": "standalone_query",
+  "candidate_depth": 20,
+  "final_depth": 5,
+  "attempt": 1,
+  "rrf": {
+    "constant": 60,
+    "weights": {
+      "dense": 1.0,
+      "bm25": 1.0
+    },
+    "first_rank": 1,
+    "missing_contribution": 0.0,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "model": {
+    "model": "Xenova/bge-m3",
+    "revision": "4de13258303883538bd53b696b452bf8099f0858",
+    "files": {
+      "model_int8.onnx": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+      "tokenizer.json": "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790"
+    },
+    "pooling": "CLS",
+    "pooling_rule": "last_hidden_state[:, 0, :]",
+    "dimension": 1024,
+    "max_length": 8192,
+    "truncation": "输入超过 max_length 时报错，不静默截断",
+    "batch_size": 4,
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0"
+  },
+  "index_version": {
+    "bm25": {
+      "index_fingerprint_sha256": "d08c654b7d23e475a4381aa374cea3999ff8faa73532269ebcecbb4bb586656c",
+      "config_sha256": "bfefaf23fe5f5446eb2476d80d412ab426a9169b813d3699ce141cde6e467362",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "index_file_sha256": "a20ea691c60237ee15d6cc06ad6db9285fedad7ad0f528e152a290c3f6c41e63",
+      "bm25_manifest_sha256": "937b07ac72b34a1ec6dfb2a336cc41a5e1f15ba500b72e830a9899df1092939d"
+    },
+    "dense": {
+      "version_sha256": "af3e2e02eb830e9acae0394b480abec4fde8a712e2aa4dd9ab23d1f613fa4579",
+      "encoder_config_sha256": "08d79e0369b334c36551cc78153da48a66e95fc23df5a8ce40b2fe35d1a9dcce",
+      "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+      "corpus_fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+      "dense_index_manifest_sha256": "19c125c9dfe1dc7d2c7f9819c281daf333a3f8b773c9e1b751cf604d8812a75a",
+      "dense_index_vector_sha256": "44f34b687da6b2f1620c20acb6a9dcac844e4da52f3c13ce258270d0646e32eb",
+      "dense_index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2",
+      "index_file_sha256": "e537be6c96f24916ec05d9b4e4e1933f0ef3a3cf846697cd01f643479fd7fbf2"
+    }
+  },
+  "corpus_version": {
+    "fingerprint_sha256": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+    "chunks_sha256": "98b783b58a2d8ab81e2efd260823c5e4cdd9b3a36c8d675580bb7befe80fc12c",
+    "chunks_manifest_sha256": "558ace243b55ae125b0fd4dc1445813aff3f85687dfeec4aaf68cf4dc9e867c6",
+    "chunk_config_sha256": "e2711842bf9c34050205db1bd51488556dca0648403468f0fbe290df09208faa",
+    "metadata_sha256": "9c1d88ebfa44d291f081b1caeb50937d9440008efa89c44b508cc3f1291102e1",
+    "text_tree_sha256": "928c6bacf2c69900f0d023de73368440ec4d8860aed8fe1d6399de39021b7731",
+    "paper_count": 20,
+    "chunk_count": 2858
+  },
+  "status": "completed",
+  "error_type": null,
+  "error": null,
+  "candidate_count": 20,
+  "candidates": [
+    {
+      "rank": 1,
+      "chunk_id": "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1566,
+      "line_end": 1582,
+      "char_start": 48800,
+      "char_end": 49800,
+      "text_sha256": "a4ca7c1b3df35d17b92e9c58b38a7860617c2f5652bf2f0a86cd253263c122ae",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03252247488101534
+    },
+    {
+      "rank": 2,
+      "chunk_id": "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1497,
+      "line_end": 1569,
+      "char_start": 48000,
+      "char_end": 49000,
+      "text_sha256": "36b42863b279e796c5f39e1c407febf886e75ce6dd558229b3be2af2c2489342",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03200204813108039
+    },
+    {
+      "rank": 3,
+      "chunk_id": "anytool:references:l1580-1595:c49600-50600:24147e2b4c42",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1580,
+      "line_end": 1595,
+      "char_start": 49600,
+      "char_end": 50600,
+      "text_sha256": "24147e2b4c4274e0b836cff61939cd895a8246397f4d8898990f23aeeb041b76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.030303030303030304
+    },
+    {
+      "rank": 4,
+      "chunk_id": "anytool:unknown:l653-751:c23200-24200:35505da42c75",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 653,
+      "line_end": 751,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "35505da42c756ec938cede2c02d5c3774fb0b3a9f85df5eba33bbc0e0ded6b54",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029877369007803793
+    },
+    {
+      "rank": 5,
+      "chunk_id": "anytool:references:l1590-1637:c50400-51400:2a840cb67ce9",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1590,
+      "line_end": 1637,
+      "char_start": 50400,
+      "char_end": 51400,
+      "text_sha256": "2a840cb67ce94b383723488b10681ad9b3b6530bc4bf340f362f8149763e46fc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029709507042253523
+    },
+    {
+      "rank": 6,
+      "chunk_id": "anytool:5-3-ablation-studies:l983-1015:c32800-33800:acafa5fa2456",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.3 Ablation Studies",
+      "section_heading_line": 957,
+      "line_start": 983,
+      "line_end": 1015,
+      "char_start": 32800,
+      "char_end": 33800,
+      "text_sha256": "acafa5fa24566e66f5fae2f2b862e0b47ec2c2ab863d905524cf3c62db4ecc03",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029051670471052088
+    },
+    {
+      "rank": 7,
+      "chunk_id": "anytool:5-2-main-results:l848-866:c28800-29800:df8af0b02ec9",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 848,
+      "line_end": 866,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "df8af0b02ec96bcd29390faea3124143a77c88c7c3e434f9bb71fba0088b3c47",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029030910609857977
+    },
+    {
+      "rank": 8,
+      "chunk_id": "anytool:5-2-main-results:l863-909:c29600-30600:2bc32e3875b6",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 863,
+      "line_end": 909,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "2bc32e3875b6caca5707b8112372500bd3daf423f31c508bd37a43fb4f447a2e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.028991596638655463
+    },
+    {
+      "rank": 9,
+      "chunk_id": "anytool:unknown:l813-836:c27200-28200:652494c49798",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 813,
+      "line_end": 836,
+      "char_start": 27200,
+      "char_end": 28200,
+      "text_sha256": "652494c497987781d5212c34c73d00892be10d17aea95c6c935658d02a8ee9c0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.028991596638655463
+    },
+    {
+      "rank": 10,
+      "chunk_id": "anytool:references:l1653-1671:c52800-53800:5133881aea04",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1653,
+      "line_end": 1671,
+      "char_start": 52800,
+      "char_end": 53800,
+      "text_sha256": "5133881aea04566d1a8968ec67872c6db794fa8eeb5df8fc8ef69def16e8cbaf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.028283227848101264
+    },
+    {
+      "rank": 11,
+      "chunk_id": "anytool:4-2-solver:l593-687:c22400-23400:0b535354e0ad",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "4.2 Solver",
+      "section_heading_line": 562,
+      "line_start": 593,
+      "line_end": 687,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "0b535354e0ad849620d2dcf67f94c9b6dfab0e3b98493b13c8eebe4ca318628b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.027650648360030512
+    },
+    {
+      "rank": 12,
+      "chunk_id": "anytool:references:l1926-1946:c63200-64200:2b0eba256129",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1926,
+      "line_end": 1946,
+      "char_start": 63200,
+      "char_end": 64200,
+      "text_sha256": "2b0eba2561293c912a4a20ef41de334dc3d98e674e767f2c6a7e2575404cc6e4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.02758751902587519
+    },
+    {
+      "rank": 13,
+      "chunk_id": "anytool:unknown:l1-23:c0-1000:b142ccdce556",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 23,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "b142ccdce5565f7732d287903ceaa97e04211b9cfb4e252de591f1deaf5d9047",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.02668564312399929
+    },
+    {
+      "rank": 14,
+      "chunk_id": "anytool:5-2-main-results:l936-955:c31200-32200:f7c5dc4291d3",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 936,
+      "line_end": 955,
+      "char_start": 31200,
+      "char_end": 32200,
+      "text_sha256": "f7c5dc4291d38a3f1e682fa23e9cf254a3487f7fe8b7dfe5a0d71177b3d01b11",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.026013513513513515
+    },
+    {
+      "rank": 15,
+      "chunk_id": "anytool:unknown:l462-484:c16000-17000:6d940570f02a",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 462,
+      "line_end": 484,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "6d940570f02ac58c5e35b3d3204de6c2f9de8e01b18e62cac417a9dbbe5c4d5a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.026013513513513515
+    },
+    {
+      "rank": 16,
+      "chunk_id": "anytool:5-3-ablation-studies:l1104-1123:c36000-37000:c71c8389592b",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.3 Ablation Studies",
+      "section_heading_line": 957,
+      "line_start": 1104,
+      "line_end": 1123,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c71c8389592ba58de8dedd9781de5153b09867cd9559891f1bf979f17c3eb0f5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.015384615384615385
+    },
+    {
+      "rank": 17,
+      "chunk_id": "anytool:5-2-main-results:l894-939:c30400-31400:e94c5fb250d1",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 894,
+      "line_end": 939,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "e94c5fb250d1c5ca9f011a653fb48c9aefac5d98d5004594a91193144d8ba9b2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.014925373134328358
+    },
+    {
+      "rank": 18,
+      "chunk_id": "toolllm:1-introduction:l260-293:c8000-9000:9c19db68ffa0",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 44,
+      "line_start": 260,
+      "line_end": 293,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "9c19db68ffa0c1c504e2928a5cfd519ed1739514c4d71288b8ea5ad2f5e22fbc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.014925373134328358
+    },
+    {
+      "rank": 19,
+      "chunk_id": "anytool:5-3-ablation-studies:l1011-1031:c33600-34600:aef0c4fe24be",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.3 Ablation Studies",
+      "section_heading_line": 957,
+      "line_start": 1011,
+      "line_end": 1031,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "aef0c4fe24bead59f2ad4f9bdbcd339f5980826449ccb56214108d1e831d2188",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.014084507042253521
+    },
+    {
+      "rank": 20,
+      "chunk_id": "anytool:3-1-function-calling:l332-391:c12000-13000:a39c5b50dcf6",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "3.1 Function Calling",
+      "section_heading_line": 304,
+      "line_start": 332,
+      "line_end": 391,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "a39c5b50dcf6ead3789e739eb2817a367c1263f5d9b0f84907a492f0b968d7b8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.013888888888888888
+    }
+  ],
+  "direct_top5": [
+    {
+      "rank": 1,
+      "chunk_id": "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1566,
+      "line_end": 1582,
+      "char_start": 48800,
+      "char_end": 49800,
+      "text_sha256": "a4ca7c1b3df35d17b92e9c58b38a7860617c2f5652bf2f0a86cd253263c122ae",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03252247488101534
+    },
+    {
+      "rank": 2,
+      "chunk_id": "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1497,
+      "line_end": 1569,
+      "char_start": 48000,
+      "char_end": 49000,
+      "text_sha256": "36b42863b279e796c5f39e1c407febf886e75ce6dd558229b3be2af2c2489342",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03200204813108039
+    },
+    {
+      "rank": 3,
+      "chunk_id": "anytool:references:l1580-1595:c49600-50600:24147e2b4c42",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1580,
+      "line_end": 1595,
+      "char_start": 49600,
+      "char_end": 50600,
+      "text_sha256": "24147e2b4c4274e0b836cff61939cd895a8246397f4d8898990f23aeeb041b76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.030303030303030304
+    },
+    {
+      "rank": 4,
+      "chunk_id": "anytool:unknown:l653-751:c23200-24200:35505da42c75",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 653,
+      "line_end": 751,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "35505da42c756ec938cede2c02d5c3774fb0b3a9f85df5eba33bbc0e0ded6b54",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029877369007803793
+    },
+    {
+      "rank": 5,
+      "chunk_id": "anytool:references:l1590-1637:c50400-51400:2a840cb67ce9",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1590,
+      "line_end": 1637,
+      "char_start": 50400,
+      "char_end": 51400,
+      "text_sha256": "2a840cb67ce94b383723488b10681ad9b3b6530bc4bf340f362f8149763e46fc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029709507042253523
+    }
+  ],
+  "fusion": {
+    "top20": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1566,
+        "line_end": 1582,
+        "char_start": 48800,
+        "char_end": 49800,
+        "text_sha256": "a4ca7c1b3df35d17b92e9c58b38a7860617c2f5652bf2f0a86cd253263c122ae",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.03252247488101534,
+        "fusion_score": 0.03252247488101534,
+        "ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.7729853987693787,
+          "bm25": 15.996073788879048
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.996073788879048,
+            "raw_bm25": -15.996073788879048
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1497,
+        "line_end": 1569,
+        "char_start": 48000,
+        "char_end": 49000,
+        "text_sha256": "36b42863b279e796c5f39e1c407febf886e75ce6dd558229b3be2af2c2489342",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.03200204813108039,
+        "fusion_score": 0.03200204813108039,
+        "ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.737325131893158,
+          "bm25": 15.805987718381903
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.805987718381903,
+            "raw_bm25": -15.805987718381903
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1580-1595:c49600-50600:24147e2b4c42",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1580,
+        "line_end": 1595,
+        "char_start": 49600,
+        "char_end": 50600,
+        "text_sha256": "24147e2b4c4274e0b836cff61939cd895a8246397f4d8898990f23aeeb041b76",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.030303030303030304,
+        "fusion_score": 0.030303030303030304,
+        "ranks": {
+          "dense": 6,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 6,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.644046425819397,
+          "bm25": 14.45776072163967
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.45776072163967,
+            "raw_bm25": -14.45776072163967
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:unknown:l653-751:c23200-24200:35505da42c75",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 653,
+        "line_end": 751,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "35505da42c756ec938cede2c02d5c3774fb0b3a9f85df5eba33bbc0e0ded6b54",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.029877369007803793,
+        "fusion_score": 0.029877369007803793,
+        "ranks": {
+          "dense": 9,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.6262596845626831,
+          "bm25": 14.69629833720506
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.69629833720506,
+            "raw_bm25": -14.69629833720506
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1590-1637:c50400-51400:2a840cb67ce9",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1590,
+        "line_end": 1637,
+        "char_start": 50400,
+        "char_end": 51400,
+        "text_sha256": "2a840cb67ce94b383723488b10681ad9b3b6530bc4bf340f362f8149763e46fc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.029709507042253523,
+        "fusion_score": 0.029709507042253523,
+        "ranks": {
+          "dense": 11,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.623577892780304,
+          "bm25": 14.71385672486073
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.71385672486073,
+            "raw_bm25": -14.71385672486073
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-3-ablation-studies:l983-1015:c32800-33800:acafa5fa2456",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 983,
+        "line_end": 1015,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "acafa5fa24566e66f5fae2f2b862e0b47ec2c2ab863d905524cf3c62db4ecc03",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.029051670471052088,
+        "fusion_score": 0.029051670471052088,
+        "ranks": {
+          "dense": 19,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6037583351135254,
+          "bm25": 16.11430091464674
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.11430091464674,
+            "raw_bm25": -16.11430091464674
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l848-866:c28800-29800:df8af0b02ec9",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 848,
+        "line_end": 866,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "df8af0b02ec96bcd29390faea3124143a77c88c7c3e434f9bb71fba0088b3c47",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.029030910609857977,
+        "fusion_score": 0.029030910609857977,
+        "ranks": {
+          "dense": 3,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.6560336947441101,
+          "bm25": 10.588705481823691
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.588705481823691,
+            "raw_bm25": -10.588705481823691
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l863-909:c29600-30600:2bc32e3875b6",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 863,
+        "line_end": 909,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "2bc32e3875b6caca5707b8112372500bd3daf423f31c508bd37a43fb4f447a2e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.028991596638655463,
+        "fusion_score": 0.028991596638655463,
+        "ranks": {
+          "dense": 8,
+          "bm25": 10
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": 0.6266124248504639,
+          "bm25": 13.257859393671163
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.257859393671163,
+            "raw_bm25": -13.257859393671163
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:unknown:l813-836:c27200-28200:652494c49798",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 813,
+        "line_end": 836,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "652494c497987781d5212c34c73d00892be10d17aea95c6c935658d02a8ee9c0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.028991596638655463,
+        "fusion_score": 0.028991596638655463,
+        "ranks": {
+          "dense": 10,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.6237791776657104,
+          "bm25": 13.61577621001614
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.61577621001614,
+            "raw_bm25": -13.61577621001614
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1653-1671:c52800-53800:5133881aea04",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1653,
+        "line_end": 1671,
+        "char_start": 52800,
+        "char_end": 53800,
+        "text_sha256": "5133881aea04566d1a8968ec67872c6db794fa8eeb5df8fc8ef69def16e8cbaf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.028283227848101264,
+        "fusion_score": 0.028283227848101264,
+        "ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": 0.6492923498153687,
+          "bm25": 10.402043226344437
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.402043226344437,
+            "raw_bm25": -10.402043226344437
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:4-2-solver:l593-687:c22400-23400:0b535354e0ad",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "4.2 Solver",
+        "section_heading_line": 562,
+        "line_start": 593,
+        "line_end": 687,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "0b535354e0ad849620d2dcf67f94c9b6dfab0e3b98493b13c8eebe4ca318628b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.027650648360030512,
+        "fusion_score": 0.027650648360030512,
+        "ranks": {
+          "dense": 16,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.6114854216575623,
+          "bm25": 13.298428663919882
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.298428663919882,
+            "raw_bm25": -13.298428663919882
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1926-1946:c63200-64200:2b0eba256129",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1926,
+        "line_end": 1946,
+        "char_start": 63200,
+        "char_end": 64200,
+        "text_sha256": "2b0eba2561293c912a4a20ef41de334dc3d98e674e767f2c6a7e2575404cc6e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.02758751902587519,
+        "fusion_score": 0.02758751902587519,
+        "ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.6159887909889221,
+          "bm25": 11.872946318133154
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.872946318133154,
+            "raw_bm25": -11.872946318133154
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:unknown:l1-23:c0-1000:b142ccdce556",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 23,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "b142ccdce5565f7732d287903ceaa97e04211b9cfb4e252de591f1deaf5d9047",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.02668564312399929,
+        "fusion_score": 0.02668564312399929,
+        "ranks": {
+          "dense": 17,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 17,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.6095854043960571,
+          "bm25": 11.054635775510423
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.054635775510423,
+            "raw_bm25": -11.054635775510423
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l936-955:c31200-32200:f7c5dc4291d3",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 936,
+        "line_end": 955,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "f7c5dc4291d38a3f1e682fa23e9cf254a3487f7fe8b7dfe5a0d71177b3d01b11",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.026013513513513515,
+        "fusion_score": 0.026013513513513515,
+        "ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": 0.6124274134635925,
+          "bm25": 10.221910752015072
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.221910752015072,
+            "raw_bm25": -10.221910752015072
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:unknown:l462-484:c16000-17000:6d940570f02a",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 462,
+        "line_end": 484,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "6d940570f02ac58c5e35b3d3204de6c2f9de8e01b18e62cac417a9dbbe5c4d5a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.026013513513513515,
+        "fusion_score": 0.026013513513513515,
+        "ranks": {
+          "dense": 20,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 20,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.6023082733154297,
+          "bm25": 10.73803611513077
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.73803611513077,
+            "raw_bm25": -10.73803611513077
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-3-ablation-studies:l1104-1123:c36000-37000:c71c8389592b",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 1104,
+        "line_end": 1123,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c71c8389592ba58de8dedd9781de5153b09867cd9559891f1bf979f17c3eb0f5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6462734937667847,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l894-939:c30400-31400:e94c5fb250d1",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 894,
+        "line_end": 939,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "e94c5fb250d1c5ca9f011a653fb48c9aefac5d98d5004594a91193144d8ba9b2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.778163668442788
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.778163668442788,
+            "raw_bm25": -13.778163668442788
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:1-introduction:l260-293:c8000-9000:9c19db68ffa0",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 260,
+        "line_end": 293,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9c19db68ffa0c1c504e2928a5cfd519ed1739514c4d71288b8ea5ad2f5e22fbc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6331490278244019,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-3-ablation-studies:l1011-1031:c33600-34600:aef0c4fe24be",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 1011,
+        "line_end": 1031,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "aef0c4fe24bead59f2ad4f9bdbcd339f5980826449ccb56214108d1e831d2188",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.165148929486175
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.165148929486175,
+            "raw_bm25": -12.165148929486175
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:3-1-function-calling:l332-391:c12000-13000:a39c5b50dcf6",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "3.1 Function Calling",
+        "section_heading_line": 304,
+        "line_start": 332,
+        "line_end": 391,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "a39c5b50dcf6ead3789e739eb2817a367c1263f5d9b0f84907a492f0b968d7b8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6162045001983643,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      }
+    ],
+    "union": [
+      {
+        "rank": 1,
+        "fusion_rank": 1,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1566,
+        "line_end": 1582,
+        "char_start": 48800,
+        "char_end": 49800,
+        "text_sha256": "a4ca7c1b3df35d17b92e9c58b38a7860617c2f5652bf2f0a86cd253263c122ae",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.03252247488101534,
+        "fusion_score": 0.03252247488101534,
+        "ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "source_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_ranks": {
+          "dense": 1,
+          "bm25": 2
+        },
+        "channel_contributions": {
+          "dense": 0.01639344262295082,
+          "bm25": 0.016129032258064516
+        },
+        "channel_raw_scores": {
+          "dense": 0.7729853987693787,
+          "bm25": 15.996073788879048
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.996073788879048,
+            "raw_bm25": -15.996073788879048
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 2,
+        "fusion_rank": 2,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1497,
+        "line_end": 1569,
+        "char_start": 48000,
+        "char_end": 49000,
+        "text_sha256": "36b42863b279e796c5f39e1c407febf886e75ce6dd558229b3be2af2c2489342",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.03200204813108039,
+        "fusion_score": 0.03200204813108039,
+        "ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "source_ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "channel_ranks": {
+          "dense": 2,
+          "bm25": 3
+        },
+        "channel_contributions": {
+          "dense": 0.016129032258064516,
+          "bm25": 0.015873015873015872
+        },
+        "channel_raw_scores": {
+          "dense": 0.737325131893158,
+          "bm25": 15.805987718381903
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 15.805987718381903,
+            "raw_bm25": -15.805987718381903
+          }
+        },
+        "best_channel_rank": 2
+      },
+      {
+        "rank": 3,
+        "fusion_rank": 3,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1580-1595:c49600-50600:24147e2b4c42",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1580,
+        "line_end": 1595,
+        "char_start": 49600,
+        "char_end": 50600,
+        "text_sha256": "24147e2b4c4274e0b836cff61939cd895a8246397f4d8898990f23aeeb041b76",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.030303030303030304,
+        "fusion_score": 0.030303030303030304,
+        "ranks": {
+          "dense": 6,
+          "bm25": 6
+        },
+        "source_ranks": {
+          "dense": 6,
+          "bm25": 6
+        },
+        "channel_ranks": {
+          "dense": 6,
+          "bm25": 6
+        },
+        "channel_contributions": {
+          "dense": 0.015151515151515152,
+          "bm25": 0.015151515151515152
+        },
+        "channel_raw_scores": {
+          "dense": 0.644046425819397,
+          "bm25": 14.45776072163967
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.45776072163967,
+            "raw_bm25": -14.45776072163967
+          }
+        },
+        "best_channel_rank": 6
+      },
+      {
+        "rank": 4,
+        "fusion_rank": 4,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:unknown:l653-751:c23200-24200:35505da42c75",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 653,
+        "line_end": 751,
+        "char_start": 23200,
+        "char_end": 24200,
+        "text_sha256": "35505da42c756ec938cede2c02d5c3774fb0b3a9f85df5eba33bbc0e0ded6b54",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.029877369007803793,
+        "fusion_score": 0.029877369007803793,
+        "ranks": {
+          "dense": 9,
+          "bm25": 5
+        },
+        "source_ranks": {
+          "dense": 9,
+          "bm25": 5
+        },
+        "channel_ranks": {
+          "dense": 9,
+          "bm25": 5
+        },
+        "channel_contributions": {
+          "dense": 0.014492753623188406,
+          "bm25": 0.015384615384615385
+        },
+        "channel_raw_scores": {
+          "dense": 0.6262596845626831,
+          "bm25": 14.69629833720506
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.69629833720506,
+            "raw_bm25": -14.69629833720506
+          }
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 5,
+        "fusion_rank": 5,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1590-1637:c50400-51400:2a840cb67ce9",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1590,
+        "line_end": 1637,
+        "char_start": 50400,
+        "char_end": 51400,
+        "text_sha256": "2a840cb67ce94b383723488b10681ad9b3b6530bc4bf340f362f8149763e46fc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.029709507042253523,
+        "fusion_score": 0.029709507042253523,
+        "ranks": {
+          "dense": 11,
+          "bm25": 4
+        },
+        "source_ranks": {
+          "dense": 11,
+          "bm25": 4
+        },
+        "channel_ranks": {
+          "dense": 11,
+          "bm25": 4
+        },
+        "channel_contributions": {
+          "dense": 0.014084507042253521,
+          "bm25": 0.015625
+        },
+        "channel_raw_scores": {
+          "dense": 0.623577892780304,
+          "bm25": 14.71385672486073
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 14.71385672486073,
+            "raw_bm25": -14.71385672486073
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 6,
+        "fusion_rank": 6,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-3-ablation-studies:l983-1015:c32800-33800:acafa5fa2456",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 983,
+        "line_end": 1015,
+        "char_start": 32800,
+        "char_end": 33800,
+        "text_sha256": "acafa5fa24566e66f5fae2f2b862e0b47ec2c2ab863d905524cf3c62db4ecc03",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.029051670471052088,
+        "fusion_score": 0.029051670471052088,
+        "ranks": {
+          "dense": 19,
+          "bm25": 1
+        },
+        "source_ranks": {
+          "dense": 19,
+          "bm25": 1
+        },
+        "channel_ranks": {
+          "dense": 19,
+          "bm25": 1
+        },
+        "channel_contributions": {
+          "dense": 0.012658227848101266,
+          "bm25": 0.01639344262295082
+        },
+        "channel_raw_scores": {
+          "dense": 0.6037583351135254,
+          "bm25": 16.11430091464674
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 16.11430091464674,
+            "raw_bm25": -16.11430091464674
+          }
+        },
+        "best_channel_rank": 1
+      },
+      {
+        "rank": 7,
+        "fusion_rank": 7,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l848-866:c28800-29800:df8af0b02ec9",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 848,
+        "line_end": 866,
+        "char_start": 28800,
+        "char_end": 29800,
+        "text_sha256": "df8af0b02ec96bcd29390faea3124143a77c88c7c3e434f9bb71fba0088b3c47",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.029030910609857977,
+        "fusion_score": 0.029030910609857977,
+        "ranks": {
+          "dense": 3,
+          "bm25": 16
+        },
+        "source_ranks": {
+          "dense": 3,
+          "bm25": 16
+        },
+        "channel_ranks": {
+          "dense": 3,
+          "bm25": 16
+        },
+        "channel_contributions": {
+          "dense": 0.015873015873015872,
+          "bm25": 0.013157894736842105
+        },
+        "channel_raw_scores": {
+          "dense": 0.6560336947441101,
+          "bm25": 10.588705481823691
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.588705481823691,
+            "raw_bm25": -10.588705481823691
+          }
+        },
+        "best_channel_rank": 3
+      },
+      {
+        "rank": 8,
+        "fusion_rank": 8,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l863-909:c29600-30600:2bc32e3875b6",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 863,
+        "line_end": 909,
+        "char_start": 29600,
+        "char_end": 30600,
+        "text_sha256": "2bc32e3875b6caca5707b8112372500bd3daf423f31c508bd37a43fb4f447a2e",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.028991596638655463,
+        "fusion_score": 0.028991596638655463,
+        "ranks": {
+          "dense": 8,
+          "bm25": 10
+        },
+        "source_ranks": {
+          "dense": 8,
+          "bm25": 10
+        },
+        "channel_ranks": {
+          "dense": 8,
+          "bm25": 10
+        },
+        "channel_contributions": {
+          "dense": 0.014705882352941176,
+          "bm25": 0.014285714285714285
+        },
+        "channel_raw_scores": {
+          "dense": 0.6266124248504639,
+          "bm25": 13.257859393671163
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.257859393671163,
+            "raw_bm25": -13.257859393671163
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 9,
+        "fusion_rank": 9,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:unknown:l813-836:c27200-28200:652494c49798",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 813,
+        "line_end": 836,
+        "char_start": 27200,
+        "char_end": 28200,
+        "text_sha256": "652494c497987781d5212c34c73d00892be10d17aea95c6c935658d02a8ee9c0",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.028991596638655463,
+        "fusion_score": 0.028991596638655463,
+        "ranks": {
+          "dense": 10,
+          "bm25": 8
+        },
+        "source_ranks": {
+          "dense": 10,
+          "bm25": 8
+        },
+        "channel_ranks": {
+          "dense": 10,
+          "bm25": 8
+        },
+        "channel_contributions": {
+          "dense": 0.014285714285714285,
+          "bm25": 0.014705882352941176
+        },
+        "channel_raw_scores": {
+          "dense": 0.6237791776657104,
+          "bm25": 13.61577621001614
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.61577621001614,
+            "raw_bm25": -13.61577621001614
+          }
+        },
+        "best_channel_rank": 8
+      },
+      {
+        "rank": 10,
+        "fusion_rank": 10,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1653-1671:c52800-53800:5133881aea04",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1653,
+        "line_end": 1671,
+        "char_start": 52800,
+        "char_end": 53800,
+        "text_sha256": "5133881aea04566d1a8968ec67872c6db794fa8eeb5df8fc8ef69def16e8cbaf",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.028283227848101264,
+        "fusion_score": 0.028283227848101264,
+        "ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "source_ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "channel_ranks": {
+          "dense": 4,
+          "bm25": 19
+        },
+        "channel_contributions": {
+          "dense": 0.015625,
+          "bm25": 0.012658227848101266
+        },
+        "channel_raw_scores": {
+          "dense": 0.6492923498153687,
+          "bm25": 10.402043226344437
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.402043226344437,
+            "raw_bm25": -10.402043226344437
+          }
+        },
+        "best_channel_rank": 4
+      },
+      {
+        "rank": 11,
+        "fusion_rank": 11,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:4-2-solver:l593-687:c22400-23400:0b535354e0ad",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "4.2 Solver",
+        "section_heading_line": 562,
+        "line_start": 593,
+        "line_end": 687,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "0b535354e0ad849620d2dcf67f94c9b6dfab0e3b98493b13c8eebe4ca318628b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.027650648360030512,
+        "fusion_score": 0.027650648360030512,
+        "ranks": {
+          "dense": 16,
+          "bm25": 9
+        },
+        "source_ranks": {
+          "dense": 16,
+          "bm25": 9
+        },
+        "channel_ranks": {
+          "dense": 16,
+          "bm25": 9
+        },
+        "channel_contributions": {
+          "dense": 0.013157894736842105,
+          "bm25": 0.014492753623188406
+        },
+        "channel_raw_scores": {
+          "dense": 0.6114854216575623,
+          "bm25": 13.298428663919882
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.298428663919882,
+            "raw_bm25": -13.298428663919882
+          }
+        },
+        "best_channel_rank": 9
+      },
+      {
+        "rank": 12,
+        "fusion_rank": 12,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:references:l1926-1946:c63200-64200:2b0eba256129",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "References",
+        "section_heading_line": 1226,
+        "line_start": 1926,
+        "line_end": 1946,
+        "char_start": 63200,
+        "char_end": 64200,
+        "text_sha256": "2b0eba2561293c912a4a20ef41de334dc3d98e674e767f2c6a7e2575404cc6e4",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.02758751902587519,
+        "fusion_score": 0.02758751902587519,
+        "ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "source_ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "channel_ranks": {
+          "dense": 13,
+          "bm25": 12
+        },
+        "channel_contributions": {
+          "dense": 0.0136986301369863,
+          "bm25": 0.013888888888888888
+        },
+        "channel_raw_scores": {
+          "dense": 0.6159887909889221,
+          "bm25": 11.872946318133154
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.872946318133154,
+            "raw_bm25": -11.872946318133154
+          }
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 13,
+        "fusion_rank": 13,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:unknown:l1-23:c0-1000:b142ccdce556",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 1,
+        "line_end": 23,
+        "char_start": 0,
+        "char_end": 1000,
+        "text_sha256": "b142ccdce5565f7732d287903ceaa97e04211b9cfb4e252de591f1deaf5d9047",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.02668564312399929,
+        "fusion_score": 0.02668564312399929,
+        "ranks": {
+          "dense": 17,
+          "bm25": 13
+        },
+        "source_ranks": {
+          "dense": 17,
+          "bm25": 13
+        },
+        "channel_ranks": {
+          "dense": 17,
+          "bm25": 13
+        },
+        "channel_contributions": {
+          "dense": 0.012987012987012988,
+          "bm25": 0.0136986301369863
+        },
+        "channel_raw_scores": {
+          "dense": 0.6095854043960571,
+          "bm25": 11.054635775510423
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 11.054635775510423,
+            "raw_bm25": -11.054635775510423
+          }
+        },
+        "best_channel_rank": 13
+      },
+      {
+        "rank": 14,
+        "fusion_rank": 14,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l936-955:c31200-32200:f7c5dc4291d3",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 936,
+        "line_end": 955,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "f7c5dc4291d38a3f1e682fa23e9cf254a3487f7fe8b7dfe5a0d71177b3d01b11",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.026013513513513515,
+        "fusion_score": 0.026013513513513515,
+        "ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "source_ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "channel_ranks": {
+          "dense": 14,
+          "bm25": 20
+        },
+        "channel_contributions": {
+          "dense": 0.013513513513513514,
+          "bm25": 0.0125
+        },
+        "channel_raw_scores": {
+          "dense": 0.6124274134635925,
+          "bm25": 10.221910752015072
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.221910752015072,
+            "raw_bm25": -10.221910752015072
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 15,
+        "fusion_rank": 15,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:unknown:l462-484:c16000-17000:6d940570f02a",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 462,
+        "line_end": 484,
+        "char_start": 16000,
+        "char_end": 17000,
+        "text_sha256": "6d940570f02ac58c5e35b3d3204de6c2f9de8e01b18e62cac417a9dbbe5c4d5a",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.026013513513513515,
+        "fusion_score": 0.026013513513513515,
+        "ranks": {
+          "dense": 20,
+          "bm25": 14
+        },
+        "source_ranks": {
+          "dense": 20,
+          "bm25": 14
+        },
+        "channel_ranks": {
+          "dense": 20,
+          "bm25": 14
+        },
+        "channel_contributions": {
+          "dense": 0.0125,
+          "bm25": 0.013513513513513514
+        },
+        "channel_raw_scores": {
+          "dense": 0.6023082733154297,
+          "bm25": 10.73803611513077
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.73803611513077,
+            "raw_bm25": -10.73803611513077
+          }
+        },
+        "best_channel_rank": 14
+      },
+      {
+        "rank": 16,
+        "fusion_rank": 16,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-3-ablation-studies:l1104-1123:c36000-37000:c71c8389592b",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 1104,
+        "line_end": 1123,
+        "char_start": 36000,
+        "char_end": 37000,
+        "text_sha256": "c71c8389592ba58de8dedd9781de5153b09867cd9559891f1bf979f17c3eb0f5",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.015384615384615385,
+        "fusion_score": 0.015384615384615385,
+        "ranks": {
+          "dense": 5
+        },
+        "source_ranks": {
+          "dense": 5
+        },
+        "channel_ranks": {
+          "dense": 5,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.015384615384615385,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6462734937667847,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 5
+      },
+      {
+        "rank": 17,
+        "fusion_rank": 17,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-2-main-results:l894-939:c30400-31400:e94c5fb250d1",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.2 Main Results",
+        "section_heading_line": 819,
+        "line_start": 894,
+        "line_end": 939,
+        "char_start": 30400,
+        "char_end": 31400,
+        "text_sha256": "e94c5fb250d1c5ca9f011a653fb48c9aefac5d98d5004594a91193144d8ba9b2",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "bm25": 7
+        },
+        "source_ranks": {
+          "bm25": 7
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 7
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014925373134328358
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 13.778163668442788
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 13.778163668442788,
+            "raw_bm25": -13.778163668442788
+          }
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 18,
+        "fusion_rank": 18,
+        "retained_in_top20": true,
+        "chunk_id": "toolllm:1-introduction:l260-293:c8000-9000:9c19db68ffa0",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "1 INTRODUCTION",
+        "section_heading_line": 44,
+        "line_start": 260,
+        "line_end": 293,
+        "char_start": 8000,
+        "char_end": 9000,
+        "text_sha256": "9c19db68ffa0c1c504e2928a5cfd519ed1739514c4d71288b8ea5ad2f5e22fbc",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.014925373134328358,
+        "fusion_score": 0.014925373134328358,
+        "ranks": {
+          "dense": 7
+        },
+        "source_ranks": {
+          "dense": 7
+        },
+        "channel_ranks": {
+          "dense": 7,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.014925373134328358,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6331490278244019,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 7
+      },
+      {
+        "rank": 19,
+        "fusion_rank": 19,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:5-3-ablation-studies:l1011-1031:c33600-34600:aef0c4fe24be",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 1011,
+        "line_end": 1031,
+        "char_start": 33600,
+        "char_end": 34600,
+        "text_sha256": "aef0c4fe24bead59f2ad4f9bdbcd339f5980826449ccb56214108d1e831d2188",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.014084507042253521,
+        "fusion_score": 0.014084507042253521,
+        "ranks": {
+          "bm25": 11
+        },
+        "source_ranks": {
+          "bm25": 11
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 11
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.014084507042253521
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 12.165148929486175
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 12.165148929486175,
+            "raw_bm25": -12.165148929486175
+          }
+        },
+        "best_channel_rank": 11
+      },
+      {
+        "rank": 20,
+        "fusion_rank": 20,
+        "retained_in_top20": true,
+        "chunk_id": "anytool:3-1-function-calling:l332-391:c12000-13000:a39c5b50dcf6",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "3.1 Function Calling",
+        "section_heading_line": 304,
+        "line_start": 332,
+        "line_end": 391,
+        "char_start": 12000,
+        "char_end": 13000,
+        "text_sha256": "a39c5b50dcf6ead3789e739eb2817a367c1263f5d9b0f84907a492f0b968d7b8",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.013888888888888888,
+        "fusion_score": 0.013888888888888888,
+        "ranks": {
+          "dense": 12
+        },
+        "source_ranks": {
+          "dense": 12
+        },
+        "channel_ranks": {
+          "dense": 12,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013888888888888888,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6162045001983643,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 12
+      },
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:5-3-ablation-studies:l1140-1175:c37600-38600:c3ab16499924",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 1140,
+        "line_end": 1175,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "c3ab16499924012654334d11f4b30bde44534e15b0a1b186ae0e708106431ba3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.596915670916019
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.596915670916019,
+            "raw_bm25": -10.596915670916019
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:unknown:l714-733:c22400-23400:ce5503b84e4a",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 714,
+        "line_end": 733,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "ce5503b84e4a659af4f19b2f6ce374af2a606974540c9a6e31319433efb32af6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6115509867668152,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:3-2-main-experiments:l1127-1141:c31200-32200:2a114ccde7cf",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "3.2 MAIN EXPERIMENTS",
+        "section_heading_line": 859,
+        "line_start": 1127,
+        "line_end": 1141,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "2a114ccde7cf1916e923b9d9b56e4050ba49a65a3d5666557f130ffaddd2b55b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.526992555724306
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.526992555724306,
+            "raw_bm25": -10.526992555724306
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:1-introduction:l194-218:c5600-6600:c4617761f8ac",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "1 Introduction",
+        "section_heading_line": 34,
+        "line_start": 194,
+        "line_end": 218,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "c4617761f8acca0b380b4008fc636fb8af94804ed5f1845b8fce4f4ed1cdf77f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.479370755342318
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.479370755342318,
+            "raw_bm25": -10.479370755342318
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:5-3-ablation-studies:l1061-1107:c35200-36200:7001b34be8cc",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 1061,
+        "line_end": 1107,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "7001b34be8ccb997da9d5aa3b4ec3e75b6d0a7713811e554a9bf62374a78d8ce",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6086898446083069,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      }
+    ],
+    "truncated": [
+      {
+        "rank": 21,
+        "fusion_rank": 21,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:5-3-ablation-studies:l1140-1175:c37600-38600:c3ab16499924",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 1140,
+        "line_end": 1175,
+        "char_start": 37600,
+        "char_end": 38600,
+        "text_sha256": "c3ab16499924012654334d11f4b30bde44534e15b0a1b186ae0e708106431ba3",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "bm25": 15
+        },
+        "source_ranks": {
+          "bm25": 15
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 15
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.013333333333333334
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.596915670916019
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.596915670916019,
+            "raw_bm25": -10.596915670916019
+          }
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 22,
+        "fusion_rank": 22,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:unknown:l714-733:c22400-23400:ce5503b84e4a",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "Unknown",
+        "section_heading_line": null,
+        "line_start": 714,
+        "line_end": 733,
+        "char_start": 22400,
+        "char_end": 23400,
+        "text_sha256": "ce5503b84e4a659af4f19b2f6ce374af2a606974540c9a6e31319433efb32af6",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.013333333333333334,
+        "fusion_score": 0.013333333333333334,
+        "ranks": {
+          "dense": 15
+        },
+        "source_ranks": {
+          "dense": 15
+        },
+        "channel_ranks": {
+          "dense": 15,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.013333333333333334,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6115509867668152,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 15
+      },
+      {
+        "rank": 23,
+        "fusion_rank": 23,
+        "retained_in_top20": false,
+        "chunk_id": "toolllm:3-2-main-experiments:l1127-1141:c31200-32200:2a114ccde7cf",
+        "paper_id": "toolllm",
+        "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+        "section": "3.2 MAIN EXPERIMENTS",
+        "section_heading_line": 859,
+        "line_start": 1127,
+        "line_end": 1141,
+        "char_start": 31200,
+        "char_end": 32200,
+        "text_sha256": "2a114ccde7cf1916e923b9d9b56e4050ba49a65a3d5666557f130ffaddd2b55b",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/toolllm.txt",
+        "score": 0.012987012987012988,
+        "fusion_score": 0.012987012987012988,
+        "ranks": {
+          "bm25": 17
+        },
+        "source_ranks": {
+          "bm25": 17
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 17
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.012987012987012988
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.526992555724306
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.526992555724306,
+            "raw_bm25": -10.526992555724306
+          }
+        },
+        "best_channel_rank": 17
+      },
+      {
+        "rank": 24,
+        "fusion_rank": 24,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:1-introduction:l194-218:c5600-6600:c4617761f8ac",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "1 Introduction",
+        "section_heading_line": 34,
+        "line_start": 194,
+        "line_end": 218,
+        "char_start": 5600,
+        "char_end": 6600,
+        "text_sha256": "c4617761f8acca0b380b4008fc636fb8af94804ed5f1845b8fce4f4ed1cdf77f",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "bm25": 18
+        },
+        "source_ranks": {
+          "bm25": 18
+        },
+        "channel_ranks": {
+          "dense": null,
+          "bm25": 18
+        },
+        "channel_contributions": {
+          "dense": 0.0,
+          "bm25": 0.01282051282051282
+        },
+        "channel_raw_scores": {
+          "dense": null,
+          "bm25": 10.479370755342318
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": {
+            "reported_score": 10.479370755342318,
+            "raw_bm25": -10.479370755342318
+          }
+        },
+        "best_channel_rank": 18
+      },
+      {
+        "rank": 25,
+        "fusion_rank": 25,
+        "retained_in_top20": false,
+        "chunk_id": "anytool:5-3-ablation-studies:l1061-1107:c35200-36200:7001b34be8cc",
+        "paper_id": "anytool",
+        "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+        "section": "5.3 Ablation Studies",
+        "section_heading_line": 957,
+        "line_start": 1061,
+        "line_end": 1107,
+        "char_start": 35200,
+        "char_end": 36200,
+        "text_sha256": "7001b34be8ccb997da9d5aa3b4ec3e75b6d0a7713811e554a9bf62374a78d8ce",
+        "text_chars": 1000,
+        "source_path": "reference/corpus/papers/text/anytool.txt",
+        "score": 0.01282051282051282,
+        "fusion_score": 0.01282051282051282,
+        "ranks": {
+          "dense": 18
+        },
+        "source_ranks": {
+          "dense": 18
+        },
+        "channel_ranks": {
+          "dense": 18,
+          "bm25": null
+        },
+        "channel_contributions": {
+          "dense": 0.01282051282051282,
+          "bm25": 0.0
+        },
+        "channel_raw_scores": {
+          "dense": 0.6086898446083069,
+          "bm25": null
+        },
+        "channel_score_details": {
+          "dense": null,
+          "bm25": null
+        },
+        "best_channel_rank": 18
+      }
+    ],
+    "channel_counts": {
+      "dense": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      },
+      "bm25": {
+        "received": 20,
+        "unique": 20,
+        "used": 20
+      }
+    },
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "tie_breaking": "fusion_score desc; best channel rank asc; chunk_id asc"
+  },
+  "channel_status": {
+    "dense": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 36.5416
+    },
+    "bm25": {
+      "status": "completed",
+      "error_type": null,
+      "error": null,
+      "candidate_count": 20,
+      "elapsed_ms": 168.9499
+    }
+  },
+  "channel_metadata": {
+    "tokens": [
+      "anytool",
+      "实验中采用",
+      "dfsdt",
+      "的求解器最多可以调用几次",
+      "api",
+      "整个系统的",
+      "token",
+      "上限是多少"
+    ],
+    "fts_query": "\"anytool\" OR \"实验中采用\" OR \"dfsdt\" OR \"的求解器最多可以调用几次\" OR \"api\" OR \"整个系统的\" OR \"token\" OR \"上限是多少\"",
+    "tie_breaking": [
+      "score desc",
+      "chunk_id asc"
+    ]
+  },
+  "timings_ms": {
+    "query_tokenize_ms": 0.2258000004076166,
+    "query_encode_ms": 35.38589999971009,
+    "dense_search_ms": 0.8413999994445476,
+    "total_query_ms": 205.5402,
+    "bm25_search_ms": 168.9499,
+    "fusion_ms": 0.0982,
+    "rerank_inference_ms": 0.0,
+    "rerank_total_ms": 1.8178
+  },
+  "load_timings_ms": {
+    "chunk_store_check_ms": 1308.074999999917,
+    "index_load_ms": 52.304300000287185,
+    "model_load_ms": 2655.4430000005596,
+    "total_load_ms": 4018.59179999974
+  },
+  "elapsed_ms": 207.6191,
+  "base_method": "hybrid",
+  "rerank_enabled": true,
+  "source_run_id": "p1-hybrid-3818bd9ed396",
+  "source_run_version": "3818bd9ed396273bb96255e42f354cbab77336058d209ecdb37b2ef43452047b",
+  "source_result_sha256": "54c14c936f97bdb31053eb13f5b7c67b999bba8eab2e434d95d5d129108b0bac",
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "conversion_repository": "onnx-community/bge-reranker-v2-m3-ONNX",
+    "revision": "cb859a7bfce86974a7e15899e2f993b4c9aa108c",
+    "precision": "int8",
+    "files": {
+      "config.json": {
+        "size": 848,
+        "sha256": "122e922dcfed6503c8721e6fe1daf090340c3d95ca7f3aa3a72730b321a51cfd"
+      },
+      "quantize_config.json": {
+        "size": 310,
+        "sha256": "9b60b5877b9a1687b5cddbc06124a974cb7536af9dbf5295279bf73c3823170c"
+      },
+      "special_tokens_map.json": {
+        "size": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "size": 17082900,
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+      },
+      "tokenizer_config.json": {
+        "size": 1203,
+        "sha256": "b87c8703482b0300d3da30e201519aa641f6a450f5eb5bf1e624afbf70c74d80"
+      },
+      "onnx/model_int8.onnx": {
+        "size": 570727094,
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+      }
+    },
+    "max_length": 1024,
+    "batch_size": 1,
+    "threads": 4,
+    "input_format": "xlm-roberta-query-sep-sep-document-v1",
+    "truncation": "document-tail-first-then-query-tail-v1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "1.0.0",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "score_semantics": "raw logits; higher is more relevant"
+  },
+  "reranked_candidates": [
+    {
+      "rank": 2,
+      "chunk_id": "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1497,
+      "line_end": 1569,
+      "char_start": 48000,
+      "char_end": 49000,
+      "text_sha256": "36b42863b279e796c5f39e1c407febf886e75ce6dd558229b3be2af2c2489342",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03200204813108039,
+      "original_rank": 2,
+      "reranked_rank": 1,
+      "rerank_score": 4.997774600982666
+    },
+    {
+      "rank": 1,
+      "chunk_id": "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1566,
+      "line_end": 1582,
+      "char_start": 48800,
+      "char_end": 49800,
+      "text_sha256": "a4ca7c1b3df35d17b92e9c58b38a7860617c2f5652bf2f0a86cd253263c122ae",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03252247488101534,
+      "original_rank": 1,
+      "reranked_rank": 2,
+      "rerank_score": 4.951109886169434
+    },
+    {
+      "rank": 7,
+      "chunk_id": "anytool:5-2-main-results:l848-866:c28800-29800:df8af0b02ec9",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 848,
+      "line_end": 866,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "df8af0b02ec96bcd29390faea3124143a77c88c7c3e434f9bb71fba0088b3c47",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029030910609857977,
+      "original_rank": 7,
+      "reranked_rank": 3,
+      "rerank_score": 0.6322399377822876
+    },
+    {
+      "rank": 16,
+      "chunk_id": "anytool:5-3-ablation-studies:l1104-1123:c36000-37000:c71c8389592b",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.3 Ablation Studies",
+      "section_heading_line": 957,
+      "line_start": 1104,
+      "line_end": 1123,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c71c8389592ba58de8dedd9781de5153b09867cd9559891f1bf979f17c3eb0f5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.015384615384615385,
+      "original_rank": 16,
+      "reranked_rank": 4,
+      "rerank_score": 0.3702656924724579
+    },
+    {
+      "rank": 10,
+      "chunk_id": "anytool:references:l1653-1671:c52800-53800:5133881aea04",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1653,
+      "line_end": 1671,
+      "char_start": 52800,
+      "char_end": 53800,
+      "text_sha256": "5133881aea04566d1a8968ec67872c6db794fa8eeb5df8fc8ef69def16e8cbaf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.028283227848101264,
+      "original_rank": 10,
+      "reranked_rank": 5,
+      "rerank_score": 0.3489876091480255
+    },
+    {
+      "rank": 9,
+      "chunk_id": "anytool:unknown:l813-836:c27200-28200:652494c49798",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 813,
+      "line_end": 836,
+      "char_start": 27200,
+      "char_end": 28200,
+      "text_sha256": "652494c497987781d5212c34c73d00892be10d17aea95c6c935658d02a8ee9c0",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.028991596638655463,
+      "original_rank": 9,
+      "reranked_rank": 6,
+      "rerank_score": 0.32452332973480225
+    },
+    {
+      "rank": 4,
+      "chunk_id": "anytool:unknown:l653-751:c23200-24200:35505da42c75",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 653,
+      "line_end": 751,
+      "char_start": 23200,
+      "char_end": 24200,
+      "text_sha256": "35505da42c756ec938cede2c02d5c3774fb0b3a9f85df5eba33bbc0e0ded6b54",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029877369007803793,
+      "original_rank": 4,
+      "reranked_rank": 7,
+      "rerank_score": -0.27404189109802246
+    },
+    {
+      "rank": 13,
+      "chunk_id": "anytool:unknown:l1-23:c0-1000:b142ccdce556",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 1,
+      "line_end": 23,
+      "char_start": 0,
+      "char_end": 1000,
+      "text_sha256": "b142ccdce5565f7732d287903ceaa97e04211b9cfb4e252de591f1deaf5d9047",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.02668564312399929,
+      "original_rank": 13,
+      "reranked_rank": 8,
+      "rerank_score": -0.6392471790313721
+    },
+    {
+      "rank": 6,
+      "chunk_id": "anytool:5-3-ablation-studies:l983-1015:c32800-33800:acafa5fa2456",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.3 Ablation Studies",
+      "section_heading_line": 957,
+      "line_start": 983,
+      "line_end": 1015,
+      "char_start": 32800,
+      "char_end": 33800,
+      "text_sha256": "acafa5fa24566e66f5fae2f2b862e0b47ec2c2ab863d905524cf3c62db4ecc03",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029051670471052088,
+      "original_rank": 6,
+      "reranked_rank": 9,
+      "rerank_score": -0.7020489573478699
+    },
+    {
+      "rank": 18,
+      "chunk_id": "toolllm:1-introduction:l260-293:c8000-9000:9c19db68ffa0",
+      "paper_id": "toolllm",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "section": "1 INTRODUCTION",
+      "section_heading_line": 44,
+      "line_start": 260,
+      "line_end": 293,
+      "char_start": 8000,
+      "char_end": 9000,
+      "text_sha256": "9c19db68ffa0c1c504e2928a5cfd519ed1739514c4d71288b8ea5ad2f5e22fbc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/toolllm.txt",
+      "score": 0.014925373134328358,
+      "original_rank": 18,
+      "reranked_rank": 10,
+      "rerank_score": -0.7923969030380249
+    },
+    {
+      "rank": 15,
+      "chunk_id": "anytool:unknown:l462-484:c16000-17000:6d940570f02a",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "Unknown",
+      "section_heading_line": null,
+      "line_start": 462,
+      "line_end": 484,
+      "char_start": 16000,
+      "char_end": 17000,
+      "text_sha256": "6d940570f02ac58c5e35b3d3204de6c2f9de8e01b18e62cac417a9dbbe5c4d5a",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.026013513513513515,
+      "original_rank": 15,
+      "reranked_rank": 11,
+      "rerank_score": -0.937505304813385
+    },
+    {
+      "rank": 17,
+      "chunk_id": "anytool:5-2-main-results:l894-939:c30400-31400:e94c5fb250d1",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 894,
+      "line_end": 939,
+      "char_start": 30400,
+      "char_end": 31400,
+      "text_sha256": "e94c5fb250d1c5ca9f011a653fb48c9aefac5d98d5004594a91193144d8ba9b2",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.014925373134328358,
+      "original_rank": 17,
+      "reranked_rank": 12,
+      "rerank_score": -0.9742214679718018
+    },
+    {
+      "rank": 14,
+      "chunk_id": "anytool:5-2-main-results:l936-955:c31200-32200:f7c5dc4291d3",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 936,
+      "line_end": 955,
+      "char_start": 31200,
+      "char_end": 32200,
+      "text_sha256": "f7c5dc4291d38a3f1e682fa23e9cf254a3487f7fe8b7dfe5a0d71177b3d01b11",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.026013513513513515,
+      "original_rank": 14,
+      "reranked_rank": 13,
+      "rerank_score": -0.998084545135498
+    },
+    {
+      "rank": 19,
+      "chunk_id": "anytool:5-3-ablation-studies:l1011-1031:c33600-34600:aef0c4fe24be",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.3 Ablation Studies",
+      "section_heading_line": 957,
+      "line_start": 1011,
+      "line_end": 1031,
+      "char_start": 33600,
+      "char_end": 34600,
+      "text_sha256": "aef0c4fe24bead59f2ad4f9bdbcd339f5980826449ccb56214108d1e831d2188",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.014084507042253521,
+      "original_rank": 19,
+      "reranked_rank": 14,
+      "rerank_score": -1.010524034500122
+    },
+    {
+      "rank": 11,
+      "chunk_id": "anytool:4-2-solver:l593-687:c22400-23400:0b535354e0ad",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "4.2 Solver",
+      "section_heading_line": 562,
+      "line_start": 593,
+      "line_end": 687,
+      "char_start": 22400,
+      "char_end": 23400,
+      "text_sha256": "0b535354e0ad849620d2dcf67f94c9b6dfab0e3b98493b13c8eebe4ca318628b",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.027650648360030512,
+      "original_rank": 11,
+      "reranked_rank": 15,
+      "rerank_score": -1.0282169580459595
+    },
+    {
+      "rank": 8,
+      "chunk_id": "anytool:5-2-main-results:l863-909:c29600-30600:2bc32e3875b6",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 863,
+      "line_end": 909,
+      "char_start": 29600,
+      "char_end": 30600,
+      "text_sha256": "2bc32e3875b6caca5707b8112372500bd3daf423f31c508bd37a43fb4f447a2e",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.028991596638655463,
+      "original_rank": 8,
+      "reranked_rank": 16,
+      "rerank_score": -1.0764466524124146
+    },
+    {
+      "rank": 5,
+      "chunk_id": "anytool:references:l1590-1637:c50400-51400:2a840cb67ce9",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1590,
+      "line_end": 1637,
+      "char_start": 50400,
+      "char_end": 51400,
+      "text_sha256": "2a840cb67ce94b383723488b10681ad9b3b6530bc4bf340f362f8149763e46fc",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029709507042253523,
+      "original_rank": 5,
+      "reranked_rank": 17,
+      "rerank_score": -1.1231778860092163
+    },
+    {
+      "rank": 3,
+      "chunk_id": "anytool:references:l1580-1595:c49600-50600:24147e2b4c42",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1580,
+      "line_end": 1595,
+      "char_start": 49600,
+      "char_end": 50600,
+      "text_sha256": "24147e2b4c4274e0b836cff61939cd895a8246397f4d8898990f23aeeb041b76",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.030303030303030304,
+      "original_rank": 3,
+      "reranked_rank": 18,
+      "rerank_score": -1.6628649234771729
+    },
+    {
+      "rank": 12,
+      "chunk_id": "anytool:references:l1926-1946:c63200-64200:2b0eba256129",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1926,
+      "line_end": 1946,
+      "char_start": 63200,
+      "char_end": 64200,
+      "text_sha256": "2b0eba2561293c912a4a20ef41de334dc3d98e674e767f2c6a7e2575404cc6e4",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.02758751902587519,
+      "original_rank": 12,
+      "reranked_rank": 19,
+      "rerank_score": -1.9514702558517456
+    },
+    {
+      "rank": 20,
+      "chunk_id": "anytool:3-1-function-calling:l332-391:c12000-13000:a39c5b50dcf6",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "3.1 Function Calling",
+      "section_heading_line": 304,
+      "line_start": 332,
+      "line_end": 391,
+      "char_start": 12000,
+      "char_end": 13000,
+      "text_sha256": "a39c5b50dcf6ead3789e739eb2817a367c1263f5d9b0f84907a492f0b968d7b8",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.013888888888888888,
+      "original_rank": 20,
+      "reranked_rank": 20,
+      "rerank_score": -2.619856595993042
+    }
+  ],
+  "reranked_top5": [
+    {
+      "rank": 2,
+      "chunk_id": "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1497,
+      "line_end": 1569,
+      "char_start": 48000,
+      "char_end": 49000,
+      "text_sha256": "36b42863b279e796c5f39e1c407febf886e75ce6dd558229b3be2af2c2489342",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03200204813108039,
+      "original_rank": 2,
+      "reranked_rank": 1,
+      "rerank_score": 4.997774600982666
+    },
+    {
+      "rank": 1,
+      "chunk_id": "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1566,
+      "line_end": 1582,
+      "char_start": 48800,
+      "char_end": 49800,
+      "text_sha256": "a4ca7c1b3df35d17b92e9c58b38a7860617c2f5652bf2f0a86cd253263c122ae",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03252247488101534,
+      "original_rank": 1,
+      "reranked_rank": 2,
+      "rerank_score": 4.951109886169434
+    },
+    {
+      "rank": 7,
+      "chunk_id": "anytool:5-2-main-results:l848-866:c28800-29800:df8af0b02ec9",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 848,
+      "line_end": 866,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "df8af0b02ec96bcd29390faea3124143a77c88c7c3e434f9bb71fba0088b3c47",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029030910609857977,
+      "original_rank": 7,
+      "reranked_rank": 3,
+      "rerank_score": 0.6322399377822876
+    },
+    {
+      "rank": 16,
+      "chunk_id": "anytool:5-3-ablation-studies:l1104-1123:c36000-37000:c71c8389592b",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.3 Ablation Studies",
+      "section_heading_line": 957,
+      "line_start": 1104,
+      "line_end": 1123,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c71c8389592ba58de8dedd9781de5153b09867cd9559891f1bf979f17c3eb0f5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.015384615384615385,
+      "original_rank": 16,
+      "reranked_rank": 4,
+      "rerank_score": 0.3702656924724579
+    },
+    {
+      "rank": 10,
+      "chunk_id": "anytool:references:l1653-1671:c52800-53800:5133881aea04",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1653,
+      "line_end": 1671,
+      "char_start": 52800,
+      "char_end": 53800,
+      "text_sha256": "5133881aea04566d1a8968ec67872c6db794fa8eeb5df8fc8ef69def16e8cbaf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.028283227848101264,
+      "original_rank": 10,
+      "reranked_rank": 5,
+      "rerank_score": 0.3489876091480255
+    }
+  ],
+  "final_top5": [
+    {
+      "rank": 2,
+      "chunk_id": "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1497,
+      "line_end": 1569,
+      "char_start": 48000,
+      "char_end": 49000,
+      "text_sha256": "36b42863b279e796c5f39e1c407febf886e75ce6dd558229b3be2af2c2489342",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03200204813108039,
+      "original_rank": 2,
+      "reranked_rank": 1,
+      "rerank_score": 4.997774600982666
+    },
+    {
+      "rank": 1,
+      "chunk_id": "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1566,
+      "line_end": 1582,
+      "char_start": 48800,
+      "char_end": 49800,
+      "text_sha256": "a4ca7c1b3df35d17b92e9c58b38a7860617c2f5652bf2f0a86cd253263c122ae",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.03252247488101534,
+      "original_rank": 1,
+      "reranked_rank": 2,
+      "rerank_score": 4.951109886169434
+    },
+    {
+      "rank": 7,
+      "chunk_id": "anytool:5-2-main-results:l848-866:c28800-29800:df8af0b02ec9",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.2 Main Results",
+      "section_heading_line": 819,
+      "line_start": 848,
+      "line_end": 866,
+      "char_start": 28800,
+      "char_end": 29800,
+      "text_sha256": "df8af0b02ec96bcd29390faea3124143a77c88c7c3e434f9bb71fba0088b3c47",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.029030910609857977,
+      "original_rank": 7,
+      "reranked_rank": 3,
+      "rerank_score": 0.6322399377822876
+    },
+    {
+      "rank": 16,
+      "chunk_id": "anytool:5-3-ablation-studies:l1104-1123:c36000-37000:c71c8389592b",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "5.3 Ablation Studies",
+      "section_heading_line": 957,
+      "line_start": 1104,
+      "line_end": 1123,
+      "char_start": 36000,
+      "char_end": 37000,
+      "text_sha256": "c71c8389592ba58de8dedd9781de5153b09867cd9559891f1bf979f17c3eb0f5",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.015384615384615385,
+      "original_rank": 16,
+      "reranked_rank": 4,
+      "rerank_score": 0.3702656924724579
+    },
+    {
+      "rank": 10,
+      "chunk_id": "anytool:references:l1653-1671:c52800-53800:5133881aea04",
+      "paper_id": "anytool",
+      "title": "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls",
+      "section": "References",
+      "section_heading_line": 1226,
+      "line_start": 1653,
+      "line_end": 1671,
+      "char_start": 52800,
+      "char_end": 53800,
+      "text_sha256": "5133881aea04566d1a8968ec67872c6db794fa8eeb5df8fc8ef69def16e8cbaf",
+      "text_chars": 1000,
+      "source_path": "reference/corpus/papers/text/anytool.txt",
+      "score": 0.028283227848101264,
+      "original_rank": 10,
+      "reranked_rank": 5,
+      "rerank_score": 0.3489876091480255
+    }
+  ],
+  "rerank": {
+    "requested_pairs": 20,
+    "scored_pairs": 0,
+    "cache_hits": 20,
+    "cache_condition": "warm_hit",
+    "inference_ms": 0.0,
+    "batch_size": 1,
+    "actual_max_length": null,
+    "truncated_count": 0,
+    "token_records": [],
+    "rerank_elapsed_ms": 1.8178,
+    "candidate_set_preserved": true,
+    "original_candidate_ids": [
+      "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+      "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+      "anytool:references:l1580-1595:c49600-50600:24147e2b4c42",
+      "anytool:unknown:l653-751:c23200-24200:35505da42c75",
+      "anytool:references:l1590-1637:c50400-51400:2a840cb67ce9",
+      "anytool:5-3-ablation-studies:l983-1015:c32800-33800:acafa5fa2456",
+      "anytool:5-2-main-results:l848-866:c28800-29800:df8af0b02ec9",
+      "anytool:5-2-main-results:l863-909:c29600-30600:2bc32e3875b6",
+      "anytool:unknown:l813-836:c27200-28200:652494c49798",
+      "anytool:references:l1653-1671:c52800-53800:5133881aea04",
+      "anytool:4-2-solver:l593-687:c22400-23400:0b535354e0ad",
+      "anytool:references:l1926-1946:c63200-64200:2b0eba256129",
+      "anytool:unknown:l1-23:c0-1000:b142ccdce556",
+      "anytool:5-2-main-results:l936-955:c31200-32200:f7c5dc4291d3",
+      "anytool:unknown:l462-484:c16000-17000:6d940570f02a",
+      "anytool:5-3-ablation-studies:l1104-1123:c36000-37000:c71c8389592b",
+      "anytool:5-2-main-results:l894-939:c30400-31400:e94c5fb250d1",
+      "toolllm:1-introduction:l260-293:c8000-9000:9c19db68ffa0",
+      "anytool:5-3-ablation-studies:l1011-1031:c33600-34600:aef0c4fe24be",
+      "anytool:3-1-function-calling:l332-391:c12000-13000:a39c5b50dcf6"
+    ],
+    "reranked_candidate_ids": [
+      "anytool:references:l1497-1569:c48000-49000:36b42863b279",
+      "anytool:references:l1566-1582:c48800-49800:a4ca7c1b3df3",
+      "anytool:5-2-main-results:l848-866:c28800-29800:df8af0b02ec9",
+      "anytool:5-3-ablation-studies:l1104-1123:c36000-37000:c71c8389592b",
+      "anytool:references:l1653-1671:c52800-53800:5133881aea04",
+      "anytool:unknown:l813-836:c27200-28200:652494c49798",
+      "anytool:unknown:l653-751:c23200-24200:35505da42c75",
+      "anytool:unknown:l1-23:c0-1000:b142ccdce556",
+      "anytool:5-3-ablation-studies:l983-1015:c32800-33800:acafa5fa2456",
+      "toolllm:1-introduction:l260-293:c8000-9000:9c19db68ffa0",
+      "anytool:unknown:l462-484:c16000-17000:6d940570f02a",
+      "anytool:5-2-main-results:l894-939:c30400-31400:e94c5fb250d1",
+      "anytool:5-2-main-results:l936-955:c31200-32200:f7c5dc4291d3",
+      "anytool:5-3-ablation-studies:l1011-1031:c33600-34600:aef0c4fe24be",
+      "anytool:4-2-solver:l593-687:c22400-23400:0b535354e0ad",
+      "anytool:5-2-main-results:l863-909:c29600-30600:2bc32e3875b6",
+      "anytool:references:l1590-1637:c50400-51400:2a840cb67ce9",
+      "anytool:references:l1580-1595:c49600-50600:24147e2b4c42",
+      "anytool:references:l1926-1946:c63200-64200:2b0eba256129",
+      "anytool:3-1-function-calling:l332-391:c12000-13000:a39c5b50dcf6"
+    ],
+    "candidate_snapshot_sha256": "e0bc9479150694d2acc169f74ce9fb5fc9c253b51fcd8122dea250943f724b7c"
+  }
+}

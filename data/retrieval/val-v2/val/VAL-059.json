@@ -1,0 +1,93 @@
+{
+  "id": "VAL-059",
+  "split": "val",
+  "type": "cross_paper",
+  "question": "Toolformer 和 LongMemEval 分别如何筛选有效工具调用或构建检索历史？",
+  "standalone_query": "Toolformer 和 LongMemEval 分别如何筛选有效工具调用或构建检索历史？",
+  "paper_ids": [
+    "toolformer",
+    "longmemeval"
+  ],
+  "paper_hint": "explicit",
+  "evidence_scope": "cross_paper",
+  "requires_numeric": true,
+  "language": "zh",
+  "corpus_fingerprint": "f4c52b90eb741d741faec77d7d0d863266407148b0f2e5f9ff6ed2eeda9e8d73",
+  "facets": {
+    "F1": "Toolformer 通过比较损失来判断：只有当同时提供 API 调用及其结果时。；模型预测后续 token 的损失比不做调用或只提供调用输入时至少降低 τf，才保留该调用。",
+    "F2": "LongMemEval 为每个问题编译一段连贯的用户-AI 聊天历史：采样无关会话，将证据会话随机插入中间，并为所有会话分配合理的时间戳。"
+  },
+  "evidence": [
+    {
+      "paper_id": "toolformer",
+      "start_line": 262,
+      "end_line": 267,
+      "quote": "Given a filtering threshold τf, we thus only keep API calls for which L−\n\ni −L+\n\ni ≥τf\nholds, i.e., adding the API call and its result reduces the loss by at least τf",
+      "facets": [
+        "F1"
+      ],
+      "mapped_chunk_ids": [
+        "toolformer:2-approach:l248-271:c10400-11400:a0571c519d6f"
+      ]
+    },
+    {
+      "paper_id": "longmemeval",
+      "start_line": 612,
+      "end_line": 614,
+      "quote": "Specifically, we\nsample a number of unrelated user-AI chat sessions, randomly insert the evidence sessions in the\nmiddle, and assign a plausible timestamp to all sessions.",
+      "facets": [
+        "F2"
+      ],
+      "mapped_chunk_ids": [
+        "longmemeval:3-2-longmemeval-benchmark-curation:l603-615:c21600-22600:b1cd0206276b"
+      ]
+    }
+  ],
+  "provenance": {
+    "question_origin": "ai_authored_from_current_corpus",
+    "locator_note": "两侧证据分别回查当前语料；缺任一篇时完整命中必须为零。"
+  },
+  "annotation": {
+    "source": "ai_proposed",
+    "question_and_facets_confirmed": false,
+    "human_verified": false,
+    "status": "pending_review",
+    "version": 1
+  },
+  "version": 1,
+  "difficulty": "hard",
+  "coverage_cases": [
+    {
+      "name": "initial_both_papers",
+      "evidence_indices": [
+        0,
+        1
+      ],
+      "facets": [
+        "F1",
+        "F2"
+      ],
+      "complete": true
+    },
+    {
+      "name": "missing_right_paper",
+      "evidence_indices": [
+        0
+      ],
+      "facets": [
+        "F1"
+      ],
+      "complete": false
+    },
+    {
+      "name": "missing_left_paper",
+      "evidence_indices": [
+        1
+      ],
+      "facets": [
+        "F2"
+      ],
+      "complete": false
+    }
+  ]
+}

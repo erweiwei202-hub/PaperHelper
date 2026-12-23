@@ -17,7 +17,7 @@ from myagent.corpus.chunk_store import (
     DEFAULT_STORE_MANIFEST_PATH,
 )
 from myagent.corpus.chunking import DEFAULT_CONFIG_PATH as DEFAULT_CHUNK_CONFIG_PATH
-from myagent.corpus.catalog import (
+from myagent.corpus import (
     DEFAULT_METADATA_PATH,
     DEFAULT_TEXT_DIR,
     display_path,
